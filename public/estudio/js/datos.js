@@ -165,6 +165,12 @@ window.DATOS = {
       ] }
   ],
   frase: "Hacemos tu web {a} y también {b} la presentamos {c} para que se vea.",
+  /* La misma frase en el celular: tres bloques, cada uno con su foto (derecha, izquierda, derecha). */
+  fraseCelu: [
+    { texto: "Hacemos tu web", img: "web" },
+    { texto: "y también la presentamos", img: "lanzamiento/historia" },
+    { texto: "para que se vea.", img: "redes" }
+  ],
   lanzamiento: { titulo: "El día que sale, ya tiene con qué mostrarse.", piezas: [
     { nombre: "Video de tu web", video: "web", texto: "Un recorrido por tu página en el celular, para compartir el día del lanzamiento." },
     { nombre: "Historias", video: "historia", texto: "Formato vertical, con link a tu web o a tu catálogo." },
@@ -177,17 +183,17 @@ window.DATOS = {
   pasos: [
     { titulo: "Contar tu [idea]", texto: "Nos escribís y nos contás qué hacés, qué querés lograr y para cuándo. Miramos tu marca, tus redes y lo que ya tenés para entender por dónde empezar.",
       sale: ["Charla por WhatsApp", "Revisión de lo que ya tenés"] },
-    { titulo: "Definir tu [servicio] y presupuesto", texto: "Elegimos juntos el plan que te sirve y te pasamos por escrito qué incluye, qué no, el plazo y el presupuesto, válido por 15 días. Si tu plan trae dominio, te mostramos las opciones con su precio de renovación.",
-      sale: ["Plan y plazo por escrito", "Presupuesto válido por 15 días"] },
+    { titulo: "Definir tu [servicio] y presupuesto", texto: "Elegimos juntos el plan que te sirve y te pasamos por escrito qué incluye, qué no, el plazo y el presupuesto, válido por un mes. Si tu plan trae dominio, te mostramos las opciones con su precio de renovación.",
+      sale: ["Plan y plazo por escrito", "Presupuesto válido por un mes"] },
     { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el anticipo y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad, los textos ordenados y las piezas que entran en tu plan.",
       sale: ["Diseño con tu identidad", "Desarrollo y piezas del plan"] },
-    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular. Según tu plan tenés 2, 3 o 4 rondas de revisión (2 en el plan más simple, 3 en el del medio y 4 en el más completo) para ajustar lo que haga falta, y te avisamos cuando está listo.",
+    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular. Según tu plan tenés de 2 a 4 rondas de revisión para ajustar lo que haga falta, y te avisamos cuando está listo.",
       sale: ["Vista previa en tu celular", "De 2 a 4 rondas de revisión, según el plan"] },
     { titulo: "Entregar tu [proyecto listo]", texto: "Con el 50% restante, te lo entregamos listo para usar: online, con tus archivos y una explicación de cómo manejarlo.",
       sale: ["Proyecto online", "Archivos y cómo usarlo"] }
   ],
   preguntas: [
-    ["¿Cuánto cuesta?", "Cada plan tiene su precio fijo en pesos, publicado en la página de cada servicio. Antes de empezar te pasamos por escrito el plan que elegiste, el plazo y el precio, y ese presupuesto vale por 15 días. Lo que quede fuera de los planes se cotiza aparte."],
+    ["¿Cuánto cuesta?", "Cada plan tiene su precio fijo en pesos, publicado en la página de cada servicio. Antes de empezar te pasamos por escrito el plan que elegiste, el plazo y el precio, y ese presupuesto vale por un mes. Lo que quede fuera de los planes se cotiza aparte."],
     ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
     ["¿Cuánto tarda?", "Entre 3 y 20 días hábiles, según el servicio y el plan. Cada plan tiene su plazo máximo, que corre desde que llegan el anticipo y tu material. Muchas veces terminamos antes y te lo mandamos antes de la fecha pactada."],
     ["¿Tengo que pagar el hosting todos los meses?", "No. En los sitios y catálogos el alojamiento viene incluido, con tu subdominio tunegocio.nodenda.shop, y el hosting es gratis todo el primer año. Después se renueva el hosting una vez por año, no por mes: cuesta el 55% del precio que tenga tu plan cuando empieza el segundo año, e incluye un diseño nuevo básico. El dominio va aparte y lo paga cada cliente. Las tiendas quedan en Tiendanube o Shopify, con su propio hosting y su suscripción a cargo de cada cliente. Branding y contenido no necesitan hosting."],
@@ -292,7 +298,7 @@ window.DATOS = {
       { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión", "rondas"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final." },
       { id: "dias", termino: "Días hábiles", buscar: ["días hábiles"], texto: "Son los días de lunes a viernes, sin contar feriados." }
     ],
-    pasos: ["Escribinos por WhatsApp con este plan.", "Te pasamos el presupuesto final, válido por 15 días.", "Con el anticipo y tu material, arrancamos."]
+    pasos: ["Escribinos por WhatsApp con este plan.", "Te pasamos el presupuesto final, válido por un mes.", "Con el anticipo y tu material, arrancamos."]
   },
 
   /* ---- DESPUÉS DE LA ENTREGA ---- */
@@ -338,7 +344,7 @@ window.DATOS = {
       ["Cambios", "Si cambiamos esta política, la actualizamos en esta página. Última actualización: {actualizado}."] ] },
     terminos: { titulo: "Términos y condiciones", bajada: "Las reglas claras de cómo trabajamos con vos.", secciones: [
       ["Quiénes somos", "Studio Nodenda diseña sitios web, catálogos digitales, tiendas online, contenido para redes y branding. Contacto: {email} y WhatsApp {telefono}."],
-      ["Presupuesto", "Antes de empezar te pasamos por escrito qué incluye el plan, qué no incluye, el plazo y el precio. El presupuesto vale por 15 días. Los precios están en pesos argentinos."],
+      ["Presupuesto", "Antes de empezar te pasamos por escrito qué incluye el plan, qué no incluye, el plazo y el precio. El presupuesto vale por un mes. Los precios están en pesos argentinos."],
       ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Cada plan trae una cantidad de rondas de revisión: 2 en el plan más simple, 3 en el del medio y 4 en el más completo, en todos los servicios. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
