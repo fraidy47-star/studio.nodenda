@@ -124,6 +124,17 @@ if(pagina==="inicio"){
 }
 h+='<footer class="pie">'+(pagina==="contacto"?'':'<div class="llamado"><h2>¿Empezamos?</h2><a class="boton" href="contacto.html">Contanos qué necesitás'+flecha()+'</a></div>')+'<nav aria-label="Secciones"><div>'+D.servicios.map(function(s){return '<a href="'+s.pagina+'">'+esc(s.nombre)+'</a>'}).join("")+'</div><div><a href="index.html">Inicio</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a><a href="'+wa()+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a><a href="https://www.instagram.com/'+esc(D.contacto.instagram)+'/" target="_blank" rel="noopener">Instagram @'+esc(D.contacto.instagram)+'</a></div></nav><div class="gigante">'+logo+'</div><div class="legal"><span>© '+new Date().getFullYear()+' Studio Nodenda. Todos los derechos reservados. Prohibida la copia o reproducción total o parcial del diseño y el contenido de este sitio sin autorización.</span><span class="legal-links"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></span></div></footer>';
 main.innerHTML=h;
+/* cambios hechos desde /editar: reemplazan secciones antes de activar animaciones */
+window.ERRORES=[];window.addEventListener("error",function(e){window.ERRORES.push(String(e.message))});
+var EDIT=(window.EDICIONES||{})[pagina]||{};
+if(/[?&]borrador=1/.test(location.search)&&window.parent!==window){try{var B=JSON.parse(sessionStorage.getItem("borrador"));if(B&&B.pagina===pagina){var copia={};for(var k in EDIT)copia[k]=EDIT[k];copia[B.clave]=B.html;EDIT=copia}}catch(e){}}
+window.SECCIONES=Array.prototype.slice.call(main.children).map(function(el,i){
+  var clave=i+":"+(el.classList[0]||el.tagName.toLowerCase()),base=el.outerHTML,nuevo=EDIT[clave];
+  var ancla=document.createComment("seccion "+i);main.insertBefore(ancla,el);
+  if(typeof nuevo==="string"){var caja=document.createElement("template");caja.innerHTML=nuevo;var primero=caja.content.firstElementChild;if(primero)primero.setAttribute("data-editor",i);main.replaceChild(caja.content,el)}
+  else el.setAttribute("data-editor",i);
+  return {clave:clave,base:base,actual:typeof nuevo==="string"?nuevo:base};
+});
 
 /* Nodo acompaña: botón de WhatsApp con la mascota y un globo que cambia según la sección */
 var compa=document.createElement("div");compa.className="compa";

@@ -1,3 +1,11 @@
+import { esRutaEditor, manejarEditor } from './ediciones.mjs';
+
+const datosEditor = new Map();
+const memoriaEditor = {
+  get: async (k) => datosEditor.get(k),
+  put: async (k, v) => { datosEditor.set(k, v); },
+  delete: async (k) => datosEditor.delete(k)
+};
 import {
   PLANES,
   obtenerServicioDePlan,
@@ -161,6 +169,14 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
   const url = new URL(request.url);
   const pathname = url.pathname;
   const method = request.method.toUpperCase();
+
+  // 0. Editor del sitio institucional (contraseña propia, guardado en un Durable Object)
+  if (esRutaEditor(pathname)) {
+    if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
+    if (env?.ENTORNO === 'desarrollo') return manejarEditor(request, env, memoriaEditor);
+    return new Response('window.EDICIONES={};', { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
+  }
+
   const whatsappEstudio = env?.WHATSAPP_ESTUDIO || WHATSAPP_ESTUDIO_DEFAULT;
   const emailCreadora = normalizarEmail(env?.EMAIL_ESTUDIO || 'studionodenda@gmail.com');
 

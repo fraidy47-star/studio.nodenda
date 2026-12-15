@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editar el sitio · Studio Nodenda</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<form id="ingreso" hidden>
+  <h1>Editar el sitio</h1>
+  <label>Tu contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Entrar</button>
+  <p class="aviso" role="status"></p>
+</form>
+<main id="editor" hidden>
+  <header>
+    <label>Página<select id="pagina"></select></label>
+    <label>Sección<select id="seccion"></select></label>
+    <button type="button" id="salir">Salir</button>
+  </header>
+  <div class="columnas">
+    <div class="codigo">
+      <textarea id="html" spellcheck="false" aria-label="HTML de la sección"></textarea>
+      <div class="botones">
+        <button type="button" id="previa">Vista previa</button>
+        <button type="button" id="guardar" disabled>Guardar y publicar</button>
+        <button type="button" id="restaurar">Volver al original</button>
+      </div>
+      <p class="aviso" role="status"></p>
+      <p class="ayuda">Cambiá textos, enlaces o etiquetas y mirá la vista previa antes de guardar. No borres los nombres de <code>class</code>. Una sección que guardes queda fija: si después cambiás precios en datos.js, en esa sección no se actualizan hasta volver al original.</p>
+    </div>
+    <iframe id="vista" title="Vista previa"></iframe>
+  </div>
+</main>
+<script src="editor.js"></script>
+</body>
+</html>

@@ -193,3 +193,13 @@ En el HTML del sitio estático del cliente (alojado en Cloudflare Pages o Worker
   ]
 }
 ```
+
+---
+
+## Editar el sitio desde el navegador (`/editar`)
+
+1. Una sola vez, definí tu contraseña (10 caracteres o más): `npx wrangler secret put EDITOR_PASSWORD`, o en Cloudflare: Workers, tu proyecto, Settings, Variables and Secrets, tipo *Secret*.
+2. Entrá a `https://TU-SITIO/editar/`, elegí página y sección, cambiá el HTML, mirá la vista previa y guardá.
+3. "Volver al original" borra el cambio de esa sección.
+
+Una sección guardada queda fija: los cambios posteriores en `datos.js` no la modifican hasta volver al original.

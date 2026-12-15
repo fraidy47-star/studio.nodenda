@@ -11,7 +11,17 @@ command = "node scripts/build.mjs"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/", "/panel", "/panel/*", "/demo", "/demo/*", "/api/*", "/panel-productos.js"]
+run_worker_first = ["/", "/panel", "/panel/*", "/demo", "/demo/*", "/api/*", "/panel-productos.js", "/estudio/js/ediciones.js"]
+
+# Editor del sitio (/editar). Cloudflare crea este almacenamiento solo al desplegar.
+# Falta un paso, una sola vez:  npx wrangler secret put EDITOR_PASSWORD
+[[durable_objects.bindings]]
+name = "EDICIONES"
+class_name = "Ediciones"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ediciones"]
 
 [vars]
 ENTORNO = "produccion"
@@ -48,6 +58,10 @@ REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 name = "studio-nodenda-preview"
 workers_dev = true
 
+[[env.preview.durable_objects.bindings]]
+name = "EDICIONES"
+class_name = "Ediciones"
+
 [env.preview.vars]
 ENTORNO = "preview"
 MODO_PRUEBA = "true"
@@ -67,6 +81,10 @@ REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 
 [env.produccion]
 name = "studio-nodenda-produccion"
+
+[[env.produccion.durable_objects.bindings]]
+name = "EDICIONES"
+class_name = "Ediciones"
 
 [env.produccion.vars]
 ENTORNO = "produccion"

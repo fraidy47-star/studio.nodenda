@@ -3,6 +3,8 @@ import { crearStoreD1 } from './store-d1.mjs';
 import { crearStoreMemoria } from './store-memory.mjs';
 import { SCHEMA_SQL, SEED_PRUEBA_SQL } from './migraciones-embebidas.mjs';
 
+export { Ediciones } from './ediciones.mjs';
+
 let memoriaStoreSingleton = null;
 let esquemaD1Listo = false;
 

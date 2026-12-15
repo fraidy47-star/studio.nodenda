@@ -45,6 +45,7 @@ export function crearServidorLocal({
     ENTORNO: 'desarrollo',
     MODO_PRUEBA: 'true',
     WHATSAPP_ESTUDIO: '5492644635321',
+    EDITOR_PASSWORD: process.env.EDITOR_PASSWORD || '',
     SESSION_SECRET: 'nodenda-clave-local-pruebas',
     ...env
   };
