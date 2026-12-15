@@ -765,3 +765,23 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
 .resena{gap:14px}
 .resena-servicio{align-self:flex-start;font-size:13px;font-weight:600;background:var(--tinta);color:var(--papel);border-radius:99px;padding:4px 12px}
 .resena .estrellas{margin:0;color:#c9a24b;font-size:20px;letter-spacing:2px;line-height:1}
+/* ===== celular: portada con las fotos arriba y "explotar" al lado de las fotos (escritorio sin cambios) ===== */
+@media (max-width:899px){
+  .portada{align-items:flex-start;gap:16px;padding-top:calc(var(--barra) + 14px);padding-bottom:34px}
+  .portada .texto{display:contents}
+  .portada .etiqueta{order:1;padding:6px 12px}
+  .portada h1{order:2;font-size:clamp(38px,10.4vw,72px)}
+  .portada .vitrina{order:3;align-self:stretch;max-width:none;aspect-ratio:16/10;margin:2px 0 4px}
+  .portada .bajada{order:4;font-size:17px;line-height:1.45}
+  .portada .botones{order:5}
+  .portada .pista-node{order:6}
+  .portada .datos-portada{order:7}
+  .node-hola{width:clamp(78px,20%,110px);left:-2%;bottom:-9%}
+  .node-hola .globo{font-size:13px;padding:7px 11px;max-width:180px}
+  .explota{display:inline-block;padding:0 .2em;background:var(--fucsia);color:var(--tinta);border-radius:8px;text-decoration:none;line-height:1.25}
+  /* "Diseño + web + contenido": menos recorrido y sin huecos vacíos */
+  .flota{height:135vh}
+  .flota .escena{height:74svh}
+  .flota .palabra{font-size:clamp(64px,19vw,140px)}
+  .curva{margin-top:60px}
+}
