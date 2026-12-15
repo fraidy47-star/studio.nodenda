@@ -1,15 +1,29 @@
 // Utilidades puras compatibles con Cloudflare Workers y Node.js 22
 
+// Los planes se llaman igual en todos los servicios: Básico, Completo y Premium.
 export const PLANES = {
   'Catálogo Básico': { servicio: 'Catálogo digital', limite_productos: 30, limite_fotos: 3 },
   'Catálogo Completo': { servicio: 'Catálogo digital', limite_productos: 100, limite_fotos: 5 },
-  'Catálogo Pro': { servicio: 'Catálogo digital', limite_productos: 150, limite_fotos: 10 },
-  'Landing': { servicio: 'Sitio web', limite_productos: 30, limite_fotos: 3 },
-  'Profesional': { servicio: 'Sitio web', limite_productos: 100, limite_fotos: 5 },
-  'Premium': { servicio: 'Sitio web', limite_productos: 150, limite_fotos: 10 }
+  'Catálogo Premium': { servicio: 'Catálogo digital', limite_productos: 150, limite_fotos: 10 },
+  'Sitio web Básico': { servicio: 'Sitio web', limite_productos: 30, limite_fotos: 3 },
+  'Sitio web Completo': { servicio: 'Sitio web', limite_productos: 100, limite_fotos: 5 },
+  'Sitio web Premium': { servicio: 'Sitio web', limite_productos: 150, limite_fotos: 10 }
 };
 
+// Nombres viejos que pueden estar guardados en proyectos existentes.
+export const NOMBRES_VIEJOS_PLAN = {
+  'Catálogo Pro': 'Catálogo Premium',
+  'Landing': 'Sitio web Básico',
+  'Profesional': 'Sitio web Completo',
+  'Premium': 'Sitio web Premium'
+};
+
+export function nombrePlan(plan) {
+  return NOMBRES_VIEJOS_PLAN[plan] || plan;
+}
+
 export function obtenerServicioDePlan(plan) {
+  plan = nombrePlan(plan);
   if (PLANES[plan]?.servicio) return PLANES[plan].servicio;
   const txt = String(plan || '').toLowerCase();
   if (txt.includes('catálogo') || txt.includes('catalogo')) return 'Catálogo digital';

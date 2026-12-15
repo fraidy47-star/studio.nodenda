@@ -50,7 +50,7 @@ export function crearStoreMemoria() {
     },
     {
       id: 'proy_pro_prueba', nombre: 'Cerámica Andina [PRUEBA]', slug: 'ceramica-prueba',
-      clave_publica: 'pub_pro_prueba', plan: 'Catálogo Pro', limite_productos: 150, limite_fotos: 10,
+      clave_publica: 'pub_pro_prueba', plan: 'Catálogo Premium', limite_productos: 150, limite_fotos: 10,
       proporcion_fotos: '4:5', direccion_sitio: 'http://127.0.0.1:8787', direcciones_extra: 'same-origin,http://localhost:8787',
       estado: 'activo', es_prueba: 1, version_publicada: 1
     }

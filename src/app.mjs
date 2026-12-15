@@ -9,6 +9,7 @@ const memoriaEditor = {
 };
 import {
   PLANES,
+  nombrePlan,
   obtenerServicioDePlan,
   PROPORCIONES_VALIDAS,
   MAX_BYTES_FOTO,
@@ -271,7 +272,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
           id: proyecto.id,
           nombre: proyecto.nombre,
           slug: proyecto.slug,
-          plan: proyecto.plan,
+          plan: nombrePlan(proyecto.plan),
           proporcion_fotos: proyecto.proporcion_fotos
         },
         categorias: [],
@@ -795,7 +796,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       const nom = validarTextoPlano(body.nombre, { campo: 'nombre del proyecto', requerido: true, max: 120 });
       if (!nom.ok) return respuestaJson({ error: nom.error }, 400);
 
-      const plan = PLANES[body.plan] ? body.plan : 'Catálogo Básico';
+      const plan = PLANES[nombrePlan(body.plan)] ? nombrePlan(body.plan) : 'Catálogo Básico';
       const defaults = PLANES[plan];
       const limiteProductos = Math.max(1, Math.min(2000, Number(body.limite_productos || defaults.limite_productos)));
       const limiteFotos = Math.max(1, Math.min(20, Number(body.limite_fotos || defaults.limite_fotos)));
@@ -887,7 +888,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         });
         if (!nom.ok) return respuestaJson({ error: nom.error }, 400);
 
-        const plan = body.plan && PLANES[body.plan] ? body.plan : existente.plan;
+        const plan = body.plan && PLANES[nombrePlan(body.plan)] ? nombrePlan(body.plan) : existente.plan;
         const limiteProductos = Math.max(1, Math.min(2000, Number(body.limite_productos ?? existente.limite_productos)));
         const limiteFotos = Math.max(1, Math.min(20, Number(body.limite_fotos ?? existente.limite_fotos)));
         const proporcion = PROPORCIONES_VALIDAS.includes(body.proporcion_fotos)
@@ -1095,7 +1096,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         },
         resumen_plan: {
           servicio: obtenerServicioDePlan(estado.proyecto.plan),
-          plan: estado.proyecto.plan,
+          plan: nombrePlan(estado.proyecto.plan),
           estado: estado.proyecto.estado,
           productos_usados: estado.productos.length,
           limite_productos: estado.proyecto.limite_productos,
@@ -1140,7 +1141,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         auditoria,
         whatsapp_ampliacion: linkWhatsApp(
           whatsappEstudio,
-          `Hola Studio Nodenda, quiero ampliar el plan de "${estado.proyecto.nombre}" (plan actual: ${estado.proyecto.plan}).`
+          `Hola Studio Nodenda, quiero ampliar el plan de "${estado.proyecto.nombre}" (plan actual: ${nombrePlan(estado.proyecto.plan)}).`
         )
       });
     }
@@ -1254,7 +1255,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       if (totalActivos >= ctx.proyecto.limite_productos) {
         return respuestaJson(
           {
-            error: `Llegaste al límite de ${ctx.proyecto.limite_productos} productos de tu plan (${ctx.proyecto.plan}). Escribinos por WhatsApp para ampliarlo.`,
+            error: `Llegaste al límite de ${ctx.proyecto.limite_productos} productos de tu plan (${nombrePlan(ctx.proyecto.plan)}). Escribinos por WhatsApp para ampliarlo.`,
             codigo: 'LIMITE_PRODUCTOS',
             whatsapp_url: linkWhatsApp(
               whatsappEstudio,
@@ -1586,7 +1587,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         if (activas >= ctx.proyecto.limite_fotos) {
           return respuestaJson(
             {
-              error: `Llegaste al límite de ${ctx.proyecto.limite_fotos} fotos por producto de tu plan (${ctx.proyecto.plan}). Escribinos por WhatsApp para ampliar tu plan.`,
+              error: `Llegaste al límite de ${ctx.proyecto.limite_fotos} fotos por producto de tu plan (${nombrePlan(ctx.proyecto.plan)}). Escribinos por WhatsApp para ampliar tu plan.`,
               codigo: 'LIMITE_FOTOS',
               limite_fotos: ctx.proyecto.limite_fotos,
               whatsapp_url: linkWhatsApp(

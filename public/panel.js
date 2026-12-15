@@ -1,3 +1,6 @@
+// Los planes se llaman igual en todos los servicios: Básico, Completo y Premium.
+const NOMBRES_VIEJOS_PLAN = { 'Catálogo Pro': 'Catálogo Premium', 'Landing': 'Sitio web Básico', 'Profesional': 'Sitio web Completo', 'Premium': 'Sitio web Premium' };
+function nombrePlan(plan) { return NOMBRES_VIEJOS_PLAN[plan] || plan; }
 (function () {
   'use strict';
 
@@ -878,7 +881,7 @@
         <div class="barra-herramientas">
           <div>
             <h2>${esc(p.nombre)}</h2>
-            <p class="ayuda-campo">Plan: <strong>${esc(p.plan)}</strong> · ${p.productos_activos}/${p.limite_productos} productos · hasta ${p.limite_fotos} fotos/prod · proporción ${esc(p.proporcion_fotos)}</p>
+            <p class="ayuda-campo">Plan: <strong>${esc(nombrePlan(p.plan))}</strong> · ${p.productos_activos}/${p.limite_productos} productos · hasta ${p.limite_fotos} fotos/prod · proporción ${esc(p.proporcion_fotos)}</p>
             <p class="ayuda-campo">Sitio: <a href="${esc(p.direccion_sitio)}" target="_blank" rel="noopener">${esc(p.direccion_sitio)}</a> · Clave: <code>${esc(p.clave_publica)}</code></p>
             <p class="ayuda-campo">Correos: ${p.correos.length ? esc(p.correos.join(', ')) : 'Sin correos asignados'}</p>
           </div>
@@ -1023,10 +1026,10 @@
           <select id="np-plan" name="plan">
             <option value="Catálogo Básico">Catálogo Básico (30 prod · 3 fotos)</option>
             <option value="Catálogo Completo">Catálogo Completo (100 prod · 5 fotos)</option>
-            <option value="Catálogo Pro">Catálogo Pro (150 prod · 10 fotos)</option>
-            <option value="Landing">Landing (30 prod · 3 fotos)</option>
-            <option value="Profesional">Profesional (100 prod · 5 fotos)</option>
-            <option value="Premium">Premium (150 prod · 10 fotos)</option>
+            <option value="Catálogo Premium">Catálogo Premium (150 prod · 10 fotos)</option>
+            <option value="Sitio web Básico">Sitio web Básico (30 prod · 3 fotos)</option>
+            <option value="Sitio web Completo">Sitio web Completo (100 prod · 5 fotos)</option>
+            <option value="Sitio web Premium">Sitio web Premium (150 prod · 10 fotos)</option>
           </select>
         </div>
         <div class="filtros-fila">
@@ -1073,10 +1076,10 @@
         const planesMap = {
           'Catálogo Básico': [30, 3],
           'Catálogo Completo': [100, 5],
-          'Catálogo Pro': [150, 10],
-          'Landing': [30, 3],
-          'Profesional': [100, 5],
-          'Premium': [150, 10]
+          'Catálogo Premium': [150, 10],
+          'Sitio web Básico': [30, 3],
+          'Sitio web Completo': [100, 5],
+          'Sitio web Premium': [150, 10]
         };
         cuerpo.querySelector('#np-plan').addEventListener('change', (e) => {
           const vals = planesMap[e.target.value];
@@ -1129,8 +1132,8 @@
         <div class="campo">
           <label for="ep-plan">Plan</label>
           <select id="ep-plan" name="plan">
-            ${['Catálogo Básico', 'Catálogo Completo', 'Catálogo Pro', 'Landing', 'Profesional', 'Premium']
-              .map((pl) => `<option value="${esc(pl)}" ${p.plan === pl ? 'selected' : ''}>${esc(pl)}</option>`)
+            ${['Catálogo Básico', 'Catálogo Completo', 'Catálogo Premium', 'Sitio web Básico', 'Sitio web Completo', 'Sitio web Premium']
+              .map((pl) => `<option value="${esc(pl)}" ${nombrePlan(p.plan) === pl ? 'selected' : ''}>${esc(pl)}</option>`)
               .join('')}
           </select>
         </div>
@@ -1330,7 +1333,7 @@
           </div>
           <div class="resumen-dato">
             <span class="resumen-dato-label">Tu plan</span>
-            <span class="resumen-dato-valor">${esc(p.plan)}</span>
+            <span class="resumen-dato-valor">${esc(nombrePlan(p.plan))}</span>
             <span class="resumen-dato-sub"><a href="${esc(est.whatsapp_ampliacion)}" target="_blank" rel="noopener">Consultar ampliación →</a></span>
           </div>
           <div class="resumen-dato">
@@ -1387,7 +1390,7 @@
       <section class="panel-top">
         <div class="panel-top-info">
           <h1>${esc(p.nombre)}</h1>
-          <span class="badge-plan">${esc(p.plan)} · ${est.productos.length}/${p.limite_productos} prod · hasta ${p.limite_fotos} fotos/prod</span>
+          <span class="badge-plan">${esc(nombrePlan(p.plan))} · ${est.productos.length}/${p.limite_productos} prod · hasta ${p.limite_fotos} fotos/prod</span>
           <span id="badge-guardado" class="badge-guardado">${esc(estadoApp.guardadoEstado)}</span>
         </div>
         <div class="panel-top-controles">
@@ -1526,7 +1529,7 @@
 
     const avisoLimite = limiteAlcanzado
       ? `<div class="aviso-caja manteca barra-herramientas">
-          <span>Llegaste al límite de <strong>${p.limite_productos} productos</strong> de tu plan (${esc(p.plan)}).</span>
+          <span>Llegaste al límite de <strong>${p.limite_productos} productos</strong> de tu plan (${esc(nombrePlan(p.plan))}).</span>
           <a class="btn btn-chico btn-verde" href="${esc(est.whatsapp_ampliacion)}" target="_blank" rel="noopener">Escribir a Studio Nodenda por WhatsApp</a>
         </div>`
       : '';
@@ -2618,7 +2621,7 @@
         const usados = res?.productos_usados ?? est.productos.length;
         const dims = obtenerDimensionesCuadricula(p.proporcion_fotos);
         return (
-          `Tu servicio actual es ${serv} con el plan ${p.plan}.
+          `Tu servicio actual es ${serv} con el plan ${nombrePlan(p.plan)}.
 ` +
           `• Productos: ${usados} de ${p.limite_productos} usados (te quedan ${Math.max(0, p.limite_productos - usados)}).
 ` +

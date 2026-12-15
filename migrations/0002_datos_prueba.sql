@@ -51,7 +51,7 @@ INSERT OR IGNORE INTO proyectos (
     'Cerámica Andina [PRUEBA]',
     'ceramica-prueba',
     'pub_pro_prueba',
-    'Catálogo Pro',
+    'Catálogo Premium',
     150,
     10,
     '4:5',
@@ -121,6 +121,6 @@ INSERT OR IGNORE INTO publicaciones (id, proyecto_id, version, autor_email, auto
   (
     'pub_pro_v1', 'proy_pro_prueba', 1, 'admin@nodenda.shop', 'Administradora Studio Nodenda [PRUEBA]',
     'Publicación inicial de prueba (1 producto)',
-    '{"version":1,"generado_en":"2026-12-01T00:00:00.000Z","proyecto":{"id":"proy_pro_prueba","nombre":"Cerámica Andina [PRUEBA]","slug":"ceramica-prueba","plan":"Catálogo Pro","proporcion_fotos":"4:5"},"categorias":[{"id":"cat_pro_1","nombre":"Tazas y bowls [PRUEBA]","orden":0}],"productos":[{"id":"prod_pro_1","categoria_id":"cat_pro_1","categoria_nombre":"Tazas y bowls [PRUEBA]","nombre":"Taza Greda 320 ml [PRUEBA]","descripcion":"Cerámica artesanal esmaltada a mano, apta horno y lavavajillas.","precio":14500,"precio_anterior":null,"talles":[],"colores":["Menta","Tinta","Papel"],"disponible":true,"visible":true,"destacado":true,"orden":0,"fotos":[]}]}',
+    '{"version":1,"generado_en":"2026-12-01T00:00:00.000Z","proyecto":{"id":"proy_pro_prueba","nombre":"Cerámica Andina [PRUEBA]","slug":"ceramica-prueba","plan":"Catálogo Premium","proporcion_fotos":"4:5"},"categorias":[{"id":"cat_pro_1","nombre":"Tazas y bowls [PRUEBA]","orden":0}],"productos":[{"id":"prod_pro_1","categoria_id":"cat_pro_1","categoria_nombre":"Tazas y bowls [PRUEBA]","nombre":"Taza Greda 320 ml [PRUEBA]","descripcion":"Cerámica artesanal esmaltada a mano, apta horno y lavavajillas.","precio":14500,"precio_anterior":null,"talles":[],"colores":["Menta","Tinta","Papel"],"disponible":true,"visible":true,"destacado":true,"orden":0,"fotos":[]}]}',
     '2026-12-01T00:00:00.000Z'
   );

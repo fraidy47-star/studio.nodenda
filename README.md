@@ -56,7 +56,7 @@ Todas las entidades iniciales están marcadas como `[PRUEBA]`:
 - **Administradora**: `admin@nodenda.shop`
 - **Panadería Masa Madre `[PRUEBA]`** (Catálogo Básico, 30 prod / **3 fotos por producto**): `alfa@prueba.nodenda.shop`
 - **Indumentaria Sur `[PRUEBA]`** (Catálogo Completo, 100 prod / **5 fotos por producto**): `beta@prueba.nodenda.shop`
-- **Cerámica Andina `[PRUEBA]`** (Catálogo Pro, 150 prod / **10 fotos por producto**): `pro@prueba.nodenda.shop`
+- **Cerámica Andina `[PRUEBA]`** (Catálogo Premium, 150 prod / **10 fotos por producto**): `pro@prueba.nodenda.shop`
 
 En modo prueba (`MODO_PRUEBA="true"`), no se envían correos reales: el código de 6 dígitos aparece en pantalla para probar de inmediato.
 

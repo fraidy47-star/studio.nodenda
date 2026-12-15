@@ -417,7 +417,7 @@ var form=uno(".formulario form");
 if(form){
 var q=new URLSearchParams(location.search),qs=q.get("servicio"),qp=q.get("plan");
 if(qs&&servicio(qs))form.servicio.value=qs;
-if(qp)form.mensaje.value="Me interesa el plan "+qp+". ";
+if(qp)form.mensaje.value="Me interesa el plan "+qp+(qs&&servicio(qs)?" de "+servicio(qs).nombre:"")+". ";
 form.addEventListener("submit",function(e){
   e.preventDefault();
   var f=e.target,av=uno(".aviso",f),c=D.contacto;
