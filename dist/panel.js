@@ -34,9 +34,12 @@
     hayCambiosSinGuardarForm: false,
     timerAutoGuardado: null,
     timerToast: null,
+    loginModo: 'password', // 'password' | 'codigo'
     loginPaso: 'email', // 'email' | 'codigo'
     loginEmail: '',
-    loginCodigoPrueba: null
+    loginCodigoPrueba: null,
+    nodoAbierto: false,
+    nodoMensajes: []
   };
 
   function esc(val) {
@@ -143,13 +146,23 @@
     return data;
   }
 
-  function calcularProporcion(texto) {
-    if (texto === '1:1') return 1;
-    if (texto === '16:9') return 16 / 9;
-    return 4 / 5;
+  function obtenerDimensionesCuadricula(proporcionTexto) {
+    if (proporcionTexto === '1:1') {
+      return { ancho: 1000, alto: 1000, ratio: 1, texto: '1:1', etiqueta: '1:1 · 1000×1000 px' };
+    }
+    if (proporcionTexto === '16:9') {
+      return { ancho: 1280, alto: 720, ratio: 16 / 9, texto: '16:9', etiqueta: '16:9 · 1280×720 px' };
+    }
+    return { ancho: 900, alto: 1125, ratio: 4 / 5, texto: '4:5', etiqueta: '4:5 · 900×1125 px' };
   }
 
-  async function procesarFotoEnCanvas(archivo, proporcionTexto) {
+  function formatearPeso(bytes) {
+    const n = Number(bytes || 0);
+    if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    return Math.max(1, Math.round(n / 1024)) + ' KB';
+  }
+
+  async function decodificarImagenArchivo(archivo) {
     if (!archivo) throw new Error('Elegí una imagen.');
     if (!archivo.type || !archivo.type.startsWith('image/')) {
       throw new Error('Ese archivo no es una imagen válida. Subí JPG, PNG o WebP.');
@@ -157,7 +170,6 @@
     if (archivo.size > MAX_BYTES) {
       throw new Error('La imagen pesa más de 8 MB. Probá con una más liviana.');
     }
-
     let bitmap = null;
     if (typeof createImageBitmap === 'function') {
       try {
@@ -166,7 +178,6 @@
         bitmap = null;
       }
     }
-
     let imgEl = null;
     if (!bitmap) {
       imgEl = await new Promise((resolve, reject) => {
@@ -181,54 +192,211 @@
         reader.readAsDataURL(archivo);
       });
     }
-
     const srcW = bitmap ? bitmap.width : imgEl.naturalWidth;
     const srcH = bitmap ? bitmap.height : imgEl.naturalHeight;
     if (!srcW || !srcH) throw new Error('La imagen está dañada.');
+    return { fuente: bitmap || imgEl, bitmap, srcW, srcH };
+  }
 
-    const targetRatio = calcularProporcion(proporcionTexto);
-    const srcRatio = srcW / srcH;
-    let cropX = 0;
-    let cropY = 0;
-    let cropW = srcW;
-    let cropH = srcH;
+  async function comprimirCanvasUniforme(canvas) {
+    const exportar = (mime, calidad) =>
+      new Promise((resolve) => canvas.toBlob((b) => resolve(b), mime, calidad));
 
-    if (srcRatio > targetRatio) {
-      cropW = Math.round(srcH * targetRatio);
-      cropX = Math.round((srcW - cropW) / 2);
-    } else if (srcRatio < targetRatio) {
-      cropH = Math.round(srcW / targetRatio);
-      cropY = Math.round((srcH - cropH) / 2);
+    let blob = await exportar('image/webp', 0.80);
+    if (blob && blob.size > 260 * 1024) {
+      const masLiviano = await exportar('image/webp', 0.72);
+      if (masLiviano && masLiviano.size < blob.size) blob = masLiviano;
     }
-
-    const maxLado = 1600;
-    let outW = cropW;
-    let outH = cropH;
-    if (Math.max(outW, outH) > maxLado) {
-      const escala = maxLado / Math.max(outW, outH);
-      outW = Math.max(1, Math.round(outW * escala));
-      outH = Math.max(1, Math.round(outH * escala));
+    if (!blob) {
+      blob = await exportar('image/jpeg', 0.82);
     }
+    if (!blob) throw new Error('No pudimos comprimir la foto.');
+    return blob;
+  }
 
-    const canvas = document.createElement('canvas');
-    canvas.width = outW;
-    canvas.height = outH;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(bitmap || imgEl, cropX, cropY, cropW, cropH, 0, 0, outW, outH);
-    if (bitmap && typeof bitmap.close === 'function') bitmap.close();
+  async function abrirModalRecorteFoto(archivo, proporcionTexto) {
+    const imgData = await decodificarImagenArchivo(archivo);
+    const dims = obtenerDimensionesCuadricula(proporcionTexto);
 
-    const blob = await new Promise((resolve) => {
-      canvas.toBlob(
-        (b) => {
-          if (b) return resolve(b);
-          canvas.toBlob((jb) => resolve(jb), 'image/jpeg', 0.88);
-        },
-        'image/webp',
-        0.84
+    return new Promise((resolve) => {
+      let finalizado = false;
+      const cerrarYResolver = (resultado) => {
+        if (finalizado) return;
+        finalizado = true;
+        if (imgData.bitmap && typeof imgData.bitmap.close === 'function') {
+          try { imgData.bitmap.close(); } catch {}
+        }
+        cerrarModal();
+        resolve(resultado);
+      };
+
+      const prevW = dims.texto === '16:9' ? 480 : dims.texto === '1:1' ? 360 : 320;
+      const prevH = Math.round(prevW / dims.ratio);
+
+      abrirModal(
+        'Encuadrar y comprimir foto',
+        `<div class="recorte-envoltura">
+          <p class="ayuda-campo">Arrastrá la imagen para elegir qué parte se ve y usá el zoom para agrandarla o reducirla. Todas las fotos se guardan con el mismo tamaño en tu cuadrícula.</p>
+          <div class="recorte-visor">
+            <canvas id="recorte-canvas" class="recorte-canvas" width="${prevW}" height="${prevH}" aria-label="Vista previa de recorte de foto"></canvas>
+          </div>
+          <div class="recorte-zoom-fila">
+            <button type="button" id="rec-zoom-menos" class="btn btn-chico" aria-label="Reducir imagen">−</button>
+            <input id="rec-zoom-slider" type="range" min="100" max="300" step="1" value="100" aria-label="Zoom de la foto">
+            <button type="button" id="rec-zoom-mas" class="btn btn-chico" aria-label="Agrandar imagen">+</button>
+            <button type="button" id="rec-centrar" class="btn btn-chico">Centrar</button>
+          </div>
+          <div class="recorte-meta">
+            <span>Cuadrícula fija: <strong>${esc(dims.etiqueta)}</strong></span>
+            <span>Zoom: <strong id="rec-zoom-val">100%</strong> · Original: ${esc(formatearPeso(archivo.size))}</span>
+          </div>
+          <div class="modal-acciones">
+            <button type="button" id="rec-cancelar" class="btn">Cancelar</button>
+            <button type="button" id="rec-confirmar" class="btn btn-fucsia">Recortar, comprimir y subir</button>
+          </div>
+        </div>`,
+        (cuerpo) => {
+          const canvas = cuerpo.querySelector('#recorte-canvas');
+          const ctx = canvas.getContext('2d');
+          const slider = cuerpo.querySelector('#rec-zoom-slider');
+          const zoomVal = cuerpo.querySelector('#rec-zoom-val');
+
+          // Escala base para cubrir 100% del recuadro sin bordes vacíos
+          const baseScale = Math.max(prevW / imgData.srcW, prevH / imgData.srcH);
+          let zoomPct = 100;
+          let offsetX = 0;
+          let offsetY = 0;
+
+          const limitarOffsets = () => {
+            const escala = baseScale * (zoomPct / 100);
+            const drawW = imgData.srcW * escala;
+            const drawH = imgData.srcH * escala;
+            const maxX = Math.max(0, (drawW - prevW) / 2);
+            const maxY = Math.max(0, (drawH - prevH) / 2);
+            offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+            offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+          };
+
+          const dibujar = () => {
+            limitarOffsets();
+            const escala = baseScale * (zoomPct / 100);
+            const drawW = imgData.srcW * escala;
+            const drawH = imgData.srcH * escala;
+            const x = (prevW - drawW) / 2 + offsetX;
+            const y = (prevH - drawH) / 2 + offsetY;
+
+            ctx.clearRect(0, 0, prevW, prevH);
+            ctx.fillStyle = '#0a120f';
+            ctx.fillRect(0, 0, prevW, prevH);
+            ctx.drawImage(imgData.fuente, x, y, drawW, drawH);
+
+            // Guías sutiles de tercios para encuadrar
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(prevW / 3, 0); ctx.lineTo(prevW / 3, prevH);
+            ctx.moveTo((prevW * 2) / 3, 0); ctx.lineTo((prevW * 2) / 3, prevH);
+            ctx.moveTo(0, prevH / 3); ctx.lineTo(prevW, prevH / 3);
+            ctx.moveTo(0, (prevH * 2) / 3); ctx.lineTo(prevW, (prevH * 2) / 3);
+            ctx.stroke();
+            ctx.restore();
+
+            zoomVal.textContent = `${Math.round(zoomPct)}%`;
+          };
+
+          let arrastrando = false;
+          let inicioX = 0;
+          let inicioY = 0;
+          let origOffX = 0;
+          let origOffY = 0;
+
+          canvas.addEventListener('pointerdown', (e) => {
+            arrastrando = true;
+            canvas.classList.add('arrastrando');
+            canvas.setPointerCapture(e.pointerId);
+            inicioX = e.clientX;
+            inicioY = e.clientY;
+            origOffX = offsetX;
+            origOffY = offsetY;
+          });
+          canvas.addEventListener('pointermove', (e) => {
+            if (!arrastrando) return;
+            const rect = canvas.getBoundingClientRect();
+            const factorX = prevW / Math.max(1, rect.width);
+            const factorY = prevH / Math.max(1, rect.height);
+            offsetX = origOffX + (e.clientX - inicioX) * factorX;
+            offsetY = origOffY + (e.clientY - inicioY) * factorY;
+            dibujar();
+          });
+          const terminarArrastre = () => {
+            arrastrando = false;
+            canvas.classList.remove('arrastrando');
+          };
+          canvas.addEventListener('pointerup', terminarArrastre);
+          canvas.addEventListener('pointercancel', terminarArrastre);
+
+          const cambiarZoom = (nuevo) => {
+            zoomPct = Math.max(100, Math.min(300, Number(nuevo)));
+            slider.value = String(Math.round(zoomPct));
+            dibujar();
+          };
+          slider.addEventListener('input', (e) => cambiarZoom(e.target.value));
+          cuerpo.querySelector('#rec-zoom-menos').addEventListener('click', () => cambiarZoom(zoomPct - 15));
+          cuerpo.querySelector('#rec-zoom-mas').addEventListener('click', () => cambiarZoom(zoomPct + 15));
+          cuerpo.querySelector('#rec-centrar').addEventListener('click', () => {
+            offsetX = 0;
+            offsetY = 0;
+            cambiarZoom(100);
+          });
+
+          const onCerrarExterno = () => {
+            if (!finalizado && modalCapa.hidden) cerrarYResolver(null);
+          };
+          modalCerrar.addEventListener('click', () => cerrarYResolver(null), { once: true });
+          modalCapa.addEventListener('click', (e) => {
+            if (e.target === modalCapa) onCerrarExterno();
+          }, { once: true });
+
+          cuerpo.querySelector('#rec-cancelar').addEventListener('click', () => cerrarYResolver(null));
+
+          cuerpo.querySelector('#rec-confirmar').addEventListener('click', async () => {
+            const btnConf = cuerpo.querySelector('#rec-confirmar');
+            btnConf.disabled = true;
+            btnConf.textContent = 'Optimizando...';
+            try {
+              const outCanvas = document.createElement('canvas');
+              outCanvas.width = dims.ancho;
+              outCanvas.height = dims.alto;
+              const octx = outCanvas.getContext('2d');
+              const escalaOut = (baseScale * (zoomPct / 100)) * (dims.ancho / prevW);
+              const drawW = imgData.srcW * escalaOut;
+              const drawH = imgData.srcH * escalaOut;
+              const x = (dims.ancho - drawW) / 2 + offsetX * (dims.ancho / prevW);
+              const y = (dims.alto - drawH) / 2 + offsetY * (dims.alto / prevH);
+              octx.fillStyle = '#ffffff';
+              octx.fillRect(0, 0, dims.ancho, dims.alto);
+              octx.drawImage(imgData.fuente, x, y, drawW, drawH);
+
+              const blob = await comprimirCanvasUniforme(outCanvas);
+              cerrarYResolver({
+                blob,
+                ancho: dims.ancho,
+                alto: dims.alto,
+                bytesOriginal: archivo.size,
+                bytesFinal: blob.size
+              });
+            } catch (err) {
+              mostrarToast(err.message || 'No pudimos optimizar la foto.', true);
+              btnConf.disabled = false;
+              btnConf.textContent = 'Recortar, comprimir y subir';
+            }
+          });
+
+          dibujar();
+        }
       );
     });
-    if (!blob) throw new Error('No pudimos comprimir la foto.');
-    return { blob, ancho: outW, alto: outH };
   }
 
   function obtenerUrlIframe(proyecto) {
@@ -351,11 +519,66 @@
     enviarVistaPrevia();
   });
 
+  function abrirModalMiPassword() {
+    const yaTiene = Boolean(estadoApp.usuario?.tiene_password);
+    abrirModal(
+      yaTiene ? 'Cambiar mi contraseña' : 'Crear contraseña de acceso',
+      `<form id="form-mi-password" novalidate>
+        <p class="ayuda-campo">Podés entrar a tu panel con tu correo y contraseña verificada, o con código por correo cuando quieras.</p>
+        <br>
+        ${
+          yaTiene
+            ? `<div class="campo">
+                <label for="mp-actual">Contraseña actual</label>
+                <input id="mp-actual" name="password_actual" type="password" autocomplete="current-password" required>
+              </div>`
+            : ''
+        }
+        <div class="campo">
+          <label for="mp-nueva">${yaTiene ? 'Nueva contraseña' : 'Contraseña'} (mínimo 6 caracteres)</label>
+          <input id="mp-nueva" name="password_nueva" type="password" autocomplete="new-password" required minlength="6">
+        </div>
+        <div class="campo">
+          <label for="mp-conf">Confirmar contraseña</label>
+          <input id="mp-conf" name="password_confirmacion" type="password" autocomplete="new-password" required minlength="6">
+        </div>
+        <span id="mp-err" class="error-campo" role="alert" hidden></span>
+        <div class="modal-acciones">
+          <button type="button" class="btn" id="mp-cancelar">Cancelar</button>
+          <button type="submit" class="btn btn-fucsia">Guardar contraseña</button>
+        </div>
+      </form>`,
+      (cuerpo) => {
+        cuerpo.querySelector('#mp-cancelar').addEventListener('click', cerrarModal);
+        cuerpo.querySelector('#form-mi-password').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = cuerpo.querySelector('#mp-err');
+          errEl.hidden = true;
+          const fd = new FormData(e.target);
+          try {
+            await api('/api/auth/definir-password', {
+              method: 'POST',
+              body: {
+                password_actual: fd.get('password_actual') || undefined,
+                password_nueva: fd.get('password_nueva'),
+                password_confirmacion: fd.get('password_confirmacion')
+              }
+            });
+            if (estadoApp.usuario) estadoApp.usuario.tiene_password = true;
+            cerrarModal();
+            mostrarToast('Contraseña guardada y verificada.');
+          } catch (err) {
+            errEl.textContent = err.message;
+            errEl.hidden = false;
+          }
+        });
+      }
+    );
+  }
+
   function renderBarraAcciones() {
     if (!estadoApp.autenticado) {
-      barraAcciones.innerHTML =
-        '<a class="enlace-sitio" href="/estudio/index.html">Sitio del estudio</a>' +
-        '<a class="enlace-sitio" href="/demo/index.html" target="_blank" rel="noopener">Ver demo</a>';
+      barraAcciones.innerHTML = '';
       return;
     }
 
@@ -365,11 +588,12 @@
         estadoApp.vistaAdmin ? 'Volver al editor' : 'Administración'
       }</button>`;
     }
-    html += '<a class="enlace-sitio" href="/demo/index.html" target="_blank" rel="noopener">Ver sitio demo</a>';
+    html += '<button type="button" id="btn-mi-password" class="btn btn-chico">Mi contraseña</button>';
     html += '<button type="button" id="btn-cerrar-sesion" class="btn btn-chico">Salir</button>';
     html += '<button type="button" id="btn-cerrar-todas" class="btn btn-chico">Cerrar sesión en todos lados</button>';
     barraAcciones.innerHTML = html;
 
+    document.getElementById('btn-mi-password').addEventListener('click', abrirModalMiPassword);
     const btnAdmin = document.getElementById('btn-toggle-admin');
     if (btnAdmin) {
       btnAdmin.addEventListener('click', async () => {
@@ -453,84 +677,163 @@
 
   function renderLogin() {
     renderBarraAcciones();
+    ocultarWidgetNodo();
+
     const cuentasPruebaHtml = estadoApp.modoPrueba
-      ? `<div class="cuentas-prueba">
-          <p>Cuentas de prueba rápidas ([PRUEBA]):</p>
+      ? `<details class="cuentas-prueba-detalles">
+          <summary>Accesos de prueba</summary>
           <div class="chips-prueba">
+            <button type="button" class="btn btn-chico btn-menta" data-email-prueba="studionodenda@gmail.com">Creadora (studionodenda@gmail.com)</button>
             <button type="button" class="btn btn-chico" data-email-prueba="alfa@prueba.nodenda.shop">Panadería (3 fotos)</button>
             <button type="button" class="btn btn-chico" data-email-prueba="beta@prueba.nodenda.shop">Indumentaria (5 fotos)</button>
             <button type="button" class="btn btn-chico" data-email-prueba="pro@prueba.nodenda.shop">Cerámica Pro (10 fotos)</button>
-            <button type="button" class="btn btn-chico btn-menta" data-email-prueba="admin@nodenda.shop">Administradora</button>
           </div>
-        </div>`
+        </details>`
       : '';
 
-    const formularioHtml =
-      estadoApp.loginPaso === 'email'
-        ? `<form id="form-login-email" novalidate>
-            <div class="campo">
-              <label for="login-email">Tu correo electrónico</label>
-              <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="tunegocio@ejemplo.com" value="${esc(estadoApp.loginEmail)}">
-              <span class="ayuda-campo">Te mandamos un código de 6 números. Sin contraseñas.</span>
-              <span id="login-error" class="error-campo" role="alert" hidden></span>
+    let formularioHtml = '';
+    if (estadoApp.loginModo === 'password') {
+      formularioHtml = `
+        <form id="form-login-password" novalidate>
+          <div class="campo">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com" value="${esc(estadoApp.loginEmail)}">
+          </div>
+          <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <div class="campo-password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña">
+              <button type="button" id="btn-ver-password" class="btn btn-chico" aria-label="Mostrar u ocultar contraseña">Ver</button>
             </div>
-            <button type="submit" class="btn btn-fucsia">Enviarme código →</button>
-            ${cuentasPruebaHtml}
-          </form>`
-        : `<form id="form-login-codigo" novalidate>
-            <div class="aviso-caja menta">
-              Te pedimos el código para <strong>${esc(estadoApp.loginEmail)}</strong>.
-            </div>
-            ${
-              estadoApp.loginCodigoPrueba
-                ? `<div class="aviso-caja manteca">
-                    <strong>Modo prueba:</strong> Tu código es <strong id="codigo-prueba-valor">${esc(estadoApp.loginCodigoPrueba)}</strong>
-                    <button type="button" id="btn-usar-codigo" class="btn btn-chico btn-tinta">Usar código</button>
-                  </div>`
-                : ''
-            }
-            <div class="campo">
-              <label for="login-codigo">Código de 6 números</label>
-              <input id="login-codigo" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required placeholder="123456">
-              <span id="login-error" class="error-campo" role="alert" hidden></span>
-            </div>
-            <div class="barra-herramientas">
-              <button type="button" id="btn-volver-email" class="btn">Cambiar correo</button>
-              <button type="submit" class="btn btn-fucsia">Entrar al panel →</button>
-            </div>
-          </form>`;
+            <span id="login-error" class="error-campo" role="alert" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-fucsia btn-bloque">Ingresar</button>
+          ${cuentasPruebaHtml}
+        </form>`;
+    } else if (estadoApp.loginPaso === 'email') {
+      formularioHtml = `
+        <form id="form-login-email" novalidate>
+          <div class="campo">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com" value="${esc(estadoApp.loginEmail)}">
+            <span class="ayuda-campo">Te enviamos un código de 6 dígitos para verificar tu acceso.</span>
+            <span id="login-error" class="error-campo" role="alert" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-fucsia btn-bloque">Enviar código</button>
+          ${cuentasPruebaHtml}
+        </form>`;
+    } else {
+      formularioHtml = `
+        <form id="form-login-codigo" novalidate>
+          <div class="aviso-caja menta">
+            Código para <strong>${esc(estadoApp.loginEmail)}</strong>
+          </div>
+          ${
+            estadoApp.loginCodigoPrueba
+              ? `<div class="aviso-caja manteca">
+                  <strong>Modo prueba:</strong> Código <strong id="codigo-prueba-valor">${esc(estadoApp.loginCodigoPrueba)}</strong>
+                  <button type="button" id="btn-usar-codigo" class="btn btn-chico btn-tinta">Usar</button>
+                </div>`
+              : ''
+          }
+          <div class="campo">
+            <label for="login-codigo">Código de 6 números</label>
+            <input id="login-codigo" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required placeholder="123456">
+            <span id="login-error" class="error-campo" role="alert" hidden></span>
+          </div>
+          <div class="barra-herramientas">
+            <button type="button" id="btn-volver-email" class="btn btn-chico">Cambiar correo</button>
+            <button type="submit" class="btn btn-fucsia">Ingresar</button>
+          </div>
+        </form>`;
+    }
 
     raiz.innerHTML = `
-      <section class="login-envoltura">
-        <div class="login-intro">
-          <span class="etiqueta-pildora"><i aria-hidden="true"></i> Panel de autogestión</span>
-          <div class="node-icono-wrap">${nodeSvg()}</div>
-          <h1>Tu catálogo, actualizado en un minuto.</h1>
-          <p>Entrás con tu correo, cambiás precios, sumás productos o subís fotos nuevas y ves cómo queda en vivo antes de publicar.</p>
-          <ul class="lista-beneficios">
-            <li>Solo editás tus productos, precios y fotos</li>
-            <li>El diseño de tu sitio queda siempre prolijo y protegido</li>
-            <li>Podés volver a una publicación anterior cuando quieras</li>
-          </ul>
-        </div>
-        <div class="tarjeta">
-          <h2 class="titulo-login">Ingresar</h2>
-          <p class="ayuda-campo">Usá el correo que registró Studio Nodenda para tu proyecto.</p>
-          <br>
+      <section class="login-minimal">
+        <div class="login-card">
+          <div class="login-encabezado">
+            <h1>Panel de Autogestión</h1>
+            <p>Ingresar</p>
+          </div>
+          <div class="login-tabs" role="tablist" aria-label="Método de ingreso">
+            <button type="button" id="tab-modo-password" class="login-tab ${estadoApp.loginModo === 'password' ? 'activo' : ''}">Contraseña</button>
+            <button type="button" id="tab-modo-codigo" class="login-tab ${estadoApp.loginModo === 'codigo' ? 'activo' : ''}">Código por correo</button>
+          </div>
           ${formularioHtml}
         </div>
       </section>
     `;
+
+    const completarIngreso = async (res) => {
+      estadoApp.autenticado = true;
+      estadoApp.usuario = res.usuario;
+      estadoApp.csrfToken = res.csrf_token;
+      estadoApp.proyectos = res.proyectos || [];
+      estadoApp.loginPaso = 'email';
+      estadoApp.loginCodigoPrueba = null;
+      estadoApp.nodoMensajes = [];
+      if (res.usuario.es_admin) {
+        await cargarAdmin();
+      } else if (estadoApp.proyectos[0]) {
+        await cargarEstadoProyecto(estadoApp.proyectos[0].id);
+      } else {
+        render();
+      }
+    };
+
+    document.getElementById('tab-modo-password').addEventListener('click', () => {
+      const inp = document.getElementById('login-email');
+      if (inp) estadoApp.loginEmail = inp.value.trim();
+      estadoApp.loginModo = 'password';
+      estadoApp.loginPaso = 'email';
+      render();
+    });
+    document.getElementById('tab-modo-codigo').addEventListener('click', () => {
+      const inp = document.getElementById('login-email');
+      if (inp) estadoApp.loginEmail = inp.value.trim();
+      estadoApp.loginModo = 'codigo';
+      render();
+    });
 
     raiz.querySelectorAll('[data-email-prueba]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const inp = document.getElementById('login-email');
         if (inp) {
           inp.value = btn.dataset.emailPrueba;
+          estadoApp.loginEmail = btn.dataset.emailPrueba;
           inp.focus();
         }
       });
     });
+
+    const formPassword = document.getElementById('form-login-password');
+    if (formPassword) {
+      const btnVer = document.getElementById('btn-ver-password');
+      const inpPw = document.getElementById('login-password');
+      btnVer.addEventListener('click', () => {
+        const oculto = inpPw.type === 'password';
+        inpPw.type = oculto ? 'text' : 'password';
+        btnVer.textContent = oculto ? 'Ocultar' : 'Ver';
+      });
+      formPassword.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('login-error');
+        errEl.hidden = true;
+        const email = document.getElementById('login-email').value.trim();
+        const password = inpPw.value;
+        estadoApp.loginEmail = email;
+        try {
+          const res = await api('/api/auth/login-password', {
+            method: 'POST',
+            body: { email, password }
+          });
+          await completarIngreso(res);
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.hidden = false;
+        }
+      });
+    }
 
     const formEmail = document.getElementById('form-login-email');
     if (formEmail) {
@@ -576,19 +879,7 @@
             method: 'POST',
             body: { email: estadoApp.loginEmail, codigo }
           });
-          estadoApp.autenticado = true;
-          estadoApp.usuario = res.usuario;
-          estadoApp.csrfToken = res.csrf_token;
-          estadoApp.proyectos = res.proyectos || [];
-          estadoApp.loginPaso = 'email';
-          estadoApp.loginCodigoPrueba = null;
-          if (res.usuario.es_admin) {
-            await cargarAdmin();
-          } else if (estadoApp.proyectos[0]) {
-            await cargarEstadoProyecto(estadoApp.proyectos[0].id);
-          } else {
-            render();
-          }
+          await completarIngreso(res);
         } catch (err) {
           errEl.textContent = err.message;
           errEl.hidden = false;
@@ -790,6 +1081,10 @@
           <input id="np-correos" name="correos" required placeholder="dueno@negocio.com">
         </div>
         <div class="campo">
+          <label for="np-password">Contraseña inicial para el cliente (opcional, mín. 6 caracteres)</label>
+          <input id="np-password" name="password_inicial" type="password" minlength="6" placeholder="Dejalo vacío si entra con código">
+        </div>
+        <div class="campo">
           <label for="np-cats">Categorías iniciales (separadas por coma)</label>
           <input id="np-cats" name="categorias_iniciales" value="Destacados, Novedades">
         </div>
@@ -832,6 +1127,7 @@
                 proporcion_fotos: fd.get('proporcion_fotos'),
                 direccion_sitio: fd.get('direccion_sitio'),
                 correos: fd.get('correos'),
+                password_inicial: String(fd.get('password_inicial') || '').trim() || undefined,
                 categorias_iniciales: fd.get('categorias_iniciales')
               }
             });
@@ -937,7 +1233,10 @@
             .map(
               (c) => `<div class="fila-tarjeta">
                 <span>${esc(c)}</span>
-                <button type="button" class="btn btn-chico btn-peligro" data-quitar-correo="${esc(c)}">Quitar</button>
+                <div class="barra-acciones">
+                  <button type="button" class="btn btn-chico" data-pw-correo="${esc(c)}">Contraseña</button>
+                  <button type="button" class="btn btn-chico btn-peligro" data-quitar-correo="${esc(c)}">Quitar</button>
+                </div>
               </div>`
             )
             .join('') || '<p class="ayuda-campo">Sin correos asignados.</p>'}
@@ -952,6 +1251,10 @@
             <label for="sc-nombre">Nombre (opcional, Ley 25.326)</label>
             <input id="sc-nombre" name="nombre" placeholder="Nombre de la persona">
           </div>
+          <div class="campo">
+            <label for="sc-pw">Contraseña inicial (opcional)</label>
+            <input id="sc-pw" name="password_inicial" type="password" minlength="6" placeholder="Mínimo 6 caracteres">
+          </div>
           <span id="sc-err" class="error-campo" role="alert" hidden></span>
           <div class="modal-acciones">
             <button type="button" class="btn" id="sc-cerrar">Cerrar</button>
@@ -961,6 +1264,44 @@
       </div>`,
       (cuerpo) => {
         cuerpo.querySelector('#sc-cerrar').addEventListener('click', cerrarModal);
+        cuerpo.querySelectorAll('[data-pw-correo]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const emailDestino = b.dataset.pwCorreo;
+            abrirModal(
+              `Contraseña para ${emailDestino}`,
+              `<form id="form-admin-pw">
+                <div class="campo">
+                  <label for="apw-val">Nueva contraseña (mínimo 6 caracteres)</label>
+                  <input id="apw-val" name="password" type="password" required minlength="6">
+                </div>
+                <span id="apw-err" class="error-campo" role="alert" hidden></span>
+                <div class="modal-acciones">
+                  <button type="button" class="btn" id="apw-cancelar">Cancelar</button>
+                  <button type="submit" class="btn btn-fucsia">Guardar contraseña</button>
+                </div>
+              </form>`,
+              (c2) => {
+                c2.querySelector('#apw-cancelar').addEventListener('click', cerrarModal);
+                c2.querySelector('#form-admin-pw').addEventListener('submit', async (ev) => {
+                  ev.preventDefault();
+                  const err2 = c2.querySelector('#apw-err');
+                  err2.hidden = true;
+                  try {
+                    await api('/api/admin/usuarios/password', {
+                      method: 'POST',
+                      body: { email: emailDestino, password: c2.querySelector('#apw-val').value }
+                    });
+                    cerrarModal();
+                    mostrarToast(`Contraseña actualizada para ${emailDestino}.`);
+                  } catch (err) {
+                    err2.textContent = err.message;
+                    err2.hidden = false;
+                  }
+                });
+              }
+            );
+          });
+        });
         cuerpo.querySelectorAll('[data-quitar-correo]').forEach((b) => {
           b.addEventListener('click', async () => {
             await api(
@@ -980,7 +1321,7 @@
           try {
             await api(`/api/admin/proyectos/${encodeURIComponent(p.id)}/usuarios`, {
               method: 'POST',
-              body: { email: fd.get('email'), nombre: fd.get('nombre') }
+              body: { email: fd.get('email'), nombre: fd.get('nombre'), password_inicial: String(fd.get('password_inicial') || '').trim() || undefined }
             });
             cerrarModal();
             await cargarAdmin();
@@ -992,6 +1333,44 @@
         });
       }
     );
+  }
+
+  function renderTarjetaPlanLimites(est) {
+    const p = est.proyecto;
+    const res = est.resumen_plan || {};
+    const servicio = res.servicio || p.servicio || (String(p.plan || '').toLowerCase().includes('catálogo') ? 'Catálogo digital' : 'Sitio web');
+    const usados = res.productos_usados ?? est.productos.length;
+    const limiteProd = res.limite_productos ?? p.limite_productos;
+    const restantes = Math.max(0, limiteProd - usados);
+    const pct = limiteProd > 0 ? Math.min(100, Math.round((usados / limiteProd) * 100)) : 0;
+    const dims = obtenerDimensionesCuadricula(p.proporcion_fotos);
+
+    return `
+      <section class="resumen-plan-card" aria-label="Tu servicio, plan y límites">
+        <div class="resumen-plan-inner">
+          <div class="resumen-dato">
+            <span class="resumen-dato-label">Servicio</span>
+            <span class="resumen-dato-valor">${esc(servicio)}</span>
+            <span class="resumen-dato-sub">Estado: ${p.estado === 'pausado' ? 'Pausado' : 'Activo'}</span>
+          </div>
+          <div class="resumen-dato">
+            <span class="resumen-dato-label">Tu plan</span>
+            <span class="resumen-dato-valor">${esc(p.plan)}</span>
+            <span class="resumen-dato-sub"><a href="${esc(est.whatsapp_ampliacion)}" target="_blank" rel="noopener">Consultar ampliación →</a></span>
+          </div>
+          <div class="resumen-dato">
+            <span class="resumen-dato-label">Límite de productos</span>
+            <span class="resumen-dato-valor">${usados} / ${limiteProd}</span>
+            <progress class="barra-progreso ${pct >= 85 ? 'cerca' : ''}" value="${usados}" max="${limiteProd}"></progress>
+            <span class="resumen-dato-sub">${restantes === 0 ? 'Límite alcanzado' : `Te quedan ${restantes} disponible(s)`}</span>
+          </div>
+          <div class="resumen-dato">
+            <span class="resumen-dato-label">Fotos y cuadrícula</span>
+            <span class="resumen-dato-valor">Hasta ${p.limite_fotos} fotos/prod</span>
+            <span class="resumen-dato-sub">Tamaño fijo: ${esc(dims.etiqueta)}</span>
+          </div>
+        </div>
+      </section>`;
   }
 
   function renderPanelCliente() {
@@ -1044,6 +1423,7 @@
         </div>
       </section>
       ${bannerSoporte}
+      ${renderTarjetaPlanLimites(est)}
 
       <div class="switch-movil" role="tablist" aria-label="Cambiar entre editar y vista previa">
         <button type="button" id="movil-tab-editar" class="btn ${estadoApp.tabMovil === 'editar' ? 'activo' : ''}">Editar</button>
@@ -1498,7 +1878,7 @@
             <div class="fotos-cabecera">
               <div>
                 <strong>Fotos del producto: <span id="contador-fotos">${fotosActuales} de ${topeFotos} fotos</span></strong>
-                <p class="ayuda-campo">Se recortan a ${esc(p.proporcion_fotos)} y se optimizan a WebP (máx. 8 MB). La primera es la principal.</p>
+                <p class="ayuda-campo">Al elegir una foto podés encuadrarla y hacer zoom; siempre se comprime y guarda al tamaño fijo ${esc(obtenerDimensionesCuadricula(p.proporcion_fotos).etiqueta)}.</p>
               </div>
               <label class="btn btn-chico ${fotosLlenas ? '' : 'btn-menta'}" for="input-subir-foto">
                 ${fotosLlenas ? 'Límite alcanzado' : '+ Subir foto'}
@@ -1651,7 +2031,8 @@
       const errFoto = document.getElementById('foto-error');
       errFoto.hidden = true;
       try {
-        const proc = await procesarFotoEnCanvas(archivo, p.proporcion_fotos);
+        const proc = await abrirModalRecorteFoto(archivo, p.proporcion_fotos);
+        if (!proc) return;
         if (edit.esNuevo) {
           if (fotosActuales >= p.limite_fotos) {
             throw new Error(`Llegaste al límite de ${p.limite_fotos} fotos de tu plan.`);
@@ -1680,7 +2061,7 @@
           estadoApp.estadoProyecto = await api(`/api/proyectos/${encodeURIComponent(p.id)}/estado`);
           renderFormularioProducto(cont);
           enviarVistaPrevia();
-          mostrarToast('Foto optimizada y guardada.');
+          mostrarToast(`Foto encuadrada y comprimida (${formatearPeso(proc.bytesOriginal)} → ${formatearPeso(proc.bytesFinal)}).`);
         }
       } catch (err) {
         errFoto.textContent = err.message;
@@ -1704,7 +2085,8 @@
       const errFoto = document.getElementById('foto-error');
       errFoto.hidden = true;
       try {
-        const proc = await procesarFotoEnCanvas(archivo, p.proporcion_fotos);
+        const proc = await abrirModalRecorteFoto(archivo, p.proporcion_fotos);
+        if (!proc) return;
         const fdFoto = new FormData();
         fdFoto.append('archivo', proc.blob, 'foto.webp');
         fdFoto.append('ancho', String(proc.ancho));
@@ -1720,7 +2102,7 @@
         estadoApp.estadoProyecto = await api(`/api/proyectos/${encodeURIComponent(p.id)}/estado`);
         renderFormularioProducto(cont);
         enviarVistaPrevia();
-        mostrarToast('Foto reemplazada en el borrador.');
+        mostrarToast(`Foto reemplazada y comprimida (${formatearPeso(proc.bytesOriginal)} → ${formatearPeso(proc.bytesFinal)}).`);
       } catch (err) {
         errFoto.textContent = err.message;
         errFoto.hidden = false;
@@ -2244,13 +2626,248 @@
     );
   }
 
+  function ocultarWidgetNodo() {
+    const existente = document.getElementById('nodo-root');
+    if (existente) existente.remove();
+  }
+
+  function responderNodo(pregunta) {
+    const q = String(pregunta || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const est = estadoApp.estadoProyecto;
+    const p = est?.proyecto;
+    const res = est?.resumen_plan;
+
+    if (q.includes('plan') || q.includes('limite') || q.includes('servicio') || q.includes('cuanto') || q.includes('cuantos')) {
+      if (p) {
+        const serv = res?.servicio || p.servicio || 'Panel de Autogestión';
+        const usados = res?.productos_usados ?? est.productos.length;
+        const dims = obtenerDimensionesCuadricula(p.proporcion_fotos);
+        return (
+          `Tu servicio actual es ${serv} con el plan ${p.plan}.
+` +
+          `• Productos: ${usados} de ${p.limite_productos} usados (te quedan ${Math.max(0, p.limite_productos - usados)}).
+` +
+          `• Fotos por producto: hasta ${p.limite_fotos}.
+` +
+          `• Cuadrícula fija: ${dims.etiqueta}.
+` +
+          `Si necesitás ampliar tu plan, podés escribirnos directo desde el enlace "Consultar ampliación" arriba.`
+        );
+      }
+      return 'Desde Administración podés ver y editar el plan, el límite de productos, las fotos por producto y la proporción de cada proyecto.';
+    }
+
+    if (q.includes('foto') || q.includes('imagen') || q.includes('recort') || q.includes('encuadr') || q.includes('zoom') || q.includes('comprim') || q.includes('tamano') || q.includes('cuadricula')) {
+      const dims = p ? obtenerDimensionesCuadricula(p.proporcion_fotos) : { etiqueta: '4:5 · 900×1125 px' };
+      return (
+        `Para subir o cambiar fotos:
+` +
+        `1. Entrá a un producto (o creá uno nuevo) y tocá "+ Subir foto".
+` +
+        `2. Se abre el encuadre interactivo: arrastrá la foto para elegir qué parte se ve y mové el zoom (− / +) para agrandarla o reducirla.
+` +
+        `3. Al confirmar, la foto se comprime automáticamente a WebP liviano y se guarda siempre con el tamaño uniforme de tu cuadrícula (${dims.etiqueta}) para que todo quede prolijo y rápido.`
+      );
+    }
+
+    if (q.includes('publicar') || q.includes('online') || q.includes('borrador') || q.includes('ver') || q.includes('vivo')) {
+      return (
+        `Todo lo que editás primero se guarda en borrador y lo ves en la Vista previa en vivo.
+` +
+        `Cuando te guste cómo queda, tocá el botón fucsia "Publicar cambios" arriba a la derecha. En menos de 60 segundos se actualiza tu sitio online.`
+      );
+    }
+
+    if (q.includes('precio') || q.includes('porcentaje') || q.includes('%') || q.includes('lote') || q.includes('oferta') || q.includes('tachado')) {
+      return (
+        `Tenés dos formas de cambiar precios:
+` +
+        `• Uno por uno: entrás al producto y editás "Precio en pesos". Si cargás un "Precio anterior" mayor, aparece tachado como oferta.
+` +
+        `• Todos juntos: en la pestaña Productos tocá "Ajustar precios en %", previsualizá cómo quedan y aplicalo (si te arrepentís, podés deshacerlo con un clic).`
+      );
+    }
+
+    if (q.includes('volver') || q.includes('version') || q.includes('historial') || q.includes('equivoc') || q.includes('restaurar') || q.includes('papelera') || q.includes('borr')) {
+      return (
+        `¡Tranqui! Nunca perdés nada de golpe:
+` +
+        `• Si borraste un producto, queda 30 días en "Papelera" y lo podés restaurar.
+` +
+        `• Si publicaste algo y querés volver atrás, entrá a la pestaña "Publicaciones" (guarda tus últimas 20 versiones) y tocá "Volver a esta versión".`
+      );
+    }
+
+    if (q.includes('contrasena') || q.includes('clave') || q.includes('password') || q.includes('acceso') || q.includes('sesion')) {
+      return (
+        `Para crear o cambiar tu contraseña, tocá el botón "Mi contraseña" en la barra superior.
+` +
+        `Una vez guardada, podés ingresar tanto con correo + contraseña como con el código de 6 dígitos por correo.`
+      );
+    }
+
+    if (q.includes('categoria') || q.includes('orden') || q.includes('menu')) {
+      return (
+        `En la pestaña "Categorías" podés crear nuevas secciones, renombrarlas, cambiar su orden con las flechas ↑ ↓ o borrarlas moviendo sus productos a otra categoría.`
+      );
+    }
+
+    if (q.includes('producto') || q.includes('cargar') || q.includes('agregar') || q.includes('stock') || q.includes('duplicar')) {
+      return (
+        `Para sumar un producto:
+` +
+        `1. En la pestaña "Productos", tocá "+ Agregá un producto".
+` +
+        `2. Completá nombre, precio, categoría y subí tus fotos con encuadre.
+` +
+        `3. Guardá y luego tocá "Publicar cambios". También podés marcar sin stock, ocultar o duplicar productos directo desde la lista.`
+      );
+    }
+
+    if (q.includes('pdf') || q.includes('csv') || q.includes('excel') || q.includes('importar') || q.includes('exportar') || q.includes('conectar')) {
+      return (
+        `En la pestaña "Conectar y ayuda" podés exportar tu catálogo a CSV/JSON o importar una lista respetando el límite de tu plan.
+` +
+        `Nota: los catálogos en PDF no se actualizan solos desde el panel; si necesitás uno nuevo, escribinos por WhatsApp.`
+      );
+    }
+
+    return (
+      `¡Hola! Soy Nodo, tu asistente de Studio Nodenda. Te puedo ayudar con:
+` +
+      `• Ver tu plan, servicio y límites
+` +
+      `• Subir, encuadrar, hacer zoom y comprimir fotos
+` +
+      `• Agregar productos, categorías y ajustar precios en %
+` +
+      `• Publicar cambios o volver a una versión anterior
+` +
+      `• Configurar tu contraseña
+` +
+      `Elegí uno de los temas de abajo o escribime qué querés hacer.`
+    );
+  }
+
+  function renderWidgetNodo() {
+    if (!estadoApp.autenticado) {
+      ocultarWidgetNodo();
+      return;
+    }
+
+    let root = document.getElementById('nodo-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'nodo-root';
+      document.body.appendChild(root);
+    }
+
+    if (estadoApp.nodoMensajes.length === 0) {
+      const nombre = estadoApp.usuario?.nombre ? `, ${estadoApp.usuario.nombre.split(' ')[0]}` : '';
+      estadoApp.nodoMensajes.push({
+        rol: 'bot',
+        texto: `¡Hola${nombre}! Soy Nodo. Preguntame cómo usar cualquier función del panel, cómo encuadrar fotos o cuáles son los límites de tu plan.`
+      });
+    }
+
+    const chips = [
+      '¿Cuál es mi plan y límites?',
+      '¿Cómo subo y encuadro fotos?',
+      '¿Cómo agrego un producto?',
+      '¿Cómo publico los cambios?',
+      '¿Cómo ajusto precios en %?',
+      '¿Cómo configuro mi contraseña?'
+    ];
+
+    root.innerHTML = `
+      ${
+        estadoApp.nodoAbierto
+          ? `<section class="nodo-panel" aria-label="Asistente Nodo">
+              <div class="nodo-panel-head">
+                <div class="nodo-panel-identidad">
+                  <span class="nodo-fab-icono">${nodeSvg()}</span>
+                  <div>
+                    <strong>Nodo · Ayuda del panel</strong>
+                    <span>Preguntame cómo hacer cualquier cosa</span>
+                  </div>
+                </div>
+                <button type="button" id="nodo-cerrar" class="nodo-panel-cerrar" aria-label="Cerrar asistente Nodo">×</button>
+              </div>
+              <div class="nodo-mensajes" id="nodo-mensajes">
+                ${estadoApp.nodoMensajes
+                  .map((m) => `<div class="nodo-msg ${m.rol === 'usuario' ? 'usuario' : 'bot'}">${esc(m.texto)}</div>`)
+                  .join('')}
+              </div>
+              <div class="nodo-chips">
+                ${chips.map((c) => `<button type="button" class="nodo-chip" data-nodo-q="${esc(c)}">${esc(c)}</button>`).join('')}
+              </div>
+              <form id="nodo-form" class="nodo-form">
+                <input id="nodo-input" type="text" placeholder="Preguntale a Nodo..." autocomplete="off" maxlength="200">
+                <button type="submit" class="btn btn-fucsia">Enviar</button>
+              </form>
+            </section>`
+          : ''
+      }
+      <button type="button" id="nodo-fab" class="nodo-fab" aria-expanded="${estadoApp.nodoAbierto ? 'true' : 'false'}">
+        <span class="nodo-fab-icono">${nodeSvg()}</span>
+        <span>${estadoApp.nodoAbierto ? 'Cerrar Nodo' : 'Preguntale a Nodo'}</span>
+      </button>
+    `;
+
+    document.getElementById('nodo-fab').addEventListener('click', () => {
+      estadoApp.nodoAbierto = !estadoApp.nodoAbierto;
+      renderWidgetNodo();
+    });
+
+    const btnCerrar = document.getElementById('nodo-cerrar');
+    if (btnCerrar) {
+      btnCerrar.addEventListener('click', () => {
+        estadoApp.nodoAbierto = false;
+        renderWidgetNodo();
+      });
+    }
+
+    const enviarPregunta = (texto) => {
+      const limpio = String(texto || '').trim();
+      if (!limpio) return;
+      estadoApp.nodoMensajes.push({ rol: 'usuario', texto: limpio });
+      estadoApp.nodoMensajes.push({ rol: 'bot', texto: responderNodo(limpio) });
+      if (estadoApp.nodoMensajes.length > 30) {
+        estadoApp.nodoMensajes = estadoApp.nodoMensajes.slice(-30);
+      }
+      renderWidgetNodo();
+      const lista = document.getElementById('nodo-mensajes');
+      if (lista) lista.scrollTop = lista.scrollHeight;
+      const inp = document.getElementById('nodo-input');
+      if (inp) inp.focus();
+    };
+
+    root.querySelectorAll('[data-nodo-q]').forEach((b) => {
+      b.addEventListener('click', () => enviarPregunta(b.dataset.nodoQ));
+    });
+
+    const formNodo = document.getElementById('nodo-form');
+    if (formNodo) {
+      formNodo.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('nodo-input');
+        enviarPregunta(inp.value);
+      });
+    }
+
+    const lista = document.getElementById('nodo-mensajes');
+    if (lista) lista.scrollTop = lista.scrollHeight;
+  }
+
   function render() {
     if (!estadoApp.autenticado) {
       renderLogin();
     } else if (estadoApp.vistaAdmin && estadoApp.usuario?.es_admin) {
       renderAdmin();
+      renderWidgetNodo();
     } else {
       renderPanelCliente();
+      renderWidgetNodo();
     }
   }
 

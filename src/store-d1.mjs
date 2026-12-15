@@ -71,16 +71,28 @@ export function crearStoreD1(db, r2) {
     return execFirst('SELECT * FROM usuarios WHERE email = ?', [normalizarEmail(email)]);
   }
 
-  async function asegurarUsuarioParaEmail(email, nombrePorDefecto = null) {
+  async function asegurarUsuarioParaEmail(email, nombrePorDefecto = null, { esAdmin = false } = {}) {
     const limpio = normalizarEmail(email);
     const existente = await buscarUsuarioPorEmail(limpio);
-    if (existente) return existente;
+    if (existente) {
+      if (esAdmin && !existente.es_admin) {
+        await execRun('UPDATE usuarios SET es_admin = 1 WHERE email = ?', [limpio]);
+        return buscarUsuarioPorEmail(limpio);
+      }
+      return existente;
+    }
     const id = generarId('usr');
     const nombre = (nombrePorDefecto || limpio.split('@')[0] || 'Cliente').slice(0, 80);
     await execRun(
-      'INSERT INTO usuarios (id, email, nombre, es_admin, creado_en) VALUES (?, ?, ?, 0, ?)',
-      [id, limpio, nombre, ahoraISO()]
+      'INSERT INTO usuarios (id, email, nombre, es_admin, password_hash, creado_en) VALUES (?, ?, ?, ?, NULL, ?)',
+      [id, limpio, nombre, esAdmin ? 1 : 0, ahoraISO()]
     );
+    return buscarUsuarioPorEmail(limpio);
+  }
+
+  async function actualizarPasswordUsuario(email, passwordHash) {
+    const limpio = normalizarEmail(email);
+    await execRun('UPDATE usuarios SET password_hash = ? WHERE email = ?', [passwordHash || null, limpio]);
     return buscarUsuarioPorEmail(limpio);
   }
 
@@ -918,6 +930,7 @@ export function crearStoreD1(db, r2) {
     verificarRateLimit,
     buscarUsuarioPorEmail,
     asegurarUsuarioParaEmail,
+    actualizarPasswordUsuario,
     obtenerProyectosDeUsuario,
     usuarioTieneAccesoAProyecto,
     crearCodigoAcceso,

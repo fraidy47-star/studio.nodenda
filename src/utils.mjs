@@ -1,13 +1,20 @@
 // Utilidades puras compatibles con Cloudflare Workers y Node.js 22
 
 export const PLANES = {
-  'Catálogo Básico': { limite_productos: 30, limite_fotos: 3 },
-  'Catálogo Completo': { limite_productos: 100, limite_fotos: 5 },
-  'Catálogo Pro': { limite_productos: 150, limite_fotos: 10 },
-  'Landing': { limite_productos: 30, limite_fotos: 3 },
-  'Profesional': { limite_productos: 100, limite_fotos: 5 },
-  'Premium': { limite_productos: 150, limite_fotos: 10 }
+  'Catálogo Básico': { servicio: 'Catálogo digital', limite_productos: 30, limite_fotos: 3 },
+  'Catálogo Completo': { servicio: 'Catálogo digital', limite_productos: 100, limite_fotos: 5 },
+  'Catálogo Pro': { servicio: 'Catálogo digital', limite_productos: 150, limite_fotos: 10 },
+  'Landing': { servicio: 'Sitio web', limite_productos: 30, limite_fotos: 3 },
+  'Profesional': { servicio: 'Sitio web', limite_productos: 100, limite_fotos: 5 },
+  'Premium': { servicio: 'Sitio web', limite_productos: 150, limite_fotos: 10 }
 };
+
+export function obtenerServicioDePlan(plan) {
+  if (PLANES[plan]?.servicio) return PLANES[plan].servicio;
+  const txt = String(plan || '').toLowerCase();
+  if (txt.includes('catálogo') || txt.includes('catalogo')) return 'Catálogo digital';
+  return 'Sitio web';
+}
 
 export const PROPORCIONES_VALIDAS = ['4:5', '1:1', '16:9'];
 export const MAX_BYTES_FOTO = 8 * 1024 * 1024; // 8 MB
@@ -65,6 +72,82 @@ export function comparacionConstante(a, b) {
     diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
   }
   return diff === 0;
+}
+
+const PBKDF2_ITERACIONES = 100000;
+
+function bytesAHex(bytes) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hexABytes(hex) {
+  const limpio = String(hex || '').trim();
+  if (!limpio || limpio.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(limpio)) return null;
+  const out = new Uint8Array(limpio.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(limpio.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+export function validarPassword(password) {
+  const s = String(password == null ? '' : password);
+  if (s.length < 6) {
+    return { ok: false, error: 'La contraseña debe tener al menos 6 caracteres.' };
+  }
+  if (s.length > 128) {
+    return { ok: false, error: 'La contraseña no puede superar los 128 caracteres.' };
+  }
+  if (!s.trim()) {
+    return { ok: false, error: 'La contraseña no puede ser solo espacios.' };
+  }
+  return { ok: true, valor: s };
+}
+
+export async function hashPassword(password) {
+  const val = validarPassword(password);
+  if (!val.ok) throw new Error(val.error);
+  const salt = new Uint8Array(16);
+  crypto.getRandomValues(salt);
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(val.valor),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits']
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: PBKDF2_ITERACIONES, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  return `pbkdf2_sha256$${PBKDF2_ITERACIONES}$${bytesAHex(salt)}$${bytesAHex(new Uint8Array(bits))}`;
+}
+
+export async function verificarPassword(password, storedHash) {
+  if (!password || !storedHash || typeof storedHash !== 'string') return false;
+  const partes = storedHash.split('$');
+  if (partes.length !== 4 || partes[0] !== 'pbkdf2_sha256') return false;
+  const iteraciones = Number(partes[1]);
+  if (!Number.isInteger(iteraciones) || iteraciones < 10000 || iteraciones > 500000) return false;
+  const salt = hexABytes(partes[2]);
+  const esperadoHex = partes[3];
+  if (!salt || !esperadoHex) return false;
+
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(String(password)),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits']
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations: iteraciones, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  const actualHex = bytesAHex(new Uint8Array(bits));
+  return comparacionConstante(actualHex, esperadoHex);
 }
 
 export function normalizarEmail(email) {

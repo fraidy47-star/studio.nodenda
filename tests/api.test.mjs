@@ -416,3 +416,73 @@ test('Límite de productos, rechazo HTML, publicación simultánea, rollback, lo
     await srv.cerrar();
   }
 });
+
+test('Creadora studionodenda@gmail.com, ingreso con contraseña verificada y resumen de plan/servicio/límites', async () => {
+  const srv = await iniciarServidorPrueba();
+  try {
+    // 1. La creadora entra con studionodenda@gmail.com y tiene permisos de admin
+    const creadora = await loginComo(srv.baseUrl, 'studionodenda@gmail.com');
+    assert.equal(creadora.usuario.es_admin, true);
+    assert.equal(creadora.usuario.email, 'studionodenda@gmail.com');
+
+    // 2. Antes de definir contraseña, login-password devuelve 401 SIN_PASSWORD
+    const sinPw = await apiReq(srv.baseUrl, '/api/auth/login-password', {
+      method: 'POST',
+      body: { email: 'studionodenda@gmail.com', password: 'MiPassword123' }
+    });
+    assert.equal(sinPw.status, 401);
+    assert.equal(sinPw.data.codigo, 'SIN_PASSWORD');
+
+    // 3. La creadora define su contraseña y luego inicia sesión verificándola
+    const defPw = await apiReq(srv.baseUrl, '/api/auth/definir-password', {
+      method: 'POST',
+      cookie: creadora.cookie,
+      csrf: creadora.csrf,
+      body: { password_nueva: 'NodendaSegura2026', password_confirmacion: 'NodendaSegura2026' }
+    });
+    assert.equal(defPw.status, 200);
+    assert.equal(defPw.data.tiene_password, true);
+
+    const malPw = await apiReq(srv.baseUrl, '/api/auth/login-password', {
+      method: 'POST',
+      body: { email: 'studionodenda@gmail.com', password: 'ClaveIncorrecta' }
+    });
+    assert.equal(malPw.status, 401);
+
+    const okPw = await apiReq(srv.baseUrl, '/api/auth/login-password', {
+      method: 'POST',
+      body: { email: 'studionodenda@gmail.com', password: 'NodendaSegura2026' }
+    });
+    assert.equal(okPw.status, 200);
+    assert.equal(okPw.data.usuario.es_admin, true);
+    assert.equal(okPw.data.usuario.tiene_password, true);
+
+    // 4. La creadora asigna contraseña a un cliente y ese cliente entra con contraseña
+    const setCliPw = await apiReq(srv.baseUrl, '/api/admin/usuarios/password', {
+      method: 'POST',
+      cookie: creadora.cookie,
+      csrf: creadora.csrf,
+      body: { email: 'alfa@prueba.nodenda.shop', password: 'Panaderia2026' }
+    });
+    assert.equal(setCliPw.status, 200);
+
+    const loginCli = await fetch(`${srv.baseUrl}/api/auth/login-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'alfa@prueba.nodenda.shop', password: 'Panaderia2026' })
+    });
+    assert.equal(loginCli.status, 200);
+    const cookieCli = (loginCli.headers.get('set-cookie') || '').split(';')[0];
+
+    // 5. El cliente recibe su servicio, plan y límites en /estado
+    const estCli = await apiReq(srv.baseUrl, '/api/proyectos/proy_alfa_prueba/estado', { cookie: cookieCli });
+    assert.equal(estCli.status, 200);
+    assert.equal(estCli.data.resumen_plan.servicio, 'Catálogo digital');
+    assert.equal(estCli.data.resumen_plan.plan, 'Catálogo Básico');
+    assert.equal(estCli.data.resumen_plan.limite_productos, 30);
+    assert.equal(estCli.data.resumen_plan.limite_fotos, 3);
+    assert.equal(estCli.data.resumen_plan.proporcion_fotos, '4:5');
+  } finally {
+    await srv.cerrar();
+  }
+});

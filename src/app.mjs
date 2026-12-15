@@ -1,5 +1,6 @@
 import {
   PLANES,
+  obtenerServicioDePlan,
   PROPORCIONES_VALIDAS,
   MAX_BYTES_FOTO,
   WHATSAPP_ESTUDIO_DEFAULT,
@@ -11,6 +12,9 @@ import {
   sha256Hex,
   firmarHmac,
   comparacionConstante,
+  validarPassword,
+  hashPassword,
+  verificarPassword,
   normalizarEmail,
   esEmailValido,
   crearSlug,
@@ -158,6 +162,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
   const pathname = url.pathname;
   const method = request.method.toUpperCase();
   const whatsappEstudio = env?.WHATSAPP_ESTUDIO || WHATSAPP_ESTUDIO_DEFAULT;
+  const emailCreadora = normalizarEmail(env?.EMAIL_ESTUDIO || 'studionodenda@gmail.com');
 
   // 1. Salud / diagnóstico rápido (sin exponer secretos)
   if (pathname === '/api/salud' && method === 'GET') {
@@ -347,8 +352,11 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       );
     }
 
+    let usuario = await store.buscarUsuarioPorEmail(email);
+    if (email === emailCreadora && (!usuario || !usuario.es_admin)) {
+      usuario = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
+    }
     const proyectos = await store.obtenerProyectosDeUsuario(email);
-    const usuario = await store.buscarUsuarioPorEmail(email);
     if (!usuario && proyectos.length === 0) {
       return respuestaJson(
         {
@@ -431,7 +439,16 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     }
 
     await store.marcarCodigoUsado(registro.id);
-    const usuario = await store.asegurarUsuarioParaEmail(email);
+    const esCreadora = email === emailCreadora;
+    const usuario = await store.asegurarUsuarioParaEmail(
+      email,
+      esCreadora ? 'Creadora Studio Nodenda' : null,
+      { esAdmin: esCreadora }
+    );
+    return crearRespuestaInicioSesion(usuario, 'inicio_sesion', 'Ingreso por código de correo', ip);
+  }
+
+  async function crearRespuestaInicioSesion(usuario, accionAuditoria, detalleAuditoria, ip) {
     const sessionToken = randomHex(32);
     const tokenHash = await sha256Hex(sessionToken);
     const csrfToken = randomHex(24);
@@ -445,8 +462,8 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
 
     await store.registrarAuditoria({
       usuario_email: usuario.email,
-      accion: 'inicio_sesion',
-      detalle: 'Ingreso por código de correo',
+      accion: accionAuditoria,
+      detalle: detalleAuditoria,
       ip
     });
 
@@ -465,13 +482,84 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     return respuestaJson(
       {
         ok: true,
-        usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre, es_admin: Boolean(usuario.es_admin) },
+        usuario: {
+          id: usuario.id,
+          email: usuario.email,
+          nombre: usuario.nombre,
+          es_admin: Boolean(usuario.es_admin),
+          tiene_password: Boolean(usuario.password_hash)
+        },
         csrf_token: sesion.csrf_token,
         proyectos
       },
       200,
       { 'Set-Cookie': cookieParts.join('; ') }
     );
+  }
+
+  if (pathname === '/api/auth/login-password' && method === 'POST') {
+    const ip = obtenerIp(request);
+    const rlIp = await store.verificarRateLimit(`login_pw_ip:${ip}`, 20, 15 * 60 * 1000);
+    if (!rlIp.permitido) {
+      return respuestaJson(
+        { error: `Demasiados intentos de ingreso. Esperá ${rlIp.reintentarEnSeg} segundos.` },
+        429,
+        { 'Retry-After': String(rlIp.reintentarEnSeg) }
+      );
+    }
+
+    const body = await leerJson(request);
+    if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
+    const email = normalizarEmail(body.email);
+    const password = String(body.password || '');
+    if (!esEmailValido(email) || !password) {
+      return respuestaJson({ error: 'Ingresá tu correo y tu contraseña.' }, 400);
+    }
+
+    const rlMail = await store.verificarRateLimit(`login_pw_mail:${email}`, 10, 15 * 60 * 1000);
+    if (!rlMail.permitido) {
+      return respuestaJson(
+        { error: `Demasiados intentos fallidos para este correo. Esperá ${rlMail.reintentarEnSeg} segundos.` },
+        429,
+        { 'Retry-After': String(rlMail.reintentarEnSeg) }
+      );
+    }
+
+    let usuario = await store.buscarUsuarioPorEmail(email);
+    if (email === emailCreadora && (!usuario || !usuario.es_admin)) {
+      usuario = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
+    }
+    if (!usuario) {
+      return respuestaJson({ error: 'Correo o contraseña incorrectos.' }, 401);
+    }
+    if (!usuario.password_hash) {
+      return respuestaJson(
+        {
+          error:
+            'Todavía no configuraste una contraseña para este correo. Entrá con código por correo y luego creala desde "Mi contraseña".',
+          codigo: 'SIN_PASSWORD'
+        },
+        401
+      );
+    }
+
+    const coincide = await verificarPassword(password, usuario.password_hash);
+    if (!coincide) {
+      return respuestaJson({ error: 'Correo o contraseña incorrectos.' }, 401);
+    }
+
+    const proyectos = await store.obtenerProyectosDeUsuario(usuario.email);
+    if (!usuario.es_admin && proyectos.length === 0) {
+      return respuestaJson(
+        {
+          error: 'Tu correo no tiene ningún proyecto asignado en este momento.',
+          whatsapp_url: linkWhatsApp(whatsappEstudio, `Hola Studio Nodenda, mi correo ${email} no tiene proyecto asignado.`)
+        },
+        403
+      );
+    }
+
+    return crearRespuestaInicioSesion(usuario, 'inicio_sesion_password', 'Ingreso verificado con contraseña', ip);
   }
 
   // Helper de sesión y CSRF para todas las rutas autenticadas
@@ -566,7 +654,8 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         id: encontrado.usuario.id,
         email: encontrado.usuario.email,
         nombre: encontrado.usuario.nombre,
-        es_admin: Boolean(encontrado.usuario.es_admin)
+        es_admin: Boolean(encontrado.usuario.es_admin),
+        tiene_password: Boolean(encontrado.usuario.password_hash)
       },
       csrf_token: encontrado.sesion.csrf_token,
       modo_soporte_proyecto_id: encontrado.sesion.modo_soporte_proyecto_id || null,
@@ -583,6 +672,37 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     return respuestaJson({ ok: true }, 200, {
       'Set-Cookie': 'nodenda_sesion=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'
     });
+  }
+
+  if (pathname === '/api/auth/definir-password' && method === 'POST') {
+    const auth = await exigirSesion({ verificarCsrf: true });
+    if (auth.error) return auth.error;
+    const body = await leerJson(request);
+    if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
+
+    if (auth.usuario.password_hash) {
+      const actual = String(body.password_actual || '');
+      const okActual = await verificarPassword(actual, auth.usuario.password_hash);
+      if (!okActual) {
+        return respuestaJson({ error: 'Tu contraseña actual no coincide.' }, 401);
+      }
+    }
+
+    const nueva = validarPassword(body.password_nueva);
+    if (!nueva.ok) return respuestaJson({ error: nueva.error }, 400);
+    if (body.password_confirmacion !== undefined && String(body.password_confirmacion) !== nueva.valor) {
+      return respuestaJson({ error: 'Las contraseñas nuevas no coinciden.' }, 400);
+    }
+
+    const hash = await hashPassword(nueva.valor);
+    await store.actualizarPasswordUsuario(auth.usuario.email, hash);
+    await store.registrarAuditoria({
+      usuario_email: auth.usuario.email,
+      accion: 'definir_password',
+      detalle: auth.usuario.password_hash ? 'Actualizó su contraseña de acceso' : 'Creó su contraseña de acceso',
+      ip: obtenerIp(request)
+    });
+    return respuestaJson({ ok: true, tiene_password: true });
   }
 
   if (pathname === '/api/auth/cerrar-todas' && method === 'POST') {
@@ -675,6 +795,15 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
         correos,
         es_prueba: Boolean(body.es_prueba)
       });
+
+      if (body.password_inicial && correos.length) {
+        const valPw = validarPassword(body.password_inicial);
+        if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
+        const pwHash = await hashPassword(valPw.valor);
+        for (const c of correos) {
+          await store.actualizarPasswordUsuario(c, pwHash);
+        }
+      }
 
       await store.registrarAuditoria({
         proyecto_id: proyecto.id,
@@ -783,6 +912,11 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       if (!nom.ok) return respuestaJson({ error: nom.error }, 400);
 
       await store.asignarUsuarioProyecto(proyectoId, email, nom.valor);
+      if (body?.password_inicial) {
+        const valPw = validarPassword(body.password_inicial);
+        if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
+        await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor));
+      }
       await store.registrarAuditoria({
         proyecto_id: proyectoId,
         usuario_email: auth.usuario.email,
@@ -828,6 +962,24 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     const adminSalirSoporteMatch = pathname === '/api/admin/soporte/salir';
     if (adminSalirSoporteMatch && method === 'POST') {
       await store.actualizarModoSoporteSesion(auth.sesion.id, null);
+      return respuestaJson({ ok: true });
+    }
+
+    if (pathname === '/api/admin/usuarios/password' && method === 'POST') {
+      const body = await leerJson(request);
+      if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
+      const email = normalizarEmail(body.email);
+      if (!esEmailValido(email)) return respuestaJson({ error: 'Ingresá un correo válido.' }, 400);
+      const valPw = validarPassword(body.password);
+      if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
+      await store.asegurarUsuarioParaEmail(email);
+      await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor));
+      await store.registrarAuditoria({
+        usuario_email: auth.usuario.email,
+        accion: 'admin_definir_password',
+        detalle: `Definió contraseña de acceso para ${email}`,
+        ip: obtenerIp(request)
+      });
       return respuestaJson({ ok: true });
     }
   }
@@ -884,8 +1036,20 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       return respuestaJson({
         proyecto: {
           ...estado.proyecto,
+          servicio: obtenerServicioDePlan(estado.proyecto.plan),
           origenes_permitidos: origenesPermitidos,
           correos: estado.correos
+        },
+        resumen_plan: {
+          servicio: obtenerServicioDePlan(estado.proyecto.plan),
+          plan: estado.proyecto.plan,
+          estado: estado.proyecto.estado,
+          productos_usados: estado.productos.length,
+          limite_productos: estado.proyecto.limite_productos,
+          productos_restantes: Math.max(0, estado.proyecto.limite_productos - estado.productos.length),
+          limite_fotos: estado.proyecto.limite_fotos,
+          proporcion_fotos: estado.proyecto.proporcion_fotos,
+          fotos_totales_cargadas: estado.fotos.length
         },
         categorias: estado.categorias,
         productos: estado.productos.map((p) => ({

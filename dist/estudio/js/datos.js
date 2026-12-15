@@ -9,7 +9,7 @@ window.DATOS = {
   },
 
   /* ---- INTERRUPTORES ---- */
-  mostrarPanel: true,           // el panel de autogestión se muestra como extra disponible. Tiene que funcionar antes de publicar
+  mostrarPanel: true,           // muestra el panel de autogestión como "Próximamente" (todavía no está disponible)
   mostrarEspaciosVacios: true,  // true muestra los espacios de reseñas vacíos. Pegá las reseñas reales o pasalo a false ANTES de publicar
   etiquetaPlanMedio: "Más elegido",
   etiquetaPlanCompleto: "Más completo",
@@ -94,7 +94,7 @@ window.DATOS = {
           letraChica: "Hosting gratis el primer año. Lo que se renueva después es el hosting, una vez por año y sin mensualidades: el precio depende de tu plan y la renovación incluye un nuevo diseño si lo querés.",
           regalo: "Historia con el link a tu catálogo y respuesta rápida para WhatsApp", plazo: "Hasta 7 días hábiles",
           noIncluye: ["Carrito y pagos online", "Dominio propio (lo podés sumar, a tu cargo)", "Fotos de producto"] },
-        { nombre: "Catálogo Pro", panel: "incluido", precio: "catalogoPro", para: "Tu catálogo, y lo manejás vos.", tope: "Hasta 150 productos",
+        { nombre: "Catálogo Pro", panel: "incluido", precio: "catalogoPro", para: "Tu catálogo más completo.", tope: "Hasta 150 productos",
           incluye: ["Todo lo del Catálogo Completo", "Hasta 150 productos", "Subdominio .nodenda.shop y hosting gratis el primer año", "Dominio gratis el primer año: incluido"],
           letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Lo que se renueva después es el hosting, una vez por año y sin mensualidades: el precio depende de tu plan y la renovación incluye un nuevo diseño si lo querés.",
           todoIncluido: true, plazo: "Hasta 12 días hábiles",
@@ -214,13 +214,13 @@ window.DATOS = {
      En los otros planes de esos dos servicios es un extra de pago único (panel: "extra"); su precio está en precios.panelExtra.
      No aplica a tiendas: Tiendanube y Shopify tienen su propio administrador. */
   panel: {
-    titulo: "Lo actualizás vos, sin pagar cada cambio.",
-    bajada: "Un extra para sitios y catálogos: entrás con tu correo, ves tu proyecto y cambiás lo de todos los días, con una vista previa al costado.",
+    titulo: "Muy pronto vas a poder actualizarlo vos.",
+    bajada: "El panel de autogestión está en camino y todavía no está disponible. Esto es lo que vas a poder hacer con él.",
     puntos: ["Entrás con tu correo y ves tu proyecto", "Cambiás precios", "Agregás o sacás productos", "Subís fotos de cada producto y las cambiás cuando quieras: hasta 3, 5 o 10 por producto según tu plan", "Ves cómo queda antes de publicar"],
-    extra: "Un toque más para tu sitio o catálogo",
-    incluidoEn: "Viene incluido en el plan Premium de sitios web y en el Catálogo Pro. En los demás planes de sitios y catálogos lo sumás por",
+    extra: "Próximamente",
+    incluidoEn: "",
     fotosPorPlan: [3, 5, 10],      // fotos por producto en el panel: plan básico, del medio y más completo
-    nota: "Desde el panel editás productos, precios y fotos de cada producto, y los cambios salen en tu sitio o catálogo online. Los cambios de diseño y las actualizaciones grandes los hacemos nosotros. Los catálogos en PDF no se actualizan solos desde el panel."
+    nota: "Todavía no está disponible. Mientras tanto, los cambios de tu sitio o catálogo los hacemos nosotros."
   },
 
   /* ---- HOSTING Y PLATAFORMAS ---- */
@@ -272,7 +272,7 @@ window.DATOS = {
       { id: "hosting", termino: "Hosting", buscar: ["hosting"], texto: "Es el lugar donde vive tu página para que esté online las 24 horas. Sin hosting, nadie la puede ver." },
       { id: "dominio", termino: "Dominio", buscar: ["dominio propio", "dominio"], texto: "Es la dirección propia de tu página, la que la gente escribe para entrar, como tunegocio.com.ar. Se paga una vez por año. En los planes que lo incluyen, el primer año lo cubrimos nosotros y la renovación la pagás vos desde el segundo año. Antes de elegirlo te decimos cuánto sale renovarlo." },
       { id: "subdominio", termino: "Subdominio", buscar: ["subdominio"], texto: "Es una dirección que cuelga de la nuestra, como tunegocio.nodenda.shop. Viene incluida y te sirve para salir online sin comprar un dominio." },
-      { id: "panel", termino: "Panel de autogestión", buscar: ["panel de autogestión"], texto: "Es tu acceso privado: entrás con tu correo y cambiás precios, productos y sus fotos vos, sin esperar ni pagar cada cambio. Funciona con tu sitio o catálogo online; los catálogos en PDF no se actualizan solos." },
+      { id: "panel", termino: "Panel de autogestión", buscar: ["panel de autogestión"], texto: "Próximamente, todavía no está disponible. Va a ser tu acceso privado: entrás con tu correo y cambiás precios, productos y sus fotos vos, sin esperar ni pagar cada cambio. Funciona con tu sitio o catálogo online; los catálogos en PDF no se actualizan solos." },
       { id: "seo", termino: "SEO básico", buscar: ["SEO básico", "SEO"], texto: "Es preparar tu página para que Google la entienda y la muestre cuando alguien busca lo que vendés. No asegura el primer lugar, pero ayuda a que te encuentren." },
       { id: "landing", termino: "Landing", buscar: ["landing"], texto: "Es una página única pensada para un solo objetivo, por ejemplo que te escriban o que te compren." },
       { id: "secciones", termino: "Secciones", buscar: ["secciones"], texto: "Son las partes de tu sitio, como inicio, servicios, quiénes son, fotos y contacto." },
@@ -299,7 +299,7 @@ window.DATOS = {
     titulo: "Después de la entrega",
     bajada: "Tu proyecto sigue andando. Elegí cómo querés manejar los cambios.",
     opciones: [
-      { titulo: "Cambios desde tu panel", texto: "Lo que cambiás vos no tiene costo.", precio: "Sin costo", soloPanel: true },
+      { titulo: "Cambios desde tu panel", texto: "Todavía no está disponible.", precio: "Próximamente", soloPanel: true },
       { titulo: "Cambio hecho por el estudio", texto: "Un precio, una foto, un texto o una sección. Se cotiza cada cambio.", precio: "cambioSuelto" },
       { titulo: "Plan mensual de mantenimiento", texto: "Un número fijo de cambios por mes. Es opcional y lo das de baja cuando quieras.", precio: "mantenimientoMensual" },
       { titulo: "Soporte mensual para Tiendanube y Shopify", texto: "Carga de productos, banners de temporada y ajustes de tu tienda. Es opcional.", precio: "soporteTienda", soloTienda: true }

@@ -26,10 +26,11 @@ export function crearStoreMemoria() {
   // Semilla inicial marcada explícitamente como [PRUEBA]
   const fechaSeed = '2026-12-01T00:00:00.000Z';
   for (const u of [
-    { id: 'usr_admin_prueba', email: 'admin@nodenda.shop', nombre: 'Administradora Studio Nodenda [PRUEBA]', es_admin: 1 },
-    { id: 'usr_alfa_prueba', email: 'alfa@prueba.nodenda.shop', nombre: 'Sofía Panadería [PRUEBA]', es_admin: 0 },
-    { id: 'usr_beta_prueba', email: 'beta@prueba.nodenda.shop', nombre: 'Martín Indumentaria [PRUEBA]', es_admin: 0 },
-    { id: 'usr_pro_prueba', email: 'pro@prueba.nodenda.shop', nombre: 'Lucía Cerámica [PRUEBA]', es_admin: 0 }
+    { id: 'usr_creadora_nodenda', email: 'studionodenda@gmail.com', nombre: 'Creadora Studio Nodenda', es_admin: 1, password_hash: null },
+    { id: 'usr_admin_prueba', email: 'admin@nodenda.shop', nombre: 'Administradora Studio Nodenda [PRUEBA]', es_admin: 1, password_hash: null },
+    { id: 'usr_alfa_prueba', email: 'alfa@prueba.nodenda.shop', nombre: 'Sofía Panadería [PRUEBA]', es_admin: 0, password_hash: null },
+    { id: 'usr_beta_prueba', email: 'beta@prueba.nodenda.shop', nombre: 'Martín Indumentaria [PRUEBA]', es_admin: 0, password_hash: null },
+    { id: 'usr_pro_prueba', email: 'pro@prueba.nodenda.shop', nombre: 'Lucía Cerámica [PRUEBA]', es_admin: 0, password_hash: null }
   ]) {
     usuarios.set(u.email, { ...u, creado_en: fechaSeed });
   }
@@ -134,18 +135,30 @@ export function crearStoreMemoria() {
     async buscarUsuarioPorEmail(email) {
       return usuarios.get(normalizarEmail(email)) || null;
     },
-    async asegurarUsuarioParaEmail(email, nombrePorDefecto = null) {
+    async asegurarUsuarioParaEmail(email, nombrePorDefecto = null, { esAdmin = false } = {}) {
       const limpio = normalizarEmail(email);
-      if (usuarios.has(limpio)) return usuarios.get(limpio);
+      if (usuarios.has(limpio)) {
+        const ex = usuarios.get(limpio);
+        if (esAdmin && !ex.es_admin) ex.es_admin = 1;
+        return ex;
+      }
       const nuevo = {
         id: generarId('usr'),
         email: limpio,
         nombre: (nombrePorDefecto || limpio.split('@')[0] || 'Cliente').slice(0, 80),
-        es_admin: 0,
+        es_admin: esAdmin ? 1 : 0,
+        password_hash: null,
         creado_en: ahoraISO()
       };
       usuarios.set(limpio, nuevo);
       return nuevo;
+    },
+    async actualizarPasswordUsuario(email, passwordHash) {
+      const limpio = normalizarEmail(email);
+      const u = usuarios.get(limpio);
+      if (!u) return null;
+      u.password_hash = passwordHash || null;
+      return u;
     },
     async obtenerProyectosDeUsuario(email) {
       const limpio = normalizarEmail(email);
