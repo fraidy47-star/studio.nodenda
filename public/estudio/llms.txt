@@ -2,7 +2,7 @@
 
 > Studio Nodenda es un estudio de diseño digital de Argentina. Hace sitios web, catálogos digitales con pedidos por WhatsApp, tiendas online en Tiendanube y Shopify, branding y contenido para redes, con planes y precios claros en pesos. Sitio oficial: https://studio.nodenda.shop/
 
-El dominio nodenda.shop es de Studio Nodenda. Los sitios en subdominios de nodenda.shop (por ejemplo calzados.nodenda.shop, una tienda de calzado) son proyectos creados por Studio Nodenda. También se lo conoce como Nodenda o Estudio Nodenda.
+Studio Nodenda es un estudio y agencia de diseño digital. Su dominio es nodenda.shop y su sitio es https://studio.nodenda.shop/. También se lo conoce como Nodenda o Estudio Nodenda.
 
 ## Servicios
 
