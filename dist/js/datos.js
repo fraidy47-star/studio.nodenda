@@ -13,7 +13,7 @@ window.DATOS = {
   mostrarEspaciosVacios: true,  // true muestra los espacios de reseñas vacíos. Pegá las reseñas reales o pasalo a false ANTES de publicar
   etiquetaPlanMedio: "Más elegido",
   etiquetaPlanCompleto: "Más completo",
-  rondas: [2, 3, 6],            // rondas de revisión: primer plan, plan del medio y plan más completo
+  rondas: [2, 3, 4],            // rondas de revisión: primer plan, plan del medio y plan más completo
 
   /* ---- PRECIOS (todos en un solo lugar) ----
      Número = precio de lista en pesos, sin puntos. Texto = se muestra tal cual (por ejemplo "Consultar"). */
@@ -133,7 +133,7 @@ window.DATOS = {
           incluye: ["1 publicación por semana", "1 carrusel por semana", "1 video por semana", "2 historias genéricas en el mes", "Documento con los textos de cada publicación"],
           regalo: "Portadas para tus historias destacadas", plazo: "Entregas semanales",
           noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] },
-        { nombre: "Pack Influencer", precio: "packMensual", unidad: "por mes", primerMes: true, para: "Para estar presente todos los días, de lunes a domingo.", tope: "2 publicaciones, 2 carruseles y 2 videos por semana",
+        { nombre: "Pack Presencia Total", precio: "packMensual", unidad: "por mes", primerMes: true, para: "Para estar presente todos los días, de lunes a domingo.", tope: "2 publicaciones, 2 carruseles y 2 videos por semana",
           incluye: ["2 publicaciones por semana", "2 carruseles por semana", "2 videos por semana", "Historias genéricas para todos los días del mes", "Documento con los textos de cada publicación"],
           regalo: "Portadas para tus historias destacadas", plazo: "Entregas semanales",
           noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] }
@@ -182,8 +182,8 @@ window.DATOS = {
       sale: ["Plan y plazo por escrito", "Presupuesto válido por 15 días"] },
     { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el anticipo y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad, los textos ordenados y las piezas que entran en tu plan.",
       sale: ["Diseño con tu identidad", "Desarrollo y piezas del plan"] },
-    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular. Según tu plan tenés 2, 3 o 6 rondas de revisión para ajustar lo que haga falta, y te avisamos cuando está listo.",
-      sale: ["Vista previa en tu celular", "De 2 a 6 rondas de revisión, según el plan"] },
+    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular. Según tu plan tenés 2, 3 o 4 rondas de revisión (2 en el plan más simple, 3 en el del medio y 4 en el más completo) para ajustar lo que haga falta, y te avisamos cuando está listo.",
+      sale: ["Vista previa en tu celular", "De 2 a 4 rondas de revisión, según el plan"] },
     { titulo: "Entregar tu [proyecto listo]", texto: "Con el 50% restante, te lo entregamos listo para usar: online, con tus archivos y una explicación de cómo manejarlo.",
       sale: ["Proyecto online", "Archivos y cómo usarlo"] }
   ],
@@ -192,7 +192,7 @@ window.DATOS = {
     ["¿Cómo se paga?", "50% de anticipo y 50% al entregar. Si combinás web o tienda con contenido, hay un 10% de descuento."],
     ["¿Cuánto tarda?", "Entre 3 y 20 días hábiles, según el servicio y el plan. Cada plan tiene su plazo máximo, que corre desde que llegan el anticipo y tu material. Muchas veces terminamos antes y te lo mandamos antes de la fecha pactada."],
     ["¿Tengo que pagar el hosting todos los meses?", "No. En los sitios y catálogos el alojamiento viene incluido, con tu subdominio tunegocio.nodenda.shop, y el hosting es gratis todo el primer año. Después se renueva el hosting una vez por año, no por mes: el precio depende de tu plan y la renovación incluye un nuevo diseño si lo querés. El dominio va aparte y lo paga cada cliente. Las tiendas quedan en Tiendanube o Shopify, con su propio hosting y su suscripción a cargo de cada cliente. Branding y contenido no necesitan hosting."],
-    ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión suben con el plan: 2 en el primero, 3 en el del medio y 6 en el más completo. Después de la entrega, los cambios se cotizan sueltos o con un plan mensual opcional."],
+    ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión suben con el plan: 2 en el plan más simple, 3 en el del medio y 4 en el más completo, en todos los servicios. Después de la entrega, los cambios se cotizan sueltos o con un plan mensual opcional."],
     ["¿El dominio está incluido?", "Las webs y los catálogos salen con un subdominio .nodenda.shop. El plan Premium de sitios, el Catálogo Pro y el plan Lanzamiento de tiendas traen dominio: el primer año lo cubrimos nosotros. Antes de que elijas, te mostramos las opciones con lo que cuesta renovar cada una al año siguiente, así elegís según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. En los demás planes, si querés dominio propio, lo conectamos y lo pagás vos."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción de Tiendanube o Shopify, sus apps y sus comisiones las paga cada cliente."]
   ],
@@ -341,7 +341,7 @@ window.DATOS = {
       ["Quiénes somos", "Studio Nodenda ({titular}, CUIT {cuit}, domicilio {domicilio}) diseña sitios web, catálogos digitales, tiendas online, contenido para redes y branding."],
       ["Presupuesto", "Antes de empezar te pasamos por escrito qué incluye el plan, qué no incluye, el plazo y el precio. El presupuesto vale por 15 días. Los precios están en pesos argentinos."],
       ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
-      ["Revisiones", "Cada plan trae una cantidad de rondas de revisión: 2, 3 o 6 según el plan. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
+      ["Revisiones", "Cada plan trae una cantidad de rondas de revisión: 2 en el plan más simple, 3 en el del medio y 4 en el más completo, en todos los servicios. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
       ["Hosting y dominio", "Los sitios y catálogos tienen el alojamiento incluido y un subdominio, con el hosting gratis el primer año; después se renueva una vez por año. En los planes que traen dominio, el primer año lo cubrimos nosotros y desde el segundo año la renovación la paga el cliente. Las tiendas en Tiendanube o Shopify tienen su propia suscripción, a cargo del cliente."],
       ["Promociones", "Los descuentos para clientes nuevos se aplican según las condiciones que figuran en el sitio al momento de contratar, y pueden terminar sin aviso previo."],
