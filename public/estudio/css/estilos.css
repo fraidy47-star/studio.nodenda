@@ -996,9 +996,9 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
 /* ===== celular: el título y "Diseño + web + contenido" con un solo tamaño parejo,
    calculado por el ancho de la pantalla, con margen a los dos lados (escritorio sin cambios) ===== */
 @media (max-width:899px){
-  .portada h1{font-size:calc((100vw - 2*var(--lado))*.88/4.9);letter-spacing:-.05em;line-height:.92}
+  .portada h1{font-size:calc((100vw - 2*var(--lado))*.86/4.9);letter-spacing:-.05em;line-height:.92}
   .portada h1 .linea{letter-spacing:inherit}
   .portada h1 .linea>span{padding-right:0}
-  .flota-celu .palabra{font-size:calc((100vw - 2*var(--lado))*.88/4.6)}
+  .flota-celu .palabra{font-size:calc((100vw - 2*var(--lado))*.86/4.6)}
   .flota-celu .fl>span{padding-right:0}
 }

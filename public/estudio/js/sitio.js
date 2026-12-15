@@ -359,6 +359,21 @@ boton.addEventListener("click",function(){abrir(menu.hidden)});
 menu.addEventListener("click",function(e){if(e.target.closest("a"))abrir(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){abrir(false);boton.focus()}});
 
+/* celular: si algún renglón grande no entra entero, se achica todo el bloque parejo (nunca se agranda) */
+function sinCorte(){
+  todos(".portada h1,.flota-celu .palabra").forEach(function(c){
+    c.style.fontSize="";if(innerWidth>=900)return;
+    var peor=1;todos(":scope>span",c).forEach(function(l){var sw=l.scrollWidth,cw=l.clientWidth;if(cw&&sw>cw)peor=Math.min(peor,cw/sw)});
+    if(peor<1)c.style.fontSize=(parseFloat(getComputedStyle(c).fontSize)*peor*.97).toFixed(2)+"px";
+  });
+}
+if(pagina==="inicio"){
+  sinCorte();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sinCorte);
+  addEventListener("load",sinCorte);
+  var relojCorte=null;addEventListener("resize",function(){clearTimeout(relojCorte);relojCorte=setTimeout(sinCorte,150)});
+}
+
 /* portada: las tres piezas cambian de a una, con un fundido suave */
 if(!quieto&&uno(".vitrina")){var vf=todos(".vitrina figure"),lista=D.portada.vitrina,turno=0,sig=3;setInterval(function(){
   if(document.hidden)return;
