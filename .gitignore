@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.wrangler-dry/
+data/*.sqlite
+data/*.sqlite-*
+data/r2/
+.env
+.dev.vars
+coverage/
+test-results/
+playwright-report/

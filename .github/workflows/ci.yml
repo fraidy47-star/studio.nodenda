@@ -1,0 +1,26 @@
+name: CI - Studio Nodenda Panel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:unit
+      - name: Instalar Chromium para E2E
+        run: npx playwright install chromium
+      - name: Correr pruebas E2E Playwright
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node tests/e2e.mjs || (npx playwright-core install chromium && node tests/e2e.mjs)

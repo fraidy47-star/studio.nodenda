@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "generado_en": "2026-12-01T00:00:00.000Z",
+  "proyecto": {
+    "id": "proy_alfa_prueba",
+    "nombre": "Panadería Masa Madre [PRUEBA - Respaldo]",
+    "slug": "panaderia-prueba",
+    "plan": "Catálogo Básico",
+    "proporcion_fotos": "4:5"
+  },
+  "categorias": [
+    { "id": "cat_alfa_1", "nombre": "Panes artesanales [PRUEBA]", "orden": 0 },
+    { "id": "cat_alfa_2", "nombre": "Facturas y budines [PRUEBA]", "orden": 1 }
+  ],
+  "productos": [
+    {
+      "id": "prod_alfa_1",
+      "categoria_id": "cat_alfa_1",
+      "categoria_nombre": "Panes artesanales [PRUEBA]",
+      "nombre": "Hogaza de campo [Respaldo offline]",
+      "descripcion": "Fermentación natural de 24 horas con harina orgánica.",
+      "precio": 6500,
+      "precio_anterior": 7200,
+      "talles": ["750 g", "1 kg"],
+      "colores": ["Integral", "Blanco"],
+      "disponible": true,
+      "visible": true,
+      "destacado": true,
+      "orden": 0,
+      "fotos": []
+    },
+    {
+      "id": "prod_alfa_2",
+      "categoria_id": "cat_alfa_2",
+      "categoria_nombre": "Facturas y budines [PRUEBA]",
+      "nombre": "Medialunas de manteca x 6 [Respaldo offline]",
+      "descripcion": "Horneadas cada mañana con almíbar cítrico.",
+      "precio": 5400,
+      "precio_anterior": null,
+      "talles": [],
+      "colores": ["Dulces", "Saladas"],
+      "disponible": true,
+      "visible": true,
+      "destacado": false,
+      "orden": 1,
+      "fotos": []
+    }
+  ]
+}

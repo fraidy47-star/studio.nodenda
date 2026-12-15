@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cambiá TU-DOMINIO por el dominio real antes de mandarlo a Google. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://TU-DOMINIO/</loc></url>
+  <url><loc>https://TU-DOMINIO/servicios.html</loc></url>
+  <url><loc>https://TU-DOMINIO/sitios-web.html</loc></url>
+  <url><loc>https://TU-DOMINIO/catalogos.html</loc></url>
+  <url><loc>https://TU-DOMINIO/tiendas.html</loc></url>
+  <url><loc>https://TU-DOMINIO/contenido.html</loc></url>
+  <url><loc>https://TU-DOMINIO/branding.html</loc></url>
+  <url><loc>https://TU-DOMINIO/como-trabajamos.html</loc></url>
+  <url><loc>https://TU-DOMINIO/preguntas.html</loc></url>
+  <url><loc>https://TU-DOMINIO/contacto.html</loc></url>
+  <url><loc>https://TU-DOMINIO/privacidad.html</loc></url>
+  <url><loc>https://TU-DOMINIO/terminos.html</loc></url>
+</urlset>

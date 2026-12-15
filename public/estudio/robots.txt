@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Cuando tengas el dominio, cambiá TU-DOMINIO en sitemap.xml y sacá el # de la línea de abajo.
+# Sitemap: https://TU-DOMINIO/sitemap.xml
