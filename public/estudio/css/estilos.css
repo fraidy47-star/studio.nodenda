@@ -847,7 +847,7 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
 @media (max-width:899px){
   /* portada: cada renglón llena el ancho (lo ajusta sitio.js) y la última letra no se corta */
   .portada h1{width:100%;letter-spacing:-.055em;line-height:.9}
-  .portada h1 .linea{padding-bottom:.1em;margin-bottom:-.1em}
+  .portada h1 .linea{padding-bottom:.1em;margin-bottom:-.1em;letter-spacing:-.055em}
   .portada h1 .linea>span{padding-right:.06em}
   .portada h1 .linea:nth-child(2)>span{animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--d,0s) both}
   .portada h1 .linea:nth-child(5)>span{animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--d,0s) both,tinte 6s ease-in-out 2.1s infinite}
@@ -858,7 +858,7 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
   .flota.flota-celu{height:auto;margin-top:8px}
   .flota-celu .escena{position:relative;top:auto;height:auto;min-height:max(150vw,560px);overflow:hidden;display:flex;align-items:center}
   .flota-celu .palabra{position:relative;top:auto;left:auto;translate:none;white-space:nowrap;width:100%;padding:0 var(--lado);font-size:clamp(56px,18vw,120px);line-height:.92;letter-spacing:-.055em;font-weight:600;z-index:2}
-  .flota-celu .fl{display:block;will-change:transform}
+  .flota-celu .fl{display:block;will-change:transform;letter-spacing:-.055em}
   .flota-celu .fl>span{display:inline-block;padding-right:.06em}
   .flota-celu .fl:nth-child(2){text-align:right}
   .flota-celu .fl i{font-style:normal;color:var(--fucsia)}
