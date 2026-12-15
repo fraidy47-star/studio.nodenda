@@ -1002,3 +1002,23 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
   .flota-celu .palabra{font-size:calc((100vw - 2*var(--lado))*.86/4.6)}
   .flota-celu .fl>span{padding-right:0}
 }
+
+/* ===== celular, cuarta vuelta: primera pantalla más chica para que entren título, fotos,
+   texto y botón sin bajar, y las fotos con movimiento suave (escritorio sin cambios) ===== */
+@media (max-width:899px){
+  .portada{gap:14px;padding-top:calc(var(--barra) + 10px)}
+  .portada .etiqueta{font-size:11px;padding:5px 11px}
+  .portada h1{font-size:clamp(34px,10.6vw,56px);line-height:.94}
+  .portada .vitrina{aspect-ratio:16/10;margin:4px 0}
+  .portada .vitrina figure{animation:asoma .8s cubic-bezier(.2,.7,.2,1) both,respira 7s ease-in-out 1.4s infinite}
+  .portada .vitrina figure:nth-child(2){animation-delay:.12s,2.2s}
+  .portada .vitrina figure:nth-child(3){animation-delay:.24s,3s}
+  .portada .bajada{font-size:16px;line-height:1.45}
+  .portada .botones{gap:8px}
+  .portada .botones .boton{min-height:48px;padding:0 18px;font-size:15px;gap:10px}
+  .portada .pista-node{font-size:14px}
+  .portada .datos-portada{font-size:13px;gap:8px 18px;padding-top:14px}
+}
+@keyframes respira{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.portada .vitrina figure{animation:none}}
+@media (max-width:899px){.cabecera{padding-top:calc(var(--barra) + 28px);padding-bottom:40px}}
