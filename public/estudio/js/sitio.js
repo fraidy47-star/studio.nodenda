@@ -361,12 +361,23 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidde
 
 /* celular: las letras grandes ocupan el ancho de lado a lado.
    En la portada cada renglón llena el ancho; en "Diseño + web + contenido" el renglón más largo marca el tamaño de todos. */
+function anchoUtil(caja){var cs=getComputedStyle(caja);return caja.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)}
 function encajar(caja,cada){
   var ls=todos(":scope>span",caja);if(!ls.length)return;
+  var W=anchoUtil(caja)*.97;if(W<50)return;
   ls.forEach(function(l){l.style.fontSize=""});
-  var W=caja.clientWidth-parseFloat(getComputedStyle(caja).paddingLeft)-parseFloat(getComputedStyle(caja).paddingRight);if(!W)return;
-  var base=parseFloat(getComputedStyle(caja).fontSize),an=ls.map(function(l){return l.firstElementChild.offsetWidth||1}),mx=Math.max.apply(null,an);
-  ls.forEach(function(l,i){l.style.fontSize=(base*W/(cada?an[i]:mx)*.985).toFixed(2)+"px"});
+  var base=parseFloat(getComputedStyle(ls[0]).fontSize),tam=ls.map(function(){return base});
+  /* el ancho del texto crece igual que la letra; dos pasadas corrigen el redondeo */
+  for(var k=0;k<2;k++){
+    var an=ls.map(function(l){return l.firstElementChild.getBoundingClientRect().width||1}),mx=Math.max.apply(null,an);
+    tam=tam.map(function(t,i){return t*W/(cada?an[i]:mx)});
+    ls.forEach(function(l,i){l.style.fontSize=tam[i].toFixed(2)+"px"});
+  }
+}
+function desencajado(){
+  return todos(".portada h1,.flota-celu .palabra").some(function(c){
+    var W=anchoUtil(c);return todos(":scope>span",c).some(function(l){var w=l.firstElementChild.getBoundingClientRect().width;return w>W*.995})
+  })
 }
 function encajarTodo(){
   if(innerWidth>=900){todos(".portada h1>span,.flota-celu .palabra>span").forEach(function(l){l.style.fontSize=""});return}
@@ -376,7 +387,13 @@ function encajarTodo(){
 if(pagina==="inicio"){
   encajarTodo();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(encajarTodo);
+  if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",encajarTodo);
+  addEventListener("load",encajarTodo);
   var relojEnc=null;addEventListener("resize",function(){clearTimeout(relojEnc);relojEnc=setTimeout(encajarTodo,150)});
+  /* si la letra cambia después (fuente que llega tarde), se vuelve a ajustar */
+  if(window.ResizeObserver){var mirarEnc=new ResizeObserver(function(){if(innerWidth<900&&desencajado())requestAnimationFrame(encajarTodo)});
+    todos(".portada h1>span>span,.flota-celu .palabra>span>span").forEach(function(s){mirarEnc.observe(s)})}
+  setTimeout(function(){if(innerWidth<900)encajarTodo()},1200);
 }
 
 /* portada: las tres piezas cambian de a una, con un fundido suave */
