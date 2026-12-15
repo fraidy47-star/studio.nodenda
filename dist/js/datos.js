@@ -23,8 +23,7 @@ window.DATOS = {
     tiendaInicial: 140000, tiendaPro: 210000, tiendaLanzamiento: 330000,
     packInicio: 70000, packLanzamiento: 110000, packMensual: 170000,
     marcaEsencial: 60000, marcaCompleto: 90000, marcaPro: 180000,
-    panelExtra: 45000,         // extra del panel de autogestión, pago único (no lleva descuento)
-    cambioSuelto: "Consultar", mantenimientoMensual: "Desde $25.000 por mes", soporteTienda: "Consultar"
+    cambioSuelto: "Consultar", mantenimientoMensual: "Desde $25.000 por mes"   // el soporte de tiendas ahora va dentro del plan de mantenimiento
   },
 
   /* ---- DESCUENTO GENERAL (apagado: el único descuento es el 30% de los combos) ----
