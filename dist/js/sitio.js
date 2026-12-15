@@ -202,7 +202,7 @@ function entender(texto){
   if(/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(t)&&t.split(" ").length<=4)return '<p>¡Hola! Contame qué necesitás para tu negocio: una página, un catálogo, una tienda, contenido para redes o tu marca. También te explico cualquier palabra del rubro.</p>';
   if(tiene(t,["gracias","genial","perfecto","buenisimo","joya"]))return '<p>¡De nada! Si querés seguir, escribime o hablá directo con el estudio por WhatsApp.</p>'+botonesContacto(texto);
   if(tiene(t,["whatsapp","hablar","contacto","contactar","persona","humano","llamar","telefono","mail","correo","email"]))return '<p>Hablá directo con el estudio, te responde una persona:</p>'+botonesContacto(texto);
-  if(tiene(t,["descuento","promo","promocion","oferta","off"])&&hayPromo())return '<p>Ahora hay '+esc(textoPromo())+': se aplica a los planes de cada servicio. En los packs de contenido el descuento vale solo el primer mes.</p>';
+  if(tiene(t,["descuento","promo","promocion","oferta","off","combo"]))return hayPromo()?'<p>Ahora hay '+esc(textoPromo())+': se aplica a los planes de cada servicio. En los packs de contenido el descuento vale solo el primer mes.</p>':'<p>El único descuento es el de los combos: si contratás dos servicios juntos, tenés un 30% menos sobre la suma de los planes. En contenido para redes vale solo el primer mes.</p>';
   var G=AS.glosario||[],g=null;G.forEach(function(x){if(g)return;var ws=(x.buscar||[x.termino]).map(normal);if(tiene(t,ws)&&(tiene(t,["que es","que significa","significa","que quiere decir","explica","explicame"])||t.split(" ").length<=3))g=x});
   if(g)return '<p><b>'+esc(g.termino)+':</b> '+esc(g.texto)+'</p>';
   if(svs.length===1)return respServicio(svs[0],plata);

@@ -18,23 +18,23 @@ window.DATOS = {
   /* ---- PRECIOS (todos en un solo lugar) ----
      Número = precio de lista en pesos, sin puntos. Texto = se muestra tal cual (por ejemplo "Consultar"). */
   precios: {
-    landing: 140000, profesional: 186000, premium: 286000,
-    catalogoBasico: 57000, catalogoCompleto: 86000, catalogoPro: 129000,
-    tiendaInicial: 171000, tiendaPro: 286000, tiendaLanzamiento: 429000,
-    packInicio: 64000, packLanzamiento: 93000, packMensual: 140000,
-    marcaEsencial: 71000, marcaCompleto: 100000, marcaPro: 157000,
+    landing: 110000, profesional: 170000, premium: 270000,
+    catalogoBasico: 70000, catalogoCompleto: 110000, catalogoPro: 170000,
+    tiendaInicial: 140000, tiendaPro: 210000, tiendaLanzamiento: 330000,
+    packInicio: 70000, packLanzamiento: 110000, packMensual: 170000,
+    marcaEsencial: 60000, marcaCompleto: 90000, marcaPro: 180000,
     panelExtra: 45000,         // extra del panel de autogestión, pago único (no lleva descuento)
-    cambioSuelto: "Consultar", mantenimientoMensual: "Consultar", soporteTienda: "Consultar"
+    cambioSuelto: "Consultar", mantenimientoMensual: "Desde $25.000 por mes", soporteTienda: "Consultar"
   },
 
-  /* ---- DESCUENTO PARA CLIENTES NUEVOS ----
+  /* ---- DESCUENTO GENERAL (apagado: el único descuento es el 30% de los combos) ----
      Los precios de arriba son de lista. El precio con descuento se calcula solo y se redondea a miles.
      PARA SACAR EL DESCUENTO: poné activo: false. El sitio muestra solo el precio de lista, sin tachar.
      descuento = porcentaje. nombre = lo que dice al lado, por ejemplo "30% off para clientes nuevos".
      hasta = fecha de fin como texto, por ejemplo "31 de enero". Vacío = no se muestra fecha.
      En los packs de contenido (primerMes: true) el descuento vale solo el primer mes.
      excluir = claves de precios que no entran al descuento, por ejemplo ["packMensual"]. */
-  promo: { activo: true, nombre: "para clientes nuevos", descuento: 30, hasta: "", excluir: [] },
+  promo: { activo: false, nombre: "para clientes nuevos", descuento: 30, hasta: "", excluir: [] },
 
   portada: {
     titulo: ["Tu negocio", "necesita", "algo más", "que una", "página."],
@@ -63,19 +63,19 @@ window.DATOS = {
       muestras: ["v:web", "v:banners", "v:historia"], frase: "Páginas que presentan tu marca y llevan a escribirte. Con subdominio .nodenda.shop y hosting gratis el primer año.",
       incluye: ["Página de venta", "Sitio por secciones", "Diseño a medida", "Animaciones", "SEO básico", "Botón de WhatsApp"],
       planes: [
-        { nombre: "Básico", panel: "extra", precio: "landing", para: "Una sola página para vender.", tope: "1 página, hasta 4 bloques",
+        { nombre: "Básico", precio: "landing", para: "Una sola página para vender.", tope: "1 página, hasta 4 bloques",
           incluye: ["1 página de venta", "Adaptada a celular", "Botón de WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
-          regalo: "Código QR de tu página, listo para imprimir", plazo: "Hasta 7 días hábiles",
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 7 días hábiles",
           noIncluye: ["Más páginas o secciones", "Animaciones avanzadas", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
-        { nombre: "Completo", panel: "extra", precio: "profesional", medio: true, para: "Tu marca, explicada por completo.", tope: "Hasta 5 secciones",
+        { nombre: "Completo", precio: "profesional", medio: true, para: "Tu marca, explicada por completo.", tope: "Hasta 5 secciones",
           incluye: ["Hasta 5 secciones", "Animaciones", "SEO básico", "Formulario o contacto por WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
-          regalo: "Historia y publicación para anunciar tu web nueva", plazo: "Hasta 12 días hábiles",
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 12 días hábiles",
           noIncluye: ["Tienda o pagos online", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
         { nombre: "Premium", panel: "incluido", precio: "premium", para: "Diseño a medida para que te recuerden.", tope: "Hasta 8 secciones",
           incluye: ["Hasta 8 secciones", "Diseño a medida con animaciones avanzadas", "SEO básico", "Subdominio .nodenda.shop y hosting gratis el primer año", "Dominio gratis el primer año: incluido", "Video recorriendo tu web: incluido"],
-          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
+          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
           todoIncluido: true, plazo: "Hasta 20 días hábiles",
           noIncluye: ["Sistemas a medida (turnos, usuarios, pagos)", "Renovación del dominio desde el segundo año", "Textos y fotos profesionales"] }
       ] },
@@ -84,19 +84,19 @@ window.DATOS = {
       muestras: ["v:historia", "catalogo", "v:publicacion"], frase: "Tus productos en línea y el pedido directo a tu WhatsApp, sin carrito.",
       incluye: ["Fichas de producto", "Categorías", "Talles y colores", "Pedido por WhatsApp"],
       planes: [
-        { nombre: "Básico", panel: "extra", precio: "catalogoBasico", para: "Tus primeros productos en línea.", tope: "Hasta 30 productos",
+        { nombre: "Básico", precio: "catalogoBasico", para: "Tus primeros productos en línea.", tope: "Hasta 30 productos",
           incluye: ["Hasta 30 productos", "Hasta 3 fotos por producto, con descripción y precio", "Pedidos por WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
-          regalo: "Código QR de tu catálogo, para el local o el packaging", plazo: "Hasta 3 días hábiles",
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 3 días hábiles",
           noIncluye: ["Categorías, talles y colores", "Carrito y pagos online", "Dominio propio (lo podés sumar, a tu cargo)"] },
-        { nombre: "Completo", panel: "extra", precio: "catalogoCompleto", medio: true, para: "Un catálogo grande y ordenado.", tope: "Hasta 100 productos",
+        { nombre: "Completo", precio: "catalogoCompleto", medio: true, para: "Un catálogo grande y ordenado.", tope: "Hasta 100 productos",
           incluye: ["Hasta 100 productos", "Hasta 5 fotos por producto", "Categorías, talles y colores", "Pedido armado por WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
-          regalo: "Historia con el link a tu catálogo y respuesta rápida para WhatsApp", plazo: "Hasta 7 días hábiles",
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 7 días hábiles",
           noIncluye: ["Carrito y pagos online", "Dominio propio (lo podés sumar, a tu cargo)", "Sacar las fotos de los productos (nos las mandás vos)"] },
         { nombre: "Premium", panel: "incluido", precio: "catalogoPro", para: "Tu catálogo más completo.", tope: "Hasta 150 productos",
           incluye: ["Todo lo del plan Completo", "Hasta 150 productos", "Hasta 10 fotos por producto", "Subdominio .nodenda.shop y hosting gratis el primer año", "Dominio gratis el primer año: incluido"],
-          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 40% del precio que tenga tu plan en ese momento. La renovación incluye un nuevo diseño si lo querés.",
+          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
           todoIncluido: true, plazo: "Hasta 12 días hábiles",
           noIncluye: ["Carrito y pagos online", "Renovación del dominio desde el segundo año", "Sacar las fotos de los productos (nos las mandás vos)"] }
       ] },
@@ -108,11 +108,11 @@ window.DATOS = {
       planes: [
         { nombre: "Básico", precio: "tiendaInicial", para: "Tu tienda lista para vender.", tope: "Hasta 20 productos",
           incluye: ["Configuración y tema", "Pagos y envíos", "Hasta 20 productos", "Hasta 3 fotos por producto", "Banner principal"],
-          regalo: "1 banner de temporada", plazo: "Hasta 10 días hábiles",
+          plazo: "Hasta 10 días hábiles",
           noIncluye: ["Suscripción de la plataforma, apps y comisiones", "Categorías y personalización visual", "Sacar las fotos de los productos (nos las mandás vos)"] },
         { nombre: "Completo", precio: "tiendaPro", medio: true, para: "Más catálogo y más identidad.", tope: "Hasta 60 productos",
           incluye: ["Hasta 60 productos y categorías", "Hasta 5 fotos por producto", "Personalización visual y banners", "Capacitación para administrarla"],
-          regalo: "2 banners de temporada para la tienda", plazo: "Hasta 15 días hábiles",
+          plazo: "Hasta 15 días hábiles",
           noIncluye: ["Suscripción de la plataforma, apps y comisiones", "Dominio propio", "Sacar las fotos de los productos (nos las mandás vos)"] },
         { nombre: "Premium", precio: "tiendaLanzamiento", para: "La tienda y su salida al público.", tope: "Hasta 100 productos",
           incluye: ["Todo lo del plan Completo", "Hasta 100 productos (el Completo llega a 60)", "Hasta 10 fotos por producto", "Video y carrusel de lanzamiento: incluidos", "Dominio gratis el primer año: incluido"],
@@ -125,17 +125,17 @@ window.DATOS = {
       muestras: ["v:historia", "v:redes", "v:carrusel", "v:publicacion"], frase: "Publicaciones, historias, carruseles y videos con una misma línea visual.",
       incluye: ["Publicaciones", "Historias", "Carruseles", "Videos y reels", "Plantillas", "Banner de enlace"],
       planes: [
-        { nombre: "Básico", precio: "packInicio", unidad: "por mes", primerMes: true, para: "Para empezar a mostrarte todas las semanas.", tope: "1 publicación y 1 carrusel por semana",
-          incluye: ["1 publicación por semana", "1 carrusel por semana", "2 historias en el mes", "Documento con los textos de cada publicación"],
+        { nombre: "Básico", precio: "packInicio", unidad: "por mes", primerMes: true, para: "Para empezar a mostrarte todas las semanas.", tope: "12 piezas por mes, para publicar 2 veces por semana",
+          incluye: ["4 publicaciones", "2 carruseles", "2 videos o reels", "4 historias", "Documento con los textos de cada publicación"],
           plazo: "Entregas semanales",
-          noIncluye: ["Videos o reels", "Publicar en tus cuentas", "Publicidad paga"] },
-        { nombre: "Completo", precio: "packLanzamiento", unidad: "por mes", primerMes: true, medio: true, para: "Para salir con algo nuevo y sostenerlo todo el mes.", tope: "1 publicación, 1 carrusel y 1 video por semana",
-          incluye: ["1 publicación por semana", "1 carrusel por semana", "1 video por semana", "2 historias genéricas en el mes", "Documento con los textos de cada publicación"],
-          regalo: "Portadas para tus historias destacadas", plazo: "Entregas semanales",
           noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] },
-        { nombre: "Premium", precio: "packMensual", unidad: "por mes", primerMes: true, para: "Para estar presente todos los días, de lunes a domingo.", tope: "2 publicaciones, 2 carruseles y 2 videos por semana",
-          incluye: ["2 publicaciones por semana", "2 carruseles por semana", "2 videos por semana", "7 historias genéricas, una para cada día de la semana, para reusar todo el mes", "Documento con los textos de cada publicación"],
-          regalo: "Portadas para tus historias destacadas", plazo: "Entregas semanales",
+        { nombre: "Completo", precio: "packLanzamiento", unidad: "por mes", primerMes: true, medio: true, para: "Para salir con algo nuevo y sostenerlo todo el mes.", tope: "24 piezas por mes, para publicar 4 veces por semana",
+          incluye: ["10 publicaciones", "2 carruseles", "4 videos o reels", "8 historias", "Documento con los textos de cada publicación"],
+          plazo: "Entregas semanales",
+          noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] },
+        { nombre: "Premium", precio: "packMensual", unidad: "por mes", primerMes: true, todoIncluido: true, para: "Para estar presente todos los días, de lunes a domingo.", tope: "40 piezas por mes, para publicar todos los días",
+          incluye: ["Todo lo del plan Completo, en mayor cantidad", "16 publicaciones", "4 carruseles, 1 por semana", "8 videos o reels", "12 historias: 7 genéricas, una para cada día de la semana, para reusar todo el mes, y 5 del mes", "Documento con los textos de cada publicación", "Portadas para tus historias destacadas y banner para el link de la biografía"],
+          plazo: "Entregas semanales",
           noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] }
       ] },
     { id: "branding", nombre: "Branding", img: "branding", pagina: "branding.html",
@@ -153,14 +153,14 @@ window.DATOS = {
       planes: [
         { nombre: "Básico", precio: "marcaEsencial", para: "La base para empezar.", tope: "Logo, paleta y tipografías",
           incluye: ["Logo", "Paleta de colores", "Tipografías", "Archivos para web e impresión"],
-          regalo: "Foto de perfil para tus redes con tu logo nuevo", plazo: "Hasta 5 días hábiles",
-          noIncluye: ["Variantes del logo", "Manual de marca", "Plantillas para redes"] },
+          plazo: "Hasta 5 días hábiles",
+          noIncluye: ["Variantes del logo", "Manual de marca", "Plantillas para redes", "Naming y packaging"] },
         { nombre: "Completo", precio: "marcaCompleto", medio: true, para: "Tu marca lista para usarse.", tope: "Logo con variantes, manual básico y 3 plantillas",
           incluye: ["Todo lo del plan Básico", "Variantes del logo", "Manual de marca básico", "3 plantillas para redes"],
-          regalo: "Tarjeta personal digital con tu marca nueva", plazo: "Hasta 10 días hábiles",
-          noIncluye: ["Papelería", "Mockups", "Registro de la marca"] },
-        { nombre: "Premium", precio: "marcaPro", para: "Tu marca, de punta a punta.", tope: "Manual completo, papelería, kit de redes y mockups",
-          incluye: ["Todo lo del plan Completo", "Manual de marca completo", "Papelería", "Kit de redes", "Mockups de tu marca aplicada: incluidos"],
+          plazo: "Hasta 10 días hábiles",
+          noIncluye: ["Papelería", "Mockups", "Naming y packaging", "Registro de la marca"] },
+        { nombre: "Premium", precio: "marcaPro", para: "Tu marca, de punta a punta.", tope: "Naming, packaging, manual completo, papelería, kit de redes y mockups",
+          incluye: ["Todo lo del plan Completo", "Naming: nombres para tu marca, chequeados en redes y como dominio", "Packaging: 1 pieza con tu identidad, lista para imprimir", "Manual de marca completo", "Papelería", "Kit de redes", "Mockups de tu marca aplicada: incluidos"],
           todoIncluido: true, plazo: "Hasta 15 días hábiles",
           noIncluye: ["Packaging complejo", "Registro de la marca", "Impresión"] }
       ] }
@@ -191,9 +191,10 @@ window.DATOS = {
     ["¿Cuánto cuesta?", "Cada plan tiene su precio fijo en pesos, publicado en la página de cada servicio. Antes de empezar te pasamos por escrito el plan que elegiste, el plazo y el precio, y ese presupuesto vale por 15 días. Lo que quede fuera de los planes se cotiza aparte."],
     ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
     ["¿Cuánto tarda?", "Entre 3 y 20 días hábiles, según el servicio y el plan. Cada plan tiene su plazo máximo, que corre desde que llegan el anticipo y tu material. Muchas veces terminamos antes y te lo mandamos antes de la fecha pactada."],
-    ["¿Tengo que pagar el hosting todos los meses?", "No. En los sitios y catálogos el alojamiento viene incluido, con tu subdominio tunegocio.nodenda.shop, y el hosting es gratis todo el primer año. Después se renueva el hosting una vez por año, no por mes: cuesta el 40% del precio que tenga tu plan cuando empieza el segundo año, y la renovación incluye un nuevo diseño si lo querés. El dominio va aparte y lo paga cada cliente. Las tiendas quedan en Tiendanube o Shopify, con su propio hosting y su suscripción a cargo de cada cliente. Branding y contenido no necesitan hosting."],
+    ["¿Tengo que pagar el hosting todos los meses?", "No. En los sitios y catálogos el alojamiento viene incluido, con tu subdominio tunegocio.nodenda.shop, y el hosting es gratis todo el primer año. Después se renueva el hosting una vez por año, no por mes: cuesta el 55% del precio que tenga tu plan cuando empieza el segundo año, e incluye un diseño nuevo básico. El dominio va aparte y lo paga cada cliente. Las tiendas quedan en Tiendanube o Shopify, con su propio hosting y su suscripción a cargo de cada cliente. Branding y contenido no necesitan hosting."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión suben con el plan: 2 en el plan más simple, 3 en el del medio y 4 en el más completo, en todos los servicios. Después de la entrega, los cambios se cotizan sueltos o con un plan mensual opcional."],
     ["¿El dominio está incluido?", "Las webs y los catálogos salen con un subdominio .nodenda.shop. Los planes Premium de sitios web, catálogos y tiendas traen dominio: el primer año lo cubrimos nosotros. Antes de que elijas, te mostramos las opciones con lo que cuesta renovar cada una al año siguiente, así elegís según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. En los demás planes, si querés dominio propio, lo conectamos y lo pagás vos."],
+    ["¿Hay descuentos?", "Solo en combos: si contratás dos servicios juntos, tenés un 30% menos sobre la suma de los planes. En contenido para redes el 30% vale solo el primer mes. Los planes sueltos van a precio de lista. Escribinos y te armamos el combo."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción de Tiendanube o Shopify, sus apps y sus comisiones las paga cada cliente."]
   ],
   /* ---- RESEÑAS ----
@@ -211,7 +212,7 @@ window.DATOS = {
 
   /* ---- PANEL DE AUTOGESTIÓN ----
      Viene incluido en el plan más caro de sitios web y de catálogos (panel: "incluido" en el plan).
-     En los otros planes de esos dos servicios es un extra de pago único (panel: "extra"); su precio está en precios.panelExtra.
+     En el Básico y el Completo no se ofrece por ahora.
      No aplica a tiendas: Tiendanube y Shopify tienen su propio administrador. */
   panel: {
     titulo: "Muy pronto vas a poder actualizarlo vos.",
@@ -230,7 +231,7 @@ window.DATOS = {
     rubros: ["tunegocio", "barberia", "estetica", "indumentaria", "cafeteria", "panaderia", "veterinaria", "gimnasio", "floreria"],
     puntos: [
       ["Sitios y catálogos", "El alojamiento viene incluido y tu página sale online con su propio subdominio. El hosting es gratis todo el primer año."],
-      ["Después del primer año", "Se renueva solo el hosting, una vez por año y sin mensualidades. Cuesta el 40% del precio que tenga tu plan al renovar y puede incluir un diseño nuevo."],
+      ["Después del primer año", "Se renueva solo el hosting, una vez por año y sin mensualidades. Cuesta el 55% del precio que tenga tu plan al renovar e incluye un diseño nuevo básico."],
       ["Dominio propio y plataformas", "Algunos planes traen dominio gratis el primer año. Las tiendas van en Tiendanube o Shopify, con hosting y suscripción a tu cargo."],
       ["Cambios después de la entrega", "Las ediciones y actualizaciones que hacemos nosotros son pagas: se cobran por cambio o con un plan mensual que es opcional."]
     ],
@@ -302,8 +303,7 @@ window.DATOS = {
     opciones: [
       { titulo: "Cambios desde tu panel", texto: "Todavía no está disponible.", precio: "Próximamente", soloPanel: true },
       { titulo: "Cambio hecho por el estudio", texto: "Un precio, una foto, un texto o una sección. Se cotiza cada cambio.", precio: "cambioSuelto" },
-      { titulo: "Plan mensual de mantenimiento", texto: "Un número fijo de cambios por mes. Es opcional y lo das de baja cuando quieras.", precio: "mantenimientoMensual" },
-      { titulo: "Soporte mensual para Tiendanube y Shopify", texto: "Carga de productos, banners de temporada y ajustes de tu tienda. Es opcional.", precio: "soporteTienda", soloTienda: true }
+      { titulo: "Plan mensual de mantenimiento", texto: "Para sitios, catálogos y tiendas: cambios, carga de productos y banners de temporada, con una cantidad fija por mes según el plan ($25.000, $45.000 o $75.000). Es opcional y lo das de baja cuando quieras.", precio: "mantenimientoMensual" }
     ]
   },
 
@@ -343,8 +343,8 @@ window.DATOS = {
       ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Cada plan trae una cantidad de rondas de revisión: 2 en el plan más simple, 3 en el del medio y 4 en el más completo, en todos los servicios. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
-      ["Hosting y dominio", "Los sitios y catálogos tienen el alojamiento incluido y un subdominio, con el hosting gratis el primer año; después se renueva una vez por año y cuesta el 40% del precio que tenga el plan contratado al momento de renovar. En los planes que traen dominio, el primer año lo cubrimos nosotros y desde el segundo año la renovación la paga el cliente. Las tiendas en Tiendanube o Shopify tienen su propia suscripción, a cargo del cliente."],
-      ["Promociones", "Los descuentos para clientes nuevos se aplican según las condiciones que figuran en el sitio al momento de contratar, y pueden terminar sin aviso previo."],
+      ["Hosting y dominio", "Los sitios y catálogos tienen el alojamiento incluido y un subdominio, con el hosting gratis el primer año; después se renueva una vez por año y cuesta el 55% del precio que tenga el plan contratado al momento de renovar, e incluye un diseño nuevo básico. En los planes que traen dominio, el primer año lo cubrimos nosotros y desde el segundo año la renovación la paga el cliente. Las tiendas en Tiendanube o Shopify tienen su propia suscripción, a cargo del cliente."],
+      ["Combos", "El único descuento es el 30% de los combos: se aplica sobre la suma de los planes cuando contratás dos servicios juntos. En contenido para redes vale solo el primer mes. Los planes sueltos se pagan a precio de lista."],
       ["Propiedad del trabajo", "Cuando el trabajo está pagado completo, el diseño final es tuyo. No mostramos tu proyecto ni el nombre de tu negocio sin tu permiso."],
       ["Arrepentimiento", "Si contratás a distancia, podés revocar la aceptación dentro de los 10 días corridos, según la Ley 24.240 de Defensa del Consumidor. Para hacerlo, escribinos a {email} o por WhatsApp al {telefono}."],
       ["Ley y jurisdicción", "Rigen las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales competentes de la República Argentina. Última actualización: {actualizado}."] ] }
