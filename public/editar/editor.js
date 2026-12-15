@@ -3,7 +3,7 @@
   var PAGINAS = [
     ['inicio', 'index.html', 'Inicio'], ['servicios', 'servicios.html', 'Servicios'], ['web', 'sitios-web.html', 'Sitios web'],
     ['catalogo', 'catalogos.html', 'Catálogos'], ['tienda', 'tiendas.html', 'Tiendas'], ['redes', 'contenido.html', 'Contenido para redes'],
-    ['branding', 'branding.html', 'Branding'], ['proceso', 'como-trabajamos.html', 'Cómo trabajamos'], ['preguntas', 'preguntas.html', 'Preguntas'],
+    ['branding', 'branding.html', 'Branding'], ['mantenimiento', 'mantenimiento.html', 'Mantenimiento'], ['proceso', 'como-trabajamos.html', 'Cómo trabajamos'], ['preguntas', 'preguntas.html', 'Preguntas'],
     ['contacto', 'contacto.html', 'Contacto'], ['privacidad', 'privacidad.html', 'Privacidad'], ['terminos', 'terminos.html', 'Términos']
   ];
   var $ = function (id) { return document.getElementById(id); };

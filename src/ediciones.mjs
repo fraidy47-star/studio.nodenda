@@ -2,7 +2,7 @@
 // Acceso con la contraseña del secreto EDITOR_PASSWORD (mínimo 10 caracteres).
 
 export const PAGINAS_EDITABLES = [
-  'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding',
+  'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding', 'mantenimiento',
   'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404'
 ];
 import { derivarPBKDF2 } from './utils.mjs';

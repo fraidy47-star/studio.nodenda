@@ -24,9 +24,10 @@ function lineas(arr,ficha){return arr.map(function(l,i){return '<span class="lin
 function cabecera(t,texto){return '<section class="cabecera"><h1>'+lineas([t])+'</h1>'+(texto?'<p class="sube">'+esc(texto)+'</p>':'')+'</section>'}
 function listaPasos(){return '<ol class="pasos">'+D.pasos.map(function(p,i){return '<li class="paso"><small>'+dos(i+1)+'</small><div><strong class="paso-titulo">'+esc(p.titulo).replace(/\[([^\]]+)\]/g,'<mark class="resalta">$1</mark>')+'</strong><p>'+esc(p.texto)+'</p>'+(p.sale&&p.sale.length?'<ul class="sale" aria-label="Lo que sale de este paso">'+p.sale.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+'</div></li>'}).join("")+'</ol>'}
 function preguntas(){return D.preguntas.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+explica(q[1])+'</p></details>'}).join("")}
+function slug(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function rondas(s,p){var i=s.planes.indexOf(p);return D.rondas[Math.max(0,Math.min(D.rondas.length-1,i))]}
 function fotosPlan(s,p){var F=(D.panel&&D.panel.fotosPorPlan)||[];var i=s.planes.indexOf(p);return F[Math.min(i,F.length-1)]||0}
-function planes(s){return '<div class="grupo">'+s.planes.map(function(p,i){var completo=s.planes.length>2&&i===s.planes.length-1&&!p.medio;return '<div class="plan aparece'+(p.medio?" medio":"")+(completo?" completo":"")+'" style="--n:'+i+'">'+(p.medio?'<span class="sello">'+esc(D.etiquetaPlanMedio)+'</span>':'')+(completo?'<span class="sello sello-oro">'+esc(D.etiquetaPlanCompleto||"Más completo")+'</span>':'')+'<h3>'+esc(p.nombre)+'</h3><p>'+esc(p.para)+'</p>'+(p.tope?'<p class="tope">'+esc(p.tope)+'</p>':'')+'<ul>'+p.incluye.filter(function(x){return x!==p.tope}).map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+(p.panel==="incluido"&&D.mostrarPanel?'<li><b>'+explica("Panel de autogestión")+'</b>: próximamente, todavía no disponible</li>':'')+'</ul>'+(p.letraChica?'<p class="letra-chica">'+explica(p.letraChica)+'</p>':'')+(p.panel==="extra"&&D.mostrarPanel?'<p class="panel-extra"><b>Próximamente</b> '+explica("Panel de autogestión")+', todavía no disponible.</p>':'')+(p.regalo?'<p class="regalo"><b>Regalo</b> '+esc(p.regalo)+'</p>':(p.todoIncluido?'<p class="regalo"><b>Incluido</b> Todo viene incluido, sin extras.</p>':''))+'<dl class="limites"><div><dt>Rondas de revisión</dt><dd>'+rondas(s,p)+' rondas</dd></div><div><dt>Entrega</dt><dd>'+esc(p.plazo)+'</dd></div></dl>'+(p.noIncluye&&p.noIncluye.length?'<div class="no"><p>No incluye</p><ul>'+p.noIncluye.map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+'</ul></div>':'')+precio(p.precio,p.unidad,p.primerMes)+'<a class="boton" href="contacto.html?servicio='+s.id+'&plan='+encodeURIComponent(p.nombre)+'">Elegir este plan'+flecha()+'</a></div>'}).join("")+'</div>'}
+function planes(s){return '<div class="grupo">'+s.planes.map(function(p,i){var completo=s.planes.length>2&&i===s.planes.length-1&&!p.medio;return '<div class="plan aparece'+(p.medio?" medio":"")+(completo?" completo":"")+'" id="plan-'+slug(p.nombre)+'" style="--n:'+i+'">'+(p.medio?'<span class="sello">'+esc(D.etiquetaPlanMedio)+'</span>':'')+(completo?'<span class="sello sello-oro">'+esc(D.etiquetaPlanCompleto||"Más completo")+'</span>':'')+'<h3>'+esc(p.nombre)+'</h3><p>'+esc(p.para)+'</p>'+(p.tope?'<p class="tope">'+esc(p.tope)+'</p>':'')+'<ul>'+p.incluye.filter(function(x){return x!==p.tope}).map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+(p.panel==="incluido"&&D.mostrarPanel?'<li><b>'+explica("Panel de autogestión")+'</b>: próximamente, todavía no disponible</li>':'')+'</ul>'+(p.letraChica?'<p class="letra-chica">'+explica(p.letraChica)+'</p>':'')+(p.panel==="extra"&&D.mostrarPanel?'<p class="panel-extra"><b>Próximamente</b> '+explica("Panel de autogestión")+', todavía no disponible.</p>':'')+(p.regalo?'<p class="regalo"><b>Regalo</b> '+esc(p.regalo)+'</p>':(p.todoIncluido?'<p class="regalo"><b>Incluido</b> Todo viene incluido, sin extras.</p>':''))+'<dl class="limites">'+(p.limites||[["Rondas de revisión",rondas(s,p)+" rondas"],["Entrega",p.plazo]]).map(function(l){return '<div><dt>'+esc(l[0])+'</dt><dd>'+esc(l[1])+'</dd></div>'}).join("")+'</dl>'+(p.noIncluye&&p.noIncluye.length?'<div class="no"><p>No incluye</p><ul>'+p.noIncluye.map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+'</ul></div>':'')+precio(p.precio,p.unidad,p.primerMes)+'<a class="boton" href="contacto.html?servicio='+s.id+'&plan='+encodeURIComponent(p.nombre)+'">Elegir este plan'+flecha()+'</a></div>'}).join("")+'</div>'}
 
 /* ---- precios: lista y, si hay promo, lista tachada y precio con descuento ---- */
 function pesos(n){return "$"+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
@@ -105,15 +106,39 @@ if(pagina==="inicio"){
   h+=cabecera("Servicios","Elegí el que necesitás. Cada uno tiene su página, con lo que incluye y sus planes.");
   h+='<section class="indice">'+D.servicios.map(function(s,i){return '<a class="fila aparece" href="'+s.pagina+'"><img src="'+src(s.img)+'" alt=""><div><h2>'+esc(s.nombre)+'</h2><p>'+esc(s.frase)+'</p></div><span aria-hidden="true">→</span></a>'}).join("")+'<div class="ayuda-node"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>'+hosting();
 }else if(servicio(pagina)){
-  var s=servicio(pagina);
-  h+='<section class="tapa t-'+s.id+'"><div><h1>'+lineas([s.nombre])+'</h1><p class="sube">'+esc(s.frase)+'</p><div class="botones sube"><a class="boton lleno" href="#planes">Ver planes'+flecha("↓")+'</a><a class="boton" href="contacto.html?servicio='+s.id+'">Consultar'+flecha()+'</a></div></div><div class="imagen"><img src="'+src(s.img)+'" alt="Muestra de '+esc(s.nombre.toLowerCase())+'"></div></section>';
-  h+='<section class="bloque dos"><h2 class="aparece">Para quién es</h2><div class="aparece"><p class="grande">'+esc(s.paraQuien)+'</p><ul class="etiquetas">'+s.incluye.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></section>';
+  var s=servicio(pagina),G=(D.paginas||{})[s.id]||{},web=s.id==="web"||s.id==="catalogo"||s.id==="tienda";
+  var frase=G.frase||[s.nombre],numeros=s.planes.filter(function(p){return typeof D.precios[p.precio]==="number"}),baja=numeros.sort(function(a,b){return D.precios[a.precio]-D.precios[b.precio]})[0];
+  var hablar=wa(G.wa||("Hola, quiero info sobre "+s.nombre+"."));
+  function gota(f,c){return '<svg class="gota '+c+'" viewBox="0 0 100 100" aria-hidden="true"><path d="'+MANCHAS[f]+'"/><circle cx="'+(f%2?78:24)+'" cy="'+(f%2?24:80)+'" r="6"/></svg>'}
+  /* 1. portada en el color del servicio */
+  h+='<section class="tapa tapa-servicio c-'+s.id+'"><div class="tapa-texto"><p class="rotulo sube"><i aria-hidden="true"></i>'+esc(s.nombre)+'</p><h1>'+lineas(frase)+'</h1><p class="sube bajada">'+esc(G.bajada||s.frase)+'</p>'+(baja?'<p class="desde sube">Desde <b>'+pesos(D.precios[baja.precio])+'</b>'+(baja.unidad?' '+esc(baja.unidad):'')+'</p>':'')+'<div class="botones sube"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+esc(G.boton||"Consultar")+flecha()+'</a><a class="boton" href="#planes">Ver planes'+flecha("↓")+'</a></div></div><div class="tapa-arte">'+gota(0,"g1")+gota(3,"g2")+'<div class="imagen"><img src="'+src(s.img)+'" alt="Muestra de '+esc(s.nombre.toLowerCase())+'"></div>'+
+    (G.burbuja?'<div class="burbuja-pedido" aria-label="Ejemplo de pedido por WhatsApp"><small>'+esc(G.burbuja.titulo)+'</small><p>'+G.burbuja.lineas.map(function(l,i){return '<span style="--i:'+i+'">'+esc(l)+'</span>'}).join("")+'</p></div>':'')+'</div></section>';
+  /* 2. para qué te sirve */
+  if(G.sirve)h+='<section class="bloque sirve c-'+s.id+'"><div class="sirve-cabeza"><h2 class="aparece">Para qué te sirve</h2><p class="grande aparece">'+esc(s.paraQuien)+'</p></div><div class="sirve-lista">'+G.sirve.map(function(x,i){return '<article class="sirve-item aparece" style="--n:'+i+'"><span class="sirve-num">'+dos(i+1)+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></article>'}).join("")+'</div></section>';
+  else h+='<section class="bloque dos"><h2 class="aparece">Para quién es</h2><div class="aparece"><p class="grande">'+esc(s.paraQuien)+'</p><ul class="etiquetas">'+s.incluye.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div></section>';
   if(s.video)h+='<figure class="cine"><video src="video/'+s.video+'.mp4" poster="video/'+s.video+'.jpg" muted loop playsinline preload="none" aria-label="Video de muestra"></video><figcaption>Video de muestra</figcaption></figure>';
   h+='<section class="muestras" aria-label="Piezas de muestra">'+s.muestras.map(function(n,i){var v=n==="video"?"web":(n.indexOf("v:")===0?n.slice(2):null);return '<div class="muestra aparece" style="--n:'+i+'">'+(v?videoMuestra(v,"Video de muestra de "+s.nombre.toLowerCase()):'<img src="'+src(n)+'" alt="Pieza de muestra de '+esc(s.nombre.toLowerCase())+'" loading="lazy">')+'</div>'}).join("")+'</section>';
-  if(s.pasos)h+='<section class="proceso"><h2>Cómo armamos tu marca</h2><ol>'+s.pasos.map(function(p,i){return '<li><small>'+dos(i+1)+'</small><div>'+esc(p[0])+'<p>'+esc(p[1])+'</p></div></li>'}).join("")+'</ol></section>';
-  h+='<section class="bloque" id="planes" data-node="planes"><h2 class="aparece">Planes</h2><p class="grande aparece">De lo más simple y rápido a lo más completo. Cada plan dice cuánto incluye, qué no incluye y en cuánto tiempo lo entregamos.</p>'+(hayPromo()&&conPrecio(s)?'<p class="promo-aviso aparece"><i aria-hidden="true"></i>'+esc(textoPromo())+' en los planes de este servicio.</p>':'')+planes(s)+'<p class="nota">Precios en pesos argentinos. Las rondas de revisión suben con el plan: '+D.rondas.join(", ").replace(/, (\d+)$/," y $1")+'. Los cambios extra se cotizan aparte.</p><div class="ayuda-node aparece"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>';
-  if(s.id==="web"||s.id==="catalogo"||s.id==="tienda")h+=hosting("chica");
-  if(s.id==="web"||s.id==="catalogo"||s.id==="tienda")h+=despues(s.id==="tienda"?"tienda":"web");
+  /* 3. ¿qué necesitás? cada fila lleva a su plan o a otro servicio */
+  if(G.necesitas)h+='<section class="bloque necesitas c-'+s.id+'"><h2 class="aparece">¿Qué necesitás?</h2><p class="grande aparece">Elegí lo que más se parece a tu caso y te mostramos el plan.</p><div class="necesito-lista">'+G.necesitas.map(function(x,i){
+      var otro=servicio(x[1]),plan=s.planes.filter(function(p){return p.nombre===x[1]})[0],href,va;
+      if(plan){href="#plan-"+slug(plan.nombre);va=x[2]||("Plan "+plan.nombre)}
+      else if(otro){href=otro.pagina;va=x[2]||("Mirá "+otro.nombre)}
+      else{href=wa("Hola, necesito un cambio suelto en mi web.");va=x[2]||"Escribinos"}
+      return '<a class="necesito aparece" style="--n:'+i+'" href="'+href+'"'+(plan?' data-plan="plan-'+slug(plan.nombre)+'"':(otro?'':' target="_blank" rel="noopener"'))+'><span class="necesito-que">'+esc(x[0])+'</span><span class="necesito-va">'+esc(va)+flecha(plan?"↓":"→")+'</span></a>'}).join("")+
+    '<a class="necesito necesito-duda aparece" href="'+hablar+'" target="_blank" rel="noopener"><span class="necesito-que">¿Todavía no lo sabés?</span><span class="necesito-va">Escribinos y te ayudamos a elegir'+flecha()+'</span></a></div>'+(G.notaNecesitas?'<p class="necesito-nota aparece"><b>'+esc(G.notaNecesitas[0])+'</b> '+esc(G.notaNecesitas[1])+'</p>':'')+'</section>';
+  /* 4. planes */
+  h+='<section class="bloque" id="planes" data-node="planes"><h2 class="aparece">Planes</h2><p class="grande aparece">De lo más simple a lo más completo. Cada plan dice cuánto incluye, qué no incluye y '+(s.sinRondas?'cuánto cuesta por mes.':'en cuánto tiempo lo entregamos.')+'</p>'+(hayPromo()&&conPrecio(s)?'<p class="promo-aviso aparece"><i aria-hidden="true"></i>'+esc(textoPromo())+' en los planes de este servicio.</p>':'')+planes(s)+'<p class="nota">'+(s.notaPlanes?esc(s.notaPlanes):'Precios en pesos argentinos. Las rondas de revisión suben con el plan: '+D.rondas.join(", ").replace(/, (\d+)$/," y $1")+'. Los cambios extra se cotizan aparte.')+'</p><div class="ayuda-node aparece"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>';
+  /* 5. cómo trabajamos, con la línea que avanza al bajar */
+  var PS=G.pasos||s.pasos;
+  if(PS)h+='<section class="proceso proceso-servicio c-'+s.id+'" data-node="proceso"><h2>'+esc(G.tituloPasos||"Cómo trabajamos")+'</h2><ol>'+PS.map(function(p,i){return '<li><small>'+dos(i+1)+'</small><div>'+esc(p[0])+'<p>'+esc(p[1])+'</p></div></li>'}).join("")+'</ol></section>';
+  /* 6. de qué nos encargamos y qué no incluye */
+  if(G.encargamos)h+='<section class="bloque alcance c-'+s.id+'"><div class="alcance-si aparece"><h2>De esto nos encargamos</h2><ul>'+G.encargamos.map(function(x,i){return '<li style="--n:'+i+'">'+explica(x)+'</li>'}).join("")+'</ul></div><div class="alcance-no aparece" style="--n:1"><h2>Qué no incluye</h2><ul>'+G.noIncluye.map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+'</ul>'+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></section>';
+  if(s.id==="web"||s.id==="catalogo")h+=hosting("chica");
+  if(web&&servicio("mantenimiento"))h+='<section class="sigue aparece"><div><small>Después de la entrega</small><h2>¿Y si después hay que cambiar algo?</h2><p>Lo cotizamos como cambio suelto, o lo resolvés con el plan mensual de Mantenimiento, '+esc(D.precios.mantenimientoMensual).toLowerCase()+'.</p></div><a class="boton" href="'+servicio("mantenimiento").pagina+'">Ver Mantenimiento'+flecha()+'</a></section>';
+  /* 7. preguntas de este servicio */
+  if(G.preguntas)h+='<section class="preguntas preguntas-servicio" data-node="ayuda"><h2 class="aparece">Preguntas sobre '+esc(s.nombre.toLowerCase())+'</h2>'+G.preguntas.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+explica(q[1])+'</p></details>'}).join("")+'</section>';
+  /* 8. cierre en el color del servicio */
+  if(G.cierre)h+='<section class="cierre-servicio c-'+s.id+'">'+gota(1,"g3")+gota(2,"g4")+'<h2 class="aparece">'+G.cierre.map(function(l){return '<span>'+esc(l)+'</span>'}).join(" ")+'</h2><div class="botones aparece" style="--n:1"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+esc(G.boton||"Escribinos")+flecha()+'</a><a class="boton" href="#planes">Ver los planes'+flecha("↑")+'</a></div></section>';
   h+='<section class="bloque otros"><h2 class="aparece">Otros servicios</h2><nav>'+D.servicios.filter(function(x){return x.id!==s.id}).map(function(x){return '<a href="'+x.pagina+'">'+esc(x.nombre)+flecha()+'</a>'}).join("")+'</nav></section>';
 }else if(pagina==="proceso"){
   h+=cabecera("Cómo trabajamos","Cinco pasos, con fechas y precios claros desde el principio.");
@@ -132,8 +157,9 @@ if(pagina==="inicio"){
 h+='<footer class="pie">'+(pagina==="contacto"?'':'<div class="llamado"><h2>¿Empezamos?</h2><a class="boton" href="contacto.html">Contanos qué necesitás'+flecha()+'</a></div>')+'<nav aria-label="Secciones"><div>'+D.servicios.map(function(s){return '<a href="'+s.pagina+'">'+esc(s.nombre)+'</a>'}).join("")+'</div><div><a href="index.html">Inicio</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a><a href="'+wa()+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a><a href="https://www.instagram.com/'+esc(D.contacto.instagram)+'/" target="_blank" rel="noopener">Instagram @'+esc(D.contacto.instagram)+'</a></div></nav><div class="gigante">'+logo+'</div><div class="legal"><span>© '+new Date().getFullYear()+' Studio Nodenda. Todos los derechos reservados. Prohibida la copia o reproducción total o parcial del diseño y el contenido de este sitio sin autorización.</span><span class="legal-links"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></span></div></footer>';
 main.innerHTML=h;
 /* SEO: preguntas frecuentes como datos estructurados para Google (salen de datos.js, así siempre coinciden) */
-if(pagina==="preguntas"&&D.preguntas){var ld=document.createElement("script");ld.type="application/ld+json";
-  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:D.preguntas.map(function(q){return {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}})});
+var FAQ=pagina==="preguntas"?D.preguntas:(servicio(pagina)&&D.paginas&&D.paginas[pagina]&&D.paginas[pagina].preguntas);
+if(FAQ){var ld=document.createElement("script");ld.type="application/ld+json";
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:FAQ.map(function(q){return {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}})});
   document.head.appendChild(ld)}
 /* cambios hechos desde /editar: reemplazan secciones antes de activar animaciones */
 window.ERRORES=[];window.addEventListener("error",function(e){window.ERRORES.push(String(e.message))});
@@ -191,7 +217,8 @@ var CLAVES={
   catalogo:["catalogo","pedido","pedidos","menu","carta","productos por whatsapp"],
   tienda:["tienda","tiendanube","shopify","ecommerce","e commerce","vender online","cobrar","tarjeta","carrito","mercado pago"],
   redes:["redes","instagram","contenido","publicacion","posteo","post","historia","historias","reel","reels","carrusel","tiktok","facebook","influencer"],
-  branding:["marca","logo","branding","identidad","colores","tipografia","isologo"]
+  branding:["marca","logo","branding","identidad","colores","tipografia","isologo"],
+  mantenimiento:["mantenimiento","mantener","actualizar","actualizacion","cambio de precio","cambiar precios","banner de temporada"]
 };
 function precioCorto(p){var v=D.precios[p.precio];if(typeof v!=="number")return esc(v);var u=p.unidad?" "+p.unidad:"";if(!entra(p.precio))return pesos(v)+u;var d=Math.round(v*(1-D.promo.descuento/100)/1000)*1000;return pesos(d)+(p.primerMes?" el primer mes (después "+pesos(v)+u+")":u)+" con el "+D.promo.descuento+"% off"}
 function respServicio(sv,conPrecios){
@@ -435,6 +462,9 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(e){carVisi
 
 }
 
+/* "¿Qué necesitás?": lleva al plan y lo hace brillar */
+todos("[data-plan]").forEach(function(a){a.addEventListener("click",function(){var pl=document.getElementById(a.getAttribute("data-plan"));if(!pl)return;pl.classList.add("visto");pl.classList.remove("brilla");void pl.offsetWidth;setTimeout(function(){pl.classList.add("brilla")},quieto?0:450)})});
+
 /* formulario */
 var form=uno(".formulario form");
 if(form){
@@ -460,7 +490,7 @@ function mover(){
   var vh=innerHeight,p;
   barra.classList.toggle("bajo",scrollY>10);
   if(quieto)return;
-  if(pagina!=="inicio")return;
+  if(pagina!=="inicio"){if(servicio(pagina))pasos.forEach(function(l){l.style.setProperty("--t",lim((vh*.95-l.getBoundingClientRect().top)/(vh*.35)))});return}
   curva.style.setProperty("--radio",(lim(curva.getBoundingClientRect().top/vh)*110)+"px");
   if(flotaCelu){
     var rf=flota.getBoundingClientRect();p=lim((vh-rf.top)/(vh+rf.height));var q=lim(p*1.7);

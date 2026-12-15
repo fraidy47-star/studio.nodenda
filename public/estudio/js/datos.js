@@ -23,7 +23,7 @@ window.DATOS = {
     tiendaInicial: 140000, tiendaPro: 210000, tiendaLanzamiento: 330000,
     packInicio: 70000, packLanzamiento: 110000, packMensual: 170000,
     marcaEsencial: 60000, marcaCompleto: 90000, marcaPro: 180000,
-    cambioSuelto: "Consultar", mantenimientoMensual: "Desde $25.000 por mes"   // el soporte de tiendas ahora va dentro del plan de mantenimiento
+    cambioSuelto: "Consultar", mantenimientoMensual: "Desde $25.000 por mes", mantBasico: 25000, mantCompleto: 45000, mantPremium: 75000   // el soporte de tiendas ahora va dentro del plan de mantenimiento
   },
 
   /* ---- DESCUENTO GENERAL (apagado: el único descuento es el 30% de los combos) ----
@@ -50,33 +50,39 @@ window.DATOS = {
     titulo: "¿Qué necesita tu negocio?",
     opciones: [
       { frase: "Crear mi marca", servicio: "Branding", img: "branding" },
+      { frase: "Recibir pedidos", servicio: "Catálogos digitales", img: "catalogo" },
       { frase: "Presentar mi marca", servicio: "Sitios web", img: "web" },
       { frase: "Vender online", servicio: "Tiendas online", img: "tienda" },
       { frase: "Moverme en redes", servicio: "Contenido para redes", img: "redes" },
-      { frase: "Recibir pedidos", servicio: "Catálogos digitales", img: "catalogo" }
+      { frase: "Mantener mi web al día", servicio: "Mantenimiento", img: "banner" }
     ]
   },
   servicios: [
-    { id: "web", nombre: "Sitios web", img: "web", pagina: "sitios-web.html",
-      paraQuien: "Para quien necesita explicar lo que hace y que le escriban: emprendimientos, profesionales, locales y marcas que quieren verse serias desde el primer minuto.",
-      muestras: ["v:web", "v:banners", "v:historia"], frase: "Páginas que presentan tu marca y llevan a escribirte. Con subdominio .nodenda.shop y hosting gratis el primer año.",
-      incluye: ["Página de venta", "Sitio por secciones", "Diseño a medida", "Animaciones", "SEO básico", "Botón de WhatsApp"],
+    { id: "branding", nombre: "Branding", img: "branding", pagina: "branding.html",
+      paraQuien: "Para quien está empezando, o ya vende y siente que su imagen no lo representa. Armamos una identidad que se reconozca y se sostenga en la web, el packaging y las redes.",
+      muestras: ["v:identidad", "v:branding", "branding"], frase: "Tu marca pensada de punta a punta: cómo se ve, cómo habla y cómo se usa.",
+      incluye: ["Concepto", "Logo y variantes", "Colores y tipografía", "Recursos gráficos", "Tono de voz", "Guía de marca", "Aplicaciones"],
+      nota: "El packaging complejo, las presentaciones y el registro de la marca no están incluidos: se cotizan aparte.",
+      pasos: [
+        ["Te conocemos", "Qué hacés, a quién le vendés y cómo querés que te vean."],
+        ["Definimos el concepto", "La idea, la personalidad y el tono de tu marca."],
+        ["Marcamos la dirección visual", "Referencias y estilo, para acordar el rumbo antes de diseñar."],
+        ["Diseñamos la identidad", "Logo, colores, tipografías y recursos gráficos."],
+        ["La llevamos a la práctica", "Piezas donde tu marca se va a ver de verdad."]
+      ],
       planes: [
-        { nombre: "Básico", precio: "landing", para: "Una sola página para vender.", tope: "1 página, hasta 4 bloques",
-          incluye: ["1 página de venta", "Adaptada a celular", "Botón de WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
-          plazo: "Hasta 7 días hábiles",
-          noIncluye: ["Más páginas o secciones", "Animaciones avanzadas", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
-        { nombre: "Completo", precio: "profesional", medio: true, para: "Tu marca, explicada por completo.", tope: "Hasta 5 secciones",
-          incluye: ["Hasta 5 secciones", "Animaciones", "SEO básico", "Formulario o contacto por WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
-          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
-          plazo: "Hasta 12 días hábiles",
-          noIncluye: ["Tienda o pagos online", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
-        { nombre: "Premium", panel: "incluido", precio: "premium", para: "Diseño a medida para que te recuerden.", tope: "Hasta 8 secciones",
-          incluye: ["Hasta 8 secciones", "Diseño a medida con animaciones avanzadas", "SEO básico", "Subdominio .nodenda.shop y hosting gratis el primer año", "Dominio gratis el primer año: incluido", "Video recorriendo tu web: incluido"],
-          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
-          todoIncluido: true, plazo: "Hasta 20 días hábiles",
-          noIncluye: ["Sistemas a medida (turnos, usuarios, pagos)", "Renovación del dominio desde el segundo año", "Textos y fotos profesionales"] }
+        { nombre: "Básico", precio: "marcaEsencial", para: "La base para empezar.", tope: "Logo, paleta y tipografías",
+          incluye: ["Logo", "Paleta de colores", "Tipografías", "Archivos para web e impresión"],
+          plazo: "Hasta 5 días hábiles",
+          noIncluye: ["Variantes del logo", "Manual de marca", "Plantillas para redes", "Naming y packaging"] },
+        { nombre: "Completo", precio: "marcaCompleto", medio: true, para: "Tu marca lista para usarse.", tope: "Logo con variantes, manual básico y 3 plantillas",
+          incluye: ["Todo lo del plan Básico", "Variantes del logo", "Manual de marca básico", "3 plantillas para redes"],
+          plazo: "Hasta 10 días hábiles",
+          noIncluye: ["Papelería", "Mockups", "Naming y packaging", "Registro de la marca"] },
+        { nombre: "Premium", precio: "marcaPro", para: "Tu marca, de punta a punta.", tope: "Naming, packaging, manual completo, papelería, kit de redes y mockups",
+          incluye: ["Todo lo del plan Completo", "Naming: nombres para tu marca, chequeados en redes y como dominio", "Packaging: 1 pieza con tu identidad, lista para imprimir", "Manual de marca completo", "Papelería", "Kit de redes", "Mockups de tu marca aplicada: incluidos"],
+          todoIncluido: true, plazo: "Hasta 15 días hábiles",
+          noIncluye: ["Packaging complejo", "Registro de la marca", "Impresión"] }
       ] },
     { id: "catalogo", nombre: "Catálogos digitales", img: "catalogo", pagina: "catalogos.html",
       paraQuien: "Para quien vende por mensaje y está cansado de mandar fotos y precios uno por uno. Compartís un enlace y el pedido te llega armado al WhatsApp.",
@@ -98,6 +104,27 @@ window.DATOS = {
           letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
           todoIncluido: true, plazo: "Hasta 12 días hábiles",
           noIncluye: ["Carrito y pagos online", "Renovación del dominio desde el segundo año", "Sacar las fotos de los productos (nos las mandás vos)"] }
+      ] },
+    { id: "web", nombre: "Sitios web", img: "web", pagina: "sitios-web.html",
+      paraQuien: "Para quien necesita explicar lo que hace y que le escriban: emprendimientos, profesionales, locales y marcas que quieren verse serias desde el primer minuto.",
+      muestras: ["v:web", "v:banners", "v:historia"], frase: "Páginas que presentan tu marca y llevan a escribirte. Con subdominio .nodenda.shop y hosting gratis el primer año.",
+      incluye: ["Página de venta", "Sitio por secciones", "Diseño a medida", "Animaciones", "SEO básico", "Botón de WhatsApp"],
+      planes: [
+        { nombre: "Básico", precio: "landing", para: "Una sola página para vender.", tope: "1 página, hasta 4 bloques",
+          incluye: ["1 página de venta", "Adaptada a celular", "Botón de WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 7 días hábiles",
+          noIncluye: ["Más páginas o secciones", "Animaciones avanzadas", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
+        { nombre: "Completo", precio: "profesional", medio: true, para: "Tu marca, explicada por completo.", tope: "Hasta 5 secciones",
+          incluye: ["Hasta 5 secciones", "Animaciones", "SEO básico", "Formulario o contacto por WhatsApp", "Subdominio .nodenda.shop y hosting gratis el primer año"],
+          letraChica: "Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          plazo: "Hasta 12 días hábiles",
+          noIncluye: ["Tienda o pagos online", "Dominio propio (lo podés sumar, a tu cargo)", "Textos y fotos profesionales"] },
+        { nombre: "Premium", panel: "incluido", precio: "premium", para: "Diseño a medida para que te recuerden.", tope: "Hasta 8 secciones",
+          incluye: ["Hasta 8 secciones", "Diseño a medida con animaciones avanzadas", "SEO básico", "Subdominio .nodenda.shop y hosting gratis el primer año", "Dominio gratis el primer año: incluido", "Video recorriendo tu web: incluido"],
+          letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos. Hosting gratis el primer año. Desde el segundo año se renueva el hosting una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico.",
+          todoIncluido: true, plazo: "Hasta 20 días hábiles",
+          noIncluye: ["Sistemas a medida (turnos, usuarios, pagos)", "Renovación del dominio desde el segundo año", "Textos y fotos profesionales"] }
       ] },
     { id: "tienda", nombre: "Tiendas online", img: "tienda", pagina: "tiendas.html",
       paraQuien: "Para quien quiere cobrar online y dejar de tomar cada venta a mano. Te dejamos la tienda configurada y lista para vender.",
@@ -137,33 +164,148 @@ window.DATOS = {
           plazo: "Entregas semanales",
           noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"] }
       ] },
-    { id: "branding", nombre: "Branding", img: "branding", pagina: "branding.html",
-      paraQuien: "Para quien está empezando, o ya vende y siente que su imagen no lo representa. Armamos una identidad que se reconozca y se sostenga en la web, el packaging y las redes.",
-      muestras: ["v:identidad", "v:branding", "branding"], frase: "Tu marca pensada de punta a punta: cómo se ve, cómo habla y cómo se usa.",
-      incluye: ["Concepto", "Logo y variantes", "Colores y tipografía", "Recursos gráficos", "Tono de voz", "Guía de marca", "Aplicaciones"],
-      nota: "El packaging complejo, las presentaciones y el registro de la marca no están incluidos: se cotizan aparte.",
-      pasos: [
-        ["Te conocemos", "Qué hacés, a quién le vendés y cómo querés que te vean."],
-        ["Definimos el concepto", "La idea, la personalidad y el tono de tu marca."],
-        ["Marcamos la dirección visual", "Referencias y estilo, para acordar el rumbo antes de diseñar."],
-        ["Diseñamos la identidad", "Logo, colores, tipografías y recursos gráficos."],
-        ["La llevamos a la práctica", "Piezas donde tu marca se va a ver de verdad."]
-      ],
+    { id: "mantenimiento", nombre: "Mantenimiento", img: "banner", pagina: "mantenimiento.html",
+      paraQuien: "Para quien ya tiene su sitio, catálogo o tienda y quiere que esté siempre al día, sin tener que hacer los cambios.",
+      muestras: ["v:banners", "catalogo", "v:tienda"], frase: "Tu web siempre al día: cambios, productos nuevos y banners de temporada, todos los meses.",
+      incluye: ["Cambios de textos y precios", "Carga de productos", "Banners de temporada", "Revisión del sitio"],
+      sinRondas: true,
+      notaPlanes: "Precios en pesos argentinos, por mes. Para sitios, catálogos y tiendas. Es opcional y lo das de baja cuando quieras. Los cambios que no usás en el mes no se acumulan.",
       planes: [
-        { nombre: "Básico", precio: "marcaEsencial", para: "La base para empezar.", tope: "Logo, paleta y tipografías",
-          incluye: ["Logo", "Paleta de colores", "Tipografías", "Archivos para web e impresión"],
-          plazo: "Hasta 5 días hábiles",
-          noIncluye: ["Variantes del logo", "Manual de marca", "Plantillas para redes", "Naming y packaging"] },
-        { nombre: "Completo", precio: "marcaCompleto", medio: true, para: "Tu marca lista para usarse.", tope: "Logo con variantes, manual básico y 3 plantillas",
-          incluye: ["Todo lo del plan Básico", "Variantes del logo", "Manual de marca básico", "3 plantillas para redes"],
-          plazo: "Hasta 10 días hábiles",
-          noIncluye: ["Papelería", "Mockups", "Naming y packaging", "Registro de la marca"] },
-        { nombre: "Premium", precio: "marcaPro", para: "Tu marca, de punta a punta.", tope: "Naming, packaging, manual completo, papelería, kit de redes y mockups",
-          incluye: ["Todo lo del plan Completo", "Naming: nombres para tu marca, chequeados en redes y como dominio", "Packaging: 1 pieza con tu identidad, lista para imprimir", "Manual de marca completo", "Papelería", "Kit de redes", "Mockups de tu marca aplicada: incluidos"],
-          todoIncluido: true, plazo: "Hasta 15 días hábiles",
-          noIncluye: ["Packaging complejo", "Registro de la marca", "Impresión"] }
+        { nombre: "Básico", precio: "mantBasico", unidad: "por mes", para: "Para un cambio de vez en cuando.", tope: "Hasta 3 cambios chicos por mes",
+          incluye: ["Hasta 3 cambios chicos por mes", "Carga de hasta 5 productos por mes"],
+          limites: [["Cambios por mes", "Hasta 3"], ["Productos por mes", "Hasta 5"]],
+          noIncluye: ["Banners de temporada", "Revisión del sitio", "Secciones o páginas nuevas"] },
+        { nombre: "Completo", precio: "mantCompleto", unidad: "por mes", medio: true, para: "Para quien cambia productos y precios todos los meses.", tope: "Hasta 8 cambios chicos por mes",
+          incluye: ["Hasta 8 cambios chicos por mes", "Carga de hasta 15 productos por mes", "1 banner de temporada por mes"],
+          limites: [["Cambios por mes", "Hasta 8"], ["Productos por mes", "Hasta 15"]],
+          noIncluye: ["Revisión del sitio", "Secciones o páginas nuevas", "Rediseño"] },
+        { nombre: "Premium", precio: "mantPremium", unidad: "por mes", para: "Para tiendas y catálogos que se mueven todo el tiempo.", tope: "Hasta 15 cambios chicos por mes",
+          incluye: ["Hasta 15 cambios chicos por mes", "Carga de hasta 40 productos por mes", "2 banners de temporada por mes", "Revisión del sitio una vez por mes: enlaces, formularios y velocidad"],
+          limites: [["Cambios por mes", "Hasta 15"], ["Productos por mes", "Hasta 40"]],
+          noIncluye: ["Secciones o páginas nuevas", "Rediseño", "Contenido para redes"] }
       ] }
   ],
+  /* ---- PÁGINA DE CADA SERVICIO: portada, para qué sirve, qué necesitás, pasos, alcance, preguntas y cierre ----
+     "necesitas": cada fila lleva a un plan de este servicio (Básico, Completo o Premium) o a otro servicio (por su id). */
+  paginas: {
+    branding: {
+      frase: ["Tu negocio ya es bueno.", "Ahora tiene que parecerlo."],
+      bajada: "Branding es todo lo que hace que tu marca se reconozca: el logo, los colores, las tipografías, cómo habla y cómo se ve en cada lugar.",
+      boton: "Quiero mi marca", wa: "Hola, quiero info sobre Branding.",
+      sirve: [["Que te reconozcan", "Que te vean una vez y te recuerden la próxima."], ["Cobrar lo que vale", "Una imagen profesional hace que tu precio tenga sentido."], ["Una sola marca en todos lados", "Instagram, web, etiquetas y local, con la misma cara."], ["Dejar de improvisar", "Colores, letras y reglas claras para cada pieza que hagas."]],
+      necesitas: [["Estoy arrancando y necesito un logo", "Básico"], ["Quiero mi marca lista para usar en redes", "Completo"], ["Quiero la marca completa, con papelería y kit de redes", "Premium"], ["Todavía no tengo nombre", "Premium", "El Premium trae naming"], ["Necesito una etiqueta, caja o bolsa con mi marca", "Premium", "El Premium trae 1 pieza de packaging"]],
+      tituloPasos: "Cómo armamos tu marca",
+      encargamos: ["La idea y el concepto de tu marca", "El diseño del logo y sus versiones, según el plan", "Colores, tipografías y recursos gráficos", "Los archivos listos para web e imprenta"],
+      noIncluye: ["El registro de la marca", "La impresión de las piezas", "Packaging complejo y presentaciones: se cotizan aparte"],
+      preguntas: [
+        ["¿Qué diferencia hay entre un logo y una marca?", "El logo es una parte. La marca es el conjunto: logo, colores, tipografías, tono y cómo se aplica en cada lugar, para que siempre se vea igual."],
+        ["¿Qué archivos me entregan?", "Los archivos de tu marca listos para usar en la web y para imprimir. Desde el plan Completo, también las variantes del logo y el manual de marca."],
+        ["¿Cuántos cambios puedo pedir?", "Tenés rondas de revisión según el plan: 2 en el Básico, 3 en el Completo y 4 en el Premium."],
+        ["¿Ustedes registran la marca?", "No. El registro se hace en el INPI y no está incluido en ningún plan. Te entregamos la marca lista para que la registres si querés."],
+        ["Ya tengo logo, ¿me sirve igual?", "Sí. Escribinos con lo que tenés y te decimos si conviene ordenarlo o rediseñarlo, y qué plan te sirve."],
+        ["¿Qué plan trae naming y packaging?", "El Premium: incluye naming, con nombres chequeados en redes y como dominio, y 1 pieza de packaging lista para imprimir."]
+      ],
+      cierre: ["Que te reconozcan", "empieza por cómo te ves."]
+    },
+    web: {
+      frase: ["Cada web, pensada", "para lo que tiene que hacer."],
+      bajada: "Diseñamos, construimos y publicamos tu web. Vos nos contás qué necesitás y nosotros nos encargamos del resto.",
+      boton: "Quiero mi web", wa: "Hola, quiero info sobre una web.",
+      sirve: [["Tener tu lugar propio", "Una dirección tuya, más allá de Instagram y de sus cambios."], ["Explicar una sola vez", "Mandás un enlace y ahí está todo: qué hacés y cómo contactarte."], ["Verte serio", "Una web cuidada da confianza antes de que te escriban."], ["Que te escriban", "Cada página lleva a tu WhatsApp o a un formulario."]],
+      necesitas: [["Una página para lanzar o vender algo puntual", "Básico"], ["Presentar mi negocio completo, con secciones", "Completo"], ["Mostrar mi trabajo, como un portfolio", "Completo"], ["Una web a medida, con animaciones y dominio propio", "Premium"], ["Vender online y cobrar con tarjeta", "tienda"], ["Recibir pedidos por WhatsApp", "catalogo"]],
+      pasos: [["Nos contás tu idea", "Por WhatsApp: qué hacés, a quién le vendés y qué tiene que lograr tu web."], ["Te proponemos", "El plan, el plazo y el presupuesto por escrito, válido por un mes."], ["La diseñamos", "Con el anticipo y tu material, armamos el diseño con tu identidad y lo ajustamos en tus rondas de revisión."], ["La construimos", "Para que cargue rápido y se vea bien en el celular."], ["La publicamos", "Sale online con tu subdominio y el hosting del primer año."], ["Si querés, seguimos", "Cambios sueltos o el plan mensual de Mantenimiento."]],
+      encargamos: ["El diseño de cada sección", "Que se vea bien en el celular", "Ordenar tus textos", "Tu subdominio .nodenda.shop", "El hosting del primer año, gratis", "Dejarla publicada y andando"],
+      noIncluye: ["Textos y fotos profesionales", "Sistemas a medida: turnos, usuarios o pagos", "La renovación del dominio desde el segundo año"],
+      preguntas: [
+        ["¿Tengo que pagar todos los meses?", "No. El hosting es gratis el primer año. Después se renueva una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico."],
+        ["¿Necesito un dominio propio?", "No hace falta: tu web sale con un subdominio tunegocio.nodenda.shop. El plan Premium trae dominio propio gratis el primer año. En los otros planes lo podés sumar, a tu cargo."],
+        ["¿Qué tengo que mandarles?", "Tus textos, tus fotos y tu logo, o lo que tengas. Nosotros ordenamos el contenido y armamos el diseño."],
+        ["¿Puedo pedir cambios?", "Sí. Tenés 2, 3 o 4 rondas de revisión según el plan. Después de la entrega, los cambios se cotizan sueltos o con el plan de Mantenimiento."],
+        ["¿Mi web va a aparecer en Google?", "Desde el plan Completo la web sale con SEO básico, que ayuda a que Google la entienda. No prometemos posiciones en los resultados."],
+        ["¿Hacen sistemas a medida?", "Hoy no. Turnos, usuarios o pagos a medida no entran en estos planes. Si querés vender online, mirá Tiendas online."]
+      ],
+      cierre: ["Nos contás tu idea.", "Del resto nos encargamos nosotros."]
+    },
+    tienda: {
+      frase: ["Tu tienda abierta las 24 horas,", "cobrando sola."],
+      bajada: "Armamos tu tienda en Tiendanube o Shopify: diseño, productos, pagos y envíos, lista para vender.",
+      boton: "Quiero mi tienda", wa: "Hola, quiero info sobre una tienda online.",
+      sirve: [["Vender mientras dormís", "Tu cliente compra a cualquier hora, sin esperar que contestes."], ["Cobrar online", "Tarjeta o transferencia, sin pasar el alias uno por uno."], ["Envíos ordenados", "El costo del envío se calcula en la compra."], ["Dejar de anotar a mano", "Cada pedido queda registrado en tu tienda."]],
+      necesitas: [["Tengo pocos productos y quiero empezar a vender", "Básico"], ["Tengo un catálogo grande y quiero que se vea con mi marca", "Completo"], ["Quiero abrir la tienda y salir a contarlo", "Premium"], ["Prefiero recibir el pedido por WhatsApp y cobrar yo", "catalogo"]],
+      notaNecesitas: ["¿Tienda o catálogo?", "La tienda cobra y gestiona envíos. El catálogo te manda el pedido armado por WhatsApp y vos cobrás como siempre."],
+      pasos: [["Nos contás tu idea", "Por WhatsApp: qué vendés, cuántos productos tenés y cómo cobrás hoy."], ["Te proponemos", "El plan, la plataforma, el plazo y el presupuesto por escrito, válido por un mes."], ["La diseñamos", "Tema, colores y banners con tu identidad, ajustados en tus rondas de revisión."], ["La configuramos", "Medios de pago, envíos y la carga de tus productos."], ["La publicamos", "Tu tienda queda lista para vender."], ["Si querés, seguimos", "Productos y cambios con el plan mensual de Mantenimiento."]],
+      encargamos: ["Configurar la plataforma y el tema", "Medios de pago y envíos", "Cargar tus productos", "Banners con tu estilo", "Enseñarte a manejarla, desde el plan Completo"],
+      noIncluye: ["La suscripción de la plataforma, sus apps y comisiones", "Sacar las fotos de los productos", "Publicidad paga"],
+      preguntas: [
+        ["¿Tiendanube o Shopify?", "Las dos funcionan. Te recomendamos una según tus productos, cómo vendés y tu presupuesto."],
+        ["¿Qué pago aparte?", "La suscripción de Tiendanube o Shopify, sus apps y sus comisiones las pagás vos, directamente a la plataforma."],
+        ["¿Quién saca las fotos?", "Las fotos nos las mandás vos. Nosotros las cargamos y armamos la tienda con tu estilo."],
+        ["¿Después la puedo manejar yo?", "Sí, la tienda es tuya. Desde el plan Completo te enseñamos a administrarla."],
+        ["¿Cuántos cambios puedo pedir?", "Tenés 2, 3 o 4 rondas de revisión según el plan."],
+        ["¿Y si quiero sumar productos después?", "Los podés cargar vos desde la plataforma, o pedirnos que lo hagamos con el plan de Mantenimiento."]
+      ],
+      cierre: ["Abrí tu tienda", "y que venda por vos."]
+    },
+    catalogo: {
+      frase: ["Un enlace, todos tus productos,", "y el pedido te llega armado."],
+      bajada: "Tu catálogo online con fotos y precios. Tu cliente elige y te escribe por WhatsApp con el pedido listo.",
+      boton: "Quiero mi catálogo", wa: "Hola, quiero info sobre un catálogo.",
+      burbuja: { titulo: "Así te llega el pedido", lineas: ["¡Hola! Quiero hacer este pedido:", "1 × Remera oversize", "Talle M · Color negro", "2 × Gorra bordada"] },
+      sirve: [["Dejar de mandar fotos", "Un enlace con todo, en vez de fotos y precios uno por uno."], ["Que el cliente elija solo", "Mira, compara y arma su pedido sin preguntarte."], ["Pedidos sin errores", "El producto y la cantidad llegan escritos; desde el Completo, también talle y color."], ["Cobrar como ya cobrás", "Sin carrito: el pago lo arreglás vos, como siempre."]],
+      necesitas: [["Tengo hasta 30 productos", "Básico"], ["Tengo hasta 100, con talles y colores", "Completo"], ["Tengo hasta 150 y quiero dominio propio", "Premium"], ["Quiero que me paguen online", "tienda"]],
+      pasos: [["Nos contás tu idea", "Por WhatsApp: qué vendés, cuántos productos tenés y cómo los pedís hoy."], ["Te proponemos", "El plan, el plazo y el presupuesto por escrito, válido por un mes."], ["Lo diseñamos", "Con el anticipo y tus fotos, armamos el catálogo con tu identidad."], ["Cargamos tus productos", "Fotos, precios y el mensaje de pedido para WhatsApp."], ["Lo publicamos", "Sale online con tu subdominio y el hosting del primer año."], ["Si querés, seguimos", "Precios y productos nuevos con el plan mensual de Mantenimiento."]],
+      encargamos: ["El diseño del catálogo", "Cargar tus productos", "El mensaje de pedido para WhatsApp", "Tu subdominio .nodenda.shop", "El hosting del primer año, gratis"],
+      noIncluye: ["Carrito y pagos online", "Sacar las fotos de los productos", "La renovación del dominio desde el segundo año"],
+      preguntas: [
+        ["¿Qué diferencia hay con una tienda?", "El catálogo no tiene carrito ni pagos: tu cliente elige y te manda el pedido armado por WhatsApp. La tienda cobra online y gestiona envíos."],
+        ["¿Tengo que pagar todos los meses?", "No. El hosting es gratis el primer año. Después se renueva una vez por año, sin mensualidades, y cuesta el 55% del precio que tenga tu plan en ese momento. La renovación incluye un diseño nuevo básico."],
+        ["¿Quién saca las fotos?", "Nos las mandás vos: hasta 3, 5 o 10 fotos por producto, según el plan."],
+        ["¿Cómo cambio un precio después?", "Nos escribís y lo hacemos como cambio suelto, que se cotiza, o con el plan mensual de Mantenimiento."],
+        ["¿Cuántos cambios puedo pedir?", "Tenés 2, 3 o 4 rondas de revisión según el plan."],
+        ["¿Lo puedo poner en Instagram?", "Sí. Es un enlace: lo ponés en tu perfil, en tus historias o lo mandás por WhatsApp."]
+      ],
+      cierre: ["Mandá un enlace", "y recibí pedidos armados."]
+    },
+    redes: {
+      frase: ["Tus redes con contenido", "todas las semanas."],
+      bajada: "Diseñamos tus publicaciones, carruseles, videos e historias cada mes, con tu marca y los textos listos para publicar.",
+      boton: "Quiero mi contenido", wa: "Hola, quiero info sobre contenido para redes.",
+      sirve: [["Mostrarte seguido", "Publicar todas las semanas sin pensar qué subir."], ["Un perfil ordenado", "Todas las piezas con la misma línea visual y tu marca."], ["Ahorrar horas", "Te llega todo diseñado, con el texto de cada publicación."], ["Tener siempre algo listo", "Entregas semanales, para que nunca te quedes sin contenido."]],
+      necesitas: [["Quiero empezar a publicar todas las semanas", "Básico"], ["Voy a lanzar algo y quiero sostenerlo con videos", "Completo"], ["Quiero estar presente todos los días", "Premium"], ["Mi marca todavía no está definida", "branding"]],
+      pasos: [["Nos contás tu idea", "Qué vendés, a quién y qué querés mostrar este mes."], ["Te proponemos", "El plan del mes: qué piezas, cuándo y con qué idea."], ["Lo diseñamos", "Cada pieza con tu línea visual."], ["Lo preparamos para publicar", "Los textos de cada publicación, listos para copiar."], ["Te lo entregamos", "Entregas semanales, para que publiques sin apuro."], ["Si querés, seguimos", "El mes siguiente arrancamos de nuevo."]],
+      encargamos: ["La idea de cada pieza", "El diseño con tu línea visual", "Los videos y reels", "Los textos de cada publicación"],
+      noIncluye: ["Publicar en tus cuentas", "Publicidad paga", "Fotos o filmación"],
+      preguntas: [
+        ["¿Ustedes publican en mis cuentas?", "No. Te entregamos las piezas listas y el texto de cada una, para que las subas vos."],
+        ["¿Cuántas piezas son por mes?", "12 en el Básico, 24 en el Completo y 40 en el Premium."],
+        ["¿Qué son las historias genéricas?", "En el Premium, 7 de las historias son una para cada día de la semana y las podés reusar todo el mes."],
+        ["¿Tengo que mandar fotos?", "Sí, si querés mostrar tus productos o tu local: la sesión de fotos y la filmación no están incluidas."],
+        ["¿Cuántos cambios puedo pedir?", "Tenés 2, 3 o 4 rondas de revisión según el plan."],
+        ["¿Hay descuento?", "Si lo combinás con otro servicio, tenés un 30% menos. En contenido para redes ese descuento vale solo el primer mes."]
+      ],
+      cierre: ["Vos atendés tu negocio.", "Tus redes, de eso nos ocupamos."]
+    },
+    mantenimiento: {
+      frase: ["Tu web siempre al día,", "sin que tengas que tocar nada."],
+      bajada: "Cambiamos precios, sumamos productos, actualizamos banners y revisamos que todo funcione, todos los meses.",
+      boton: "Quiero mantenimiento", wa: "Hola, quiero info sobre mantenimiento.",
+      sirve: [["Precios siempre al día", "Nada de precios viejos que te hagan perder ventas."], ["Productos nuevos, rápido", "Nos los mandás y los cargamos."], ["Tu web acompaña la temporada", "Banners nuevos para cada fecha, desde el plan Completo."], ["Saber que todo anda", "En el Premium revisamos enlaces, formularios y velocidad una vez por mes."]],
+      necesitas: [["Necesito un cambio de vez en cuando", "Básico"], ["Cambio productos y precios todos los meses", "Completo"], ["Mi tienda o catálogo se mueve todo el tiempo", "Premium"], ["Es un cambio solo, una vez", "suelto", "Cambio suelto: se cotiza"]],
+      tituloPasos: "Cómo funciona",
+      pasos: [["Nos mandás el cambio", "Por WhatsApp: qué querés cambiar o qué productos sumar."], ["Lo hacemos", "Dentro de los cambios y productos de tu plan del mes."], ["Te avisamos", "Cuando está listo y online, te lo confirmamos."]],
+      encargamos: ["Cambios de textos, precios, fotos, horarios y enlaces", "Cargar productos nuevos", "Banners de temporada, desde el plan Completo", "Revisar enlaces, formularios y velocidad, en el Premium"],
+      noIncluye: ["Secciones o páginas nuevas", "Un rediseño", "Contenido para redes"],
+      preguntas: [
+        ["¿Qué es un cambio chico?", "Cambiar un texto, un precio, una foto, un horario o un enlace."],
+        ["¿Para qué webs es?", "Para sitios, catálogos y tiendas."],
+        ["Si no uso todos los cambios, ¿pasan al mes siguiente?", "No. La cantidad de cambios es por mes y no se acumula."],
+        ["¿Es lo mismo que la renovación anual?", "No. La renovación anual es la del hosting de tu sitio o catálogo. El mantenimiento es opcional y es para los cambios de todos los meses."],
+        ["¿Lo puedo dar de baja?", "Sí. Es opcional y lo das de baja cuando quieras."],
+        ["¿Y si necesito un solo cambio?", "Lo cotizamos como cambio suelto, sin plan mensual."]
+      ],
+      cierre: ["Vos seguís vendiendo.", "Nosotros la mantenemos al día."]
+    }
+  },
   frase: "Hacemos tu web {a} y también {b} la presentamos {c} para que se vea.",
   /* La misma frase en el celular: tres bloques, cada uno con su foto (derecha, izquierda, derecha). */
   fraseCelu: [
@@ -327,7 +469,7 @@ window.DATOS = {
     limpio: "¡Listo! Tu marca, brillando.",
     explota: "¡Tocá explotar y mirá!"
   },
-  cinta: ["Branding", "Sitios web", "Catálogos", "Tiendas online", "Contenido para redes", "Webs con hosting gratis el primer año"],
+  cinta: ["Branding", "Catálogos", "Sitios web", "Tiendas online", "Contenido para redes", "Mantenimiento", "Webs con hosting gratis el primer año"],
   cierre: { titulo: "Tu próximo proyecto puede empezar acá.", boton: "Contanos qué necesitás" },
   ayuda: "¿No sabés qué plan te conviene? Escribinos y te ayudamos a elegir.",
   /* Textos legales. Conviene que los revise un profesional. */
