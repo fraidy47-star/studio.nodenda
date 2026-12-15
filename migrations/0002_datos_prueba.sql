@@ -3,6 +3,7 @@
 
 INSERT OR IGNORE INTO usuarios (id, email, nombre, es_admin, creado_en) VALUES
   ('usr_creadora_nodenda', 'studionodenda@gmail.com', 'Creadora Studio Nodenda', 1, '2026-12-01T00:00:00.000Z'),
+  ('usr_sistema_nodenda', 'sistemanodenda@gmail.com', 'Creadora Studio Nodenda', 1, '2026-12-01T00:00:00.000Z'),
   ('usr_admin_prueba', 'admin@nodenda.shop', 'Administradora Studio Nodenda [PRUEBA]', 1, '2026-12-01T00:00:00.000Z'),
   ('usr_alfa_prueba', 'alfa@prueba.nodenda.shop', 'Sofía Panadería [PRUEBA]', 0, '2026-12-01T00:00:00.000Z'),
   ('usr_beta_prueba', 'beta@prueba.nodenda.shop', 'Martín Indumentaria [PRUEBA]', 0, '2026-12-01T00:00:00.000Z'),

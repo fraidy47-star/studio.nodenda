@@ -27,6 +27,7 @@ export function crearStoreMemoria() {
   const fechaSeed = '2026-12-01T00:00:00.000Z';
   for (const u of [
     { id: 'usr_creadora_nodenda', email: 'studionodenda@gmail.com', nombre: 'Creadora Studio Nodenda', es_admin: 1, password_hash: null },
+    { id: 'usr_sistema_nodenda', email: 'sistemanodenda@gmail.com', nombre: 'Creadora Studio Nodenda', es_admin: 1, password_hash: null },
     { id: 'usr_admin_prueba', email: 'admin@nodenda.shop', nombre: 'Administradora Studio Nodenda [PRUEBA]', es_admin: 1, password_hash: null },
     { id: 'usr_alfa_prueba', email: 'alfa@prueba.nodenda.shop', nombre: 'Sofía Panadería [PRUEBA]', es_admin: 0, password_hash: null },
     { id: 'usr_beta_prueba', email: 'beta@prueba.nodenda.shop', nombre: 'Martín Indumentaria [PRUEBA]', es_admin: 0, password_hash: null },

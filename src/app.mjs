@@ -193,7 +193,19 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
   }
 
   const whatsappEstudio = env?.WHATSAPP_ESTUDIO || WHATSAPP_ESTUDIO_DEFAULT;
-  const emailCreadora = normalizarEmail(env?.EMAIL_ESTUDIO || 'studionodenda@gmail.com');
+  const correosCreadora = new Set([
+    'studionodenda@gmail.com',
+    'sistemanodenda@gmail.com',
+    ...String(env?.EMAIL_ESTUDIO || '')
+      .split(',')
+      .map(normalizarEmail)
+      .filter(Boolean),
+    ...String(env?.ADMIN_EMAILS || '')
+      .split(',')
+      .map(normalizarEmail)
+      .filter(Boolean)
+  ]);
+  const esEmailCreadora = (correo) => correosCreadora.has(normalizarEmail(correo));
   // Las cuentas de prueba solo sirven en desarrollo local.
   const esCuentaDePrueba = (correo) =>
     env?.ENTORNO !== 'desarrollo' && (correo.endsWith('@prueba.nodenda.shop') || correo === 'admin@nodenda.shop');
@@ -391,7 +403,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     }
 
     let usuario = await store.buscarUsuarioPorEmail(email);
-    if (email === emailCreadora && (!usuario || !usuario.es_admin)) {
+    if (esEmailCreadora(email) && (!usuario || !usuario.es_admin)) {
       usuario = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
     }
     const proyectos = await store.obtenerProyectosDeUsuario(email);
@@ -425,9 +437,10 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
 
     try {
       const envio = await enviarCorreoOtpSiCorresponde({ env, email, codigo });
-      // Una cuenta de administración nunca muestra su código en pantalla fuera del entorno local.
-      const esCuentaAdmin = Boolean(usuario?.es_admin) || email === emailCreadora;
-      if (envio.codigoPrueba && esCuentaAdmin && env?.ENTORNO !== 'desarrollo') {
+      // Una cuenta de administración nunca muestra su código en pantalla fuera del entorno local si ya tiene clave configurada.
+      const esCuentaAdmin = Boolean(usuario?.es_admin) || esEmailCreadora(email);
+      const tieneClaveAdmin = Boolean(usuario?.password_hash) || String(env?.EDITOR_PASSWORD || '').trim().length > 0;
+      if (envio.codigoPrueba && esCuentaAdmin && tieneClaveAdmin && env?.ENTORNO !== 'desarrollo') {
         return respuestaJson(
           { error: 'Para administrar, entrá por la pestaña Contraseña con la clave que cargaste en Cloudflare (EDITOR_PASSWORD).' },
           503
@@ -486,7 +499,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     }
 
     await store.marcarCodigoUsado(registro.id);
-    const esCreadora = email === emailCreadora;
+    const esCreadora = esEmailCreadora(email);
     const usuario = await store.asegurarUsuarioParaEmail(
       email,
       esCreadora ? 'Creadora Studio Nodenda' : null,
@@ -574,19 +587,33 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     }
 
     // La creadora entra con el secreto EDITOR_PASSWORD cargado en Cloudflare (sin correos ni códigos).
-    const claveDuena = String(env?.EDITOR_PASSWORD || '');
-    if (email === emailCreadora && claveDuena.length >= 10 && comparacionConstante(await sha256Hex(password), await sha256Hex(claveDuena))) {
+    const claveDuena = String(env?.EDITOR_PASSWORD || '').trim();
+    if (esEmailCreadora(email) && claveDuena.length > 0 && comparacionConstante(await sha256Hex(password), await sha256Hex(claveDuena))) {
       const duena = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
       return crearRespuestaInicioSesion(duena, 'inicio_sesion_password', 'Ingreso de la creadora con su secreto', ip);
     }
     let usuario = await store.buscarUsuarioPorEmail(email);
-    if (email === emailCreadora && (!usuario || !usuario.es_admin)) {
+    if (esEmailCreadora(email) && (!usuario || !usuario.es_admin)) {
       usuario = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
     }
     if (!usuario) {
       return respuestaJson({ error: 'Correo o contraseña incorrectos.' }, 401);
     }
     if (!usuario.password_hash) {
+      if (esEmailCreadora(email) && !claveDuena && env?.ENTORNO !== 'desarrollo') {
+        const valPw = validarPassword(password);
+        if (!valPw.ok) {
+          return respuestaJson({ error: valPw.error }, 400);
+        }
+        const hash = await hashPassword(valPw.valor, derivar);
+        const actualizado = await store.actualizarPasswordUsuario(email, hash);
+        return crearRespuestaInicioSesion(
+          actualizado || usuario,
+          'inicio_sesion_password',
+          'Configuración inicial de contraseña e ingreso de la creadora',
+          ip
+        );
+      }
       return respuestaJson(
         {
           error:

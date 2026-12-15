@@ -420,10 +420,39 @@ test('Límite de productos, rechazo HTML, publicación simultánea, rollback, lo
 test('Creadora studionodenda@gmail.com, ingreso con contraseña verificada y resumen de plan/servicio/límites', async () => {
   const srv = await iniciarServidorPrueba();
   try {
-    // 1. La creadora entra con studionodenda@gmail.com y tiene permisos de admin
+    // 1. La creadora entra con studionodenda@gmail.com y sistemanodenda@gmail.com y tiene permisos de admin
     const creadora = await loginComo(srv.baseUrl, 'studionodenda@gmail.com');
     assert.equal(creadora.usuario.es_admin, true);
     assert.equal(creadora.usuario.email, 'studionodenda@gmail.com');
+
+    const sistema = await loginComo(srv.baseUrl, 'sistemanodenda@gmail.com');
+    assert.equal(sistema.usuario.es_admin, true);
+    assert.equal(sistema.usuario.email, 'sistemanodenda@gmail.com');
+    const adminProys = await apiReq(srv.baseUrl, '/api/admin/proyectos', { cookie: sistema.cookie });
+    assert.equal(adminProys.status, 200);
+
+    // 1b. En producción sin EDITOR_PASSWORD ni contraseña cargada, sistemanodenda@gmail.com no queda bloqueado
+    const tmpProd = fs.mkdtempSync(path.join(os.tmpdir(), 'nodenda-prod-'));
+    const srvProd = crearServidorLocal({
+      dbPath: path.join(tmpProd, 'prod.sqlite'),
+      r2Dir: path.join(tmpProd, 'r2'),
+      conDatosPrueba: false,
+      env: { ENTORNO: 'produccion', MODO_PRUEBA: 'false', EDITOR_PASSWORD: '' }
+    });
+    await new Promise((resolve) => srvProd.server.listen(0, '127.0.0.1', resolve));
+    try {
+      const prodUrl = `http://127.0.0.1:${srvProd.server.address().port}`;
+      const rProd = await apiReq(prodUrl, '/api/auth/login-password', {
+        method: 'POST',
+        body: { email: 'sistemanodenda@gmail.com', password: 'ClaveInicial2026' }
+      });
+      assert.equal(rProd.status, 200);
+      assert.equal(rProd.data.usuario.es_admin, true);
+      assert.equal(rProd.data.usuario.email, 'sistemanodenda@gmail.com');
+    } finally {
+      await new Promise((resolve) => srvProd.server.close(resolve));
+      fs.rmSync(tmpProd, { recursive: true, force: true });
+    }
 
     // 2. Antes de definir contraseña, login-password devuelve 401 SIN_PASSWORD
     const sinPw = await apiReq(srv.baseUrl, '/api/auth/login-password', {

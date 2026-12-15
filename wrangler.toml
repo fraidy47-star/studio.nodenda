@@ -28,6 +28,7 @@ ENTORNO = "produccion"
 MODO_PRUEBA = "true"
 WHATSAPP_ESTUDIO = "5492644635321"
 EMAIL_ESTUDIO = "studionodenda@gmail.com"
+ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
 REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 
 # ------------------------------------------------------------------------------
@@ -67,6 +68,7 @@ ENTORNO = "preview"
 MODO_PRUEBA = "true"
 WHATSAPP_ESTUDIO = "5492644635321"
 EMAIL_ESTUDIO = "studionodenda@gmail.com"
+ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
 REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 
 # [[env.preview.d1_databases]]
@@ -91,6 +93,7 @@ ENTORNO = "produccion"
 MODO_PRUEBA = "false"
 WHATSAPP_ESTUDIO = "5492644635321"
 EMAIL_ESTUDIO = "studionodenda@gmail.com"
+ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
 REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 
 # [[env.produccion.d1_databases]]

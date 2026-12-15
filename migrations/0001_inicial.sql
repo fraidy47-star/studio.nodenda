@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
 );
 
 INSERT OR IGNORE INTO usuarios (id, email, nombre, es_admin, creado_en) VALUES
-  ('usr_creadora_nodenda', 'studionodenda@gmail.com', 'Creadora Studio Nodenda', 1, '2026-12-01T00:00:00.000Z');
+  ('usr_creadora_nodenda', 'studionodenda@gmail.com', 'Creadora Studio Nodenda', 1, '2026-12-01T00:00:00.000Z'),
+  ('usr_sistema_nodenda', 'sistemanodenda@gmail.com', 'Creadora Studio Nodenda', 1, '2026-12-01T00:00:00.000Z');
 
 CREATE TABLE IF NOT EXISTS proyectos (
   id TEXT PRIMARY KEY,
