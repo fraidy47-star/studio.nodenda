@@ -115,7 +115,7 @@ window.DATOS = {
           regalo: "2 banners de temporada para la tienda", plazo: "Hasta 15 días hábiles",
           noIncluye: ["Suscripción de la plataforma, apps y comisiones", "Dominio propio", "Sacar las fotos de los productos (nos las mandás vos)"] },
         { nombre: "Lanzamiento", precio: "tiendaLanzamiento", para: "La tienda y su salida al público.", tope: "Hasta 100 productos",
-          incluye: ["Hasta 100 productos (el Pro llega a 60)", "Hasta 10 fotos por producto", "Video y carrusel de lanzamiento: incluidos", "Dominio gratis el primer año: incluido"],
+          incluye: ["Todo lo del plan Pro", "Hasta 100 productos (el Pro llega a 60)", "Hasta 10 fotos por producto", "Video y carrusel de lanzamiento: incluidos", "Dominio gratis el primer año: incluido"],
           letraChica: "Dominio gratis el primer año: lo cubrimos nosotros. Antes de elegirlo te mostramos las opciones con lo que cuesta renovar cada una, para que elijas según tu presupuesto y lo que vas a poder mantener. Desde el segundo año, la renovación del dominio la pagás vos.",
           todoIncluido: true, plazo: "Hasta 20 días hábiles",
           noIncluye: ["Suscripción de la plataforma, apps y comisiones", "Sacar las fotos de los productos (nos las mandás vos)", "Publicidad paga"] }
