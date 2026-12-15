@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /panel
+Disallow: /editar
+Disallow: /demo
+Disallow: /api/
 
-# Cuando tengas el dominio, cambiá TU-DOMINIO en sitemap.xml y sacá el # de la línea de abajo.
-# Sitemap: https://TU-DOMINIO/sitemap.xml
+Sitemap: https://studio.nodenda.shop/sitemap.xml

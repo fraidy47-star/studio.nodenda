@@ -19,6 +19,7 @@ var main=uno("#contenido"), pagina=document.body.dataset.pagina, h="";
 var logo=uno(".marca").innerHTML;
 function flecha(f){return ' <span aria-hidden="true">'+(f||"→")+'</span>'}
 function servicio(id){return D.servicios.filter(function(x){return x.id===id})[0]}
+function telVisible(){var n=String(D.contacto.whatsapp||"");var m=n.match(/^54(9)(\d{3})(\d{3})(\d{4})$/);return m?"+54 9 "+m[2]+" "+m[3]+"-"+m[4]:"+"+n}
 function lineas(arr,ficha){return arr.map(function(l,i){return '<span class="linea"><span style="--d:'+(i*.09)+'s">'+esc(l).replace("{img}",ficha||"")+'</span></span> '}).join("")}
 function cabecera(t,texto){return '<section class="cabecera"><h1>'+lineas([t])+'</h1>'+(texto?'<p class="sube">'+esc(texto)+'</p>':'')+'</section>'}
 function listaPasos(){return '<ol class="pasos">'+D.pasos.map(function(p,i){return '<li class="paso"><small>'+dos(i+1)+'</small><div><strong class="paso-titulo">'+esc(p.titulo).replace(/\[([^\]]+)\]/g,'<mark class="resalta">$1</mark>')+'</strong><p>'+esc(p.texto)+'</p>'+(p.sale&&p.sale.length?'<ul class="sale" aria-label="Lo que sale de este paso">'+p.sale.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+'</div></li>'}).join("")+'</ol>'}
@@ -63,7 +64,7 @@ function resenas(){
   if(!r.length)return "";
   return '<section class="resenas" data-node="resenas"><h2 class="aparece">Lo que dicen<br>nuestros clientes</h2><div class="lista">'+r.map(function(x,i){
     var e=Math.max(0,Math.min(5,x.estrellas||0));return x.texto?'<figure class="resena aparece" style="--n:'+i+'">'+(x.servicio?'<span class="resena-servicio">'+esc(x.servicio)+'</span>':'')+(e?'<p class="estrellas" aria-label="'+e+' de 5 estrellas"><span aria-hidden="true">'+"★★★★★".slice(0,e)+'</span></p>':'')+'<blockquote>“'+esc(x.texto)+'”</blockquote><figcaption><b>'+esc(x.autor||"Cliente de Studio Nodenda")+'</b>'+(x.ciudad?'<span>'+esc(x.ciudad)+'</span>':'')+'</figcaption></figure>'
-    :'<figure class="resena vacia aparece" style="--n:'+i+'"><span class="etiqueta">Espacio reservado</span><blockquote>Reseña de un cliente</blockquote><figcaption>Pegá acá el texto real que te mandó el cliente (en js/datos.js, sección reseñas). No se muestra el nombre del negocio.</figcaption></figure>'}).join("")+'</div></section>';
+    :'<figure class="resena vacia aparece" style="--n:'+i+'"><span class="etiqueta">Espacio reservado</span><blockquote>Reseña de un cliente</blockquote><figcaption>Pegá acá el texto real que te mandó el cliente (en js/datos.js, sección reseñas). No se muestra el nombre del negocio.</figcaption></figure>'}).join("")+'</div><div class="resenas-guia" aria-hidden="true">'+r.map(function(x,i){return '<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div></section>';
 }
 function hosting(clase){var H=D.hosting;return '<section class="hosting '+(clase||"")+'" data-node="hosting"><h2 class="aparece">'+esc(H.titulo)+'</h2><div class="hosting-lista">'+H.puntos.map(function(x,i){return '<div class="aparece" style="--n:'+i+'"><i aria-hidden="true"></i><h3>'+esc(x[0])+'</h3><p>'+explica(x[1])+'</p></div>'}).join("")+'</div>'+(H.nota?'<div class="hosting-nota aparece"><h3>'+esc(H.nota[0])+'</h3><p>'+explica(H.nota[1])+'</p></div>':'')+(H.rubros?'<div class="subdominio aparece"><small>Tu página sale online en</small><p><span class="sr">tunegocio.nodenda.shop</span><span aria-hidden="true"><b class="maquina">'+esc(H.rubros[0])+'</b><i class="cursor"></i>.nodenda.shop</span></p></div>':'')+'</section>'}
 function cajaNodo(){return '<section class="caja-nodo aparece"><div class="caja-nodo-cara">'+nodeSvg("chico")+'</div><div class="caja-nodo-txt"><h2>Escribile a Nodo</h2><p>Preguntale lo que quieras sobre servicios, precios, plazos o palabras del rubro.</p><form class="caja-nodo-form" data-charla><label class="sr" for="caja-nodo-in">Tu pregunta para Nodo</label><input id="caja-nodo-in" type="text" maxlength="300" autocomplete="off" placeholder="Ej: ¿cuánto sale una tienda?"><button type="submit" class="boton lleno">Preguntar</button></form><div class="chips-nodo">'+["¿Cuánto sale una página?","¿Cuánto tarda?","¿Qué es el hosting?","Quiero vender online"].map(function(q){return '<button type="button" class="chip" data-charla-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div></div></section>'}
@@ -86,11 +87,14 @@ if(pagina==="inicio"){
   h+='<div class="elegir-titulo" id="elegir"><h2>'+esc(E.titulo)+' ↓</h2></div>';
   h+='<section class="servicios" id="servicios" data-node="servicios">'+pres.map(function(s,i){var o=E.opciones[i]||{};return '<article class="servicio n-'+s.id+'"><a class="foto" href="'+s.pagina+'" tabindex="-1" aria-hidden="true"><img src="'+src(o.img||s.img)+'" alt="" loading="lazy"></a><div><p class="para"><small>'+dos(i+1)+'</small>'+esc(o.frase||"")+'</p><h3>'+esc(s.nombre)+'</h3><p class="que">'+esc(s.frase)+'</p><h4>Qué hacemos</h4><ul class="tildes">'+s.incluye.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><a class="enlace" href="'+s.pagina+'">Ver servicio y planes'+flecha()+'</a></div></article>'}).join("")+'</section>';
   h+=hosting();
-  h+=resenas();
+  /* en el celular las reseñas van más abajo, después de las piezas de lanzamiento */
+  var celu=window.innerWidth<900;
+  if(!celu)h+=resenas();
   var huecos={a:"frase/web",b:"frase/celular",c:"frase/redes"};
   h+='<section class="frase"><div class="escena"><p>'+D.frase.split(" ").map(function(w){var m=w.match(/^\{(\w)\}$/);return m?'<span class="p on hueco" aria-hidden="true" style="--a:1.5em"><img src="'+src(huecos[m[1]])+'" alt=""></span>':'<span class="p on">'+esc(w)+'</span>'}).join(" ")+'</p></div></section>';
   var L=D.lanzamiento;
   h+='<section class="carrusel"><h2>'+esc(L.titulo)+'</h2><div class="pista" tabindex="0" aria-label="Piezas de lanzamiento, muestras">'+L.piezas.map(function(p){return '<figure><div class="pieza">'+(p.video?videoMuestra(p.video,"Video de muestra: "+p.nombre):'<img src="'+src(p.img)+'" alt="Muestra: '+esc(p.nombre)+'" loading="lazy">')+'</div><figcaption>'+esc(p.nombre)+(p.texto?'<small>'+esc(p.texto)+'</small>':'')+'</figcaption></figure>'}).join("")+'</div><div class="mandos"><button class="flecha" type="button" data-mover="-1" aria-label="Anterior">←</button><div class="riel"><i></i></div><button class="flecha" type="button" data-mover="1" aria-label="Siguiente">→</button></div></section>';
+  if(celu)h+=resenas();
   h+='<section class="proceso" data-node="proceso"><h2>Cómo trabajamos</h2><p class="grande proceso-bajada">Cinco pasos, con fechas y precios claros desde el principio.</p>'+listaPasos()+'<a class="enlace" href="como-trabajamos.html">Ver cada paso'+flecha()+'</a></section>';
   var T=["web","catalogo","tienda","redes","branding","banner","lanzamiento/historia","lanzamiento/publicacion","lanzamiento/carrusel","frase/web","frase/celular","lanzamiento/identidad"];
   h+='<section class="anillo" data-node="ayuda"><div class="escena"><div class="teatro" aria-hidden="true"><div class="tambor">'+T.map(function(n,i){return '<img src="'+src(n)+'" alt="" loading="lazy" style="--i:'+i+'">'}).join("")+'</div></div><h2>'+esc(D.cierre.titulo)+'</h2><a class="boton lleno" href="contacto.html">'+esc(D.cierre.boton)+flecha()+'</a></div></section>';
@@ -116,7 +120,7 @@ if(pagina==="inicio"){
 }else if(pagina==="preguntas"){
   h+=cabecera("Preguntas","Lo que conviene saber antes de empezar.")+cajaNodo()+'<section class="preguntas">'+preguntas()+'</section>';
 }else if(pagina==="privacidad"||pagina==="terminos"){
-  var LG=D.legales[pagina],LD=D.legales.datos,rell=function(x){return esc(x.replace(/\{(\w+)\}/g,function(m,k){return k==="email"?D.contacto.email:(LD[k]||m)}))};
+  var LG=D.legales[pagina],LD=D.legales.datos,rell=function(x){return esc(x.replace(/\{(\w+)\}/g,function(m,k){return k==="email"?D.contacto.email:k==="telefono"?telVisible():(LD[k]||m)}))};
   h+=cabecera(LG.titulo,LG.bajada)+'<section class="legales">'+LG.secciones.map(function(s){return '<h2>'+esc(s[0])+'</h2><p>'+rell(s[1])+'</p>'}).join("")+'</section>';
 }else if(pagina==="contacto"){
   h+=cabecera("Contanos qué estás construyendo.",D.ayuda);
@@ -124,6 +128,10 @@ if(pagina==="inicio"){
 }
 h+='<footer class="pie">'+(pagina==="contacto"?'':'<div class="llamado"><h2>¿Empezamos?</h2><a class="boton" href="contacto.html">Contanos qué necesitás'+flecha()+'</a></div>')+'<nav aria-label="Secciones"><div>'+D.servicios.map(function(s){return '<a href="'+s.pagina+'">'+esc(s.nombre)+'</a>'}).join("")+'</div><div><a href="index.html">Inicio</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a><a href="'+wa()+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a><a href="https://www.instagram.com/'+esc(D.contacto.instagram)+'/" target="_blank" rel="noopener">Instagram @'+esc(D.contacto.instagram)+'</a></div></nav><div class="gigante">'+logo+'</div><div class="legal"><span>© '+new Date().getFullYear()+' Studio Nodenda. Todos los derechos reservados. Prohibida la copia o reproducción total o parcial del diseño y el contenido de este sitio sin autorización.</span><span class="legal-links"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></span></div></footer>';
 main.innerHTML=h;
+/* SEO: preguntas frecuentes como datos estructurados para Google (salen de datos.js, así siempre coinciden) */
+if(pagina==="preguntas"&&D.preguntas){var ld=document.createElement("script");ld.type="application/ld+json";
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:D.preguntas.map(function(q){return {"@type":"Question",name:q[0],acceptedAnswer:{"@type":"Answer",text:q[1]}}})});
+  document.head.appendChild(ld)}
 /* cambios hechos desde /editar: reemplazan secciones antes de activar animaciones */
 window.ERRORES=[];window.addEventListener("error",function(e){window.ERRORES.push(String(e.message))});
 var EDIT=(window.EDICIONES||{})[pagina]||{};
@@ -215,8 +223,16 @@ var formChat=document.createElement("form");formChat.className="asis-escribir";
 formChat.innerHTML='<label class="sr" for="asis-texto">Escribile a Nodo</label><input id="asis-texto" type="text" autocomplete="off" maxlength="300" placeholder="Escribile a Nodo, por ejemplo: ¿cuánto sale una página?"><button type="submit" aria-label="Enviar">→</button>';
 uno(".asis-caja",dlg).appendChild(formChat);
 formChat.addEventListener("submit",function(e){e.preventDefault();var inp=uno("input",formChat),v=inp.value.trim();if(!v)return;inp.value="";
-  charla.push({de:"yo",html:'<p>'+esc(v)+'</p>'});pintarCharla();
-  setTimeout(function(){charla.push({de:"nodo",html:entender(v)});if(charla.length>24)charla=charla.slice(-24);pintarCharla();inp.focus()},quieto?0:420);
+  var hist=charla.slice(-6).map(function(m){return {de:m.de,texto:m.t||""}});
+  charla.push({de:"yo",t:v,html:'<p>'+esc(v)+'</p>'});pintarCharla();
+  function local(){var h=entender(v);charla.push({de:"nodo",t:h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,600),html:h});if(charla.length>24)charla=charla.slice(-24);pintarCharla();inp.focus()}
+  if(!AS.endpoint||iaApagada){setTimeout(local,quieto?0:420);return}
+  /* Nodo con IA: si el Worker no tiene la clave o falla, contesta el Nodo de siempre */
+  var esp={de:"nodo",t:"",html:'<p class="escribiendo">Nodo está escribiendo…</p>'};charla.push(esp);pintarCharla();
+  preguntarIA(v,hist).then(function(r){charla.splice(charla.indexOf(esp),1);
+    charla.push({de:"nodo",t:r.respuesta,html:formatoIA(r.respuesta)+(/whatsapp|estudio|presupuesto/i.test(r.respuesta)?botonesContacto(v):"")});
+    if(charla.length>24)charla=charla.slice(-24);pintarCharla();inp.focus()
+  }).catch(function(err){charla.splice(charla.indexOf(esp),1);if(err&&err.sinClave)iaApagada=true;local()});
 });
 window.nodoEntiende=entender;
 function charlarCon(v){v=String(v||"").trim();if(!v)return;abrirNode();var inp=uno("input",formChat);inp.value=v;if(formChat.requestSubmit)formChat.requestSubmit();else formChat.dispatchEvent(new Event("submit",{cancelable:true}))}
@@ -264,12 +280,24 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Tab"){var f=todos("button,a[href],input",dlg);if(!f.length)return;var pri=f[0],ult=f[f.length-1];
     if(e.shiftKey&&document.activeElement===pri){e.preventDefault();ult.focus()}else if(!e.shiftKey&&document.activeElement===ult){e.preventDefault();pri.focus()}}
 });
-/* Para sumar IA más adelante: con D.asistente.endpoint apuntando a un Worker propio de Cloudflare
-   (que guarde la clave y llame a Gemini), esta función le manda la pregunta y las respuestas.
-   Todavía no se usa en ningún lado: el asistente funciona solo con las preguntas guiadas. */
-function preguntarIA(texto){
+/* Nodo con IA: con D.asistente.endpoint = "/api/nodo", el Worker del sitio guarda la clave de Gemini
+   y responde las preguntas libres. Acá solo se manda la pregunta, la charla reciente y los datos del estudio. */
+var iaApagada=false;
+function contextoNodo(){
+  var L=[];
+  if(hayPromo())L.push("Promo vigente: "+textoPromo()+". En los packs de contenido vale solo el primer mes.");
+  L.push("Rondas de revisión en todos los servicios: "+D.rondas.join(", ")+" según el plan (más simple, medio, más completo).");
+  D.servicios.forEach(function(sv){L.push("");L.push("SERVICIO: "+sv.nombre+(sv.paraQuien?" ("+sv.paraQuien+")":""));
+    sv.planes.forEach(function(p,i){L.push("- Plan "+p.nombre+": "+precioCorto(p).replace(/<[^>]+>/g,"")+(p.tope?". "+p.tope:"")+(p.plazo?". Plazo: "+p.plazo:"")+". Incluye: "+(p.incluye||[]).join("; ")+(p.regalo?". Regalo: "+p.regalo:"")+(p.noIncluye?". No incluye: "+p.noIncluye.join("; "):""))})});
+  L.push("");L.push("PREGUNTAS FRECUENTES:");D.preguntas.forEach(function(q){L.push("- "+q[0]+" "+String(q[1]).replace(/<[^>]+>/g,""))});
+  if(D.contacto&&D.contacto.horario)L.push("Horario de atención: "+D.contacto.horario);
+  return L.join("\n");
+}
+function formatoIA(t){return String(t).split(/\n{2,}|\n(?=[-•*] )/).map(function(par){return '<p>'+esc(par.replace(/^[-•*]\s+/,"• ")).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+'</p>'}).join("")}
+function preguntarIA(texto,historial){
   if(!AS.endpoint)return Promise.reject(new Error("Sin endpoint configurado"));
-  return fetch(AS.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:texto,respuestas:resp,servicios:D.servicios})}).then(function(r){if(!r.ok)throw new Error("Error "+r.status);return r.json()});
+  return fetch(AS.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pregunta:texto,historial:historial||[],contexto:contextoNodo()})})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j.respuesta){var e=new Error(j.error||("Error "+r.status));e.sinClave=!!j.sinClave||r.status===404||r.status===405;throw e}return j})});
 }
 window.preguntarIA=preguntarIA;
 
@@ -360,6 +388,9 @@ if(!quieto&&"IntersectionObserver" in window){
   todos(".aparece").forEach(function(a){a.classList.add("oculto");ob.observe(a)});
 }
 
+/* reseñas en el celular: los puntitos siguen a la tarjeta que se ve */
+var listaRes=uno(".resenas .lista"),puntos=todos(".resenas-guia i");
+if(listaRes&&puntos.length)listaRes.addEventListener("scroll",function(){var f=uno("figure",listaRes);if(!f)return;var n=Math.round(listaRes.scrollLeft/(f.offsetWidth+12));puntos.forEach(function(p,i){p.classList.toggle("on",i===n)})},{passive:true});
 /* carrusel */
 var pista=uno(".pista"),guia=uno(".carrusel .riel i");
 if(pista){

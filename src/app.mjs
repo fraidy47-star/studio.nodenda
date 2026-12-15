@@ -1,3 +1,4 @@
+import { responderNodo } from './nodo-ia.mjs';
 import { esRutaEditor, manejarEditor } from './ediciones.mjs';
 
 const datosEditor = new Map();
@@ -205,6 +206,9 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       modo_prueba: String(env?.MODO_PRUEBA || 'true').toLowerCase() === 'true'
     });
   }
+
+  // Nodo con IA (Gemini). La clave es un secreto del Worker, nunca va al navegador.
+  if (pathname === '/api/nodo') return responderNodo(request, env);
 
   // 2. Endpoint público de productos y fotos (CORS restringido por proyecto, caché 60 s)
   const pubJsonMatch = pathname.match(/^\/api\/publico\/([a-zA-Z0-9_-]+)\/productos\.json$/);
