@@ -387,6 +387,14 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
 
     try {
       const envio = await enviarCorreoOtpSiCorresponde({ env, email, codigo });
+      // Una cuenta de administración nunca muestra su código en pantalla fuera del entorno local.
+      const esCuentaAdmin = Boolean(usuario?.es_admin) || email === emailCreadora;
+      if (envio.codigoPrueba && esCuentaAdmin && env?.ENTORNO !== 'desarrollo') {
+        return respuestaJson(
+          { error: 'El ingreso de administración necesita que el envío de correos esté configurado.' },
+          503
+        );
+      }
       return respuestaJson({
         ok: true,
         mensaje: envio.enviadoPorCorreo
