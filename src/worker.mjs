@@ -51,11 +51,9 @@ export default {
       if (!env?.ASSETS) return null;
       let targetUrl = new URL(url.toString());
       if (targetUrl.pathname === '/panel' || targetUrl.pathname === '/panel/') {
-        targetUrl.pathname = '/';
+        targetUrl.pathname = '/panel/';
       } else if (targetUrl.pathname === '/demo') {
         targetUrl.pathname = '/demo/';
-      } else if (targetUrl.pathname === '/estudio') {
-        targetUrl.pathname = '/estudio/';
       }
       const assetReq = new Request(targetUrl.toString(), {
         method: req.method,

@@ -25,6 +25,11 @@ function copiarRecursivo(src, dst) {
 export function buildProyecto() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   copiarRecursivo(PUBLIC_DIR, DIST_DIR);
+  // La web del estudio va en la raíz del dominio y el panel en /panel.
+  fs.mkdirSync(path.join(DIST_DIR, 'panel'), { recursive: true });
+  fs.renameSync(path.join(DIST_DIR, 'index.html'), path.join(DIST_DIR, 'panel', 'index.html'));
+  copiarRecursivo(path.join(PUBLIC_DIR, 'estudio'), DIST_DIR);
+  fs.rmSync(path.join(DIST_DIR, 'estudio'), { recursive: true, force: true });
 
   const schemaSql = fs.readFileSync(path.join(MIGRATIONS_DIR, '0001_inicial.sql'), 'utf8')
     .replace(/^--.*$/gm, '')

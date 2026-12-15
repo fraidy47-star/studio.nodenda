@@ -47,9 +47,9 @@ npm run dev
 ```
 
 Al levantar `npm run dev`:
-- **Panel de autogestión**: `http://127.0.0.1:8787`
+- **Panel de autogestión**: `http://127.0.0.1:8787/panel`
 - **Sitio estático de demostración**: `http://127.0.0.1:8787/demo/index.html`
-- **Sitio institucional de Studio Nodenda**: `http://127.0.0.1:8787/estudio/index.html`
+- **Sitio institucional de Studio Nodenda**: `http://127.0.0.1:8787/`
 
 ### Cuentas de prueba incluidas (`migrations/0002_datos_prueba.sql`)
 Todas las entidades iniciales están marcadas como `[PRUEBA]`:
@@ -203,3 +203,5 @@ En el HTML del sitio estático del cliente (alojado en Cloudflare Pages o Worker
 3. "Volver al original" borra el cambio de esa sección.
 
 Una sección guardada queda fija: los cambios posteriores en `datos.js` no la modifican hasta volver al original.
+
+La web del estudio se sirve en la raiz y el panel en `/panel`. La creadora entra al panel (pestaña Contraseña) con su correo y el valor de `EDITOR_PASSWORD`.

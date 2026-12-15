@@ -30,7 +30,7 @@
     if (borrador) sessionStorage.setItem('borrador', JSON.stringify(borrador));
     return new Promise(function (listo) {
       vista.onload = function () { setTimeout(listo, 700); };
-      vista.src = '/estudio/' + p[1] + '?' + (borrador ? 'borrador=1&' : '') + 't=' + Date.now();
+      vista.src = '/' + (p[1] === 'index.html' ? '' : p[1]) + '?' + (borrador ? 'borrador=1&' : '') + 't=' + Date.now();
     });
   }
   function irASeccion() {

@@ -48,7 +48,8 @@ async function ejecutarE2E() {
     const erroresConsola = [];
     pageMovil.on('pageerror', (e) => erroresConsola.push(e.message));
 
-    await pageMovil.goto(baseUrl, { waitUntil: 'networkidle' });
+    await pageMovil.goto(`${baseUrl}/panel`, { waitUntil: 'networkidle' });
+    await pageMovil.click('#tab-modo-codigo');
     await pageMovil.fill('#login-email', 'alfa@prueba.nodenda.shop');
     await pageMovil.click('button[type="submit"]');
     await pageMovil.waitForSelector('#btn-usar-codigo');
@@ -64,6 +65,7 @@ async function ejecutarE2E() {
     await pageMovil.fill('#prod-nombre', 'Focaccia de Romero E2E');
     await pageMovil.fill('#prod-precio', '8900');
     await pageMovil.setInputFiles('#input-subir-foto', imgPrueba);
+    await pageMovil.click('#rec-confirmar');
     await pageMovil.waitForSelector('.foto-card img');
     const contadorTxt = await pageMovil.textContent('#contador-fotos');
     assert.match(contadorTxt, /1 de 3 fotos/);
@@ -97,7 +99,8 @@ async function ejecutarE2E() {
     // 2. Prueba E2E en ESCRITORIO (1280x800): vista dividida con vista previa en vivo < 1s
     const ctxDesk = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const pageDesk = await ctxDesk.newPage();
-    await pageDesk.goto(baseUrl, { waitUntil: 'networkidle' });
+    await pageDesk.goto(`${baseUrl}/panel`, { waitUntil: 'networkidle' });
+    await pageDesk.click('#tab-modo-codigo');
     await pageDesk.fill('#login-email', 'alfa@prueba.nodenda.shop');
     await pageDesk.click('button[type="submit"]');
     await pageDesk.waitForSelector('#btn-usar-codigo');

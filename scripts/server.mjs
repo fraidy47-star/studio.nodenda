@@ -52,12 +52,12 @@ export function crearServidorLocal({
 
   async function serveAsset(request, url) {
     let relPath = decodeURIComponent(url.pathname);
-    if (relPath === '/' || relPath === '/panel' || relPath === '/panel/' || relPath === '/panel.html') {
+    if (relPath === '/') {
       relPath = '/index.html';
+    } else if (relPath === '/panel' || relPath === '/panel/') {
+      relPath = '/panel/index.html';
     } else if (relPath === '/demo' || relPath === '/demo/') {
       relPath = '/demo/index.html';
-    } else if (relPath === '/estudio' || relPath === '/estudio/') {
-      relPath = '/estudio/index.html';
     }
 
     const normalized = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');

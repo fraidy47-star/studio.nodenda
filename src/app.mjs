@@ -170,6 +170,19 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
   const pathname = url.pathname;
   const method = request.method.toUpperCase();
 
+  // Las contraseñas se calculan en el Durable Object para no superar los 10 ms del plan gratis.
+  const derivar = env?.EDICIONES
+    ? async (password, salt, iteraciones) => {
+        const objeto = env.EDICIONES.get(env.EDICIONES.idFromName('claves'));
+        const r = await objeto.fetch('https://interno/interno/derivar', {
+          method: 'POST',
+          body: JSON.stringify({ password, salt, iteraciones })
+        });
+        if (!r.ok) throw new Error('No se pudo comprobar la contraseña.');
+        return (await r.json()).hash;
+      }
+    : undefined;
+
   // 0. Editor del sitio institucional (contraseña propia, guardado en un Durable Object)
   if (esRutaEditor(pathname)) {
     if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
@@ -179,6 +192,9 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
 
   const whatsappEstudio = env?.WHATSAPP_ESTUDIO || WHATSAPP_ESTUDIO_DEFAULT;
   const emailCreadora = normalizarEmail(env?.EMAIL_ESTUDIO || 'studionodenda@gmail.com');
+  // Las cuentas de prueba solo sirven en desarrollo local.
+  const esCuentaDePrueba = (correo) =>
+    env?.ENTORNO !== 'desarrollo' && (correo.endsWith('@prueba.nodenda.shop') || correo === 'admin@nodenda.shop');
 
   // 1. Salud / diagnóstico rápido (sin exponer secretos)
   if (pathname === '/api/salud' && method === 'GET') {
@@ -355,6 +371,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     const body = await leerJson(request);
     if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
     const email = normalizarEmail(body.email);
+    if (esCuentaDePrueba(email)) return respuestaJson({ error: 'Ese correo no está habilitado.' }, 403);
     if (!esEmailValido(email)) {
       return respuestaJson({ error: 'Ingresá un correo electrónico válido.' }, 400);
     }
@@ -407,7 +424,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       const esCuentaAdmin = Boolean(usuario?.es_admin) || email === emailCreadora;
       if (envio.codigoPrueba && esCuentaAdmin && env?.ENTORNO !== 'desarrollo') {
         return respuestaJson(
-          { error: 'El ingreso de administración necesita que el envío de correos esté configurado.' },
+          { error: 'Para administrar, entrá por la pestaña Contraseña con la clave que cargaste en Cloudflare (EDITOR_PASSWORD).' },
           503
         );
       }
@@ -437,6 +454,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     const body = await leerJson(request);
     if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
     const email = normalizarEmail(body.email);
+    if (esCuentaDePrueba(email)) return respuestaJson({ error: 'Ese correo no está habilitado.' }, 403);
     const codigo = String(body.codigo || '').trim();
     if (!esEmailValido(email) || !/^\d{6}$/.test(codigo)) {
       return respuestaJson({ error: 'Ingresá tu correo y el código de 6 números.' }, 400);
@@ -535,6 +553,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     const body = await leerJson(request);
     if (!body) return respuestaJson({ error: 'Formato JSON inválido.' }, 400);
     const email = normalizarEmail(body.email);
+    if (esCuentaDePrueba(email)) return respuestaJson({ error: 'Ese correo no está habilitado.' }, 403);
     const password = String(body.password || '');
     if (!esEmailValido(email) || !password) {
       return respuestaJson({ error: 'Ingresá tu correo y tu contraseña.' }, 400);
@@ -549,6 +568,12 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       );
     }
 
+    // La creadora entra con el secreto EDITOR_PASSWORD cargado en Cloudflare (sin correos ni códigos).
+    const claveDuena = String(env?.EDITOR_PASSWORD || '');
+    if (email === emailCreadora && claveDuena.length >= 10 && comparacionConstante(await sha256Hex(password), await sha256Hex(claveDuena))) {
+      const duena = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
+      return crearRespuestaInicioSesion(duena, 'inicio_sesion_password', 'Ingreso de la creadora con su secreto', ip);
+    }
     let usuario = await store.buscarUsuarioPorEmail(email);
     if (email === emailCreadora && (!usuario || !usuario.es_admin)) {
       usuario = await store.asegurarUsuarioParaEmail(email, 'Creadora Studio Nodenda', { esAdmin: true });
@@ -567,7 +592,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       );
     }
 
-    const coincide = await verificarPassword(password, usuario.password_hash);
+    const coincide = await verificarPassword(password, usuario.password_hash, derivar);
     if (!coincide) {
       return respuestaJson({ error: 'Correo o contraseña incorrectos.' }, 401);
     }
@@ -706,7 +731,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
 
     if (auth.usuario.password_hash) {
       const actual = String(body.password_actual || '');
-      const okActual = await verificarPassword(actual, auth.usuario.password_hash);
+      const okActual = await verificarPassword(actual, auth.usuario.password_hash, derivar);
       if (!okActual) {
         return respuestaJson({ error: 'Tu contraseña actual no coincide.' }, 401);
       }
@@ -718,7 +743,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       return respuestaJson({ error: 'Las contraseñas nuevas no coinciden.' }, 400);
     }
 
-    const hash = await hashPassword(nueva.valor);
+    const hash = await hashPassword(nueva.valor, derivar);
     await store.actualizarPasswordUsuario(auth.usuario.email, hash);
     await store.registrarAuditoria({
       usuario_email: auth.usuario.email,
@@ -823,7 +848,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       if (body.password_inicial && correos.length) {
         const valPw = validarPassword(body.password_inicial);
         if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
-        const pwHash = await hashPassword(valPw.valor);
+        const pwHash = await hashPassword(valPw.valor, derivar);
         for (const c of correos) {
           await store.actualizarPasswordUsuario(c, pwHash);
         }
@@ -939,7 +964,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       if (body?.password_inicial) {
         const valPw = validarPassword(body.password_inicial);
         if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
-        await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor));
+        await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor, derivar));
       }
       await store.registrarAuditoria({
         proyecto_id: proyectoId,
@@ -997,7 +1022,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       const valPw = validarPassword(body.password);
       if (!valPw.ok) return respuestaJson({ error: valPw.error }, 400);
       await store.asegurarUsuarioParaEmail(email);
-      await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor));
+      await store.actualizarPasswordUsuario(email, await hashPassword(valPw.valor, derivar));
       await store.registrarAuditoria({
         usuario_email: auth.usuario.email,
         accion: 'admin_definir_password',
@@ -2002,7 +2027,13 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
     return respuestaJson({ error: 'Endpoint no encontrado.' }, 404);
   }
 
-  // 6. Archivos estáticos (Panel en / y /panel, Demo en /demo, Estudio en /estudio)
+  // Enlaces viejos /estudio/... apuntan ahora a la raíz
+  if (pathname === '/estudio' || pathname.startsWith('/estudio/')) {
+    const resto = pathname.slice('/estudio'.length).replace(/^[\/\\]+/, '').replace(/^index\.html$/, '');
+    return new Response(null, { status: 301, headers: { Location: `/${resto}${url.search}` } });
+  }
+
+  // 6. Archivos estáticos (Web del estudio en /, Panel en /panel, Demo en /demo)
   if (serveAsset) {
     const assetResponse = await serveAsset(request, url);
     if (assetResponse) {
@@ -2010,7 +2041,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       headers.set('X-Content-Type-Options', 'nosniff');
       headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-      if (pathname === '/' || pathname === '/panel' || pathname === '/panel.html' || pathname === '/index.html') {
+      if (pathname === '/panel' || pathname === '/panel/' || pathname === '/panel/index.html') {
         headers.set('Content-Security-Policy', PANEL_CSP);
         headers.set('X-Frame-Options', 'SAMEORIGIN');
       } else if (pathname === '/panel-productos.js') {

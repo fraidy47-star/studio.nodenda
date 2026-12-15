@@ -5,13 +5,15 @@ export const PAGINAS_EDITABLES = [
   'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding',
   'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404'
 ];
+import { derivarPBKDF2 } from './utils.mjs';
+
 const MAX_HTML = 100000;
 const DURACION_MS = 8 * 60 * 60 * 1000;
 const COOKIE = 'nodenda_editor';
 const enc = new TextEncoder();
 
 export function esRutaEditor(pathname) {
-  return pathname === '/estudio/js/ediciones.js' || pathname.startsWith('/api/editor/');
+  return pathname === '/js/ediciones.js' || pathname.startsWith('/api/editor/');
 }
 
 function json(datos, status = 200, extra = {}) {
@@ -44,7 +46,7 @@ export async function manejarEditor(request, env, storage) {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
 
-  if (url.pathname === '/estudio/js/ediciones.js') {
+  if (url.pathname === '/js/ediciones.js') {
     const todas = {};
     for (const pagina of PAGINAS_EDITABLES) {
       const v = await storage.get(`pagina:${pagina}`);
@@ -109,7 +111,12 @@ export class Ediciones {
     this.env = env;
   }
 
-  fetch(request) {
+  async fetch(request) {
+    // Ruta interna: solo la llama el Worker; desde internet no se llega (ver esRutaEditor).
+    if (new URL(request.url).pathname === '/interno/derivar') {
+      const { password, salt, iteraciones } = await request.json();
+      return json({ hash: await derivarPBKDF2(password, salt, iteraciones) });
+    }
     return manejarEditor(request, this.env, this.state.storage);
   }
 }

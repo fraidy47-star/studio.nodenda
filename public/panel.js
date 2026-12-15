@@ -679,18 +679,6 @@
     renderBarraAcciones();
     ocultarWidgetNodo();
 
-    const cuentasPruebaHtml = estadoApp.modoPrueba
-      ? `<details class="cuentas-prueba-detalles">
-          <summary>Accesos de prueba</summary>
-          <div class="chips-prueba">
-            <button type="button" class="btn btn-chico btn-menta" data-email-prueba="studionodenda@gmail.com">Creadora (studionodenda@gmail.com)</button>
-            <button type="button" class="btn btn-chico" data-email-prueba="alfa@prueba.nodenda.shop">Panadería (3 fotos)</button>
-            <button type="button" class="btn btn-chico" data-email-prueba="beta@prueba.nodenda.shop">Indumentaria (5 fotos)</button>
-            <button type="button" class="btn btn-chico" data-email-prueba="pro@prueba.nodenda.shop">Cerámica Pro (10 fotos)</button>
-          </div>
-        </details>`
-      : '';
-
     let formularioHtml = '';
     if (estadoApp.loginModo === 'password') {
       formularioHtml = `
@@ -708,7 +696,6 @@
             <span id="login-error" class="error-campo" role="alert" hidden></span>
           </div>
           <button type="submit" class="btn btn-fucsia btn-bloque">Ingresar</button>
-          ${cuentasPruebaHtml}
         </form>`;
     } else if (estadoApp.loginPaso === 'email') {
       formularioHtml = `
@@ -720,7 +707,6 @@
             <span id="login-error" class="error-campo" role="alert" hidden></span>
           </div>
           <button type="submit" class="btn btn-fucsia btn-bloque">Enviar código</button>
-          ${cuentasPruebaHtml}
         </form>`;
     } else {
       formularioHtml = `
@@ -793,17 +779,6 @@
       if (inp) estadoApp.loginEmail = inp.value.trim();
       estadoApp.loginModo = 'codigo';
       render();
-    });
-
-    raiz.querySelectorAll('[data-email-prueba]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const inp = document.getElementById('login-email');
-        if (inp) {
-          inp.value = btn.dataset.emailPrueba;
-          estadoApp.loginEmail = btn.dataset.emailPrueba;
-          inp.focus();
-        }
-      });
     });
 
     const formPassword = document.getElementById('form-login-password');

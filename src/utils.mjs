@@ -104,27 +104,27 @@ export function validarPassword(password) {
   return { ok: true, valor: s };
 }
 
-export async function hashPassword(password) {
+/** Cálculo PBKDF2. En Cloudflare se ejecuta dentro del Durable Object, que tiene más tiempo de procesador. */
+export async function derivarPBKDF2(password, saltHex, iteraciones) {
+  const keyMaterial = await crypto.subtle.importKey('raw', encoder.encode(password), { name: 'PBKDF2' }, false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: hexABytes(saltHex), iterations: iteraciones, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  return bytesAHex(new Uint8Array(bits));
+}
+
+export async function hashPassword(password, derivar = derivarPBKDF2) {
   const val = validarPassword(password);
   if (!val.ok) throw new Error(val.error);
   const salt = new Uint8Array(16);
   crypto.getRandomValues(salt);
-  const keyMaterial = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(val.valor),
-    { name: 'PBKDF2' },
-    false,
-    ['deriveBits']
-  );
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt, iterations: PBKDF2_ITERACIONES, hash: 'SHA-256' },
-    keyMaterial,
-    256
-  );
-  return `pbkdf2_sha256$${PBKDF2_ITERACIONES}$${bytesAHex(salt)}$${bytesAHex(new Uint8Array(bits))}`;
+  const hash = await derivar(val.valor, bytesAHex(salt), PBKDF2_ITERACIONES);
+  return `pbkdf2_sha256$${PBKDF2_ITERACIONES}$${bytesAHex(salt)}$${hash}`;
 }
 
-export async function verificarPassword(password, storedHash) {
+export async function verificarPassword(password, storedHash, derivar = derivarPBKDF2) {
   if (!password || !storedHash || typeof storedHash !== 'string') return false;
   const partes = storedHash.split('$');
   if (partes.length !== 4 || partes[0] !== 'pbkdf2_sha256') return false;
@@ -134,19 +134,7 @@ export async function verificarPassword(password, storedHash) {
   const esperadoHex = partes[3];
   if (!salt || !esperadoHex) return false;
 
-  const keyMaterial = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(String(password)),
-    { name: 'PBKDF2' },
-    false,
-    ['deriveBits']
-  );
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt, iterations: iteraciones, hash: 'SHA-256' },
-    keyMaterial,
-    256
-  );
-  const actualHex = bytesAHex(new Uint8Array(bits));
+  const actualHex = await derivar(String(password), bytesAHex(salt), iteraciones);
   return comparacionConstante(actualHex, esperadoHex);
 }
 
