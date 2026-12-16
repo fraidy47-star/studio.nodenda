@@ -1,0 +1,61 @@
+/* Entrada del inicio: persiana, intro y luz por los servicios. Todo vive dentro de .show para no pisar el resto del sitio. */
+html.mostrando,html.mostrando body{overflow:hidden}
+.show{--lima:#c8e64a;--acero:#6e93b5;--noche-s:#07110d;position:fixed;inset:0;z-index:70;overflow:hidden;background:var(--verde);color:var(--papel);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;cursor:default}
+.show *{box-sizing:border-box;margin:0;padding:0}
+.show .sw-micro{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.show .capa{position:absolute;inset:0;overflow:hidden}
+/* persiana */
+.show .p-fondo{position:absolute;inset:0;background:var(--verde)}
+.show .p-fondo img,.show .p-fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.show .p-fondo video{opacity:1}
+.show .p-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,8,.35),rgba(4,10,8,.55))}
+.show .tablas{position:absolute;inset:0;perspective:1100px}
+.show .tabla{position:absolute;top:0;bottom:0;left:calc(var(--i)*10vw);width:calc(10vw + 1px);background:#000;overflow:hidden;transform-origin:50% 0;backface-visibility:hidden;will-change:transform}
+.show .sw-marca{position:absolute;top:0;bottom:0;left:calc(var(--i)*-10vw);width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--papel);pointer-events:none}
+.show .studio{display:block;overflow:hidden;font-family:"DM Mono",monospace;font-weight:500;font-size:clamp(12px,1.4vw,18px);letter-spacing:.5em;text-transform:uppercase;margin-bottom:.4em;padding-left:.5em}
+.show .studio span,.show .nombre span{display:inline-block}
+.show .nombre{display:block;overflow:hidden;font-size:clamp(64px,20vw,330px);line-height:1;letter-spacing:-.065em;font-weight:500;padding:0 .02em .06em}
+.show .pto{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--fucsia);margin-left:.04em;vertical-align:baseline}
+.show .tabla .pto{visibility:hidden}
+.show .solo-punto{position:absolute;inset:0;left:0;width:100%}
+.show .solo-punto .sw-marca{left:0;width:100vw}.show .solo-punto .nombre{overflow:visible}
+.show .solo-punto .studio,.show .solo-punto .nombre span:not(.pto){visibility:hidden}
+/* intro */
+.show .sw-verde{position:absolute;inset:0;background:var(--verde)}
+.show .lockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--papel)}
+.show .lockup svg{width:110px;height:110px;overflow:visible}
+.show .lockup strong{font-size:34px;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
+.show .lockup strong b{font-weight:600}
+.show .debajo{position:relative;height:132px;width:min(92vw,640px);display:flex;flex-direction:column;align-items:center;font-size:17px;color:#b9d3c6;text-align:center}
+.show .debajo span{display:block;line-height:1.35}
+.show .l-lockup{gap:clamp(20px,3.5vh,36px)}.show .l-lockup svg{width:84px;height:84px}
+.show .l-texto{width:min(92vw,1100px);text-align:center}
+.show .l-frase{position:relative;display:inline-block;font-size:clamp(42px,11vw,112px);line-height:.98;color:var(--papel);letter-spacing:-.05em;font-weight:500}
+.show .l-frase .r{display:block}
+.show .l-frase .w{display:inline-block;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em;vertical-align:top}
+.show .l-frase .w>span{display:inline-block}
+.show .l-frase .forma{position:relative;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;line-height:inherit;letter-spacing:-.03em;padding-right:.06em;color:var(--papel)}
+.show .l-frase .subrayado{position:absolute;left:.04em;right:.1em;bottom:.02em;height:.06em;border-radius:99px;background:var(--fucsia);transform:scaleX(0);transform-origin:0 50%}
+@media (min-width:761px){.show .l-frase{font-size:clamp(40px,6.4vw,104px)}.show .l-frase .r:nth-child(3){display:inline}.show .l-frase .r:nth-child(3)::after{content:" "}.show .l-frase .r:nth-child(4){display:inline}}
+/* luz */
+.show .l-fondo{position:absolute;inset:0;background:var(--verde)}
+.show .l-punto{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--fucsia);z-index:5;box-shadow:0 0 0 0 rgba(255,46,126,.5),0 0 40px 10px rgba(255,46,126,.45);opacity:0}
+.show .l-riel{position:absolute;height:2px;background:rgba(244,243,238,.25);clip-path:inset(-8px 100% -8px 0)}
+.show .l-riel i{position:absolute;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(244,243,238,.45)}
+.show .l-rayos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.show .l-rayos path{fill:none;stroke:var(--fucsia);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,46,126,.8))}
+.show .l-marco{position:absolute;border-radius:22px;overflow:hidden;background:#0b1712;box-shadow:0 40px 90px rgba(0,0,0,.5);opacity:0;outline:2px solid transparent;outline-offset:6px}
+.show .l-marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.show .l-ventana{position:absolute;overflow:hidden}
+.show .tarjeta{position:absolute;left:0;right:0;bottom:0;border-radius:20px;padding:18px 20px 20px;color:var(--tinta);transform:translateY(130%)}
+.show .tarjeta .sw-micro{opacity:.7;display:flex;gap:10px}
+.show .tarjeta h3{font-size:clamp(28px,3vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:8px 0 10px}
+.show .tarjeta p{font-size:14px;line-height:1.35;opacity:.85}
+.show .t-branding{background:var(--lima)}.show .t-web{background:var(--acero);color:#06121c}.show .t-tienda{background:var(--manteca)}.show .t-redes{background:var(--rosa)}
+/* signo final */
+.show .s-signo{position:absolute;left:0;top:0;width:min(30vw,430px);color:var(--papel);z-index:6;opacity:0}
+.show .s-signo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+/* saltar */
+.show .s-saltar{position:absolute;right:var(--lado);bottom:28px;z-index:9;background:none;border:0;color:var(--papel);opacity:.6;cursor:pointer;padding:10px 4px}
+.show .s-saltar:hover,.show .s-saltar:focus-visible{opacity:1}
+@media (max-width:760px){.show .s-signo{width:min(40vw,200px)}.show .s-saltar{bottom:20px}}
