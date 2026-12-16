@@ -217,7 +217,7 @@ function luz(t){
   A(ray,[{opacity:1},{opacity:.22}],B+700,400,"linear");
   A(marco,[{outlineColor:"transparent"},{outlineColor:getComputedStyle(tarjetas[k]).backgroundColor}],B+420,120,"linear","forwards");
   var n=s.fotos.length,dur=(paso-80)/n;
-  s.fotos.forEach(function(f,m){var img=fotos[j++],st=B+420+m*dur;A(img,[{opacity:1,transform:"scale(1.16)"},{opacity:1,transform:"scale(1.02)"}],st,dur,"ease-out","forwards");if(!(k===S.length-1&&m===n-1))A(img,[{opacity:0},{opacity:0}],st+dur,1,"linear","forwards")});
+  s.fotos.forEach(function(f,m){var img=fotos[j++],st=B+420+m*dur;A(img,[{opacity:1,transform:"scale(1.16)"},{opacity:1,transform:"scale(1.02)"}],st,dur,"ease-out","forwards");if(!(k===S.length-1&&m===n-1))A(img,[{opacity:0},{opacity:0}],st+dur+(m===n-1?120:0),1,"linear","forwards")});
   A(tarjetas[k],[{transform:"translateY(130%)"},{transform:"none"}],B+380,560,E1);
   if(k>0)A(tarjetas[k-1],[{transform:"none",opacity:1},{transform:"translateY(-125%)",opacity:0}],B+380,560,E1);
  });
