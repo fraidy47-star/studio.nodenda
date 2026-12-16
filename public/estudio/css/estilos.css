@@ -896,7 +896,8 @@ h1 .linea>span{display:block;animation:sube .9s cubic-bezier(.16,.8,.2,1) var(--
 
 /* 1. portada */
 .tapa-servicio{position:relative;background:var(--t);overflow:hidden}
-.tapa-servicio h1{font-size:clamp(40px,5.4vw,88px);letter-spacing:-.05em;line-height:1}
+.tapa-servicio h1{font-size:clamp(40px,4.9vw,78px);letter-spacing:-.05em;line-height:1}
+.tapa-servicio h1 .linea>span{text-wrap:balance}
 .tapa-servicio .rotulo{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;padding:7px 16px 7px 12px;border:1px solid var(--tinta);border-radius:99px;font-size:15px;font-weight:500;background:var(--papel)}
 .tapa-servicio .rotulo i{width:10px;height:10px;border-radius:50%;background:var(--c2);animation:late 2.4s infinite}
 .tapa-servicio .bajada{margin:26px 0 18px}
