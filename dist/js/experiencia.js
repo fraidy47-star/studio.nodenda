@@ -132,10 +132,10 @@ var FRAG=[
 "}"].join("\n");
 function logo3d(cv,hero){
   var gl=null;try{gl=cv.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:"high-performance"})}catch(x){}
-  if(!gl)return null;
-  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+  if(!gl){XP.motivo="sin webgl";return null}
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){XP.motivo="shader: "+gl.getShaderInfoLog(o);console.warn(XP.motivo);return null}return o}
   var v=sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),f=sh(gl.FRAGMENT_SHADER,FRAG);if(!v||!f)return null;
-  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){XP.motivo="link: "+gl.getProgramInfoLog(pr);return null}XP.motivo="webgl ok: "+(gl.getParameter(gl.VERSION)||"");
   gl.useProgram(pr);var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var la=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
   var U={};["uRes","uT","uM","uOff","uZoom","uLuz"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
@@ -178,6 +178,7 @@ function iniciar(){
   var cv=uno(".xp-3d",hero),tres=null;
   try{tres=logo3d(cv,hero)}catch(x){tres=null}
   if(!tres)hero.classList.add("sin-3d");
+  if(/[?&]debug=1/.test(location.search)){var dbg=document.createElement("p");dbg.setAttribute("role","status");dbg.style.cssText="position:fixed;left:8px;bottom:8px;z-index:200;background:#000;color:#0f0;font:11px monospace;padding:4px 6px;max-width:90vw";dbg.textContent="3D: "+(XP.motivo||"?");document.body.appendChild(dbg)}
   intro(function(){hero.classList.add("ve")});
 
   /* aparecen al entrar en pantalla */
