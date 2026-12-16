@@ -1,18 +1,16 @@
 # Studio Nodenda
 
-> Studio Nodenda es un estudio de diseño digital de Argentina. Hace sitios web, catálogos digitales con pedidos por WhatsApp, tiendas online en Tiendanube y Shopify, branding y contenido para redes, con planes y precios claros en pesos. Sitio oficial: https://nodenda.shop/
+> Studio Nodenda es un estudio de diseño digital de Argentina. Hace branding, sitios web, tiendas online en Tiendanube y Shopify y contenido para redes, con presupuesto personalizado y combos a medida. Sitio oficial: https://nodenda.shop/
 
 Studio Nodenda es un estudio y agencia de diseño digital. Su sitio es https://nodenda.shop/. También se lo conoce como Nodenda o Estudio Nodenda.
 
 ## Servicios
 
-- [Servicios](https://nodenda.shop/servicios): todos los servicios y planes
-- [Sitios web](https://nodenda.shop/sitios-web): páginas web para negocios, adaptadas al celular, con botón de WhatsApp
-- [Catálogos digitales](https://nodenda.shop/catalogos): catálogo online con pedidos que llegan armados al WhatsApp
+- [Servicios](https://nodenda.shop/servicios): los cuatro servicios, combos y consultas a medida
+- [Sitios web](https://nodenda.shop/sitios-web): sitios institucionales, landing pages y sitios multipágina, para celular y computadora
 - [Tiendas online](https://nodenda.shop/tiendas): tiendas en Tiendanube o Shopify
-- [Branding](https://nodenda.shop/branding): logo, colores, tipografías y guía de marca
-- [Contenido para redes](https://nodenda.shop/contenido): publicaciones, historias, carruseles y reels
-- [Mantenimiento](https://nodenda.shop/mantenimiento): mantenimiento mensual para tu web, catálogo o tienda
+- [Branding](https://nodenda.shop/branding): identidad visual y verbal, logo y variantes, paleta, tipografías y manual de uso
+- [Contenido para redes](https://nodenda.shop/contenido): sistema mensual de piezas y videos verticales para Instagram y TikTok
 
 ## Más información
 
