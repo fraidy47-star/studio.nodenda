@@ -108,7 +108,7 @@ function iniciar3d(){
   function cuadro(ahora){
     var dt=ahora-ultimo;ultimo=ahora;if(document.hidden){requestAnimationFrame(cuadro);return}
     tiempos.push(dt);if(tiempos.length>40){var p=tiempos.reduce(function(a,b){return a+b})/tiempos.length;tiempos=[];if(p>30&&escala>.38){escala-=.1;medir()}}
-    var t=(ahora-T0)/1000,e=sale(cl((t-.15)/1.8)),obj=lugar();
+    var t=window.PROTO_EN!=null?Math.max(window.PROTO_EN/1000,(ahora-T0)/1000*0):(ahora-T0)/1000,e=sale(cl((t-.15)/1.8)),obj=lugar();
     pos.x+=(obj.x-pos.x)*.06;pos.y+=(obj.y-pos.y)*.06;pos.z+=(obj.z*(.25+.75*e)-pos.z)*.08;
     var yaw=-.45-(1-e)*7.5+Math.sin(t*.45)*.22+mx*.6,pitch=.12+(1-e)*.6+Math.sin(t*.33)*.06+my*.3;
     var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
@@ -123,7 +123,7 @@ function iniciar3d(){
 var hay=iniciar3d();if(!hay){esc.classList.add("sin-3d");cv.remove()}
 if(/[?&]debug=1/.test(location.search)){var d=document.createElement("p");d.className="micro";d.style.cssText="position:fixed;left:8px;top:80px;z-index:99;background:#000;color:#0f0;padding:4px";d.textContent=hay?"3D con WebGL":"3D en capas (sin WebGL)";document.body.appendChild(d)}
 var fases=[[2300,"c2",2],[3900,"c3",3],[4300,"ver",4]];
-PROTO(fases.map(function(f){return[f[0],f[1]]}),function(){fase=4;css()});
+PROTO(fases.map(function(f){return[f[0],f[1]]}),function(){fase=4;css()});if(window.PROTO_EN!=null){fases.forEach(function(f){if(f[0]<=window.PROTO_EN)fase=Math.max(fase,f[2])});css()}
 fases.forEach(function(f){setTimeout(function(){if(document.body.classList.contains(f[1])){fase=Math.max(fase,f[2]);css()}},f[0]+20)});
 })();
 </script></body></html>
