@@ -52,10 +52,42 @@ html.mostrando,html.mostrando body{overflow:hidden}
 .show .tarjeta h3{font-size:clamp(28px,3vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:8px 0 10px}
 .show .tarjeta p{font-size:14px;line-height:1.35;opacity:.85}
 .show .t-branding{background:var(--lima)}.show .t-web{background:var(--acero);color:#06121c}.show .t-tienda{background:var(--manteca)}.show .t-redes{background:var(--rosa)}
-/* signo final */
-.show .s-signo{position:absolute;left:0;top:0;width:min(30vw,430px);color:var(--papel);z-index:6;opacity:0}
-.show .s-signo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+/* ---------- primera pantalla (entrada) ---------- */
+body[data-pagina=inicio] .barra:not(.bajo){background:transparent}
+html.entrando body[data-pagina=inicio] .barra{opacity:0;transform:translateY(-14px)}
+body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-color .3s,opacity .8s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+body[data-pagina=inicio] .hero{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:0;padding:clamp(96px,13svh,120px) var(--lado) clamp(92px,11.5svh,120px);background:radial-gradient(120% 90% at 70% 35%,#17503b 0%,var(--verde) 42%,#07110d 100%);color:var(--papel)}
+body[data-pagina=inicio] .hero-texto{position:relative;z-index:2;max-width:min(100%,1180px);transform:none;opacity:1}
+body[data-pagina=inicio] .h-titulo{font-size:clamp(60px,11.5vw,210px);line-height:.86;letter-spacing:-.065em;font-weight:500}
+body[data-pagina=inicio] .h-titulo .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+body[data-pagina=inicio] .h-titulo .l>span{display:inline-block;transform:none;transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*.09s)}
+body[data-pagina=inicio] .h-titulo .forma{color:var(--fucsia);letter-spacing:-.03em}
+html.entrando body[data-pagina=inicio] .h-titulo .l>span{transform:translateY(106%)}
+body[data-pagina=inicio] .h-abajo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(244,243,238,.22);opacity:1;transform:none;transition:opacity .9s .3s,transform .9s cubic-bezier(.16,1,.3,1) .3s}
+html.entrando body[data-pagina=inicio] .h-abajo{opacity:0;transform:translateY(16px)}
+body[data-pagina=inicio] .h-abajo p{max-width:480px;font-size:17px;line-height:1.45;color:rgba(244,243,238,.82)}
+body[data-pagina=inicio] .h-abajo div{display:flex;gap:10px;flex-wrap:wrap}
+body[data-pagina=inicio] .p-boton{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:11px 22px;border-radius:99px;background:var(--fucsia);color:var(--tinta);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;transition:background .3s,color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+body[data-pagina=inicio] .p-boton:hover{background:var(--papel)}
+body[data-pagina=inicio] .p-boton span{transition:transform .25s}
+body[data-pagina=inicio] .p-boton:hover span{transform:translateX(4px)}
+body[data-pagina=inicio] .p-boton.linea{background:transparent;color:var(--papel);border:1px solid rgba(244,243,238,.4)}
+body[data-pagina=inicio] .p-boton.linea:hover{background:var(--papel);color:var(--tinta)}
+body[data-pagina=inicio] .hero-signo{position:absolute;right:7vw;top:16vh;width:min(30vw,430px);color:var(--papel);z-index:1;opacity:1}
+html.entrando body[data-pagina=inicio] .hero-signo{opacity:0}
+body[data-pagina=inicio] .hero-signo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+@media (max-width:899px){
+  body[data-pagina=inicio] .hero{display:grid;align-items:end;min-height:100vh;min-height:100svh;padding:120px var(--lado) 96px}
+  body[data-pagina=inicio] .hero-texto{display:block}
+}
+@media (max-width:760px){
+  body[data-pagina=inicio] .h-titulo{font-size:clamp(56px,18vw,120px)}
+  body[data-pagina=inicio] .h-abajo{grid-template-columns:1fr}
+  body[data-pagina=inicio] .h-abajo div{width:100%}
+  body[data-pagina=inicio] .h-abajo .p-boton{flex:1 1 auto;justify-content:center;padding:11px 16px;font-size:14px;gap:8px}
+  body[data-pagina=inicio] .hero-signo{right:auto;left:50%;top:92px;width:min(40vw,200px);margin-left:max(-20vw,-100px)}
+}
 /* saltar */
 .show .s-saltar{position:absolute;right:var(--lado);bottom:28px;z-index:9;background:none;border:0;color:var(--papel);opacity:.6;cursor:pointer;padding:10px 4px}
 .show .s-saltar:hover,.show .s-saltar:focus-visible{opacity:1}
-@media (max-width:760px){.show .s-signo{width:min(40vw,200px)}.show .s-saltar{bottom:20px}}
+@media (max-width:760px){.show .s-saltar{bottom:20px}}

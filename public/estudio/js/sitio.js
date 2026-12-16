@@ -77,13 +77,12 @@ function otros(){var O=D.otros;return '<section class="otros-proyectos" data-nod
 
 if(pagina==="inicio"){
   var P=D.portada,celu=window.innerWidth<900;
-  var piezasHero=P.piezas.map(function(n,k){var sv=D.servicios.filter(function(x){return x.img===n})[0]||D.servicios[k]||{};var corto={branding:'Branding',web:'Web',tienda:'Tiendas',redes:'Redes'}[sv.id]||sv.nombre;return '<figure class="hp hp-'+(k+1)+'" style="--p:'+[.6,1.1,.85,1.35][k]+';--n:'+k+'"><img src="'+src(n)+'" alt="" '+(k?'loading="lazy"':'')+'><figcaption><i class="pc pc-'+sv.color+'"></i>'+esc(corto||"")+'</figcaption></figure>'}).join("");
-  h+='<section class="hero" id="inicio" data-node="hola"><div class="hero-fondo" aria-hidden="true"><i class="hf hf-1"></i><i class="hf hf-2"></i><i class="hf hf-3"></i><svg class="hero-arco" viewBox="0 0 200 200"><path d="M20 200V100a80 80 0 0 1 160 0v100"/></svg></div>'+
-    '<div class="hero-texto"><p class="micro hero-etiqueta sube"><i aria-hidden="true"></i>'+esc(P.etiqueta)+'</p><h1 class="hero-titulo"><span class="sr">'+esc(P.titulo.join(" ")+" "+P.final)+'</span><span aria-hidden="true">'+P.titulo.map(function(l,k){return '<span class="hl"><span style="--d:'+(k*.12)+'s">'+esc(l)+'</span></span>'}).join("")+'<span class="hl"><span class="forma" style="--d:.3s">'+esc(P.final.replace(/\.$/,""))+'<b class="punto-forma">.</b></span></span></span></h1>'+
-    '<p class="hero-bajada sube">'+esc(P.bajada)+'</p><div class="botones sube"><a class="boton fucsia" href="contacto.html">'+esc(P.boton1)+flecha()+'</a><a class="boton claro" href="#elegir">'+esc(P.boton2)+flecha("↓")+'</a></div>'+
-    '<ul class="hero-servicios sube">'+D.servicios.map(function(sv){return '<li><a href="'+sv.pagina+'"><i class="pc pc-'+sv.color+'" aria-hidden="true"></i>'+esc(sv.nombre)+'</a></li>'}).join("")+'</ul></div>'+
-    '<div class="hero-escena" aria-hidden="true">'+piezasHero+'<div class="hero-ventana"><div class="hero-nodo">'+nodeSvg("saluda")+'</div><p class="hero-globo">'+esc(P.globo)+'</p></div><p class="hero-sello micro">'+esc(P.sello)+'</p></div>'+
-    '<a class="hero-baja" href="#elegir" aria-label="Bajar a los servicios"><span></span></a></section>';
+  h+='<section class="hero" id="inicio" data-node="hola">'+
+    '<div class="hero-signo" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="currentColor" d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z"/><circle class="s-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg></div>'+
+    '<div class="hero-texto">'+
+      '<h1 class="h-titulo"><span class="sr">'+esc(P.titulo.join(" ")+" "+P.final)+'</span><span aria-hidden="true">'+P.titulo.map(function(l,k){return '<span class="l"><span style="--i:'+k+'">'+esc(l)+'</span></span>'}).join("")+'<span class="l"><span class="forma" style="--i:'+P.titulo.length+'">'+esc(P.final)+'</span></span></span></h1>'+
+      '<div class="h-abajo"><p>Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema.</p><div><a class="p-boton" href="contacto.html">'+esc(P.boton1)+flecha()+'</a><a class="p-boton linea" href="#elegir">'+esc(P.boton2)+'</a></div></div>'+
+    '</div></section>';
   var F=[["web",4,10,30,.9,-3],["lanzamiento/historia",56,4,17,1.7,4],["post",72,46,22,1.2,-2],["tienda",30,58,24,.6,2],["redes",8,62,18,1.5,-5],["branding",46,30,16,2.1,3],["lanzamiento/publicacion",84,8,13,1.9,-4]];
   if(celu){
     var FC=[["web",2,1,33,.8,-4],["lanzamiento/historia",39,6,22,1.4,4],["post",67,0,30,1.1,-3],["tienda",5,73,28,1.2,3],["redes",38,79,24,.7,-5],["branding",68,71,28,1.6,4]],PZ=D.flotantes.split(" + ");
@@ -519,10 +518,11 @@ mover();
     },{threshold:.35}).observe(v);
   });
 /* primera pantalla: las piezas siguen al puntero y se separan al bajar (con movimiento activado) */
-var hero=uno(".hero");
+var hero=document.querySelector(".hero");
 if(hero&&!quieto){
-  var esc2=uno(".hero-escena",hero),mx=0,my=0,heroPend=false;
-  var pintaHero=function(){heroPend=false;var r=hero.getBoundingClientRect(),y=lim(-r.top/r.height);hero.style.setProperty("--sy",y.toFixed(3));if(esc2){esc2.style.setProperty("--mx",mx.toFixed(3));esc2.style.setProperty("--my",my.toFixed(3))}};
+  var esc2=hero.querySelector(".hero-escena"),mx=0,my=0,heroPend=false;
+  var clampHero=function(n){return Math.max(0,Math.min(1,n))};
+  var pintaHero=function(){heroPend=false;var r=hero.getBoundingClientRect(),y=clampHero(-r.top/r.height);hero.style.setProperty("--sy",y.toFixed(3));if(esc2){esc2.style.setProperty("--mx",mx.toFixed(3));esc2.style.setProperty("--my",my.toFixed(3))}};
   var pide=function(){if(!heroPend){heroPend=true;requestAnimationFrame(pintaHero)}};
   if(window.matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;pide()},{passive:true});
   hero.addEventListener("pointerleave",function(){mx=0;my=0;pide()});
