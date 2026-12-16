@@ -200,7 +200,7 @@ window.DATOS = {
     titulo: "Tu sitio, con su dirección propia.",
     rubros: ["tunegocio", "barberia", "estetica", "indumentaria", "cafeteria", "panaderia", "veterinaria", "gimnasio", "floreria"],
     puntos: [
-      ["Subdominio", "Tu sitio sale online con hosting incluido y un subdominio como tunegocio.nodenda.shop, sin pagar dominio."],
+      ["Subdominio", "Tu sitio sale online con hosting incluido y un subdominio sin costo, como tunegocio.nodenda.shop."],
       ["Dominio propio", "Si ya tenés tu dominio, o querés uno, lo conectamos. El hosting sigue incluido y el dominio se paga aparte, a nombre del cliente."]
     ]
   },
