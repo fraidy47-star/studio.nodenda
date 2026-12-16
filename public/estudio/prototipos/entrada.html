@@ -68,7 +68,7 @@ body.listo{overflow:auto}
 .l-frase .w{display:inline-block;overflow:hidden;padding:0 .02em .1em;margin-bottom:-.1em;vertical-align:top}
 .l-frase .w>span{display:inline-block}
 .l-frase .forma{font-size:1.12em;padding-right:.06em}
-.l-frase .subrayado{position:absolute;left:18%;right:18%;bottom:-.08em;height:.06em;border-radius:99px;background:var(--fucsia);transform:scaleX(0);transform-origin:0 50%}
+.l-frase .forma{position:relative}.l-frase .subrayado{position:absolute;left:.04em;right:.1em;bottom:.02em;height:.06em;border-radius:99px;background:var(--fucsia);transform:scaleX(0);transform-origin:0 50%}
 @media (min-width:761px){.l-frase{font-size:clamp(40px,6.4vw,104px)}.l-frase .r:nth-child(3){display:inline}.l-frase .r:nth-child(3)::after{content:" "}.l-frase .r:nth-child(4){display:inline}}
 /* luz */
 .l-fondo{position:absolute;inset:0;background:var(--verde)}
@@ -142,7 +142,7 @@ else pf.innerHTML=montaje.map(function(f){return'<img src="'+F+f+'.jpg" alt="" d
 /* luz: marco, tarjetas y frase */
 $(".l-marco").innerHTML=todas.map(function(f){return'<img src="'+F+f+'.jpg" alt="" decoding="async">'}).join("");
 $(".l-ventana").innerHTML=S.map(function(s){return'<div class="tarjeta t-'+s.id+'"><p class="micro"><span>'+s.n+'</span><span>Servicio</span></p><h3>'+s.nombre+'</h3><p>'+s.txt+'</p></div>'}).join("");
-$(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","todas","las"],["<em class=\"forma\">pantallas?</em>"]].map(function(r){return'<span class="r">'+r.map(function(w){return"<span class=\"w\"><span>"+w+"</span></span>"}).join(" ")+"</span>"}).join("")+'<i class="subrayado"></i>';
+$(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","todas","las"],["<em class=\"forma\">pantallas?<i class=\"subrayado\"></i></em>"]].map(function(r){return'<span class="r">'+r.map(function(w){return"<span class=\"w\"><span>"+w+"</span></span>"}).join(" ")+"</span>"}).join("");
 
 /* medidas: marco, ventana de tarjetas y riel */
 var marco=$(".l-marco"),ventana=$(".l-ventana"),riel=$(".l-riel");
