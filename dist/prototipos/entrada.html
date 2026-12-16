@@ -73,7 +73,7 @@ body.listo{overflow:auto}
 /* luz */
 .l-fondo{position:absolute;inset:0;background:var(--verde)}
 .l-punto{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--fucsia);z-index:5;box-shadow:0 0 0 0 rgba(255,46,126,.5),0 0 40px 10px rgba(255,46,126,.45);opacity:0}
-.l-riel{position:absolute;height:2px;background:rgba(244,243,238,.25);transform-origin:0 50%;transform:scaleX(0)}
+.l-riel{position:absolute;height:2px;background:rgba(244,243,238,.25);clip-path:inset(-8px 100% -8px 0)}
 .l-riel i{position:absolute;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(244,243,238,.45)}
 .l-rayos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .l-rayos path{fill:none;stroke:var(--fucsia);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,46,126,.8))}
@@ -216,13 +216,14 @@ function luz(t){
  A($(".l-frase"),salida,t+2950,420,E2);
  A(fondo,[{backgroundColor:"#0f3d2e"},{backgroundColor:"#07110d"}],t+2900,600,E2);
  var t0=t+3250,paso=1900;
- A(riel,[{transform:"scaleX(0)"},{transform:"scaleX(.125)"}],t0,320,E2);
+ var corte=function(f){return{clipPath:"inset(-8px "+(100-f*100)+"% -8px 0)"}};
+ A(riel,[corte(0),corte(.125)],t0,320,E2);
  A(dot,[{opacity:1,transform:pos(d0,hueco.width/26)},{opacity:1,transform:pos(paradas[0])}],t0-60,460,E2);
  var rayos=$$(".l-rayos path"),fotos=$$(".l-marco img"),tarjetas=$$(".tarjeta"),j=0;
  A(marco,[{opacity:0,transform:"scale(.86)"},{opacity:1,transform:"none"}],t0+260,520,E1);
  S.forEach(function(s,k){
   var B=t0+k*paso;
-  if(k>0){A(dot,[{transform:pos(paradas[k-1])},{transform:pos(paradas[k])}],B,360,E2);A(riel,[{transform:"scaleX("+(.125+.25*(k-1))+")"},{transform:"scaleX("+(.125+.25*k)+")"}],B,360,E2)}
+  if(k>0){A(dot,[{transform:pos(paradas[k-1])},{transform:pos(paradas[k])}],B,360,E2);A(riel,[corte(.125+.25*(k-1)),corte(.125+.25*k)],B,360,E2)}
   A(dot,[{transform:pos(paradas[k],1)},{transform:pos(paradas[k],1.7)},{transform:pos(paradas[k],1)}],B+330,360,"ease-out");
   var ray=rayos[k],L=ray.getTotalLength();ray.style.strokeDasharray=L;
   A(ray,[{strokeDashoffset:L,opacity:1},{strokeDashoffset:0,opacity:1}],B+300,260,E2);
