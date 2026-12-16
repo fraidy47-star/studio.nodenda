@@ -1245,3 +1245,26 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .c-web.cierre-servicio .boton:not(.lleno){border-color:rgba(244,243,238,.5)}
 .c-web.cierre-servicio .gota path{fill:#2b4568}
 .quieto .tapa-nodo{animation:none}
+
+/* Ajustes tras revisar la vista previa */
+.hero-globo{left:auto;right:7%;top:30%;max-width:56%;border-radius:16px 16px 4px 16px}
+.compa-node{width:60px;height:60px;border-radius:50%;background:var(--papel);padding:7px 8px 5px;box-shadow:0 14px 30px -14px rgba(15,35,28,.55)}
+.compa-node .node{width:100%;height:100%}
+@media (max-width:900px){.hero-globo{right:6%;top:26%;max-width:66%}}
+@media (max-width:520px){.compa-node{width:52px;height:52px;padding:6px 7px 4px}}
+/* El punto del logo es siempre fucsia (manual de marca); conserva el saltito */
+@keyframes nodo{0%,14%,25%,39%,50%,64%,75%,89%,100%{fill:#FF2E7E;transform:none}20%,45%,70%,95%{fill:#FF2E7E;transform:translateY(-55%) scale(1.12)}}
+.telon .nodo{animation:cae .7s cubic-bezier(.3,1.6,.5,1) .7s both}
+/* Tarjetas de servicios de la portada según la matriz de color del manual */
+.servicio.n-branding{background:var(--papel)}
+.servicio.n-web{background:var(--marino);color:var(--papel)}
+.servicio.n-tienda{background:var(--manteca);color:var(--tinta)}
+.servicio.n-redes{background:var(--verde);color:var(--papel)}
+.servicio.n-web .para,.servicio.n-redes .para{color:var(--papel)}
+.servicio.n-web h4,.servicio.n-redes h4{opacity:.75}
+.servicio.n-web .tildes li::before{background-color:var(--acero)}
+.servicio.n-redes .tildes li::before{background-color:var(--rosa)}
+.servicio.n-tienda .tildes li::before{background-color:var(--papel)}
+.servicio.n-branding .tildes li::before{background-color:var(--lima)}
+.servicio.n-web .enlace,.servicio.n-redes .enlace{color:var(--papel)}
+.servicio.n-web .enlace:hover,.servicio.n-redes .enlace:hover,.servicio.n-tienda .enlace:hover,.servicio.n-branding .enlace:hover{color:var(--fucsia)}
