@@ -60,7 +60,7 @@ window.DATOS = {
   servicios: [
     { id: "branding", nombre: "Branding", img: "branding", pagina: "branding.html",
       paraQuien: "Para quien está empezando, o ya vende y siente que su imagen no lo representa. Armamos una identidad que se reconozca y se sostenga en la web, el packaging y las redes.",
-      muestras: ["v:identidad", "v:branding", "branding"], frase: "Tu marca pensada de punta a punta: cómo se ve, qué transmite y cómo se diferencia.",
+      muestras: ["v:identidad", "v:branding", "lanzamiento/identidad"], frase: "Tu marca pensada de punta a punta: cómo se ve, qué transmite y cómo se diferencia.",
       incluye: ["Concepto", "Logo y variantes", "Colores y tipografía", "Recursos gráficos", "Tono de voz", "Guía de marca", "Aplicaciones"],
       nota: "Todos entregan los archivos finales vectoriales y digitales.",
       noIncluyeComun: ["Registro legal de marca", "Impresión y fabricación", "Diseño de publicaciones para redes sociales", "Desarrollo de sitios web"],
