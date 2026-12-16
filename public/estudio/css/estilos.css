@@ -1213,7 +1213,7 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .tapa-servicio .rotulo i{background:var(--c)}
 .tapa-servicio .rotulo .micro{opacity:.7;font-size:12px}
 .tapa-servicio .bajada{color:rgba(244,243,238,.86);max-width:52ch}
-.tapa-servicio .boton.lleno{background:var(--c);border-color:var(--c);color:var(--tinta)}
+.tapa-servicio .boton.lleno{background:var(--fucsia);border-color:var(--fucsia);color:var(--tinta)}
 .tapa-servicio .boton:not(.lleno){border-color:rgba(244,243,238,.45);color:var(--papel)}
 .tapa-servicio .boton:not(.lleno):hover{background:var(--papel);color:var(--tinta)}
 .tapa-servicio .gota circle{fill:var(--fucsia)}
@@ -1268,3 +1268,4 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .servicio.n-branding .tildes li::before{background-color:var(--lima)}
 .servicio.n-web .enlace,.servicio.n-redes .enlace{color:var(--papel)}
 .servicio.n-web .enlace:hover,.servicio.n-redes .enlace:hover,.servicio.n-tienda .enlace:hover,.servicio.n-branding .enlace:hover{color:var(--fucsia)}
+@media (max-width:560px){.hero-sello{white-space:normal;width:max-content;max-width:86%;text-align:center;line-height:1.35;font-size:9.5px;letter-spacing:.04em}}
