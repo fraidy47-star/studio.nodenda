@@ -2072,7 +2072,7 @@ export async function manejarPeticion(request, { store, env = {}, cache = null, 
       const headers = new Headers(assetResponse.headers);
       headers.set('X-Content-Type-Options', 'nosniff');
       headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-      // Las copias en *.workers.dev no deben competir en Google con studio.nodenda.shop.
+      // Las copias en *.workers.dev no deben competir en Google con nodenda.shop.
       if (url.hostname.endsWith('.workers.dev')) {
         headers.set('X-Robots-Tag', 'noindex, nofollow');
       }

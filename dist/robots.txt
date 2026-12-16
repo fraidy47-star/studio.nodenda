@@ -5,4 +5,4 @@ Disallow: /editar
 Disallow: /demo
 Disallow: /api/
 
-Sitemap: https://studio.nodenda.shop/sitemap.xml
+Sitemap: https://nodenda.shop/sitemap.xml
