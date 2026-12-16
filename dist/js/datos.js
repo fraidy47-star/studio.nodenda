@@ -69,11 +69,11 @@ window.DATOS = {
         "Arquitectura de contenido y diseño visual 100 % alineado a tu marca",
         "Desarrollo responsivo desde cero con transiciones suaves, micro-interacciones y jerarquía clara de lectura",
         "Integración de formularios de contacto y botones directos a WhatsApp y redes",
-        "Optimización básica de velocidad, estructura SEO inicial y publicación en tu dominio"
+        "Optimización básica de velocidad, estructura SEO inicial y publicación con hosting incluido, en un subdominio de nodenda.shop o en tu dominio propio"
       ],
-      resumen: ["Diseño a medida de tu marca", "Celular y computadora", "WhatsApp y formularios", "SEO inicial y publicación"],
+      resumen: ["Diseño a medida de tu marca", "Celular y computadora", "WhatsApp y formularios", "Hosting incluido"],
       noIncluye: [
-        "Pago de dominio y hosting (van a nombre del cliente)",
+        "Pago del dominio propio, si querés uno (va a nombre del cliente)",
         "Redacción integral de textos largos desde cero (salvo que se agregue como extra)",
         "Pasarelas de pago o carrito de compras (para eso corresponde Tienda Online)"
       ],
@@ -183,7 +183,7 @@ window.DATOS = {
     ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
     ["¿Cuánto tarda?", "Depende del servicio y del alcance. El plazo queda escrito en tu presupuesto y corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
-    ["¿Mi web sale con dominio?", "Tu sitio puede salir con un subdominio como tunegocio.nodenda.shop, o con tu propio dominio. El dominio y el hosting van a nombre del cliente."],
+    ["¿Mi web sale con dominio?", "Tu sitio puede salir con un subdominio como tunegocio.nodenda.shop, o con tu propio dominio. El hosting está incluido. El dominio propio se paga aparte y va a nombre del cliente."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
     ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: catálogos, mini apps o piezas editoriales. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
   ],
@@ -200,8 +200,8 @@ window.DATOS = {
     titulo: "Tu sitio, con su dirección propia.",
     rubros: ["tunegocio", "barberia", "estetica", "indumentaria", "cafeteria", "panaderia", "veterinaria", "gimnasio", "floreria"],
     puntos: [
-      ["Subdominio", "Tu sitio puede salir online con un subdominio como tunegocio.nodenda.shop."],
-      ["Dominio propio", "Si ya tenés tu dominio, o querés uno, lo conectamos. El dominio y el hosting van a nombre del cliente."]
+      ["Subdominio", "Tu sitio sale online con hosting incluido y un subdominio como tunegocio.nodenda.shop, sin pagar dominio."],
+      ["Dominio propio", "Si ya tenés tu dominio, o querés uno, lo conectamos. El hosting sigue incluido y el dominio se paga aparte, a nombre del cliente."]
     ]
   },
 
@@ -277,7 +277,7 @@ window.DATOS = {
       ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Las rondas de revisión quedan definidas en el presupuesto. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
-      ["Hosting, dominio y plataformas", "El dominio y el hosting van a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
+      ["Hosting, dominio y plataformas", "En los sitios web el hosting está incluido. El dominio propio, si lo querés, se paga aparte y va a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
       ["Propiedad del trabajo", "Cuando el trabajo está pagado completo, el diseño final es tuyo. No mostramos tu proyecto ni el nombre de tu negocio sin tu permiso."],
       ["Arrepentimiento", "Si contratás a distancia, podés revocar la aceptación dentro de los 10 días corridos, según la Ley 24.240 de Defensa del Consumidor. Para hacerlo, escribinos a {email} o por WhatsApp al {telefono}."],
       ["Ley y jurisdicción", "Rigen las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales competentes de la República Argentina. Última actualización: {actualizado}."] ] }
