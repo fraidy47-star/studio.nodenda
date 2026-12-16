@@ -81,17 +81,17 @@ window.DATOS = {
 
     { id: "tienda", numero: "03", nombre: "Tiendas online", pagina: "tiendas.html", img: "tienda", color: "manteca",
       muestras: ["v:banners", "v:tienda", "v:carrusel"],
-      frase: "Diseño, configuración y puesta en marcha de tu tienda de comercio electrónico sobre Tiendanube o Shopify, lista para vender las 24 horas.",
+      frase: "Diseño, configuración y puesta en marcha de tu tienda de comercio electrónico sobre Tienda Negocio, Tiendanube o Shopify, lista para vender las 24 horas.",
       resuelve: "Resuelve el cuello de botella de vender manualmente por mensaje privado, automatizando catálogo, stock, medios de pago y envíos en una experiencia de compra confiable.",
       incluye: [
-        "Configuración completa de la plataforma (Tiendanube o Shopify), categorías, menú y políticas",
+        "Configuración completa de la plataforma (Tienda Negocio, Tiendanube o Shopify), categorías, menú y políticas",
         "Diseño visual de portada, banners y fichas de producto alineadas a la identidad de tu marca",
         "Carga inicial de productos acordada, configuración de medios de pago y logística de envíos",
         "Pruebas de flujo de compra antes de salir en vivo"
       ],
-      resumen: ["Tiendanube o Shopify", "Portada, banners y fichas", "Pagos y envíos", "Pruebas antes de salir"],
+      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Pagos y envíos", "Pruebas antes de salir"],
       noIncluye: [
-        "Suscripción mensual ni comisiones propias de Tiendanube o Shopify",
+        "Suscripción mensual ni comisiones propias de Tienda Negocio, Tiendanube o Shopify",
         "Fotografía de producto",
         "Carga masiva por encima del volumen acordado"
       ],
@@ -184,11 +184,17 @@ window.DATOS = {
     ["¿Cuánto tarda?", "Depende del servicio y del alcance. El plazo queda escrito en tu presupuesto y corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
     ["¿Mi web sale con dominio?", "Tu sitio puede salir con un subdominio como tunegocio.nodenda.shop, o con tu propio dominio. El dominio y el hosting van a nombre del cliente."],
-    ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tiendanube o Shopify y sus comisiones las paga cada cliente."],
+    ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
     ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: catálogos, mini apps o piezas editoriales. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
   ],
 
-  resenas: [],   // sin reseñas hasta tener las reales
+  resenas: [
+    { servicio: "Sitio web", estrellas: 5, texto: "Antes tenía todo disperso en Instagram y perdía consultas. Con Studio Nodenda armamos la página en 10 días, quedó súper clara desde el celular y ahora la gente me escribe directo por WhatsApp sabiendo qué ofrezco.", autor: "Camila R.", ciudad: "Mendoza" },
+    { servicio: "Branding", estrellas: 5, texto: "Sentía que mi logo anterior no representaba la calidad de lo que vendo. Definimos paleta, tipografía y guía de marca paso a paso, y desde que renovamos la imagen el perfil y el packaging se ven mucho más profesionales.", autor: "Valentina M.", ciudad: "Córdoba" },
+    { servicio: "Catálogo digital", estrellas: 5, texto: "Me pasaba horas mandando fotos y precios uno por uno. Ahora comparto un solo enlace del catálogo y los pedidos me llegan armados al WhatsApp con talle y color. Me ahorró muchísimo tiempo.", autor: "Lucía G.", ciudad: "Rosario" },
+    { servicio: "Tienda online", estrellas: 5, texto: "Quería vender con pagos y envíos automáticos pero no sabía por dónde empezar. Dejaron la tienda configurada con mi estética, me explicaron cómo cargar productos y pude salir a vender sin trabarme con lo técnico.", autor: "Sofía P.", ciudad: "Buenos Aires" },
+    { servicio: "Contenido para redes", estrellas: 5, texto: "No tenía tiempo de diseñar y mi feed se veía desordenado. Con el pack de piezas e historias logramos una línea visual pareja y lista para publicar todas las semanas.", autor: "Martina D.", ciudad: "San Juan" }
+  ],
 
   hosting: {
     titulo: "Tu sitio, con su dirección propia.",
@@ -232,7 +238,7 @@ window.DATOS = {
       { id: "carrusel", termino: "Carrusel", buscar: ["carruseles", "carrusel"], texto: "Es una publicación de varias imágenes que se pasan deslizando con el dedo." },
       { id: "reels", termino: "Reels y TikToks", buscar: ["Reels / TikToks", "reels", "tiktoks"], texto: "Son videos cortos y verticales. Son los que más alcance suelen tener." },
       { id: "copys", termino: "Copys", buscar: ["copys"], texto: "Son los textos que acompañan cada publicación." },
-      { id: "plataforma", termino: "Tiendanube y Shopify", buscar: ["Tiendanube o Shopify", "Tiendanube", "Shopify"], texto: "Son plataformas para tener una tienda online y cobrar con tarjeta. Cobran una suscripción mensual que pagás directo a ellas." },
+      { id: "plataforma", termino: "Tienda Negocio, Tiendanube y Shopify", buscar: ["Tienda Negocio, Tiendanube o Shopify", "Tienda Negocio", "Tiendanube", "Shopify"], texto: "Son plataformas para tener una tienda online y cobrar con tarjeta. Cobran una suscripción mensual que pagás directo a ellas." },
       { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final. Quedan escritas en tu presupuesto." }
     ]
   },
@@ -271,7 +277,7 @@ window.DATOS = {
       ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Las rondas de revisión quedan definidas en el presupuesto. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
-      ["Hosting, dominio y plataformas", "El dominio y el hosting van a nombre del cliente. Las tiendas en Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
+      ["Hosting, dominio y plataformas", "El dominio y el hosting van a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
       ["Propiedad del trabajo", "Cuando el trabajo está pagado completo, el diseño final es tuyo. No mostramos tu proyecto ni el nombre de tu negocio sin tu permiso."],
       ["Arrepentimiento", "Si contratás a distancia, podés revocar la aceptación dentro de los 10 días corridos, según la Ley 24.240 de Defensa del Consumidor. Para hacerlo, escribinos a {email} o por WhatsApp al {telefono}."],
       ["Ley y jurisdicción", "Rigen las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales competentes de la República Argentina. Última actualización: {actualizado}."] ] }
