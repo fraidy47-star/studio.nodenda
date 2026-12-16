@@ -1,4 +1,4 @@
-/* Entrada del inicio: intro, persiana, frase y luz por los servicios, y el signo cae en el logo.
+/* Entrada del inicio: persiana, frase y luz por los servicios, y el signo cae en la portada.
    Se ve una vez por visita (?entrada la fuerza, ?en=ms la congela para revisarla). */
 (function(){
 "use strict";
@@ -9,7 +9,7 @@ try{ya=sessionStorage.getItem("entrada2")==="1"}catch(e){}
 if((ya&&!forzar)||quieto){show.remove();return}
 raiz.classList.add("entrando","mostrando");
 
-/* Cuando esté el video de branding, poné acá su ruta, por ejemplo "video/branding-nodenda.mp4". Mientras tanto se usan las fotos. */
+/* Cuando esté el video de branding, poné acá su ruta, por ejemplo "video/branding-nodenda.mp4". Mientras tanto se usa la imagen responsive. */
 var VIDEO_PERSIANA="";
 
 var $=function(s,c){return(c||show).querySelector(s)},$$=function(s,c){return[].slice.call((c||show).querySelectorAll(s))};
@@ -21,11 +21,9 @@ var F="img/proyectos/",S=[
  {id:"tienda",n:"03",nombre:"Tiendas online",txt:"Tienda Negocio, Tiendanube o Shopify · Pagos y envíos",fotos:["tienda-1"]},
  {id:"redes",n:"04",nombre:"Contenido para redes",txt:"Grilla mensual · Reels y TikToks · Copys listos",fotos:["redes-1","redes-2"]}];
 var todas=[];S.forEach(function(s){s.fotos.forEach(function(f){todas.push(f)})});
-var montaje=["branding-1","branding-4","web-1","branding-5","tienda-1","branding-2","redes-1","branding-3","redes-2"];
 
 /* armado */
 show.innerHTML='<section class="capa c-persiana" aria-hidden="true"><div class="p-fondo"></div><div class="tablas"></div><div class="solo-punto"></div></section>'+
- '<section class="capa c-intro" aria-hidden="true"><div class="sw-verde"></div><div class="lockup"><svg viewBox="0 0 100 100"><path class="i-arco" fill="currentColor" d="'+ARCO+'"/><circle class="i-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg><strong>studio <b>nodenda</b></strong><div class="debajo i-lista"><span>Branding</span><span>Sitios web</span><span>Tiendas online</span><span>Contenido para redes</span></div></div></section>'+
  '<section class="capa c-luz" aria-hidden="true"><div class="l-fondo"></div><div class="lockup l-lockup"><svg viewBox="0 0 100 100"><path class="l-arco" fill="currentColor" d="'+ARCO+'"/><circle class="l-hueco" cx="80" cy="80" r="13" fill="none"/></svg><div class="l-texto"><p class="l-frase"></p></div></div>'+
  '<div class="l-riel"><i></i><i></i><i></i><i></i></div><svg class="l-rayos"></svg><div class="l-marco"></div><div class="l-ventana"></div><div class="l-punto"></div></section>'+
  '<button class="s-saltar sw-micro" type="button">Saltar intro</button>';
@@ -34,7 +32,7 @@ var tablasHTML="";for(var i=0;i<10;i++)tablasHTML+='<div class="tabla" style="--
 $(".tablas").innerHTML=tablasHTML;$(".solo-punto").innerHTML=marcaHTML;
 var pf=$(".p-fondo");
 if(VIDEO_PERSIANA)pf.innerHTML='<video src="'+VIDEO_PERSIANA+'" muted playsinline autoplay loop preload="auto"></video>';
-else pf.innerHTML=montaje.map(function(f){return'<img src="'+F+f+'.jpg" alt="" decoding="async">'}).join("");
+else pf.innerHTML='<picture><source media="(min-width: 900px) and (orientation: landscape)" srcset="'+F+'persiana-horizontal.jpg"><img src="'+F+'persiana-vertical.jpg" alt="" fetchpriority="high" decoding="async"></picture>';
 $(".l-marco").innerHTML=todas.map(function(f){return'<img src="'+F+f+'.jpg" alt="" decoding="async">'}).join("");
 $(".l-ventana").innerHTML=S.map(function(s){return'<div class="tarjeta t-'+s.id+'"><p class="sw-micro"><span>'+s.n+'</span><span>Servicio</span></p><h3>'+s.nombre+'</h3><p>'+s.txt+'</p></div>'}).join("");
 $(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","todas","las"],['<em class="forma">pantallas?<i class="subrayado"></i></em>']].map(function(r){return'<span class="r">'+r.map(function(w){return'<span class="w"><span>'+w+"</span></span>"}).join(" ")+"</span>"}).join("");
@@ -58,41 +56,27 @@ function A(el,kf,t,d,ease,fill,enHero){if(!el)return;var f=fill||(usados.has(el)
 function AA(els,kf,t,d,ease,paso,fill){els.forEach(function(e,k){A(e,kf,t+k*(paso||0),d,ease,fill)})}
 var E1="cubic-bezier(.16,1,.3,1)",E2="cubic-bezier(.7,0,.2,1)",REBOTE="cubic-bezier(.3,1.6,.5,1)";
 var avisos=[];function C(t,f){avisos.push([t*LENTO,f])}
-var capas={p:$(".c-persiana"),i:$(".c-intro"),l:$(".c-luz")},seq=["i","p","l"];
+var capas={p:$(".c-persiana"),l:$(".c-luz")},seq=["p","l"];
 seq.forEach(function(k,z){capas[k].style.zIndex=z+1});
 function circulo(capa,t){A(capa,[{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(75% at 50% 50%)"}],t,520,E2)}
 
 function persiana(t){
- A(capas.p,[{opacity:0},{opacity:1}],t,180,"linear");
- A($(".p-fondo",capas.p),[{opacity:0},{opacity:1}],t+500,120,"linear");
- A($(".solo-punto",capas.p),[{opacity:0},{opacity:1}],t+900,180,"linear");
  var tablas=$$(".tabla");
  AA(tablas,[{transform:"rotateY(0deg) scaleY(0)"},{transform:"rotateY(0deg) scaleY(1)"}],t,420,E2,28);
  $$(".sw-marca").forEach(function(m){
   AA($$(".studio span",m),[{transform:"translateY(110%)"},{transform:"none"}],t+380,520,E1,28);
   AA($$(".nombre span",m),[{transform:"translateY(105%)"},{transform:"none"}],t+520,760,E1,45);
  });
- var fotos=$$(".p-fondo img");
- fotos.forEach(function(img,k){var s=t+1150+k*95;A(img,[{opacity:1,transform:"scale(1.18)"},{opacity:1,transform:"scale(1.04)"}],s,95,"linear","forwards");if(k<fotos.length-1)A(img,[{opacity:0},{opacity:0}],s+95,1,"linear","forwards")});
- AA(tablas,[{transform:"rotateY(0deg) scaleY(1)"},{transform:"rotateY(66deg) scaleY(1)"}],t+1350,620,E2,30);
- AA(tablas,[{transform:"rotateY(66deg) scaleY(1)"},{transform:"rotateY(90deg) scaleY(1)"}],t+2250,380,E2,22);
  var pto=$(".solo-punto .pto"),r=pto.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  var lejos=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*2.2/Math.max(r.width,4);
  pto.style.transformOrigin="50% 50%";
+ A(pto,[{transform:"translateY(105%)",opacity:0},{transform:"none",opacity:1}],t+520+7*45,760,E1);
+ var img=$(".p-fondo img");
+ A(img,[{opacity:1,transform:"scale(1.12)"},{opacity:1,transform:"scale(1)"}],t+1050,1600,E1,"forwards");
+ AA(tablas,[{transform:"rotateY(0deg) scaleY(1)"},{transform:"rotateY(66deg) scaleY(1)"}],t+1350,620,E2,30);
+ AA(tablas,[{transform:"rotateY(66deg) scaleY(1)"},{transform:"rotateY(90deg) scaleY(1)"}],t+2250,380,E2,22);
  A(pto,[{transform:"scale(1)"},{transform:"scale("+lejos+")"}],t+2420,560,"cubic-bezier(.8,0,.6,1)");
  return 2950;
-}
-function intro(t){
- circulo(capas.i,t);
- A($(".i-arco"),[{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0)"}],t+220,620,E2);
- var p=$(".i-punto");p.style.transformBox="fill-box";p.style.transformOrigin="50% 50%";
- A(p,[{transform:"translateY(-500%)",opacity:0},{transform:"none",opacity:1}],t+620,560,REBOTE);
- A(p,[{fill:"#ff2e7e"},{fill:"#c9bff0"},{fill:"#a8e6c3"},{fill:"#f3e3a6"},{fill:"#ff2e7e"}],t+1200,1100,"linear","forwards");
- A($(".c-intro strong"),[{opacity:0,transform:"translateY(34px)"},{opacity:1,transform:"none"}],t+820,520,E1);
- var items=$$(".i-lista span");
- AA(items,[{opacity:0,transform:"translateY(34px)"},{opacity:1,transform:"none"}],t+1100,420,E1,190);
- AA(items,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-18px)"}],t+2250,280,E2,40);
- return 2550;
 }
 function luz(t){
  var capa=capas.l;circulo(capa,t);
@@ -149,7 +133,7 @@ function cierre(t){
  return 1350;
 }
 
-var fn={p:persiana,i:intro,l:luz},t=200,inicios=[];
+var fn={p:persiana,l:luz},t=200,inicios=[];
 seq.forEach(function(k){inicios.push(t);t+=fn[k](t)});
 seq.forEach(function(k,z){if(z<seq.length-1)A(capas[k],[{opacity:0},{opacity:0}],inicios[z+1]+820,1,"linear","forwards")});
 var total=(t+cierre(t))*LENTO;
