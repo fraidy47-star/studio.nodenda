@@ -60,9 +60,9 @@ window.DATOS = {
   servicios: [
     { id: "branding", nombre: "Branding", img: "branding", pagina: "branding.html",
       paraQuien: "Para quien está empezando, o ya vende y siente que su imagen no lo representa. Armamos una identidad que se reconozca y se sostenga en la web, el packaging y las redes.",
-      muestras: ["v:identidad", "v:branding", "branding"], frase: "Tu marca pensada de punta a punta: cómo se ve, cómo habla y cómo se usa.",
+      muestras: ["v:identidad", "v:branding", "branding"], frase: "Tu marca pensada de punta a punta: cómo se ve, qué transmite y cómo se diferencia.",
       incluye: ["Concepto", "Logo y variantes", "Colores y tipografía", "Recursos gráficos", "Tono de voz", "Guía de marca", "Aplicaciones"],
-      nota: "El packaging complejo, las presentaciones y el registro de la marca no están incluidos: se cotizan aparte.",
+      nota: "Todos los planes incluyen los archivos finales de identidad en formatos digitales y vectoriales. No incluye en ningún plan: registro legal de marca, impresión, fabricación, diseño de publicaciones para redes sociales ni desarrollo de sitios web.",
       pasos: [
         ["Te conocemos", "Qué hacés, a quién le vendés y cómo querés que te vean."],
         ["Definimos el concepto", "La idea, la personalidad y el tono de tu marca."],
@@ -71,18 +71,63 @@ window.DATOS = {
         ["La llevamos a la práctica", "Piezas donde tu marca se va a ver de verdad."]
       ],
       planes: [
-        { nombre: "Básico", precio: "marcaEsencial", para: "La base para empezar.", tope: "Logo, paleta y tipografías",
-          incluye: ["Logo", "Paleta de colores", "Tipografías", "Archivos para web e impresión"],
+        { nombre: "Básico", precio: "marcaEsencial",
+          para: "Para negocios que necesitan una imagen profesional y una identidad visual bien definida.",
+          tope: "Identidad esencial — Te damos una identidad visual profesional",
+          incluye: [
+            "Brief y análisis inicial del negocio",
+            "Logotipo principal y versiones alternativas",
+            "Isotipo o símbolo",
+            "Paleta de colores y tipografías",
+            "Elementos gráficos de identidad",
+            "Manual de marca básico",
+            "1 mockup de presentación"
+          ],
+          letraChica: "Todos los planes incluyen los archivos finales de identidad en formatos digitales y vectoriales.",
           plazo: "Hasta 5 días hábiles",
-          noIncluye: ["Variantes del logo", "Manual de marca", "Plantillas para redes", "Naming y packaging"] },
-        { nombre: "Completo", precio: "marcaCompleto", medio: true, para: "Tu marca lista para usarse.", tope: "Logo con variantes, manual básico y 3 plantillas",
-          incluye: ["Todo lo del plan Básico", "Variantes del logo", "Manual de marca básico", "3 plantillas para redes"],
+          noIncluye: ["Registro legal de marca", "Impresión y fabricación", "Diseño de publicaciones para redes sociales", "Desarrollo de sitios web"] },
+        { nombre: "Completo", precio: "marcaCompleto", medio: true,
+          para: "Para marcas que buscan diferenciarse, definir su personalidad y construir una identidad sólida.",
+          tope: "Branding estratégico — Construimos la estrategia y la identidad de tu marca",
+          incluye: [
+            "Investigación de mercado y competencia",
+            "Análisis del público objetivo",
+            "Propuesta de valor y posicionamiento",
+            "Propósito, misión, visión y valores",
+            "Tono de voz, tagline y mensajes clave",
+            "Validación del nombre existente",
+            "Sistema completo de logotipos",
+            "Paleta de colores y tipografías",
+            "Recursos gráficos y dirección de arte",
+            "Manual de marca completo",
+            "Papelería corporativa: tarjeta y hoja membretada",
+            "4 mockups de aplicación"
+          ],
+          letraChica: "Todos los planes incluyen los archivos finales de identidad en formatos digitales y vectoriales.",
           plazo: "Hasta 10 días hábiles",
-          noIncluye: ["Papelería", "Mockups", "Naming y packaging", "Registro de la marca"] },
-        { nombre: "Premium", precio: "marcaPro", para: "Tu marca, de punta a punta.", tope: "Naming, packaging, manual completo, papelería, kit de redes y mockups",
-          incluye: ["Todo lo del plan Completo", "Naming: nombres para tu marca, chequeados en redes y como dominio", "Packaging: 1 pieza con tu identidad, lista para imprimir", "Manual de marca completo", "Papelería", "Kit de redes", "Mockups de tu marca aplicada: incluidos"],
-          todoIncluido: true, plazo: "Hasta 15 días hábiles",
-          noIncluye: ["Packaging complejo", "Registro de la marca", "Impresión"] }
+          noIncluye: ["Registro legal de marca", "Impresión y fabricación", "Diseño de publicaciones para redes sociales", "Desarrollo de sitios web"] },
+        { nombre: "Premium", precio: "marcaPro", todoIncluido: true,
+          para: "Para marcas que necesitan construir su identidad desde cero o transformar completamente su imagen.",
+          tope: "Branding integral — Creamos tu marca integralmente, incluso su nombre y sus aplicaciones comerciales",
+          incluye: [
+            "Investigación profunda de mercado y competencia",
+            "Análisis de hasta 3 perfiles de clientes ideales",
+            "Estrategia y posicionamiento de marca",
+            "Propósito, misión, visión, valores y personalidad",
+            "Creación del nombre: hasta 5 propuestas",
+            "Tono de voz, tagline y manifiesto de marca",
+            "Sistema integral de logotipos",
+            "Paleta cromática y tipografías completas",
+            "Recursos gráficos y dirección de arte",
+            "Manual de marca integral",
+            "Papelería corporativa: hasta 5 piezas",
+            "Diseño de packaging o etiquetas",
+            "8 mockups de aplicación",
+            "Guía de implementación de marca"
+          ],
+          letraChica: "Todos los planes incluyen los archivos finales de identidad en formatos digitales y vectoriales.",
+          plazo: "Hasta 15 días hábiles",
+          noIncluye: ["Registro legal de marca", "Impresión y fabricación", "Diseño de publicaciones para redes sociales", "Desarrollo de sitios web"] }
       ] },
     { id: "catalogo", nombre: "Catálogos digitales", img: "catalogo", pagina: "catalogos.html",
       paraQuien: "Para quien vende por mensaje y está cansado de mandar fotos y precios uno por uno. Compartís un enlace y el pedido te llega armado al WhatsApp.",
@@ -190,20 +235,37 @@ window.DATOS = {
   paginas: {
     branding: {
       frase: ["Tu negocio ya es bueno.", "Ahora tiene que parecerlo."],
-      bajada: "Branding es todo lo que hace que tu marca se reconozca: el logo, los colores, las tipografías, cómo habla y cómo se ve en cada lugar.",
+      bajada: "Tu marca pensada de punta a punta: cómo se ve, qué transmite y cómo se diferencia. Desde la identidad esencial hasta el branding integral.",
       boton: "Quiero mi marca", wa: "Hola, quiero info sobre Branding.",
       sirve: [["Que te reconozcan", "Que te vean una vez y te recuerden la próxima."], ["Cobrar lo que vale", "Una imagen profesional hace que tu precio tenga sentido."], ["Una sola marca en todos lados", "Instagram, web, etiquetas y local, con la misma cara."], ["Dejar de improvisar", "Colores, letras y reglas claras para cada pieza que hagas."]],
-      necesitas: [["Estoy arrancando y necesito un logo", "Básico"], ["Quiero mi marca lista para usar en redes", "Completo"], ["Quiero la marca completa, con papelería y kit de redes", "Premium"], ["Todavía no tengo nombre", "Premium", "El Premium trae naming"], ["Necesito una etiqueta, caja o bolsa con mi marca", "Premium", "El Premium trae 1 pieza de packaging"]],
+      necesitas: [
+        ["Necesito una imagen profesional y una identidad visual definida", "Básico", "Identidad esencial"],
+        ["Quiero estrategia, personalidad, tono de voz y papelería", "Completo", "Branding estratégico"],
+        ["Necesito crear mi marca desde cero o transformar su imagen", "Premium", "Branding integral"],
+        ["Todavía no tengo nombre para mi marca", "Premium", "Hasta 5 propuestas de nombre"],
+        ["Necesito diseño de packaging o etiquetas y más papelería", "Premium", "Packaging y hasta 5 piezas"]
+      ],
       tituloPasos: "Cómo armamos tu marca",
-      encargamos: ["La idea y el concepto de tu marca", "El diseño del logo y sus versiones, según el plan", "Colores, tipografías y recursos gráficos", "Los archivos listos para web e imprenta"],
-      noIncluye: ["El registro de la marca", "La impresión de las piezas", "Packaging complejo y presentaciones: se cotizan aparte"],
+      encargamos: [
+        "Brief, análisis o investigación de marca, según el plan",
+        "Logotipo, versiones alternativas o sistema de logotipos e isotipo",
+        "Paleta de colores, tipografías, recursos gráficos y dirección de arte",
+        "Manual de marca, papelería corporativa, packaging y mockups, según el plan",
+        "Archivos finales de identidad en formatos digitales y vectoriales"
+      ],
+      noIncluye: [
+        "Registro legal de marca",
+        "Impresión y fabricación",
+        "Diseño de publicaciones para redes sociales",
+        "Desarrollo de sitios web"
+      ],
       preguntas: [
-        ["¿Qué diferencia hay entre un logo y una marca?", "El logo es una parte. La marca es el conjunto: logo, colores, tipografías, tono y cómo se aplica en cada lugar, para que siempre se vea igual."],
-        ["¿Qué archivos me entregan?", "Los archivos de tu marca listos para usar en la web y para imprimir. Desde el plan Completo, también las variantes del logo y el manual de marca."],
+        ["¿Qué diferencia hay entre un logo y una marca?", "El logo es una parte. La marca es el conjunto: logotipo, isotipo, colores, tipografías, estrategia, tono de voz y cómo se aplica en cada pieza."],
+        ["¿Qué archivos me entregan?", "Todos los planes incluyen los archivos finales de identidad en formatos digitales y vectoriales, junto con el manual de marca correspondiente (básico, completo o integral)."],
+        ["¿Qué incluye cada plan?", "Básico (Identidad esencial) te da una identidad visual profesional con logo, versiones, isotipo, paleta, tipografías, elementos gráficos, manual básico y 1 mockup. Completo (Branding estratégico) suma investigación de mercado, público objetivo, posicionamiento, propósito, tono de voz, validación del nombre, dirección de arte, manual completo, tarjeta, hoja membretada y 4 mockups. Premium (Branding integral) crea tu marca desde cero: hasta 3 perfiles ideales, hasta 5 propuestas de nombre, manifiesto, hasta 5 piezas de papelería, packaging o etiquetas, 8 mockups y guía de implementación."],
         ["¿Cuántos cambios puedo pedir?", "Tenés rondas de revisión según el plan: 2 en el Básico, 3 en el Completo y 4 en el Premium."],
-        ["¿Ustedes registran la marca?", "No. El registro se hace en el INPI y no está incluido en ningún plan. Te entregamos la marca lista para que la registres si querés."],
-        ["Ya tengo logo, ¿me sirve igual?", "Sí. Escribinos con lo que tenés y te decimos si conviene ordenarlo o rediseñarlo, y qué plan te sirve."],
-        ["¿Qué plan trae naming y packaging?", "El Premium: incluye naming, con nombres chequeados en redes y como dominio, y 1 pieza de packaging lista para imprimir."]
+        ["¿Ustedes registran la marca o imprimen?", "No. Ningún plan incluye registro legal de marca, impresión ni fabricación. Tampoco incluyen diseño de publicaciones para redes sociales ni desarrollo de sitios web."],
+        ["¿Qué plan trae creación del nombre y packaging?", "El plan Premium: incluye creación del nombre (hasta 5 propuestas), diseño de packaging o etiquetas, hasta 5 piezas de papelería corporativa y 8 mockups de aplicación."]
       ],
       cierre: ["Que te reconozcan", "empieza por cómo te ves."]
     },
