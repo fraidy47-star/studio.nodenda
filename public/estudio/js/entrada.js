@@ -16,7 +16,7 @@ var F="img/proyectos/";
 
 /* armado */
 show.innerHTML='<section class="capa c-persiana" aria-hidden="true"><div class="p-fondo"></div><div class="tablas"></div><div class="solo-punto"></div></section>'+
- '<section class="capa c-luz" aria-hidden="true"><div class="l-fondo"></div><div class="lockup l-lockup"><svg viewBox="0 0 100 100"><path class="l-arco" fill="currentColor" d="'+ARCO+'"/><circle class="l-hueco" cx="80" cy="80" r="13" fill="none"/></svg><div class="l-texto"><p class="l-frase"></p></div></div>'+
+ '<section class="capa c-luz" aria-hidden="true"><div class="l-fondo"></div><div class="lockup l-lockup"><svg viewBox="0 0 100 100"><path class="l-arco" fill="currentColor" d="'+ARCO+'"/><circle class="l-hueco" cx="80" cy="80" r="13" fill="#ff2e7e" style="transform-box:fill-box;transform-origin:50% 50%"/></svg><div class="l-texto"><p class="l-frase"></p></div></div>'+
  '<span class="d-par d-izq">(</span><span class="d-par d-der">)</span><div class="dev"><div class="d-pant"><iframe class="d-a" tabindex="-1" title="Vista de la página" loading="eager"></iframe><iframe class="d-b" tabindex="-1" title="Vista de la página" loading="eager"></iframe></div><i class="d-notch"></i></div><div class="d-base"></div></section>'+
  '<button class="s-saltar sw-micro" type="button">Saltar intro</button>';
 var marcaHTML='<div class="sw-marca"><span class="studio">'+"Studio".split("").map(function(c){return"<span>"+c+"</span>"}).join("")+'</span><span class="nombre">'+"nodenda".split("").map(function(c){return"<span>"+c+"</span>"}).join("")+'<span class="pto"></span></span></div>';
@@ -90,6 +90,7 @@ function persiana(t){
 }
 function pantallas(t){
  var capa=capas.l;circulo(capa,t);
+ A($(".l-lockup .l-hueco"),[{transform:"scale(0)"},{transform:"scale(1.25)",offset:.7},{transform:"scale(1)"}],t+260,520,"ease-out");
  AA($$(".l-frase .w>span"),[{transform:"translateY(110%) rotate(6deg)"},{transform:"none"}],t+420,760,E1,70);
  var pa=$(".l-frase .forma");pa.style.display="inline-block";
  A(pa,[{color:"#f4f3ee"},{color:"#ff2e7e"}],t+1050,360,"linear");

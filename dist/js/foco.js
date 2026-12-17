@@ -1,5 +1,5 @@
 /* Foco colgante en la primera pantalla del inicio: cuelga de un cable, hace un cortocircuito y queda prendido.
-   Al lado hay un interruptor ON/OFF que lo prende y lo apaga.
+   Si lo tocan, se apaga o se prende, sin moverse de lugar.
    Arranca cuando termina la entrada (o enseguida si no hay entrada). En ?vista queda apagado. */
 (function(){
 "use strict";
@@ -7,12 +7,11 @@ var hero=document.querySelector('body[data-pagina=inicio] .hero');if(!hero)retur
 var raiz=document.documentElement,q=new URLSearchParams(location.search),vista=q.has("vista");
 var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var amb=document.createElement("div");amb.className="f-ambiente";amb.setAttribute("aria-hidden","true");
-var f=document.createElement("div");f.className="foco";f.setAttribute("aria-hidden","true");
-f.innerHTML='<div class="f-cable"></div><div class="f-agarre"></div><div class="f-bulbo"><div class="f-halo"></div><img class="f-off" src="img/foco-apagado.png" alt="" decoding="async"><img class="f-on" src="img/foco-prendido.png" alt="" decoding="async"></div>';
-var sw=document.createElement("button");sw.type="button";sw.className="f-switch";sw.setAttribute("role","switch");sw.setAttribute("aria-checked","false");sw.setAttribute("aria-label","Luz del foco");
-sw.innerHTML='<span class="fs-txt fs-on" aria-hidden="true">ON</span><span class="fs-palanca" aria-hidden="true"><i></i></span><span class="fs-txt fs-off" aria-hidden="true">OFF</span>';
+var f=document.createElement("div");f.className="foco";
+f.innerHTML='<div class="f-cable" aria-hidden="true"></div><div class="f-agarre" aria-hidden="true"></div><div class="f-bulbo"><div class="f-halo" aria-hidden="true"></div><img class="f-off" src="img/foco-apagado.png" alt="" decoding="async"><img class="f-on" src="img/foco-prendido.png" alt="" decoding="async"><button class="f-toque" type="button" role="switch" aria-checked="false" aria-label="Luz del foco"></button></div>';
+var sw=f.querySelector(".f-toque");
 if(vista)sw.tabIndex=-1;
-hero.insertBefore(amb,hero.firstChild);hero.insertBefore(f,amb.nextSibling);hero.appendChild(sw);
+hero.insertBefore(amb,hero.firstChild);hero.insertBefore(f,amb.nextSibling);
 var on=f.querySelector(".f-on"),off=f.querySelector(".f-off"),halo=f.querySelector(".f-halo"),bulbo=f.querySelector(".f-bulbo");
 var texto=hero.querySelector(".hero-texto"),celu=matchMedia("(max-width:760px)");
 
@@ -59,12 +58,12 @@ function encender(){
  },t));t+=p[1]});
 }
 
-/* el interruptor: prende con un chispazo corto, apaga al toque */
+/* tocar el foco: prende con un chispazo corto, apaga al toque; no se mueve de lugar */
 sw.addEventListener("click",function(){
  relojes.forEach(clearTimeout);relojes=[];listo=true;
  if(prendida){luz(0,quieto?0:160);marcar(false)}
  else if(quieto){luz(1);marcar(true)}
- else{luz(.7,25);chispas(2);temblor();relojes.push(setTimeout(function(){luz(.2,30)},70));relojes.push(setTimeout(function(){luz(1,260);marcar(true)},130));vaiven(.5)}
+ else{luz(.7,25);chispas(2);relojes.push(setTimeout(function(){luz(.2,30)},70));relojes.push(setTimeout(function(){luz(1,260);marcar(true)},130))}
 });
 
 if(vista)return;
