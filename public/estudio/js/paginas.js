@@ -36,13 +36,15 @@ function combos(H){
 /* ---------- página Servicios ---------- */
 function servicios(H){
   var h="";
-  h+='<section class="pg-sv-tapa" data-oscuro>'+
-    '<div class="pg-luz" aria-hidden="true"></div>'+
+  var arco='M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z';
+  h+='<section class="pg-sv-tapa" data-oscuro data-escena="tapasv">'+
+    '<div class="pg-grilla-luz" aria-hidden="true"></div>'+
+    '<svg class="pg-iso" viewBox="0 0 100 100" aria-hidden="true"><path d="'+arco+'"/><circle class="pg-iso-punto" cx="80" cy="80" r="13"/><circle class="pg-iso-onda" cx="80" cy="80" r="13"/></svg>'+
     '<div class="pg-sv-sub"><p class="pg-mono">Studio Nodenda · '+D.servicios.length+' servicios</p>'+
     '<h2 class="pg-h2">'+titulo(["Elegí el tuyo,","o combinalos."],H)+'</h2>'+
     '<p class="pg-sube">Cuatro servicios, cada uno con su alcance completo. Contanos qué necesitás y te armamos un presupuesto a medida, válido '+H.esc(D.validez)+'.</p></div>'+
+    '<div class="pg-guia" aria-hidden="true"><i></i></div>'+
     '<h1 class="pg-gigante" aria-label="Servicios">'+letras("Servicios",.35)+'</h1>'+
-    '<a class="pg-bajar" href="#puertas" aria-label="Ver los servicios"><span></span></a>'+
   '</section>';
   /* puertas: al bajar se abre un servicio por vez */
   h+='<section class="pg-puertas" id="puertas" data-escena="puertas" data-oscuro style="--n:'+D.servicios.length+'"><div class="pg-stick">'+
@@ -136,9 +138,15 @@ function iniciar(){
   function progreso(el){var r=el.getBoundingClientRect(),t=el.offsetHeight-innerHeight;return t>0?Math.max(0,Math.min(1,-r.top/t)):(r.top<innerHeight*.5?1:0)}
   var MANEJA={
     puertas:function(e){
-      var ps=e.el.querySelectorAll(".pg-puerta"),n=ps.length,i=Math.min(n-1,Math.floor(e.p*n*.9999));
+      var ps=e.el.querySelectorAll(".pg-puerta"),n=ps.length,i=Math.min(n-1,Math.floor(e.p*(n+1)*.9999)); /* la última puerta tiene un tramo extra para quedarse a la vista */
       if(e.i!==i){e.i=i;ps.forEach(function(p,k){p.classList.toggle("abierta",k===i)})}
       var b=e.el.querySelector(".pg-puertas-barra i");if(b)b.style.transform="scaleX("+e.p.toFixed(4)+")";
+    }
+    ,tapasv:function(e){
+      var r=e.el.getBoundingClientRect(),t=Math.max(0,Math.min(1,-r.top/(r.height||1)));
+      var g=e.el.querySelector(".pg-gigante"),iso=e.el.querySelector(".pg-iso");
+      if(g)g.style.transform="translate3d("+(t*-4).toFixed(2)+"vw,"+(t*-30).toFixed(1)+"px,0)";
+      if(iso)iso.style.transform="translate3d(-50%,calc(-50% + "+(t*60).toFixed(1)+"px),0) rotate("+(t*-8).toFixed(2)+"deg)";
     }
     ,pasos:function(e){
       var n=+getComputedStyle(e.el).getPropertyValue("--n")||4,i=Math.min(n-1,Math.floor(e.p*n*.9999)),esc=e.el.querySelector(".pg-escenario");
@@ -183,9 +191,17 @@ function iniciar(){
     var b=ev.target.closest&&ev.target.closest("[data-abrir]");if(!b)return;
     var sec=b.closest("[data-escena]"),n=sec.querySelectorAll(".pg-puerta").length,i=+b.getAttribute("data-abrir");
     var top=sec.getBoundingClientRect().top+scrollY,alto=sec.offsetHeight-innerHeight;
-    scrollTo({top:top+alto*(i+.5)/n,behavior:quieto?"auto":"smooth"});
+    scrollTo({top:top+alto*(i+.5)/(n+1),behavior:quieto?"auto":"smooth"});
   });
 
+  /* grilla que se ilumina bajo el cursor (compu); en el celular respira sola */
+  var tapa=document.querySelector(".pg-sv-tapa");
+  if(tapa&&!quieto&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var gx=50,gy=40,tx=50,ty=40,anda=false;
+    function luzCuadro(){gx+=(tx-gx)*.06;gy+=(ty-gy)*.06;tapa.style.setProperty("--mx",gx.toFixed(2)+"%");tapa.style.setProperty("--my",gy.toFixed(2)+"%");if(Math.abs(tx-gx)+Math.abs(ty-gy)>.05)requestAnimationFrame(luzCuadro);else anda=false}
+    tapa.addEventListener("pointermove",function(ev){var r=tapa.getBoundingClientRect();tx=(ev.clientX-r.left)/r.width*100;ty=(ev.clientY-r.top)/r.height*100;tapa.classList.add("pg-cursor");if(!anda){anda=true;requestAnimationFrame(luzCuadro)}});
+    tapa.addEventListener("pointerdown",function(){tapa.classList.add("pg-pulso");setTimeout(function(){tapa.classList.remove("pg-pulso")},700)});
+  }
   armador();
 }
 

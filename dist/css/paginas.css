@@ -303,3 +303,46 @@ body.pg{background:var(--papel)}
 @media (min-width:900px){.pg-distinto{grid-template-columns:1.5fr 1fr}.pg-distinto-acc{justify-self:end;text-align:right}.pg-distinto ul{justify-content:flex-end}}
 .pg-combo{padding-bottom:clamp(50px,6vw,80px)}
 .barra.pg-barra-oscura .hamburguesa{border-color:var(--papel)}.barra.pg-barra-oscura .hamburguesa i{background:var(--papel)}
+
+/* ===== portada de Servicios v3: afiche compacto con isotipo, guía y grilla viva ===== */
+.pg-sv-tapa{min-height:0;padding:calc(var(--barra) + clamp(28px,6svh,70px)) var(--lado) clamp(18px,3svh,36px);justify-content:flex-start;gap:0;--mx:30%;--my:30%;isolation:isolate}
+.pg-sv-tapa::after{z-index:-2}
+.pg-grilla-luz{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pg-grilla-luz::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(200,230,74,.22),rgba(200,230,74,.06) 40%,transparent 70%);transition:opacity .8s}
+.pg-grilla-luz::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(200,230,74,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(200,230,74,.32) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(230px circle at var(--mx) var(--my),#000,transparent 75%);mask-image:radial-gradient(230px circle at var(--mx) var(--my),#000,transparent 75%);opacity:.0;transition:opacity .8s}
+.pg-sv-tapa.pg-cursor .pg-grilla-luz::after{opacity:1}
+.pg-sv-tapa.pg-pulso .pg-grilla-luz::before{animation:pg-click .7s var(--pg-ease)}
+@keyframes pg-click{40%{filter:brightness(1.8)}}
+@media (hover:none),(pointer:coarse){.pg-grilla-luz::before{animation:pg-respira 7s ease-in-out infinite;--mx:30%;--my:28%}}
+@keyframes pg-respira{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+/* isotipo gigante como marca de agua */
+.pg-iso{position:absolute;left:58%;top:52%;z-index:-1;width:min(62vw,760px);height:auto;transform:translate3d(-50%,-50%,0);overflow:visible;pointer-events:none}
+.pg-iso path{fill:none;stroke:rgba(244,243,238,.09);stroke-width:.35;stroke-dasharray:420;stroke-dashoffset:420;animation:pg-traza 3.6s var(--pg-ease) .4s forwards}
+@keyframes pg-traza{to{stroke-dashoffset:0}}
+.pg-iso-punto{fill:var(--electrico);opacity:.55;animation:pg-colores 12s linear infinite,pg-late-punto 3s ease-in-out infinite;transform-origin:80px 80px}
+.pg-iso-onda{fill:none;stroke:var(--electrico);stroke-width:.4;opacity:0;transform-origin:80px 80px;animation:pg-onda 3s ease-out infinite,pg-colores-s 12s linear infinite}
+@keyframes pg-colores{0%,100%{fill:#c8e64a}25%{fill:#6e93b5}50%{fill:#f3e3a6}75%{fill:#c9bff0}}
+@keyframes pg-colores-s{0%,100%{stroke:#c8e64a}25%{stroke:#6e93b5}50%{stroke:#f3e3a6}75%{stroke:#c9bff0}}
+@keyframes pg-late-punto{50%{transform:scale(1.12)}}
+@keyframes pg-onda{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+/* línea guía con destello que baja */
+.pg-guia{position:relative;width:1px;height:clamp(60px,14svh,150px);margin:clamp(18px,3svh,34px) 0 clamp(8px,1.5svh,16px) .3em;background:linear-gradient(rgba(244,243,238,.35),rgba(244,243,238,.08));transform-origin:top;animation:pg-crece 1.4s var(--pg-ease) 1s both}
+@keyframes pg-crece{from{transform:scaleY(0)}}
+.pg-guia i{position:absolute;left:-2px;top:0;width:5px;height:22px;border-radius:5px;background:linear-gradient(transparent,var(--electrico));box-shadow:0 0 12px var(--electrico);animation:pg-baja 2.8s cubic-bezier(.5,0,.3,1) 2s infinite;opacity:0}
+@keyframes pg-baja{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
+.pg-sv-tapa .pg-gigante{margin-top:0;font-size:clamp(84px,20vw,320px)}
+.pg-sv-sub{row-gap:clamp(16px,3svh,30px)}
+@media (min-width:900px){.pg-sv-sub{grid-template-columns:1.5fr 1fr}.pg-sv-sub>p:last-child{padding-bottom:.4em}}
+@media (max-width:899px){
+  .pg-sv-tapa{padding-bottom:28px}
+  .pg-iso{left:62%;top:58%;width:118vw}
+  .pg-guia{height:52px;margin-top:22px}
+  .pg-sv-tapa .pg-gigante{font-size:22vw}
+}
+.pg-puertas{height:calc(100svh + (var(--n) + 1)*95svh)}
+.quieto .pg-iso path{stroke-dashoffset:0;animation:none}.quieto .pg-iso circle,.quieto .pg-guia i,.quieto .pg-grilla-luz::before{animation:none}
+.pg-iso{left:64%;top:44%;width:min(56vw,700px)}
+.pg-iso-punto{opacity:.3}
+.pg-iso-onda{stroke-width:.3}
+@keyframes pg-onda{0%{opacity:.35;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+@media (max-width:899px){.pg-iso{left:66%;top:40%;width:110vw}}
