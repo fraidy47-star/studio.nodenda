@@ -13,11 +13,12 @@ var $=function(s,c){return(c||show).querySelector(s)},$$=function(s,c){return[].
 var W=innerWidth,H=innerHeight,movil=W<=760;
 var ARCO="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z";
 var F="img/proyectos/",S=[
- {id:"branding",n:"01",nombre:"Branding",txt:"Logo y variantes · Paleta y tipografías · Manual de uso",fotos:["branding-4","branding-5","branding-2"]},
- {id:"web",n:"02",nombre:"Sitios web",txt:"Diseño a medida · Celular y computadora · Hosting incluido",fotos:["web-1"]},
- {id:"tienda",n:"03",nombre:"Tiendas online",txt:"Tienda Negocio, Tiendanube o Shopify · Pagos y envíos",fotos:["tienda-1"]},
- {id:"redes",n:"04",nombre:"Contenido para redes",txt:"Grilla mensual · Reels y TikToks · Copys listos",fotos:["redes-1","redes-2"]}];
+ {id:"branding",n:"01",nombre:"Branding",txt:"Logo y variantes · Paleta y tipografías · Manual de uso",fotos:["branding-3","v:branding","v:identidad"]},
+ {id:"web",n:"02",nombre:"Sitios web",txt:"Diseño a medida · Celular y computadora · Hosting incluido",fotos:["web-1","v:web","v:banners"]},
+ {id:"tienda",n:"03",nombre:"Tiendas online",txt:"Tienda Negocio, Tiendanube o Shopify · Pagos y envíos",fotos:["tienda-1","v:tienda","v:historia"]},
+ {id:"redes",n:"04",nombre:"Contenido para redes",txt:"Grilla mensual · Reels y TikToks · Copys listos",fotos:["redes-1","redes-2","v:publicacion"]}];
 var todas=[];S.forEach(function(s){s.fotos.forEach(function(f){todas.push(f)})});
+function rutaFoto(f){return f.indexOf("v:")===0?"video/"+f.slice(2)+".jpg":F+f+".jpg";}
 
 /* armado */
 show.innerHTML='<section class="capa c-persiana" aria-hidden="true"><div class="p-fondo"></div><div class="tablas"></div><div class="solo-punto"></div></section>'+
@@ -35,7 +36,7 @@ pf.innerHTML='<img class="p-respaldo" src="'+posterPersiana+'" alt="" fetchprior
 var videoPersianaEl=$(".p-mosaico");
 var promesaVideo=videoPersianaEl.play();
 if(promesaVideo&&promesaVideo.catch)promesaVideo.catch(function(){});
-$(".l-marco").innerHTML=todas.map(function(f){return'<img src="'+F+f+'.jpg" alt="" decoding="async">'}).join("");
+$(".l-marco").innerHTML=todas.map(function(f){return'<img src="'+rutaFoto(f)+'" alt="" decoding="async">'}).join("");
 $(".l-ventana").innerHTML=S.map(function(s){return'<div class="tarjeta t-'+s.id+'"><p class="sw-micro"><span>'+s.n+'</span><span>Servicio</span></p><h3>'+s.nombre+'</h3><p>'+s.txt+'</p></div>'}).join("");
 $(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","todas","las"],['<em class="forma">pantallas?<i class="subrayado"></i></em>']].map(function(r){return'<span class="r">'+r.map(function(w){return'<span class="w"><span>'+w+"</span></span>"}).join(" ")+"</span>"}).join("");
 
@@ -125,10 +126,19 @@ function cierre(t){
  A($(".l-fondo"),[{opacity:1},{opacity:0}],t+180,520,"linear");
  A(show,[{backgroundColor:"rgba(15,61,46,1)"},{backgroundColor:"rgba(15,61,46,0)"}],t+180,520,"linear");
  var sg=document.querySelector(".hero-signo"),sp=document.querySelector(".hero-signo .s-punto");
- if(sg&&sp){
+ var marcaSuperior=document.querySelector(".barra .marca"),svgSuperior=marcaSuperior&&marcaSuperior.querySelector("svg");
+ if(sg&&sp&&svgSuperior){
   sp.style.transformBox="fill-box";sp.style.transformOrigin="50% 50%";
-  A(sg,[{opacity:1,transform:"translateY(85vh) scale(1.25)"},{opacity:1,transform:"none"}],t,900,E1,null,true);
-  A(sp,[{transform:"translateY(-600%)",opacity:0},{transform:"none",opacity:1}],t+700,560,REBOTE,null,true);
+  var rs=sg.getBoundingClientRect(),rl=svgSuperior.getBoundingClientRect();
+  var escala=(rl.width*100/559)/Math.max(rs.width,1);
+  var dx=rl.left+rl.width*(50/559)-(rs.left+rs.width/2);
+  var dy=rl.top+rl.height*.5-(rs.top+rs.height/2);
+  var destino="translate3d("+dx+"px,"+dy+"px,0) scale("+escala+")";
+  A(sg,[{opacity:1,transform:"translateY(85vh) scale(1.25)"},{opacity:1,transform:destino,offset:.78},{opacity:0,transform:destino}],t,1050,E1,null,true);
+  A(sp,[{transform:"translateY(-600%)",opacity:0},{transform:"none",opacity:1}],t+680,360,REBOTE,null,true);
+  A(marcaSuperior,[{opacity:0,clipPath:"inset(0 100% 0 0)",transform:"translateY(-5px)"},{opacity:1,clipPath:"inset(0 0 0 0)",transform:"none"}],t+700,470,E1,null,true);
+ } else if(sg){
+  A(sg,[{opacity:0},{opacity:0}],t,1,"linear",null,true);
  }
  C(t+420,function(){raiz.classList.remove("entrando")});
  return 1350;
