@@ -62,8 +62,8 @@ function cuadro(){
   if(t<=0){if(!enBase)copiar()}
   var er=eq?rect(eq):null;
   if(t>0){var d=destino(),x=d.x;enBase=false;
-    /* cerca de los equipos, en la compu el foco se arrima a ellos (sigue colgando derecho) */
-    if(er){var u=suave(lim((vh*1.05-er.top)/(vh*.6)));x=mezcla(d.x,Math.min(d.x,er.right+d.w*.15),u)}
+    /* cerca de los equipos, en la compu el foco se arrima a ellos (queda arriba de la tablet y sigue colgando derecho) */
+    if(er){var u=suave(lim((vh*1.05-er.top)/(vh*.6))),meta=W<761?er.right+d.w*.15:er.right-er.width*.14-d.w/2;x=mezcla(d.x,Math.min(d.x,meta),u)}
     capa.style.setProperty("--f-w",mezcla(base.w,d.w,t).toFixed(1)+"px");
     capa.style.setProperty("--f-largo",mezcla(base.largo,d.largo,t).toFixed(1)+"px");
     capa.style.setProperty("--f-x",mezcla(base.x,x,t).toFixed(1)+"px");}
