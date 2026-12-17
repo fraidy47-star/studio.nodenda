@@ -3,13 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { manejarPeticion } from '../src/app.mjs';
-import { crearStoreD1 } from '../src/store-d1.mjs';
-import {
-  crearD1DesdeNodeSqlite,
-  aplicarMigracionesLocales,
-  crearR2Local,
-  crearCacheMemoria
-} from '../src/local-bindings.mjs';
 
 const MIME_MAP = {
   '.html': 'text/html; charset=utf-8',
@@ -30,35 +23,18 @@ const MIME_MAP = {
 };
 
 export function crearServidorLocal({
-  dbPath = path.resolve(process.cwd(), 'data', 'nodenda.sqlite'),
-  r2Dir = path.resolve(process.cwd(), 'data', 'r2'),
   distDir = path.resolve(process.cwd(), 'dist'),
-  conDatosPrueba = true,
   env = {}
 } = {}) {
-  const d1 = crearD1DesdeNodeSqlite(dbPath);
-  aplicarMigracionesLocales(d1, { conDatosPrueba });
-  const r2 = crearR2Local(r2Dir);
-  const store = crearStoreD1(d1, r2);
-  const cache = crearCacheMemoria();
   const runtimeEnv = {
     ENTORNO: 'desarrollo',
-    MODO_PRUEBA: 'true',
-    WHATSAPP_ESTUDIO: '5492644635321',
     EDITOR_PASSWORD: process.env.EDITOR_PASSWORD || '',
-    SESSION_SECRET: 'nodenda-clave-local-pruebas',
     ...env
   };
 
   async function serveAsset(request, url) {
     let relPath = decodeURIComponent(url.pathname);
-    if (relPath === '/') {
-      relPath = '/index.html';
-    } else if (relPath === '/panel' || relPath === '/panel/') {
-      relPath = '/panel/index.html';
-    } else if (relPath === '/demo' || relPath === '/demo/') {
-      relPath = '/demo/index.html';
-    }
+    if (relPath === '/') relPath = '/index.html';
 
     const normalized = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
     const fullPath = path.join(distDir, normalized);
@@ -108,7 +84,7 @@ export function crearServidorLocal({
         body
       });
 
-      const webResp = await manejarPeticion(webReq, { store, env: runtimeEnv, cache, serveAsset });
+      const webResp = await manejarPeticion(webReq, { env: runtimeEnv, serveAsset });
       res.statusCode = webResp.status;
       webResp.headers.forEach((value, key) => {
         if (key.toLowerCase() === 'set-cookie') {
@@ -132,15 +108,14 @@ export function crearServidorLocal({
     }
   });
 
-  return { server, d1, r2, store, cache, env: runtimeEnv };
+  return { server, env: runtimeEnv };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.env.PORT || 8787);
   const { server } = crearServidorLocal();
   server.listen(port, '127.0.0.1', () => {
-    console.log(`Panel de Studio Nodenda corriendo en http://127.0.0.1:${port}`);
-    console.log(`Demo cliente en http://127.0.0.1:${port}/demo`);
-    console.log(`Sitio Studio Nodenda en http://127.0.0.1:${port}/estudio/`);
+    console.log(`Sitio de Studio Nodenda en http://127.0.0.1:${port}/`);
+    console.log(`Editor del sitio en http://127.0.0.1:${port}/editar/`);
   });
 }

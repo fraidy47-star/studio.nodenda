@@ -11,7 +11,9 @@ command = "node scripts/build.mjs"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/panel", "/panel/*", "/estudio", "/estudio/*", "/demo", "/demo/*", "/api/*", "/panel-productos.js", "/js/ediciones.js"]
+# El Worker atiende primero estas rutas: la API, el editor y los enlaces viejos
+# (/estudio y el panel de clientes dado de baja, que redirigen a la portada).
+run_worker_first = ["/api/*", "/js/ediciones.js", "/estudio", "/estudio/*", "/panel", "/panel/*", "/demo", "/demo/*", "/panel-productos.js", "/panel.js", "/panel.css"]
 
 # Editor del sitio (/editar). Cloudflare crea este almacenamiento solo al desplegar.
 # Falta un paso, una sola vez:  npx wrangler secret put EDITOR_PASSWORD
@@ -25,32 +27,6 @@ new_sqlite_classes = ["Ediciones"]
 
 [vars]
 ENTORNO = "produccion"
-MODO_PRUEBA = "true"
-WHATSAPP_ESTUDIO = "5492644635321"
-EMAIL_ESTUDIO = "studionodenda@gmail.com"
-ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
-REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
-
-# ------------------------------------------------------------------------------
-# BASE DE DATOS D1 Y BUCKET R2 (OPCIONAL EN PRIMER DESPLIEGUE, OBLIGATORIO EN PROD)
-# ------------------------------------------------------------------------------
-# El panel funciona desde el primer despliegue sin configuración extra usando el
-# almacenamiento de demostración embebido si D1/R2 aún no están vinculados.
-# Para activar persistencia real en Cloudflare D1 + R2:
-#   1. npx wrangler d1 create nodenda-panel-db
-#   2. npx wrangler r2 bucket create nodenda-panel-fotos
-#   3. Descomentá los bloques siguientes con tu database_id real y ejecutá:
-#      npx wrangler d1 migrations apply nodenda-panel-db --remote
-#
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "nodenda-panel-db"
-# database_id = "REEMPLAZAR_CON_TU_DATABASE_ID"
-# migrations_dir = "migrations"
-#
-# [[r2_buckets]]
-# binding = "FOTOS"
-# bucket_name = "nodenda-panel-fotos"
 
 # ------------------------------------------------------------------------------
 # ENTORNOS SEPARADOS (wrangler deploy --env preview / --env produccion)
@@ -65,21 +41,6 @@ class_name = "Ediciones"
 
 [env.preview.vars]
 ENTORNO = "preview"
-MODO_PRUEBA = "true"
-WHATSAPP_ESTUDIO = "5492644635321"
-EMAIL_ESTUDIO = "studionodenda@gmail.com"
-ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
-REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
-
-# [[env.preview.d1_databases]]
-# binding = "DB"
-# database_name = "nodenda-panel-db-preview"
-# database_id = "REEMPLAZAR_CON_TU_DATABASE_ID_PREVIEW"
-# migrations_dir = "migrations"
-#
-# [[env.preview.r2_buckets]]
-# binding = "FOTOS"
-# bucket_name = "nodenda-panel-fotos-preview"
 
 [env.produccion]
 name = "studio-nodenda-produccion"
@@ -90,27 +51,7 @@ class_name = "Ediciones"
 
 [env.produccion.vars]
 ENTORNO = "produccion"
-MODO_PRUEBA = "false"
-WHATSAPP_ESTUDIO = "5492644635321"
-EMAIL_ESTUDIO = "studionodenda@gmail.com"
-ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
-REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 
-# [[env.produccion.d1_databases]]
-# binding = "DB"
-# database_name = "nodenda-panel-db"
-# database_id = "REEMPLAZAR_CON_TU_DATABASE_ID_PROD"
-# migrations_dir = "migrations"
-#
-# [[env.produccion.r2_buckets]]
-# binding = "FOTOS"
-# bucket_name = "nodenda-panel-fotos"
-
-# Vistas previas de ramas (Workers Previews): mismas variables, sin tocar datos de producción.
+# Vistas previas de ramas (Workers Previews)
 [previews.vars]
 ENTORNO = "vista"
-MODO_PRUEBA = "true"
-WHATSAPP_ESTUDIO = "5492644635321"
-EMAIL_ESTUDIO = "studionodenda@gmail.com"
-ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
-REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"

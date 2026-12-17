@@ -1,20 +1,14 @@
 {
-  "name": "studio-nodenda-panel",
+  "name": "studio-nodenda",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Panel de autogestión de productos, precios y fotos para clientes de Studio Nodenda sobre Cloudflare Workers, D1 y R2.",
+  "description": "Sitio de Studio Nodenda (nodenda.shop) con editor /editar y Nodo con IA, sobre Cloudflare Workers.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/server.mjs",
-    "crear-proyecto": "node scripts/crear-proyecto.mjs",
-    "test:unit": "node --test tests/api.test.mjs",
-    "test:e2e": "node tests/e2e.mjs",
-    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test": "npm run build && node --test tests/sitio.test.mjs",
     "cf:deploy": "npm run build && npx wrangler deploy",
     "cf:preview": "npm run build && npx wrangler preview"
-  },
-  "devDependencies": {
-    "playwright-core": "^1.52.0"
   }
 }

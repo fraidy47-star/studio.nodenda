@@ -5,7 +5,6 @@ export const PAGINAS_EDITABLES = [
   'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding', 'mantenimiento',
   'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404'
 ];
-import { derivarPBKDF2 } from './utils.mjs';
 
 const MAX_HTML = 100000;
 const DURACION_MS = 8 * 60 * 60 * 1000;
@@ -112,11 +111,6 @@ export class Ediciones {
   }
 
   async fetch(request) {
-    // Ruta interna: solo la llama el Worker; desde internet no se llega (ver esRutaEditor).
-    if (new URL(request.url).pathname === '/interno/derivar') {
-      const { password, salt, iteraciones } = await request.json();
-      return json({ hash: await derivarPBKDF2(password, salt, iteraciones) });
-    }
     return manejarEditor(request, this.env, this.state.storage);
   }
 }
