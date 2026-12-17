@@ -23,19 +23,26 @@ function capa(cls,id){
   d.appendChild(g);s.appendChild(d);
   var o={svg:s};["guia","medida","fondo","halo","nucleo"].forEach(function(n){o[n]=s.appendChild(el("path",{"class":"lz-"+n}))});
   o.medida.setAttribute("style","stroke:none;opacity:0");
-  o.halo2=s.appendChild(el("circle",{"class":"lz-chispa-halo",r:"18"}));o.chispa=s.appendChild(el("circle",{"class":"lz-chispa",r:"4.2"}));
+  o.halo2=s.appendChild(el("circle",{"class":"lz-chispa-halo",r:"13"}));o.chispa=s.appendChild(el("circle",{"class":"lz-chispa",r:"2.4"}));
   return o;
 }
 function verChispa(o,x,y,ver){
   o.chispa.setAttribute("cx",x.toFixed(1));o.chispa.setAttribute("cy",y.toFixed(1));o.halo2.setAttribute("cx",x.toFixed(1));o.halo2.setAttribute("cy",y.toFixed(1));
   o.chispa.classList.toggle("lz-apagada",!ver);o.halo2.classList.toggle("lz-apagada",!ver);
 }
-/* Catmull-Rom uniforme -> tramos Bézier cúbicos [p0,c1,c2,p1] */
+/* curva suave: cada punto tiene una dirección (la que se le da, o la que va del anterior al siguiente)
+   y los tirantes miden un tercio de la cuerda de cada tramo, así no hace rulos ni quiebres.
+   Un punto es [x,y] o [x,y,dx,dy] -> tramos Bézier cúbicos [p0,c1,c2,p1] */
+function dir(P,i){
+  var q=P[i];if(q.length>3)return unit(q[2],q[3]);
+  var a=P[i-1]||q,b=P[i+1]||q;return unit(b[0]-a[0],b[1]-a[1]);
+}
+function unit(x,y){var l=Math.hypot(x,y)||1;return [x/l,y/l]}
 function tramos(P){
-  var T=[],n=P.length;
+  var T=[],n=P.length,D=P.map(function(_,i){return dir(P,i)});
   for(var i=0;i<n-1;i++){
-    var a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||P[i+1];
-    T.push([b,[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],[c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6],c]);
+    var b=P[i],c=P[i+1],k=Math.hypot(c[0]-b[0],c[1]-b[1])*.38;
+    T.push([[b[0],b[1]],[b[0]+D[i][0]*k,b[1]+D[i][1]*k],[c[0]-D[i+1][0]*k,c[1]-D[i+1][1]*k],[c[0],c[1]]]);
   }
   return T;
 }
@@ -55,9 +62,9 @@ function margen(){return Math.max(8,Math.min(30,ancho()*.022))}
 function rect(e){return e.getBoundingClientRect()}
 /* puntos del hilo de la página. pin "y": se alcanza cuando ese punto llega al 60 % de la pantalla;
    pin "x": palabra de la compu, se alcanza cuando pasa por el centro; sin pin: se reparte entre sus vecinos */
-A.push({f:function(){var r=rect(bulbo);return [r.left+r.width/2,r.bottom-r.height*.035]},pin:"y"});
-A.push({f:function(){var b=A[0].p,h=rect(hero);return [ancho()-margen(),b[1]+Math.min(150,Math.max(40,(h.bottom-b[1])*.3))]},pin:"y"});
-A.push({f:function(){var h=rect(hero);return [ancho()-margen(),h.bottom-24]},pin:"y"});
+A.push({f:function(){var r=rect(bulbo);return [r.left+r.width/2,r.bottom-r.height*.035]},pin:"y",t:[0,1]});
+A.push({f:function(){var b=A[0].p,h=rect(hero);return [ancho()-margen(),b[1]+Math.min(150,Math.max(40,(h.bottom-b[1])*.3))]},pin:"y",t:[0,1]});
+A.push({f:function(){var h=rect(hero);return [ancho()-margen(),h.bottom-24]},pin:"y",t:[0,1]});
 if(celu){
   var lineas=[].slice.call(flota.querySelectorAll(".fl"));
   lineas.forEach(function(L,k){
@@ -65,8 +72,8 @@ if(celu){
     L.classList.add("lw");palabras.push({el:L,a:[]});
     if(k>0){var ant=lineas[k-1].querySelector("span")||lineas[k-1],izq=!der;
       A.push({f:function(){var r1=rect(ant),r2=rect(s),y=(r1.bottom+r2.bottom)/2+4;
-        return izq?[Math.max(6,Math.min(r1.left,r2.left)-18),y]:[Math.min(ancho()-6,Math.max(r1.right,r2.right)+18),y]}});}
-    var ini={f:function(){var r=rect(s);return [der?r.right+2:r.left-2,r.bottom+3]},palabra:k},fin={f:function(){var r=rect(s);return [der?r.left-2:r.right+2,r.bottom+3]},palabra:k};
+        return izq?[Math.max(6,Math.min(r1.left,r2.left)-22),y]:[Math.min(ancho()-6,Math.max(r1.right,r2.right)+22),y]},t:[0,1]});}
+    var h0=[der?-1:1,0],ini={f:function(){var r=rect(s);return [der?r.right+2:r.left-2,r.bottom+4]},palabra:k,t:h0},fin={f:function(){var r=rect(s);return [der?r.left-2:r.right+2,r.bottom+4]},palabra:k,t:h0};
     A.push(ini);A.push(fin);palabras[k].a=[ini,fin];
   });
 }else{
@@ -78,10 +85,10 @@ if(celu){
     A.push(punto);palabras.push({el:b,a:[punto]});
   });
 }
-A.push({f:function(){var r=rect(cinta);return [ancho()/2,r.top+r.height/2]},pin:"y"});
+A.push({f:function(){var r=rect(cinta);return [entradaX(),r.top+r.height/2]},pin:"y",t:[0,1]});
 /* la sección de pantallas: queda fija dentro de una pista más alta */
 var pista=document.createElement("div");pista.className="lz-pista";curva.parentNode.insertBefore(pista,curva);pista.appendChild(curva);
-var entrada={f:function(){var r=rect(curva);return [r.left+r.width/2-Math.min(90,r.width*.16),r.top+2]},pin:"y",curva:true};A.push(entrada);
+var entrada={f:function(){return [entradaX(),rect(curva).top+2]},pin:"y",curva:true,t:[0,1]};A.push(entrada);
 
 /* fotos: cada una se prende con la palabra que le queda más cerca */
 function repartirFotos(){
@@ -94,12 +101,17 @@ var sombra=document.createElement("div");sombra.className="lz-sombra";sombra.set
 var cv=capa("lz-curva","lz-g2");curva.insertBefore(cv.svg,curva.firstChild);curva.insertBefore(sombra,curva.firstChild);
 var iconos=[].slice.call(curva.querySelectorAll(".pantallas i")),ordenIco=[4,0,2,5,3,1].map(function(i){return iconos[i]}).filter(Boolean);
 var tit=curva.querySelector("h2"),ult=tit&&tit.querySelector("span:last-child"),punto=null;
+function off(e){var x=0,y=0;while(e&&e!==curva){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]}
+function cen(e,fy){var o=off(e);return [o[0]+e.offsetWidth/2,o[1]+e.offsetHeight*(fy||.5)]}
+/* x por donde el hilo entra en la sección: en el celu, justo arriba del primer ícono de la fila */
+function enFila(){return ordenIco.length>1&&Math.abs(cen(ordenIco[0])[1]-cen(ordenIco[ordenIco.length-1])[1])<60&&cen(ordenIco[0])[0]<cen(ordenIco[ordenIco.length-1])[0]}
+function entradaX(){var r=rect(curva);if(enFila())return r.left+cen(ordenIco[0])[0];return r.left+r.width/2-Math.min(90,r.width*.16)}
 if(ult&&/\.$/.test(ult.textContent)){var tx=ult.textContent;ult.textContent=tx.slice(0,-1);punto=document.createElement("span");punto.className="lz-punto";punto.textContent=".";ult.appendChild(punto)}
 
 /* ---------- medidas (al cargar, al cambiar el ancho, cuando cargan letras o fotos) ---------- */
 var C={L:0,largos:[],sEntrada:0,R:1,fin:0},pantH=innerHeight,anchoPrev=0,sucio=true;
 function posiciones(){
-  A.forEach(function(a){if(a.f)a.p=a.f()});
+  A.forEach(function(a){if(a.f){a.p=a.f();if(a.t)a.p.push(a.t[0],a.t[1])}});
   A.forEach(function(a){if(a.mitad){var p=A[a.mitad[0]].p,q=A[a.mitad[1]].p,h=a.mitad[2]*(rect(A[a.mitad[1]].b).height);a.p=[(p[0]+q[0])/2,Math.max(p[1],q[1])+h]}});
 }
 function medir(){
@@ -130,15 +142,18 @@ function medir(){
   /* hilo de pantallas */
   C.sEntrada=entrada.s;C.fin=pistaTop+alto-(topCss+cH);C.R=Math.max(1,C.fin-C.sEntrada);
   /* medidas dentro de la sección sin las animaciones (los íconos flotan y el título entra cayendo) */
-  var W=curva.offsetWidth,off=function(e){var x=0,y=0;while(e&&e!==curva){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]},
-      cen=function(e,fy){var o=off(e);return [o[0]+e.offsetWidth/2,o[1]+e.offsetHeight*(fy||.5)]};
-  var to=off(tit),tTop=to[1],tBot=to[1]+tit.offsetHeight,P=[[W/2-Math.min(90,W*.16),0]],idx=[];
+  var W=curva.offsetWidth,fila=enFila();
+  var to=off(tit),tTop=to[1],tBot=to[1]+tit.offsetHeight,P=[[entradaX()-rect(curva).left,0,0,1]],idx=[];
   ordenIco.forEach(function(ic,n){
     var c=cen(ic);
-    if(n===2&&P.length>1){var prev=P[P.length-1];if(prev[1]<tTop&&c[1]>tBot)P.push([Math.max(8,Math.min(prev[0],c[0])*.2),(tTop+tBot)/2])}
+    if(n===2&&!fila&&P.length>1){var prev=P[P.length-1];if(prev[1]<tTop&&c[1]>tBot)P.push([Math.max(8,Math.min(prev[0],c[0])*.2),(tTop+tBot)/2,0,1])}
+    if(fila&&n===0)c.push(1,0);
     P.push(c);idx.push(P.length-1);
   });
-  if(punto){var d=cen(punto,.74),lap=P[P.length-1];if(lap[1]>tBot)P.push([W-Math.max(10,margen()),d[1]+(lap[1]-d[1])*.18]);P.push(d)}
+  if(punto){var d=cen(punto,.74),lap=P[P.length-1],mx=W-Math.max(12,margen());
+    if(fila&&lap[1]<tTop){P.push([mx,(tTop+d[1])/2,0,1]);d.push(-1,.25)}
+    else if(lap[1]>tBot)P.push([mx,d[1]+(lap[1]-d[1])*.18,0,-1]);
+    P.push(d)}
   C.T=tramos(P);var dd=dTramos(C.T,C.T.length);cv.guia.setAttribute("d",dd);["fondo","halo","nucleo"].forEach(function(n){cv[n].setAttribute("d",dd)});
   C.L=cv.nucleo.getTotalLength()||1;
   C.largos=idx.map(function(i){cv.medida.setAttribute("d",dTramos(C.T,i));return i?cv.medida.getTotalLength():0});

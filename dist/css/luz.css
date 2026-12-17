@@ -7,53 +7,56 @@
 /* hilo de la página: capa fija sobre la pantalla, se redibuja con el scroll */
 .lz-hilo{position:fixed;left:0;top:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:visible}
 .lz-hilo path,.lz-curva path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lz-guia{stroke:rgba(255,207,122,.32);stroke-width:1.5;stroke-dasharray:1.5 9}
-.lz-fondo{stroke:rgba(214,128,34,.22);stroke-width:7}
-.lz-halo{stroke:rgba(255,207,122,.34);stroke-width:9}
-.lz-nucleo{stroke:#ffcf7a;stroke-width:2.6}
-.lz-chispa{fill:#fffaf0}
-.lz-chispa-halo{fill:url(#lz-g1);animation:lz-late 1.1s ease-in-out infinite alternate}
+/* luz fina: un núcleo de un trazo y medio con un resplandor suave alrededor, sin línea punteada de guía */
+.lz-guia{display:none}
+.lz-fondo{stroke:rgba(255,196,110,.09);stroke-width:9}
+.lz-halo{stroke:rgba(255,207,122,.3);stroke-width:3.4}
+.lz-nucleo{stroke:#ffe4b0;stroke-width:1.3}
+.lz-chispa{fill:#fffdf6}
+.lz-chispa-halo{fill:url(#lz-g1);animation:lz-late 1.6s ease-in-out infinite alternate}
 .lz-curva .lz-chispa-halo{fill:url(#lz-g2)}
 .lz-apagada{opacity:0}
 .lz-chispa,.lz-chispa-halo{transition:opacity .25s}
-@keyframes lz-late{from{opacity:.65}to{opacity:1}}
+@keyframes lz-late{from{opacity:.75}to{opacity:1}}
 
 /* Marca + web + tienda + redes: apagadas en verde muy tenue, se prenden cuando pasa la chispa */
-html.luz-ok .flota .palabra .lw{display:inline-block;transition:color .5s,text-shadow .6s}
+html.luz-ok .flota .palabra .lw{display:inline-block;transition:color 1.1s cubic-bezier(.22,.7,.2,1)}
 html.luz-ok .flota-celu .palabra .lw{display:block}
 html.luz-ok .flota .palabra .lw:not(.on){color:rgba(15,61,46,.14)}
-html.luz-ok .flota .palabra .lw.on{text-shadow:0 0 .32em rgba(255,207,122,.75),0 0 .08em rgba(255,207,122,.5);animation:lz-rebote .7s cubic-bezier(.3,1.5,.5,1)}
-@keyframes lz-rebote{0%{scale:1}40%{scale:1.04}100%{scale:1}}
-html.luz-ok .flota figure img{transition:filter .7s}
-html.luz-ok .flota figure:not(.on) img{filter:grayscale(1) contrast(.92)}
+/* al prenderse: el color entra despacio y un brillo cálido aparece y se va, como un foco que calienta */
+html.luz-ok .flota .palabra .lw.on{animation:lz-enciende 1.8s cubic-bezier(.22,.7,.2,1) both}
+@keyframes lz-enciende{0%{text-shadow:0 0 0 rgba(255,207,122,0)}30%{text-shadow:0 0 .4em rgba(255,207,122,.45)}100%{text-shadow:0 0 .6em rgba(255,207,122,0)}}
+html.luz-ok .flota figure img{transition:filter 1.4s cubic-bezier(.22,.7,.2,1)}
+html.luz-ok .flota figure:not(.on) img{filter:grayscale(1) brightness(.92) contrast(.94)}
 
 /* "Tu negocio, en todas las pantallas": queda fija unos 2,5 altos de pantalla y arranca apagada */
 .lz-pista{position:relative;display:flow-root}
 html.luz-ok .curva{position:sticky;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--barra) + clamp(90px,12vh,150px));padding-bottom:clamp(130px,19vh,210px)}
-.lz-sombra{position:absolute;inset:0;border-radius:inherit;background:#07110d;opacity:var(--osc,.55);transition:opacity .6s;pointer-events:none;z-index:0}
+.lz-sombra{position:absolute;inset:0;border-radius:inherit;background:#07110d;opacity:var(--osc,.55);transition:opacity 1.2s cubic-bezier(.22,.7,.2,1);pointer-events:none;z-index:0}
 .lz-curva{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 html.luz-ok .curva .pantallas{z-index:0}
 html.luz-ok .curva h2,html.luz-ok .curva p{z-index:1}
-html.luz-ok .curva h2{transition:color .7s;max-width:min(14ch,62vw)}
+html.luz-ok .curva h2{transition:color 1.2s cubic-bezier(.22,.7,.2,1);max-width:min(14ch,62vw)}
 html.luz-ok .curva:not(.fin) h2{color:rgba(207,230,216,.26)}
-html.luz-ok .curva .cae span:last-child{transition:opacity .6s,transform .8s cubic-bezier(.2,1.4,.4,1),color .7s,text-shadow .7s}
+html.luz-ok .curva .cae span:last-child{transition:opacity .6s,transform .8s cubic-bezier(.2,1.4,.4,1),color 1.2s,text-shadow 1.2s}
 html.luz-ok .curva:not(.fin) .cae span:last-child{color:rgba(255,46,126,.2)}
 html.luz-ok .curva.fin h2{color:var(--verde)}
-html.luz-ok .curva.fin .cae span:last-child{color:var(--fucsia);text-shadow:0 0 .35em rgba(255,46,126,.55)}
+html.luz-ok .curva.fin .cae span:last-child{color:var(--fucsia)}
+html.luz-ok .curva .lz-punto{transition:text-shadow 1.2s}
+html.luz-ok .curva.fin .lz-punto{text-shadow:0 0 .3em rgba(255,46,126,.5)}
 html.luz-ok .curva>p.aparece{transition:opacity .7s,transform .7s cubic-bezier(.16,.8,.2,1)}
 html.luz-ok .curva:not(.fin)>p.aparece{opacity:0!important;transform:translateY(18px)!important}
 html.luz-ok .curva.fin>p.aparece{opacity:1!important;transform:none!important}
 
 /* íconos alrededor del título, sin pisar el texto; apagados hasta que los toca la chispa */
-html.luz-ok .pantallas i{opacity:1;animation:lz-flota 5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.8s);color:rgba(207,230,216,.3);transition:color .45s,scale .55s cubic-bezier(.3,1.7,.5,1),rotate .55s cubic-bezier(.3,1.7,.5,1),filter .45s}
-html.luz-ok .pantallas i.on{scale:1.15;rotate:-7deg;filter:drop-shadow(0 0 10px currentColor)}
+html.luz-ok .pantallas i{opacity:1;animation:lz-flota 6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.8s);color:rgba(207,230,216,.28);transition:color 1s cubic-bezier(.22,.7,.2,1),scale 1s cubic-bezier(.22,.7,.2,1),filter 1.2s}
+html.luz-ok .pantallas i.on{scale:1.06;filter:drop-shadow(0 0 7px color-mix(in srgb,currentColor 45%,transparent))}
 html.luz-ok .pantallas i:nth-child(1).on{color:var(--fucsia)}
 html.luz-ok .pantallas i:nth-child(2).on{color:var(--verde)}
 html.luz-ok .pantallas i:nth-child(3).on{color:#8e76d0}
 html.luz-ok .pantallas i:nth-child(4).on{color:var(--fucsia)}
 html.luz-ok .pantallas i:nth-child(5).on{color:#dfa62c}
 html.luz-ok .pantallas i:nth-child(6).on{color:var(--verde)}
-html.luz-ok .pantallas i:nth-child(even).on{rotate:6deg}
 @keyframes lz-flota{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 
 /* compu y tablet: corazón arriba, celular a la izquierda, tablet, Instagram y chat abajo, laptop a la derecha */
