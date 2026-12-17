@@ -34,7 +34,7 @@ html.luz-ok .curva{position:sticky;box-sizing:border-box;display:flex;flex-direc
 .lz-curva{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 html.luz-ok .curva .pantallas{z-index:0}
 html.luz-ok .curva h2,html.luz-ok .curva p{z-index:1}
-html.luz-ok .curva h2{transition:color .7s}
+html.luz-ok .curva h2{transition:color .7s;max-width:min(14ch,62vw)}
 html.luz-ok .curva:not(.fin) h2{color:rgba(207,230,216,.26)}
 html.luz-ok .curva .cae span:last-child{transition:opacity .6s,transform .8s cubic-bezier(.2,1.4,.4,1),color .7s,text-shadow .7s}
 html.luz-ok .curva:not(.fin) .cae span:last-child{color:rgba(255,46,126,.2)}
