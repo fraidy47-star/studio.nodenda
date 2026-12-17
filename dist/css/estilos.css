@@ -1200,7 +1200,7 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .otros-proyectos .boton.lleno .ico-wa{width:20px;height:20px}
 
 /* tarjetas de servicios del inicio en su color de soporte */
-.servicio.n-branding{--sc:var(--lima)}.servicio.n-web{--sc:var(--acero)}.servicio.n-tienda{--sc:var(--manteca)}.servicio.n-redes{--sc:var(--rosa)}
+.servicio.n-branding{--sc:var(--lima)}.servicio.n-web{--sc:var(--acero)}.servicio.n-tienda{--sc:var(--manteca)}.servicio.n-redes{--sc:var(--papel)}
 .servicio .para small{background:var(--sc,var(--fucsia));color:var(--tinta)}
 
 /* ===== página de cada servicio: base verde (o azul marino en web) + un color de soporte ===== */
@@ -1259,14 +1259,14 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .servicio.n-branding{background:var(--papel)}
 .servicio.n-web{background:var(--marino);color:var(--papel)}
 .servicio.n-tienda{background:var(--manteca);color:var(--tinta)}
-.servicio.n-redes{background:var(--verde);color:var(--papel)}
-.servicio.n-web .para,.servicio.n-redes .para{color:var(--papel)}
-.servicio.n-web h4,.servicio.n-redes h4{opacity:.75}
+.servicio.n-redes{background:var(--lila);color:var(--tinta)}
+.servicio.n-web .para{color:var(--papel)}.servicio.n-redes .para{color:var(--verde)}
+.servicio.n-web h4{opacity:.75}
 .servicio.n-web .tildes li::before{background-color:var(--acero)}
-.servicio.n-redes .tildes li::before{background-color:var(--rosa)}
+.servicio.n-redes .tildes li::before{background-color:var(--fucsia)}
 .servicio.n-tienda .tildes li::before{background-color:var(--papel)}
 .servicio.n-branding .tildes li::before{background-color:var(--lima)}
-.servicio.n-web .enlace,.servicio.n-redes .enlace{color:var(--papel)}
+.servicio.n-web .enlace{color:var(--papel)}
 .servicio.n-web .enlace:hover,.servicio.n-redes .enlace:hover,.servicio.n-tienda .enlace:hover,.servicio.n-branding .enlace:hover{color:var(--fucsia)}
 @media (max-width:560px){.hero-sello{white-space:normal;width:max-content;max-width:86%;text-align:center;line-height:1.35;font-size:9.5px;letter-spacing:.04em}}
 .servicio.n-tienda .para small{background:var(--papel)}

@@ -6,7 +6,6 @@
    - En "Tu negocio, en todas las pantallas" el foco se queda asomado arriba, derecho como venía, y alumbra con un cono
      de luz una compu, una tablet y un celular; "pantallas." hace un micro zoom con luz desde atrás y queda normal.
      Ahí termina: si se sigue bajando, el foco sube con la sección.
-   - Arriba, quieto, el foco se toca: si la persona lo apaga, la home pierde el color (html.luz-apagada).
    Todo sale de cuánto se scrolleó, así que al subir vuelve atrás. Con movimiento reducido el foco no baja y todo queda prendido. */
 (function(){
 "use strict";
@@ -14,8 +13,8 @@ var raiz=document.documentElement;
 if(document.body.getAttribute("data-pagina")!=="inicio"||raiz.classList.contains("mini"))return;
 var hero=document.querySelector(".hero"),f=document.querySelector(".hero .foco"),flota=document.querySelector(".flota"),curva=document.querySelector(".curva");
 if(!hero||!f||!flota||!curva)return;
-var bulbo=f.querySelector(".f-bulbo"),cable=f.querySelector(".f-cable"),sw=f.querySelector(".f-toque"),amb=hero.querySelector(".f-ambiente");
-if(!bulbo||!cable||!sw)return;
+var bulbo=f.querySelector(".f-bulbo"),cable=f.querySelector(".f-cable"),amb=hero.querySelector(".f-ambiente");
+if(!bulbo||!cable)return;
 var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,celu=flota.classList.contains("flota-celu");
 raiz.classList.add("lz");
 function lim(v){return v<0?0:v>1?1:v}
@@ -24,12 +23,6 @@ function mezcla(a,b,t){return a+(b-a)*t}
 function rect(e){return e.getBoundingClientRect()}
 function ancho(){return document.documentElement.clientWidth||innerWidth}
 
-/* apagado por la persona: la home pierde el color */
-var tocado=false;
-function apagada(){return tocado&&sw.getAttribute("aria-checked")!=="true"}
-function estadoLuz(){raiz.classList.toggle("luz-apagada",apagada())}
-sw.addEventListener("click",function(){tocado=true;setTimeout(estadoLuz,0)});
-new MutationObserver(estadoLuz).observe(sw,{attributes:true,attributeFilter:["aria-checked"]});
 
 /* palabras y fotos */
 var palabras=[].slice.call(flota.querySelectorAll(celu?".fl":".palabra b")),figuras=[].slice.call(flota.querySelectorAll("figure"));
@@ -74,7 +67,6 @@ function cuadro(){
     capa.style.setProperty("--f-w",mezcla(base.w,d.w,t).toFixed(1)+"px");
     capa.style.setProperty("--f-largo",mezcla(base.largo,d.largo,t).toFixed(1)+"px");
     capa.style.setProperty("--f-x",mezcla(base.x,x,t).toFixed(1)+"px");}
-  capa.classList.toggle("lz-baja",t>0.01);if(t>0.01&&document.activeElement===sw)sw.blur(); /* el foco solo se toca arriba */
   if(amb)amb.style.filter="opacity("+(1-t).toFixed(3)+")";
   /* el foco se queda arriba de los equipos: cuando la sección sube, sube con ella (queda asomado y después se va) */
   var b=rect(bulbo),fijoAbajo=b.bottom-desp,nuevo=0;
@@ -104,7 +96,7 @@ function cuadro(){
     pen.style.setProperty("--lx",((er.left+er.width/2-cr.left)/cr.width*100).toFixed(1)+"%");
     pen.style.setProperty("--ly",((er.top+er.height*.4-cr.top)/cr.height*100).toFixed(1)+"%");}
   res.style.transform="translate("+bx.toFixed(1)+"px,"+by.toFixed(1)+"px)";
-  res.style.opacity=(apagada()?0:t*(alum?.6:.95)).toFixed(3);
+  res.style.opacity=(t*(alum?.6:.95)).toFixed(3);
 }
 var pendiente=false;
 function pedir(){if(!pendiente){pendiente=true;requestAnimationFrame(function(){pendiente=false;cuadro()})}}
@@ -117,6 +109,5 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(remedir);
 /* foco.js vuelve a medir el foco de la portada en el celu: solo entonces hay que copiar de nuevo */
 var firma="";function firmaHero(){var st=hero.style;return st.getPropertyValue("--f-w")+"|"+st.getPropertyValue("--f-largo")}
 firma=firmaHero();new MutationObserver(function(){var n=firmaHero();if(n!==firma){firma=n;remedir()}}).observe(hero,{attributes:true,attributeFilter:["style"]});
-sw.addEventListener("click",function(){setTimeout(pedir,0)});
 cuadro();
 })();
