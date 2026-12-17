@@ -72,7 +72,7 @@ function cierre(lineas,enlace,boton,H,clase){
 
 /* ---------- una página por servicio ---------- */
 var FOTOS_TAPA={branding:["proyectos/branding-5","proyectos/branding-1"],web:["frase/web","equipos/web"],tienda:["tienda","equipos/tienda"],redes:["redes","proyectos/redes-1"]};
-var MUESTRAS={branding:["v:identidad","v:branding","proyectos/branding-3"],web:[],tienda:[],redes:["v:redes","v:historia","v:publicacion","v:carrusel"]};
+var MUESTRAS={branding:[],web:[],tienda:[],redes:["v:redes","v:historia","v:publicacion","v:carrusel"]};
 var COLOR_PANEL=["var(--fucsia)","var(--acero)","var(--electrico)","var(--lila)","var(--verde)"];
 function servicio(H,s,G){
   var h="",hablar=H.wa(G.wa||("Hola, quiero un presupuesto de "+s.nombre+".")),E=window.PAGINAS_ESCENAS_HTML||{};
@@ -83,7 +83,7 @@ function servicio(H,s,G){
     '<h1>'+titulo(G.frase||[s.nombre],H)+'</h1>'+
     '<p class="pg-sube pg-tapa-bajada">'+H.esc(s.frase)+'</p>'+
     '<div class="botones pg-sube" style="animation-delay:1.1s"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(G.boton||"Pedir presupuesto")+H.flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+H.flecha("↓")+'</a></div></div>'+
-    '<div class="pg-tapa-arte" data-escena="tapa" aria-hidden="true"><figure class="pg-foto f1"><img src="img/'+fotos[0]+'.jpg" alt="" decoding="async"></figure><figure class="pg-foto f2"><img src="img/'+fotos[1]+'.jpg" alt="" decoding="async"></figure><span class="pg-orbita"></span></div>'+
+    '<div class="pg-tapa-arte" data-escena="tapa" aria-hidden="true"><figure class="pg-foto f1"><img src="img/'+fotos[0]+'.jpg" alt="" decoding="async"></figure><figure class="pg-foto f2"><img src="img/'+fotos[1]+'.jpg" alt="" decoding="async"></figure><span class="pg-orbita"></span>'+(s.id==="branding"?'<div class="pg-tapa-chip"><span><i style="--c:var(--fucsia)"></i><i style="--c:var(--electrico)"></i><i style="--c:var(--lila)"></i><i style="--c:var(--verde)"></i></span><p><small>Sistema completo</small>Logo, paleta, tipografías y manual</p></div>':'')+'</div>'+
   '</section>';
   /* 2. qué resuelve, palabra por palabra */
   h+='<section class="pg-resuelve" data-oscuro><p class="pg-mono">Qué resuelve</p><p class="pg-resuelve-texto" data-palabras>'+H.esc(s.resuelve)+'</p></section>';
@@ -91,7 +91,7 @@ function servicio(H,s,G){
   if(G.escena&&E[s.id]){
     var pasos=G.escena.pasos;
     h+='<section class="pg-escena e-'+s.id+'" data-escena="pasos" style="--n:'+pasos.length+'"><div class="pg-escena-stick">'+
-      '<div class="pg-escena-cab"><h2 class="pg-h2">'+titulo(G.escena.titulo,H)+'</h2><ol class="pg-escena-pasos">'+pasos.map(function(p,i){return '<li data-k="'+i+'"><span>'+H.dos(i+1)+'</span>'+H.esc(p)+'</li>'}).join("")+'</ol></div>'+
+      '<div class="pg-escena-cab"><h2 class="pg-h2">'+titulo(G.escena.titulo,H)+'</h2><div class="pg-pasos"><i class="pg-pasos-riel" aria-hidden="true"><b></b></i><ol class="pg-escena-pasos">'+pasos.map(function(p,i){return '<li data-k="'+i+'"><button type="button" data-ir="'+i+'"><span>'+H.dos(i+1)+'</span><em>'+H.esc(p)+'</em></button></li>'}).join("")+'</ol></div></div>'+
       '<div class="pg-escenario" data-paso="0" aria-hidden="true">'+E[s.id]+'</div>'+
     '</div></section>';
   }
@@ -105,7 +105,8 @@ function servicio(H,s,G){
   /* 6b. catálogo web con pedido por WhatsApp (tienda) */
   if(G.catalogo){var K=G.catalogo;h+='<section class="pg-catalogo" data-oscuro><div>'+rotulo("Catálogo web",H)+'<h2 class="pg-h2">'+titulo(K.titulo,H)+'</h2><p class="pg-bajada pg-rv">'+H.esc(K.texto)+'</p><ul class="pg-cat-puntos pg-rv">'+K.puntos.map(function(x){return '<li><i aria-hidden="true">✓</i>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton lleno pg-rv" href="'+H.wa(K.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(K.boton)+H.flecha()+'</a></div><div class="pg-cat-arte pg-rv" aria-hidden="true"><div class="pg-cat-lista"><p><b>Tu catálogo</b><span>🛒 3</span></p><div><i style="--c:#7C5CFF"></i>Vela de soja<b>x2</b></div><div><i style="--c:#ff2e7e"></i>Taza esmaltada<b>x1</b></div><a>Enviar pedido por WhatsApp</a></div><div class="pg-cat-wa"><small>WhatsApp · ahora</small><p>¡Hola! Quiero hacer este pedido:<br>• 2 Vela de soja<br>• 1 Taza esmaltada<br><b>Total: $34.300</b></p></div></div></section>';}
   /* 7. cómo lo hacemos */
-  if(G.proceso)h+='<section class="pg-proceso" data-escena="proceso" style="--n:'+G.proceso.length+'"><div class="pg-proceso-stick"><div class="pg-proceso-txt">'+rotulo("Cómo lo hacemos",H)+'<p class="pg-cuenta"><span>01</span> / '+H.dos(G.proceso.length)+'</p><ol>'+G.proceso.map(function(p,i){return '<li data-k="'+i+'"><strong>'+H.esc(p[0])+'</strong><span>'+H.esc(p[1])+'</span></li>'}).join("")+'</ol></div><div class="pg-proceso-arte" aria-hidden="true">'+G.proceso.map(function(p,i){return '<div class="pg-panel" data-k="'+i+'" style="--c:'+COLOR_PANEL[i%COLOR_PANEL.length]+'"><span class="pg-mono">'+H.dos(i+1)+'</span><strong>'+H.esc(p[0])+'</strong></div>'}).join("")+'</div></div></section>';
+  var MINI=(window.PAGINAS_PROCESO_MINI||{})[s.id]||[];
+  if(G.proceso)h+='<section class="pg-proceso" data-escena="proceso" style="--n:'+G.proceso.length+'"><div class="pg-proceso-stick"><div class="pg-proceso-txt">'+rotulo("Cómo lo hacemos",H)+'<p class="pg-cuenta"><span>01</span> / '+H.dos(G.proceso.length)+'</p><ol>'+G.proceso.map(function(p,i){return '<li data-k="'+i+'"><strong>'+H.esc(p[0])+'</strong><span>'+H.esc(p[1])+'</span></li>'}).join("")+'</ol></div><div class="pg-proceso-arte" aria-hidden="true">'+G.proceso.map(function(p,i){return '<div class="pg-panel" data-k="'+i+'" style="--c:'+COLOR_PANEL[i%COLOR_PANEL.length]+'"><span class="pg-mono">'+H.dos(i+1)+'</span>'+(MINI[i]?'<div class="pg-mini">'+MINI[i]+'</div>':'')+'<strong>'+H.esc(p[0])+'</strong></div>'}).join("")+'</div></div></section>';
   /* 8. qué incluye y qué no */
   h+='<section class="pg-alcance" id="incluye" data-node="alcance"><div class="pg-card si pg-rv"><p class="pg-mono">Alcance completo de referencia</p><h2>Qué incluye</h2><ul>'+s.incluye.map(function(x){return '<li><i aria-hidden="true">✓</i><span>'+H.explica(x)+'</span></li>'}).join("")+'</ul></div><div class="pg-card no pg-rv" style="--n:1"><p class="pg-mono">Para que no haya sorpresas</p><h2>Qué no incluye</h2><ul>'+s.noIncluye.map(function(x){return '<li><i aria-hidden="true">×</i><span>'+H.explica(x)+'</span></li>'}).join("")+'</ul>'+(s.nota?'<p class="pg-nota">'+H.esc(s.nota)+'</p>':'')+'</div></section>';
   h+='<section class="pg-personaliza pg-rv"><p class="pg-mono">Personalización y combos</p><p class="pg-personaliza-texto">'+H.esc(s.personaliza)+'</p></section>';
@@ -132,8 +133,16 @@ function iniciar(){
   var barra=document.querySelector(".barra"),oscuros=[].slice.call(document.querySelectorAll("[data-oscuro]"));
   var escenas=[].slice.call(document.querySelectorAll("[data-escena]")).map(function(el){return {el:el,tipo:el.getAttribute("data-escena"),p:0,meta:0}});
   var palabras=[].slice.call(document.querySelectorAll("[data-palabras]"));
-  palabras.forEach(function(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span class="pg-w">'+w+'</span>'}).join(" ")});
+  /* lectura: el texto se parte en líneas reales (según el ancho) y cada línea se enciende al bajar */
+  palabras.forEach(function(el){el._w=el.textContent.trim().split(/\s+/)});
+  function partirLineas(){palabras.forEach(function(el){
+    el.innerHTML=el._w.map(function(w){return '<span class="pg-w">'+w+'</span>'}).join(" ");
+    var ls=[],top=null;[].forEach.call(el.children,function(s){if(top===null||Math.abs(s.offsetTop-top)>4){ls.push([]);top=s.offsetTop}ls[ls.length-1].push(s.textContent)});
+    el.innerHTML=ls.map(function(l){return '<span class="pg-l">'+l.join(" ")+'</span>'}).join(" ");
+  })}
+  partirLineas();var anchoPrev=innerWidth;addEventListener("resize",function(){if(innerWidth!==anchoPrev){anchoPrev=innerWidth;partirLineas();pedir()}});
   var luz=document.querySelector(".pg-luz");
+  var tactil=!matchMedia("(hover:hover)").matches,listas=[].slice.call(document.querySelectorAll(".pg-lista li"));
 
   function progreso(el){var r=el.getBoundingClientRect(),t=el.offsetHeight-innerHeight;return t>0?Math.max(0,Math.min(1,-r.top/t)):(r.top<innerHeight*.5?1:0)}
   var MANEJA={
@@ -150,7 +159,7 @@ function iniciar(){
     }
     ,pasos:function(e){
       var n=+getComputedStyle(e.el).getPropertyValue("--n")||4,i=Math.min(n-1,Math.floor(e.p*n*.9999)),esc=e.el.querySelector(".pg-escenario");
-      esc.style.setProperty("--p",e.p.toFixed(4));
+      esc.style.setProperty("--p",e.p.toFixed(4));var pr=e.el.querySelector(".pg-pasos");if(pr)pr.style.setProperty("--f",Math.max(0,Math.min(1,(e.p*n-.5)/(n-1))).toFixed(4));
       if(e.i!==i){e.i=i;esc.setAttribute("data-paso",i);var cl="pg-escenario";for(var j=0;j<=i;j++)cl+=" d"+j;esc.className=cl;e.el.querySelectorAll(".pg-escena-pasos li").forEach(function(l,k){l.classList.toggle("on",k===i);l.classList.toggle("hecho",k<i)})}
     }
     ,proceso:function(e){
@@ -178,7 +187,12 @@ function iniciar(){
       if(Math.abs(d)>.0005){e.p+=d*(quieto?1:.075);sigue=true}else e.p=e.meta;
       if(MANEJA[e.tipo])MANEJA[e.tipo](e);
     });
-    palabras.forEach(function(el){var r=el.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.45)));var ws=el.children,n=Math.floor(p*ws.length*1.05);for(var j=0;j<ws.length;j++)ws[j].classList.toggle("on",j<n)});
+    palabras.forEach(function(el){
+      var r=el.getBoundingClientRect(),meta=Math.max(0,Math.min(1,(innerHeight*.82-r.top)/(r.height+innerHeight*.3)));
+      el._p=el._p==null?meta:el._p+(meta-el._p)*(quieto?1:.09);if(Math.abs(meta-el._p)>.001)sigue=true;
+      var ls=el.children,n=ls.length;for(var j=0;j<n;j++)ls[j].style.setProperty("--l",Math.max(0,Math.min(1,el._p*n*1.08-j)).toFixed(3));
+    });
+    if(tactil)listas.forEach(function(li){var r=li.getBoundingClientRect(),c=(r.top+r.bottom)/2;li.classList.toggle("pg-foco",c>innerHeight*.38&&c<innerHeight*.62)});
     if(luz&&!quieto){var y=scrollY;luz.style.transform="translate3d("+(Math.sin(y/700)*6).toFixed(2)+"vw,"+(y*.25).toFixed(1)+"px,0)"}
     if(barra){var bh=barra.offsetHeight,os=oscuros.some(function(o){var r=o.getBoundingClientRect();return r.top<=bh/2&&r.bottom>bh/2});barra.classList.toggle("pg-barra-oscura",os)}
     if(sigue)requestAnimationFrame(cuadro);else corriendo=false;
@@ -186,6 +200,16 @@ function iniciar(){
   function pedir(){if(!corriendo){corriendo=true;requestAnimationFrame(cuadro)}}
   addEventListener("scroll",pedir,{passive:true});addEventListener("resize",pedir);pedir();
 
+  /* etapas de la escena: tocar una lleva a su tramo del scroll */
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest&&ev.target.closest("[data-ir]");if(!b)return;
+    var sec=b.closest("[data-escena]"),n=sec.querySelectorAll("[data-ir]").length,i=+b.getAttribute("data-ir");
+    var top=sec.getBoundingClientRect().top+scrollY,alto=sec.offsetHeight-innerHeight;
+    scrollTo({top:top+alto*(i+.5)/n,behavior:quieto?"auto":"smooth"});
+  });
+  /* lienzos de las escenas: se escalan para entrar enteros en compu y celular */
+  function escalar(){document.querySelectorAll(".kv-lienzo").forEach(function(l){var p=l.closest(".pg-escenario");if(!p)return;var m=innerWidth<960?20:56;l.style.setProperty("--s",Math.min(1.25,(p.clientWidth-m)/560,(p.clientHeight-m)/480).toFixed(3))})}
+  escalar();addEventListener("resize",escalar);
   /* puertas: tocar una cerrada lleva a su tramo del scroll */
   document.addEventListener("click",function(ev){
     var b=ev.target.closest&&ev.target.closest("[data-abrir]");if(!b)return;

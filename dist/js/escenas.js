@@ -6,17 +6,64 @@
 var logoKvanta='<svg viewBox="0 0 100 100" class="kv-marca"><rect x="20" y="16" width="16" height="68" rx="3"/><path d="M42 50 70 16h20L62 50l28 34H70z"/><circle cx="80" cy="80" r="0" class="kv-punto"/></svg>';
 var marcaK='<svg viewBox="0 0 100 100"><rect x="20" y="16" width="16" height="68" rx="3" fill="currentColor"/><path d="M42 50 70 16h20L62 50l28 34H70z" fill="currentColor"/></svg>';
 
-/* BRANDING · Kvanta, energía solar inteligente */
+/* BRANDING · Kvanta, energía solar inteligente.
+   Cada paso es un lienzo de 560×480 que se escala para entrar en el escenario (compu y celular). */
+function kvE(d,cls,html,st){return '<div class="kv-e '+cls+'" style="--d:'+d+'s'+(st?';'+st:'')+'">'+html+'</div>'}
+function kvCab(n,t){return '<div class="kv-cab"><span>'+n+' — '+t+'</span><span>kvanta · sistema de marca</span></div>'}
+var kvColores=[["Noche","#0B1020","11 · 16 · 32"],["Voltio","#C8F04A","200 · 240 · 74"],["Plasma","#7C5CFF","124 · 92 · 255"],["Niebla","#E9ECF5","233 · 236 · 245"],["Brasa","#FF5A4E","255 · 90 · 78"]];
 var branding=
 '<div class="kv">'+
-  '<div class="capa c0"><svg viewBox="0 0 400 300" class="kv-boceto"><g><circle cx="200" cy="150" r="110"/><circle cx="200" cy="150" r="70"/><line x1="40" y1="150" x2="360" y2="150"/><line x1="200" y1="20" x2="200" y2="280"/><line x1="90" y1="40" x2="310" y2="260"/><line x1="310" y1="40" x2="90" y2="260"/><rect x="150" y="100" width="20" height="100"/><path d="M178 150 220 100h30l-42 50 42 50h-30z"/></g></svg><p class="kv-nota">grilla · proporción · trazo</p></div>'+
-  '<div class="capa c1"><div class="kv-logo">'+logoKvanta+'<span>kvanta</span></div><p class="kv-nota">energía que se ve</p></div>'+
-  '<div class="capa c2"><div class="kv-paleta">'+[["Noche","#0B1020"],["Voltio","#C8F04A"],["Plasma","#7C5CFF"],["Niebla","#E9ECF5"],["Brasa","#FF5A4E"]].map(function(c,i){return '<div style="--c:'+c[1]+';--i:'+i+'"><b>'+c[0]+'</b><small>'+c[1]+'</small></div>'}).join("")+'</div></div>'+
-  '<div class="capa c3"><div class="kv-tipo"><p class="kv-aa">Aa</p><div><p class="kv-mono">Display · DM Sans 600</p><p class="kv-frase">La energía del sol,<br><em>medida en tiempo real.</em></p><p class="kv-mono">Acento · Fraunces itálica</p></div></div></div>'+
-  '<div class="capa c4"><div class="kv-apps">'+
-    '<div class="kv-icono">'+marcaK+'</div>'+
-    '<div class="kv-cel"><div class="kv-cel-top"><span>kvanta</span><i></i></div><p class="kv-mono">Hoy generaste</p><p class="kv-dato">18,4<small> kWh</small></p><div class="kv-barras">'+[40,62,55,80,92,70,98].map(function(v,i){return '<i style="--v:'+v+'%;--i:'+i+'"></i>'}).join("")+'</div><p class="kv-ok">● Paneles al 98 %</p></div>'+
-    '<div class="kv-tarjeta"><div>'+marcaK+'</div><p><b>Lucía Ferrer</b><br>Ingeniería de producto</p><p class="kv-mono">kvanta.energy</p></div>'+
+  /* 0 · boceto: exploración, construcción y la versión elegida */
+  '<div class="capa c0"><div class="kv-lienzo">'+kvCab("01","Boceto")+
+    kvE(.1,"kv-const",'<svg viewBox="0 0 400 300" class="kv-boceto"><g><circle cx="200" cy="150" r="118"/><circle cx="200" cy="150" r="74"/><line x1="40" y1="150" x2="360" y2="150"/><line x1="200" y1="14" x2="200" y2="286"/><line x1="86" y1="36" x2="314" y2="264"/><line x1="314" y1="36" x2="86" y2="264"/><rect x="150" y="100" width="20" height="100"/><path d="M178 150 220 100h30l-42 50 42 50h-30z"/><circle cx="262" cy="200" r="9" class="kv-b-punto"/></g></svg><span class="kv-cota c1">x</span><span class="kv-cota c2">1,6x</span>')+
+    '<div class="kv-explora">'+
+      kvE(.5,"kv-mini tachada",'<svg viewBox="0 0 80 60"><circle cx="40" cy="30" r="12"/><path d="M40 8v6M40 46v6M18 30h6M56 30h6M25 15l4 4M51 41l4 4M55 15l-4 4M29 41l-4 4"/></svg><small>v1 · sol</small>')+
+      kvE(.7,"kv-mini tachada",'<svg viewBox="0 0 80 60"><path d="M44 8 28 34h12l-4 18 16-26H40z"/></svg><small>v2 · rayo</small>')+
+      kvE(.9,"kv-mini elegida",'<svg viewBox="0 0 80 60"><rect x="26" y="12" width="7" height="36" rx="1"/><path d="M37 30 50 12h9L46 30l13 18h-9z"/><circle cx="56" cy="46" r="4" class="kv-b-punto"/></svg><small>v3 · K + punto ✓</small>')+
+    '</div>'+
+    kvE(1.2,"kv-mano",'más geométrica, menos obvia <b>↗</b>')+
+    '<p class="kv-pie">grilla · proporción · trazo</p>'+
+  '</div></div>'+
+  /* 1 · logotipo: principal con área de resguardo + variantes */
+  '<div class="capa c1"><div class="kv-lienzo">'+kvCab("02","Logotipo")+
+    kvE(.1,"kv-principal",'<div class="kv-logo">'+logoKvanta+'<span>kvanta</span></div><i class="kv-resguardo"></i><span class="kv-x a">x</span><span class="kv-x b">x</span>')+
+    '<div class="kv-variantes">'+
+      kvE(.45,"kv-var v-iso",marcaK+'<small>Isotipo</small>')+
+      kvE(.6,"kv-var v-neg",'<b>'+marcaK+'kvanta</b><small>Negativo</small>')+
+      kvE(.75,"kv-var v-mono",'<b>'+marcaK+'kvanta</b><small>Monocromo</small>')+
+      kvE(.9,"kv-var v-min",'<span class="kv-tam"><i style="--t:34px">'+marcaK+'</i><i style="--t:24px">'+marcaK+'</i><i style="--t:16px">'+marcaK+'</i></span><small>Tamaño mínimo 16 px</small>')+
+    '</div>'+
+  '</div></div>'+
+  /* 2 · paleta: valores, proporción de uso y combinaciones */
+  '<div class="capa c2"><div class="kv-lienzo">'+kvCab("03","Paleta")+
+    '<div class="kv-paleta">'+kvColores.map(function(c,i){return kvE(.1+i*.1,"kv-color",'<b>'+c[0]+'</b><small>'+c[1]+'</small><small>'+c[2]+'</small>','--c:'+c[1])}).join("")+'</div>'+
+    kvE(.7,"kv-prop",'<p>Proporción de uso</p><div><i style="--c:#0B1020;--w:52%">52</i><i style="--c:#E9ECF5;--w:26%">26</i><i style="--c:#7C5CFF;--w:12%">12</i><i style="--c:#C8F04A;--w:7%">7</i><i style="--c:#FF5A4E;--w:3%"></i></div>')+
+    '<div class="kv-pares">'+
+      kvE(.9,"kv-par",'<span style="background:#0B1020;color:#C8F04A">Aa</span>Voltio sobre Noche <b>✓</b>')+
+      kvE(1,"kv-par",'<span style="background:#E9ECF5;color:#0B1020">Aa</span>Noche sobre Niebla <b>✓</b>')+
+      kvE(1.1,"kv-par no",'<span style="background:#C8F04A;color:#FF5A4E">Aa</span>Brasa sobre Voltio <b>✕</b>')+
+    '</div>'+
+  '</div></div>'+
+  /* 3 · tipografía: familias, pesos, jerarquías y caracteres */
+  '<div class="capa c3"><div class="kv-lienzo">'+kvCab("04","Tipografía")+
+    kvE(.1,"kv-aa",'<p>Aa</p><b>DM Sans</b><span>Regular · <em>Medium</em> · <strong>Semibold</strong></span>')+
+    '<div class="kv-escala">'+
+      kvE(.35,"kv-n1",'<small>Título · 56</small><p>Energía que se ve.</p>')+
+      kvE(.5,"kv-n2",'<small>Subtítulo · 24</small><p>Medí lo que genera tu techo, <em>en tiempo real.</em></p>')+
+      kvE(.65,"kv-n3",'<small>Texto · 15</small><p>Kvanta conecta tus paneles y te muestra cuánto ahorrás cada día, sin planillas.</p>')+
+      kvE(.8,"kv-n4",'<small>Datos · DM Mono</small><p>18,4 kWh · 98 % · $42.300</p>')+
+    '</div>'+
+    kvE(1,"kv-glifos",'Aa Bb Cc Dd Ee Ff Gg Hh Kk 0123456789 % → +')+
+  '</div></div>'+
+  /* 4 · aplicaciones: el sistema funcionando en piezas reales */
+  '<div class="capa c4"><div class="kv-lienzo">'+kvCab("05","Aplicaciones")+
+    kvE(.1,"kv-cel",'<div class="kv-cel-top"><span>kvanta</span><i></i></div><p class="kv-mono">Hoy generaste</p><p class="kv-dato">18,4<small> kWh</small></p><div class="kv-barras">'+[40,62,55,80,92,70,98].map(function(v,i){return '<i style="--v:'+v+'%;--i:'+i+'"></i>'}).join("")+'</div><p class="kv-ok">● Paneles al 98 %</p>')+
+    kvE(.3,"kv-post",'<b>'+marcaK+'</b><p>Tu techo<br>ya trabaja.</p><small>@kvanta.energy</small>')+
+    kvE(.45,"kv-icono",marcaK)+
+    kvE(.6,"kv-web",'<div class="kv-web-bar"><i></i><i></i><i></i><span>kvanta.energy</span></div><div class="kv-web-cuerpo"><b>'+marcaK+'kvanta</b><p>Energía solar<br><em>que se entiende.</em></p><span>Calcular ahorro →</span></div>')+
+    kvE(.75,"kv-tarjeta",'<div>'+marcaK+'</div><p><b>Lucía Ferrer</b><br>Ingeniería de producto</p><p class="kv-mono">kvanta.energy</p>')+
+    '<p class="kv-pie">app · redes · web · papelería · sello</p>'+
+    kvE(.9,"kv-sello",'<svg viewBox="0 0 100 100"><defs><path id="kvc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><text><textPath href="#kvc">ENERGÍA QUE SE VE · KVANTA · </textPath></text></svg><b>'+marcaK+'</b>')+
   '</div></div>'+
 '</div>';
 
@@ -63,5 +110,15 @@ var redes=
   '</div>'+
 '</div>';
 
+
+/* mini detalles dentro de las tarjetas de "Cómo lo hacemos" (por servicio, uno por paso) */
+var MINI_PROCESO={branding:[
+  '<div class="mn-chat"><p class="mn-glob a">Hola, quiero renovar la imagen de mi negocio.</p><p class="mn-glob b">¡Genial! Contame qué vendés y a quién le hablás.</p><span class="mn-pill">◷ ≈ 30 min · por mensaje o llamada</span></div>',
+  '<div class="mn-mood"><i class="m1"><small>color</small></i><i class="m2"><small>estilo</small></i><i class="m3"><small>tipo</small><b>Aa</b></i><i class="m4"><small>textura</small></i></div>',
+  '<div class="mn-ejes"><svg viewBox="0 0 200 180"><g class="mn-guia"><path d="M100 20 172 145H28z"/><path d="M100 62 136 124H64z"/><path d="M100 20v80M172 145l-72-45M28 145l72-45"/></g><path class="mn-forma" d="M100 34 150 133H58z"/></svg><span class="e1">Cercana</span><span class="e2">Técnica</span><span class="e3">Audaz</span><b>“Energía clara”</b></div>',
+  '<div class="mn-ident"><div class="mn-tira"><i style="--c:#0B1020"></i><i style="--c:#C8F04A"></i><i style="--c:#7C5CFF"></i><i style="--c:#E9ECF5"></i><i style="--c:#FF5A4E"></i></div><p class="mn-aa">Aa <small>DM Sans · <em>Fraunces</em></small></p><p class="mn-voz"><small>Tono de voz</small><span>Claro</span><span>Cercano</span><span>Seguro</span></p></div>',
+  '<div class="mn-manual"><div class="mn-tapa"><b></b><p>Manual<br>de marca</p><small>PDF · 24 págs.</small></div><div class="mn-arch"><span>PNG</span><span>SVG</span><span>PDF</span><span class="cv">Canva</span></div></div>'
+]};
+window.PAGINAS_PROCESO_MINI=MINI_PROCESO;
 window.PAGINAS_ESCENAS_HTML={branding:branding,web:web,tienda:tienda,redes:redes};
 })();

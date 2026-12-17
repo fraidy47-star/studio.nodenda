@@ -51,7 +51,7 @@ window.DATOS = {
         "Sistema tipográfico y jerarquías",
         "Recursos gráficos y dirección de arte (y mascota o sello editorial si el proyecto lo requiere)",
         "Aplicaciones iniciales de muestra (redes, papelería o packaging)",
-        "Manual de uso en PDF con archivos editables listos para usar"
+        "Manual de uso en PDF y tus archivos listos para usar: PNG, SVG y plantillas editables en Canva"
       ],
       resumen: ["Naming si hace falta", "Logo y variantes", "Paleta y tipografías", "Manual de uso"],
       noIncluye: [
@@ -123,7 +123,7 @@ window.DATOS = {
     branding: { frase: ["Tu negocio ya es bueno.", "Ahora tiene que parecerlo."], boton: "Pedir presupuesto de branding", wa: "Hola, quiero un presupuesto de branding para mi marca.", cierre: ["Que te reconozcan", "empieza por cómo te ves."],
       paraQuien: { titulo: ["Para negocios que quieren", "verse como lo que son."], items: ["Emprendimientos que recién arrancan y quieren salir bien desde el día uno.", "Negocios que venden bien pero todavía se ven improvisados.", "Marcas que van a dar un salto: local nuevo, producto nuevo, mercado nuevo.", "Logos que ya no representan lo que hoy es tu negocio."] },
       escena: { titulo: ["Así nace", "una marca."], pasos: ["Boceto", "Logotipo", "Paleta", "Tipografía", "Aplicaciones"] },
-      proceso: [["Charla inicial", "Una videollamada para conocer tu negocio, tu público y a dónde querés llegar."], ["Referencias", "Armamos un moodboard con estilos e inspiraciones y lo definimos juntos."], ["Concepto", "La idea detrás de tu marca: personalidad, tono y lo que promete."], ["Identidad visual", "Logo, paleta, tipografías y recursos gráficos."], ["Manual y entrega", "Aplicaciones de muestra y el manual en PDF con archivos editables."]] },
+      proceso: [["Charla inicial", "Una charla por mensaje o por llamada para conocer tu negocio, tu público y a dónde querés llegar."], ["Referencias", "Armamos un moodboard con estilos e inspiraciones y lo definimos juntos."], ["Concepto", "La idea detrás de tu marca: personalidad, tono y lo que promete."], ["Identidad visual", "Logo, paleta, tipografías y recursos gráficos."], ["Manual y entrega", "Aplicaciones de muestra, el manual en PDF y tus archivos en PNG, SVG y Canva."]] },
     web: { frase: ["Cada web, pensada", "para lo que tiene que hacer."], boton: "Pedir presupuesto de sitio web", wa: "Hola, quiero un presupuesto para un sitio web.", cierre: ["Nos contás tu idea.", "Del resto nos encargamos nosotros."],
       paraQuien: { titulo: ["Para que tu negocio tenga", "un lugar propio."], items: ["Negocios que hoy dependen solo de Instagram para que los encuentren.", "Profesionales que necesitan explicar bien qué hacen y recibir turnos o consultas.", "Proyectos que lanzan algo puntual y necesitan una landing page.", "Webs viejas que ya no se ven bien en el celular."] },
       escena: { titulo: ["De la idea", "a la primera consulta."], pasos: ["Boceto", "Diseño", "Celular", "Consulta"] },
