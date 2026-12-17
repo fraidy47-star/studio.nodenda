@@ -74,7 +74,7 @@ function cuadro(){
   if(nuevo!==desp){capa.style.transform=nuevo?"translate3d(0,"+nuevo.toFixed(1)+"px,0)":"";b={left:b.left,top:b.top+nuevo-desp,width:b.width,height:b.height,bottom:b.bottom+nuevo-desp};desp=nuevo}
   var bx=b.left+b.width/2,by=b.top+b.height*.58;
   /* la luz alcanza un poco más abajo de la lamparita */
-  var alcance=by+vh*.2;
+  var alcance=by+vh*(W>=900?.38:.2);
   palabras.forEach(function(p,i){var r=rect(p),on;
     if(celu)on=r.top+r.height/2<alcance;
     else{var fr=rect(flota);on=fr.top<vh*.35&&r.left+r.width/2<W*.62}

@@ -1297,3 +1297,43 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 
 /* ?mini: la pantallita de la entrada muestra solo la portada; el resto no se arma ni carga imágenes */
 html.mini main>:not(.hero),html.mini .asistente{display:none!important}
+
+/* ===== compu: "Marca + web + tienda + redes" igual que en el celu (cuatro renglones centrados, fotos a los
+   costados) y cada pantalla entra completa al 100% de zoom, en 1366, 1440 o 1920 ===== */
+@media (min-width:900px){
+  .flota.flota-celu{height:auto;margin-top:0}
+  .flota-celu .escena{position:relative;top:auto;height:calc(100svh - var(--barra));min-height:540px;max-height:1000px;overflow:hidden;display:flex;align-items:center}
+  .flota-celu .palabra{position:relative;top:auto;left:auto;translate:none;white-space:nowrap;width:100%;padding:0 var(--lado);font-size:clamp(70px,min(9.5vw,(100svh - var(--barra))*.19),180px);line-height:.92;letter-spacing:-.055em;font-weight:600;z-index:2;text-align:center}
+  .flota-celu .fl,.flota-celu .fl:nth-child(2){display:block;will-change:transform;text-align:center}
+  .flota-celu .fl>span{display:inline-block;white-space:nowrap;padding-right:0}
+  .flota-celu .fl b{display:inline;letter-spacing:inherit}
+  .flota-celu .fl2 b,.flota-celu .fl4 b{font-size:1.08em}
+  .flota-celu .fl i{font-style:normal;color:var(--fucsia)}
+  .flota-celu figure{width:calc(var(--w)*min(1vw,1.55svh));aspect-ratio:4/5;rotate:none;z-index:1;border-radius:14px}
+
+  /* "Tu negocio, en todas las pantallas": equipos, título y texto en una sola pantalla */
+  .curva,html.lz .curva{padding-top:clamp(84px,12svh,150px);padding-bottom:clamp(70px,11svh,140px)}
+  .curva .equipos{--eq:min(46vw,54svh,600px);margin-bottom:clamp(18px,3svh,36px)}
+  .curva h2,html.lz .curva h2{font-size:clamp(40px,min(5vw,7.6svh),84px);line-height:1.02;max-width:18ch;margin-bottom:clamp(14px,2.4svh,26px)}
+  .curva p,html.lz .curva p{font-size:clamp(17px,min(1.5vw,2.6svh),22px);max-width:52ch}
+
+  /* "¿Qué necesita tu negocio?" sin ocupar toda la pantalla */
+  .elegir-titulo{padding:clamp(60px,9svh,100px) var(--lado) clamp(28px,4svh,44px)}
+  .elegir-titulo h2{font-size:clamp(56px,min(8vw,13svh),150px)}
+
+  /* cada servicio entra en la pantalla con su lista y su botón */
+  .servicio h3{font-size:clamp(34px,min(5vw,8.4svh),80px)}
+  .servicio .que{margin-bottom:clamp(14px,2.4svh,26px)}
+
+  /* "Cómo trabajamos": pasos más compactos */
+  .proceso li{font-size:clamp(26px,min(3.4vw,6.2svh),56px);padding:clamp(16px,2.6svh,28px) 0}
+
+  /* otros proyectos: la tarjeta entra entera */
+  .otros-proyectos{padding:clamp(28px,min(4vw,6svh),64px)}
+  .otros-proyectos h2{font-size:clamp(30px,min(3.6vw,6.4svh),60px);margin:10px 0 14px}
+  .otros-proyectos .grande{font-size:clamp(18px,min(1.8vw,3svh),28px)}
+  .op-arte{width:clamp(140px,min(17vw,30svh),240px)}
+
+  /* cierre */
+  .anillo h2{font-size:clamp(48px,min(8vw,13svh),150px)}
+}

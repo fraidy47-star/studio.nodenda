@@ -86,8 +86,10 @@ if(pagina==="inicio"){
       '<div class="h-abajo"><p>Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema.</p><div><a class="p-boton" href="contacto.html">'+esc(P.boton1)+flecha()+'</a><a class="p-boton linea" href="#elegir">'+esc(P.boton2)+'</a></div></div>'+
     '</div></section>';
   var F=[["web",4,10,30,.9,-3],["lanzamiento/historia",56,4,17,1.7,4],["post",72,46,22,1.2,-2],["tienda",30,58,24,.6,2],["redes",8,62,18,1.5,-5],["branding",46,30,16,2.1,3],["lanzamiento/publicacion",84,8,13,1.9,-4]];
-  if(celu){
-    var FC=[["web",2,1,33,.8,-4],["lanzamiento/historia",39,6,22,1.4,4],["post",67,0,30,1.1,-3],["tienda",5,73,28,1.2,3],["redes",38,79,24,.7,-5],["branding",68,71,28,1.6,4]],PZ=D.flotantes.split(" + ");
+  /* "Marca + web + tienda + redes": la misma composición en el celu y en la compu (en la compu las fotos van a los costados) */
+  if(true){
+    var FC=celu?[["web",2,1,33,.8,-4],["lanzamiento/historia",39,6,22,1.4,4],["post",67,0,30,1.1,-3],["tienda",5,73,28,1.2,3],["redes",38,79,24,.7,-5],["branding",68,71,28,1.6,4]]
+      :[["web",3,5,14,.8,-4],["lanzamiento/historia",17,31,9,1.4,4],["redes",5,61,12,.7,-5],["post",82,4,14,1.1,-3],["branding",74,35,9,1.6,4],["tienda",80,61,13,1.2,3]],PZ=D.flotantes.split(" + ");
     h+='<section class="flota flota-celu" aria-label="'+esc(D.flotantes)+'"><div class="escena"><p class="palabra">'+PZ.map(function(w,i){return '<span class="fl fl'+(i+1)+'"><span><b>'+esc(w)+'</b>'+(i<PZ.length-1?' <i>+</i>':'')+'</span></span>'}).join("")+'</p>'+FC.map(function(f,i){return '<figure style="left:'+f[1]+'%;top:'+f[2]+'%;--w:'+f[3]+';--v:'+f[4]+';--r:'+f[5]+'deg;--n:'+i+'"><img src="'+src(f[0])+'" alt="" loading="lazy"></figure>'}).join("")+'</div></section>';
   }else h+='<section class="flota" aria-label="'+esc(D.flotantes)+'"><div class="escena"><p class="palabra">'+D.flotantes.split(" + ").map(function(w,i,t){return '<b class="fl'+(i+1)+'">'+esc(w)+'</b>'+(i<t.length-1?' <i>+</i> ':'')}).join("")+'</p>'+F.map(function(f,i){return '<figure style="left:'+f[1]+'%;top:'+f[2]+'%;--w:'+f[3]+';--v:'+f[4]+';--r:'+f[5]+'deg;z-index:'+(i%2?1:3)+'"><img src="'+src(f[0])+'" alt="" loading="lazy"></figure>'}).join("")+'</div></section>';
   h+='<div class="cinta" aria-hidden="true"><div>'+[0,1].map(function(){var pr=hayPromo()?textoPromo():null;return (pr?[pr]:[]).concat(D.cinta).map(function(t){return '<span'+(t===pr?' class="cinta-promo"':'')+'>'+esc(t)+'</span><i></i>'}).join("")}).join("")+'</div></div>';
