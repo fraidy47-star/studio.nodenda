@@ -76,3 +76,14 @@ html.luz-ok .curva .pantallas i:nth-child(2){left:auto;right:8%;top:42%;width:cl
   html.luz-ok .curva .pantallas i:nth-child(4){left:56%;top:auto;bottom:34px;width:44px}
   html.luz-ok .curva .pantallas i:nth-child(2){left:auto;right:7%;top:auto;bottom:150px;width:60px}
 }
+/* celus bajitos: que la sección entera entre en la pantalla mientras queda fija */
+@media (max-width:640px) and (max-height:760px){
+  html.luz-ok .curva{padding-top:calc(var(--barra) + 78px);padding-bottom:96px}
+  html.luz-ok .curva .pantallas i:nth-child(5){top:calc(var(--barra) + 8px);width:34px}
+  html.luz-ok .curva .pantallas i:nth-child(1){top:calc(var(--barra) + 14px);width:32px}
+  html.luz-ok .curva .pantallas i:nth-child(3){bottom:18px;width:36px}
+  html.luz-ok .curva .pantallas i:nth-child(6){bottom:14px;width:36px}
+  html.luz-ok .curva .pantallas i:nth-child(4){bottom:22px;width:40px}
+  html.luz-ok .curva .pantallas i:nth-child(2){bottom:120px;width:54px}
+  html.luz-ok .curva p{font-size:16px}
+}
