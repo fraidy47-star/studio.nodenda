@@ -1312,7 +1312,7 @@ html.mini main>:not(.hero),html.mini .asistente{display:none!important}
   .flota-celu figure{width:calc(var(--w)*min(1vw,1.55svh));aspect-ratio:4/5;rotate:none;z-index:1;border-radius:14px}
 
   /* "Tu negocio, en todas las pantallas": equipos, título y texto en una sola pantalla */
-  .curva,html.lz .curva{padding-top:clamp(84px,12svh,150px);padding-bottom:clamp(70px,11svh,140px)}
+  .curva,html.lz .curva{padding-top:clamp(70px,9svh,120px);padding-bottom:clamp(56px,8svh,110px)}
   .curva .equipos{--eq:min(46vw,54svh,600px);margin-bottom:clamp(18px,3svh,36px)}
   .curva h2,html.lz .curva h2{font-size:clamp(40px,min(5vw,7.6svh),84px);line-height:1.02;max-width:18ch;margin-bottom:clamp(14px,2.4svh,26px)}
   .curva p,html.lz .curva p{font-size:clamp(17px,min(1.5vw,2.6svh),22px);max-width:52ch}
