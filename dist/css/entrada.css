@@ -100,3 +100,10 @@ body[data-pagina=inicio] .hero-signo svg{display:block;width:100%;height:auto;ov
 .show .d-notch{position:absolute;opacity:0;background:#0a0a0a;border-radius:99px;z-index:2}
 .show .d-base{position:absolute;opacity:0;background:linear-gradient(180deg,#d4d7da,#8b9095);border-radius:0 0 14px 14px;z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .show .d-par{position:absolute;font-family:"DM Sans",system-ui,sans-serif;font-style:normal;font-weight:400;color:var(--lila);line-height:1;opacity:0;transform:translateY(-50%);z-index:2}
+/* celus bajitos (o con las barras del navegador a la vista): título y bajada más compactos para que la portada entre entera */
+@media (max-width:760px) and (max-height:780px){
+  body[data-pagina=inicio] .hero{padding-bottom:84px}
+  body[data-pagina=inicio] .h-titulo{font-size:clamp(46px,min(18vw,9.6svh),120px)}
+  body[data-pagina=inicio] .h-abajo{margin-top:16px;padding-top:14px;gap:18px}
+  body[data-pagina=inicio] .h-abajo p{font-size:15.5px}
+}
