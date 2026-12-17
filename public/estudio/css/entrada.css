@@ -72,8 +72,10 @@ body[data-pagina=inicio] .p-boton span{transition:transform .25s}
 body[data-pagina=inicio] .p-boton:hover span{transform:translateX(4px)}
 body[data-pagina=inicio] .p-boton.linea{background:transparent;color:var(--papel);border:1px solid rgba(244,243,238,.4)}
 body[data-pagina=inicio] .p-boton.linea:hover{background:var(--papel);color:var(--tinta)}
-body[data-pagina=inicio] .hero-signo{position:absolute;right:7vw;top:16vh;width:min(30vw,430px);color:var(--papel);z-index:1;opacity:1}
+body[data-pagina=inicio] .hero-signo{position:absolute;right:7vw;top:16vh;width:min(30vw,430px);color:var(--papel);z-index:1;opacity:0;pointer-events:none}
 html.entrando body[data-pagina=inicio] .hero-signo{opacity:0}
+body[data-pagina=inicio] .barra .marca{transition:opacity .35s,transform .35s}
+html.mostrando body[data-pagina=inicio] .barra .marca{opacity:0}
 body[data-pagina=inicio] .hero-signo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
 @media (max-width:899px){
   body[data-pagina=inicio] .hero{display:grid;align-items:end;min-height:100vh;min-height:100svh;padding:120px var(--lado) 96px}
