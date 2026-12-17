@@ -1,13 +1,12 @@
 /* El foco baja: al scrollear, el foco de la portada se va al costado, el cable se estira y la lamparita
    acompaña la lectura. Lo que entra en su luz se prende (Marca + web + tienda + redes y sus fotos).
-   Al llegar a "Tu negocio, en todas las pantallas" la luz pasa a la palabra "pantallas.": hace un micro zoom,
-   se ilumina desde atrás y queda normal; el foco se apaga y se va.
+   Al llegar a "Tu negocio, en todas las pantallas" el foco se queda asomado arriba y alumbra una compu,
+   una tablet y un celular; "pantallas." hace un micro zoom con luz desde atrás. Ahí termina: el foco sube con la sección.
    Arriba, quieto, el foco se puede tocar: apagado, la home pierde el color.
    Todo sale de cuánto se scrolleó, así que al subir vuelve atrás. Lo arma js/luz.js (pone html.lz). */
 
 /* el foco sale de la portada y queda en una capa fija, arriba del contenido y abajo de la barra */
-.lz-lampara{position:fixed;left:0;top:0;width:100%;height:0;z-index:25;pointer-events:none;transition:opacity .9s cubic-bezier(.22,.7,.2,1)}
-.lz-lampara.lz-ida{opacity:0}
+.lz-lampara{position:fixed;left:0;top:0;width:100%;height:0;z-index:25;pointer-events:none;will-change:transform}
 .lz-lampara.lz-baja .f-toque{pointer-events:none}
 /* la luz que cae alrededor de la lamparita mientras baja */
 .lz-resplandor{position:fixed;left:0;top:0;width:min(120vw,900px);aspect-ratio:1;margin:calc(min(120vw,900px) / -2) 0 0 calc(min(120vw,900px) / -2);border-radius:50%;z-index:24;pointer-events:none;opacity:0;
@@ -21,6 +20,48 @@ html.lz .flota .palabra .lw.on{animation:lz-enciende 1.8s cubic-bezier(.22,.7,.2
 html.lz .flota figure img{transition:filter 1.4s cubic-bezier(.22,.7,.2,1)}
 html.lz .flota figure:not(.on) img{filter:grayscale(1) brightness(.93) contrast(.94)}
 
+/* ---------- "Tu negocio, en todas las pantallas": una compu, una tablet y un celular ----------
+   Todo se mide en --u (un centésimo del ancho del grupo), así se ve igual en celu y en compu. */
+.equipos{--eq:min(88vw,380px);--u:calc(var(--eq) / 100);position:relative;z-index:1;width:var(--eq);height:calc(var(--u) * 63);margin:0 auto clamp(26px,4vw,44px)}
+@media (min-width:641px){.equipos{--eq:min(62vw,560px)}}
+.equipos>div{position:absolute;filter:drop-shadow(0 calc(var(--u) * 1.6) calc(var(--u) * 2.2) rgba(16,44,33,.26))}
+.equipos .eq-pantalla{position:absolute;overflow:hidden;background:#f4f3ee}
+.equipos .eq-pantalla img{display:block;width:100%;height:100%;object-fit:cover}
+/* el vidrio: un reflejo suave en diagonal */
+.equipos .eq-pantalla::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16) 0 34%,rgba(255,255,255,0) 34.4%)}
+/* compu */
+.equipos .eq-compu{left:15%;top:0;width:calc(var(--u) * 70);z-index:1}
+.eq-compu .eq-tapa{position:relative;height:calc(var(--u) * 45);border-radius:calc(var(--u) * 2.4) calc(var(--u) * 2.4) calc(var(--u) * .6) calc(var(--u) * .6);
+  background:#0c0e0d;box-shadow:0 0 0 calc(var(--u) * .32) #b7bcbe,inset 0 0 0 calc(var(--u) * .2) #2a2e2c}
+.eq-compu .eq-tapa::before{content:"";position:absolute;left:50%;top:calc(var(--u) * .7);width:calc(var(--u) * .7);aspect-ratio:1;margin-left:calc(var(--u) * -.35);border-radius:50%;background:#2c3431}
+.eq-compu .eq-pantalla{inset:calc(var(--u) * 1.9) calc(var(--u) * 1.7) calc(var(--u) * 2.3);border-radius:calc(var(--u) * .4);display:flex;flex-direction:column}
+.eq-compu .eq-pantalla img{flex:1;min-height:0;height:auto}
+.eq-compu .eq-nav{flex:none;height:calc(var(--u) * 3);display:flex;align-items:center;gap:calc(var(--u) * .7);padding:0 calc(var(--u) * 1.4);background:#e9e7e0;border-bottom:1px solid rgba(0,0,0,.06)}
+.eq-compu .eq-nav i{width:calc(var(--u) * .9);aspect-ratio:1;border-radius:50%;background:#e2786d}
+.eq-compu .eq-nav i:nth-child(2){background:#e7b85c}.eq-compu .eq-nav i:nth-child(3){background:#7fbf7a}
+.eq-compu .eq-nav b{height:calc(var(--u) * 1.5);flex:0 1 40%;margin:0 auto;border-radius:calc(var(--u) * .8);background:#f7f6f2}
+.eq-compu .eq-base{position:relative;left:calc(var(--u) * -7);width:calc(var(--u) * 84);height:calc(var(--u) * 2.4);border-radius:0 0 calc(var(--u) * 3.6) calc(var(--u) * 3.6)/0 0 calc(var(--u) * 2) calc(var(--u) * 2);
+  background:linear-gradient(#eceeef,#c3c7c9 46%,#8f9597)}
+.eq-compu .eq-base::before{content:"";position:absolute;left:50%;top:0;width:calc(var(--u) * 13);height:calc(var(--u) * .9);margin-left:calc(var(--u) * -6.5);border-radius:0 0 calc(var(--u) * 1) calc(var(--u) * 1);background:linear-gradient(#a5aaac,#c9cdcf)}
+/* tablet */
+.equipos .eq-tablet{left:71%;top:25%;width:calc(var(--u) * 27);height:calc(var(--u) * 36);z-index:2;border-radius:calc(var(--u) * 2.6);background:#0c0e0d;box-shadow:0 0 0 calc(var(--u) * .3) #b7bcbe}
+.eq-tablet .eq-pantalla{inset:calc(var(--u) * 1.3);border-radius:calc(var(--u) * 1.3)}
+/* celular */
+.equipos .eq-celu{left:4%;top:21%;width:calc(var(--u) * 16);height:calc(var(--u) * 33.5);z-index:3;border-radius:calc(var(--u) * 2.8);background:#0c0e0d;box-shadow:0 0 0 calc(var(--u) * .28) #b7bcbe}
+.eq-celu .eq-pantalla{inset:calc(var(--u) * .85);border-radius:calc(var(--u) * 2)}
+.eq-celu::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--u) * 1.7);width:calc(var(--u) * 4.4);height:calc(var(--u) * 1.3);margin-left:calc(var(--u) * -2.2);border-radius:calc(var(--u) * 1);background:#0c0e0d}
+
+/* con el foco: los equipos esperan a media luz y se prenden cuando el foco los alumbra */
+html.lz .equipos>div{transition:filter 1.4s cubic-bezier(.22,.7,.2,1)}
+html.lz .equipos:not(.on)>div{filter:drop-shadow(0 calc(var(--u) * 1.6) calc(var(--u) * 2.2) rgba(16,44,33,.16)) grayscale(.85) brightness(.86)}
+/* el cono de luz que baja de la lamparita a los equipos, y una penumbra suave alrededor */
+.lz-cono,.lz-penumbra{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.2s cubic-bezier(.22,.7,.2,1)}
+.lz-cono{left:0;width:100%;z-index:0;filter:blur(14px)}
+.lz-cono i{position:absolute;inset:0;background:linear-gradient(rgba(255,219,152,.7),rgba(255,228,176,.36) 58%,rgba(255,238,200,.1))}
+.lz-penumbra{inset:0;z-index:0;border-radius:inherit;background:radial-gradient(ellipse 70% 55% at var(--lx,50%) var(--ly,30%),rgba(12,38,28,0) 40%,rgba(12,38,28,.17) 100%)}
+.curva.lz-alumbra .lz-cono,.curva.lz-alumbra .lz-penumbra{opacity:1}
+html.luz-apagada .curva .lz-cono,html.luz-apagada .curva .lz-penumbra{opacity:0}
+
 /* "pantallas.": micro zoom y luz desde atrás, después queda como siempre */
 html.lz .curva .cae span:last-child{transform-origin:50% 60%}
 html.lz .curva.lz-luz .cae.visto span:last-child{animation:lz-pantallas 1.8s cubic-bezier(.22,.7,.2,1) .95s both}
@@ -29,23 +70,15 @@ html.lz .curva.lz-luz .cae.visto span:last-child{animation:lz-pantallas 1.8s cub
   35%{scale:1.075;text-shadow:0 0 .22em rgba(255,226,170,.95),0 0 .75em rgba(255,46,126,.5)}
   100%{scale:1;text-shadow:0 0 .5em rgba(255,226,170,0),0 0 1.2em rgba(255,46,126,0)}}
 
-/* foco apagado por la persona: la home pierde el color (fotos, palabras, íconos y "pantallas.") */
+/* foco apagado por la persona: la home pierde el color (fotos, palabras, equipos y "pantallas.") */
 html.lz main>*:not(.hero){transition:filter .9s cubic-bezier(.22,.7,.2,1)}
 html.lz.luz-apagada main>*:not(.hero){filter:grayscale(1) saturate(.4) brightness(.97)}
 
-/* celu: en "Tu negocio, en todas las pantallas" los íconos van en una fila prolija arriba del título
-   (corazón, celular, tablet, Instagram, chat, laptop) y el título va grande */
+/* compu: la sección arranca con los equipos y el título debajo */
+.curva{padding-top:clamp(110px,10vw,150px)}
+/* celu: Node no pisa la cinta, los equipos van arriba del título y el título va grande */
 @media (max-width:640px){
-  html.lz .curva{padding-top:150px;padding-bottom:110px}
-  html.lz .curva .pantallas{position:relative;inset:auto;display:flex;justify-content:space-between;align-items:flex-start;
-    width:100%;max-width:400px;height:76px;margin:0 auto 30px;overflow:visible;border-radius:0}
-  html.lz .curva .pantallas i,html.lz .curva .pantallas i:nth-child(n){position:relative;display:block;left:auto;right:auto;top:auto;bottom:auto;width:34px;margin:0;opacity:1}
-  html.lz .curva .pantallas i:nth-child(5){order:1;width:30px;margin-top:6px}
-  html.lz .curva .pantallas i:nth-child(1){order:2;width:28px;margin-top:26px}
-  html.lz .curva .pantallas i:nth-child(3){order:3;width:36px;margin-top:4px}
-  html.lz .curva .pantallas i:nth-child(6){order:4;width:32px;margin-top:30px}
-  html.lz .curva .pantallas i:nth-child(4){order:5;width:38px;margin-top:6px}
-  html.lz .curva .pantallas i:nth-child(2){order:6;width:50px;margin-top:28px}
-  html.lz .curva h2{font-size:clamp(40px,11.6vw,58px);line-height:1.02;max-width:none;margin-bottom:22px}
-  html.lz .curva p{font-size:17px;max-width:34ch}
+  .curva,html.lz .curva{margin-top:96px;padding-top:112px;padding-bottom:104px}
+  .curva h2,html.lz .curva h2{font-size:clamp(40px,11.6vw,58px);line-height:1.02;max-width:none;margin-bottom:22px}
+  .curva p,html.lz .curva p{font-size:17px;max-width:34ch}
 }
