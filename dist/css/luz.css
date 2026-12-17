@@ -65,25 +65,27 @@ html.luz-ok .curva .pantallas i:nth-child(6){left:40%;top:auto;bottom:4vh;width:
 html.luz-ok .curva .pantallas i:nth-child(4){left:62%;top:auto;bottom:7vh;width:clamp(44px,5.5vw,78px)}
 html.luz-ok .curva .pantallas i:nth-child(2){left:auto;right:8%;top:42%;width:clamp(70px,9vw,130px)}
 
-/* celu: los títulos ocupan todo el ancho, así que los íconos van en una franja arriba y otra abajo */
+/* celu: los íconos van en fila arriba del título, en el orden en que los prende la luz
+   (corazón, celular, tablet, Instagram, chat, laptop), con una leve onda; el título grande abajo */
 @media (max-width:640px){
-  html.luz-ok .curva{padding-top:calc(var(--barra) + 104px);padding-bottom:118px}
-  html.luz-ok .curva .pantallas i:nth-child(5),html.luz-ok .curva .pantallas i:nth-child(6){display:block}
-  html.luz-ok .curva .pantallas i:nth-child(5){left:42%;top:calc(var(--barra) + 18px);width:38px}
-  html.luz-ok .curva .pantallas i:nth-child(1){left:12%;top:calc(var(--barra) + 30px);width:36px}
-  html.luz-ok .curva .pantallas i:nth-child(3){left:7%;top:auto;bottom:30px;width:40px}
-  html.luz-ok .curva .pantallas i:nth-child(6){left:32%;top:auto;bottom:22px;width:40px}
-  html.luz-ok .curva .pantallas i:nth-child(4){left:56%;top:auto;bottom:34px;width:44px}
-  html.luz-ok .curva .pantallas i:nth-child(2){left:auto;right:7%;top:auto;bottom:150px;width:60px}
+  html.luz-ok .curva{padding-top:calc(var(--barra) + 56px);padding-bottom:72px}
+  html.luz-ok .lz-sombra{background:#0b2d22}
+  html.luz-ok .curva .pantallas{position:relative;inset:auto;display:flex;justify-content:space-between;align-items:flex-start;
+    width:100%;max-width:430px;height:84px;margin:0 auto 30px;overflow:visible;border-radius:0}
+  html.luz-ok .curva .pantallas i,html.luz-ok .curva .pantallas i:nth-child(n){position:relative;display:block;left:auto;right:auto;top:auto;bottom:auto;width:36px;margin:0}
+  html.luz-ok .curva .pantallas i:nth-child(5){order:1;width:32px;margin-top:6px}
+  html.luz-ok .curva .pantallas i:nth-child(1){order:2;width:30px;margin-top:26px}
+  html.luz-ok .curva .pantallas i:nth-child(3){order:3;width:38px;margin-top:4px}
+  html.luz-ok .curva .pantallas i:nth-child(6){order:4;width:34px;margin-top:34px}
+  html.luz-ok .curva .pantallas i:nth-child(4){order:5;width:40px;margin-top:6px}
+  html.luz-ok .curva .pantallas i:nth-child(2){order:6;width:52px;margin-top:30px}
+  html.luz-ok .curva h2{font-size:clamp(40px,11.6vw,58px);line-height:1.02;max-width:none;margin-bottom:22px}
+  html.luz-ok .curva p{font-size:17px;max-width:34ch}
 }
-/* celus bajitos: que la sección entera entre en la pantalla mientras queda fija */
+/* celus bajitos: todo un poco más compacto para que entre entero mientras queda fija */
 @media (max-width:640px) and (max-height:760px){
-  html.luz-ok .curva{padding-top:calc(var(--barra) + 78px);padding-bottom:96px}
-  html.luz-ok .curva .pantallas i:nth-child(5){top:calc(var(--barra) + 8px);width:34px}
-  html.luz-ok .curva .pantallas i:nth-child(1){top:calc(var(--barra) + 14px);width:32px}
-  html.luz-ok .curva .pantallas i:nth-child(3){bottom:18px;width:36px}
-  html.luz-ok .curva .pantallas i:nth-child(6){bottom:14px;width:36px}
-  html.luz-ok .curva .pantallas i:nth-child(4){bottom:22px;width:40px}
-  html.luz-ok .curva .pantallas i:nth-child(2){bottom:120px;width:54px}
+  html.luz-ok .curva{padding-top:calc(var(--barra) + 40px);padding-bottom:48px}
+  html.luz-ok .curva .pantallas{height:70px;margin-bottom:20px}
+  html.luz-ok .curva h2{font-size:clamp(36px,10.4vw,50px);margin-bottom:16px}
   html.luz-ok .curva p{font-size:16px}
 }
