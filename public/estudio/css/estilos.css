@@ -1270,3 +1270,24 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .servicio.n-web .enlace:hover,.servicio.n-redes .enlace:hover,.servicio.n-tienda .enlace:hover,.servicio.n-branding .enlace:hover{color:var(--fucsia)}
 @media (max-width:560px){.hero-sello{white-space:normal;width:max-content;max-width:86%;text-align:center;line-height:1.35;font-size:9.5px;letter-spacing:.04em}}
 .servicio.n-tienda .para small{background:var(--papel)}
+
+/* ===== "Marca + web + tienda + redes": cada palabra con su letra, y en el celu entran
+   alternadas (derecha, izquierda) y quedan centradas ===== */
+.flota .palabra b{font-weight:inherit}
+.flota .palabra i{font-style:normal;color:var(--fucsia);font-family:"DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:0}
+.flota .palabra .fl1{font-family:"DM Sans",system-ui,sans-serif;font-weight:600}
+.flota .palabra .fl2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--verde)}
+.flota .palabra .fl3{font-family:"DM Mono",ui-monospace,monospace;font-weight:500;letter-spacing:-.06em}
+.flota .palabra .fl4{font-family:"Lilita One","DM Sans",sans-serif;font-weight:400;letter-spacing:-.01em;color:var(--verde)}
+@media (max-width:899px){
+  .flota-celu .palabra{text-align:center;padding:0 var(--lado)}
+  .flota-celu .fl,.flota-celu .fl:nth-child(2){text-align:center}
+  .flota-celu .fl>span{white-space:nowrap}
+  .flota-celu .fl1 b{font-size:1em}
+  .flota-celu .fl2 b{font-size:1.08em}
+  .flota-celu .fl3 b{font-size:.74em}
+  .flota-celu .fl4 b{font-size:.98em}
+  .flota-celu .fl b{display:inline;letter-spacing:inherit}
+}
+/* logo de arriba más chico en el celu */
+@media (max-width:760px){.barra .marca{width:clamp(122px,33vw,146px)}}
