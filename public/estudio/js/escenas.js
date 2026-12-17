@@ -99,9 +99,12 @@ var tienda=
 '</div>';
 
 /* REDES · Pulso, app de running */
-function post(k,txt,cls){return '<div class="pu-post '+cls+'" data-desde="'+k+'"><span>'+txt+'</span></div>'}
+/* cada post entra en el feed junto con el destello de su día en el calendario (mismo orden, mismo retraso) */
+var orden={1:0,2:0,3:0};
+function post(k,txt,cls){var r=orden[k]++*.45;return '<div class="pu-post '+cls+'" data-desde="'+k+'" style="--r:'+r+'"><span>'+txt+'</span></div>'}
 var dias="",tipo={1:["Placa",1],3:["Reel",3],5:["Carrusel",2],8:["Placa",1],10:["Reel",3],12:["Carrusel",2],15:["Placa",1],17:["Reel",3],19:["Carrusel",2],22:["Placa",1],24:["Reel",3],26:["Carrusel",2]};
-for(var d=1;d<=28;d++){var t=tipo[d];dias+='<div class="pu-dia"><small>'+d+'</small>'+(t?'<span class="pu-'+t[0].toLowerCase()+'" data-desde="'+t[1]+'">'+t[0]+'</span>':'')+'</div>'}
+var ordenDia={1:0,2:0,3:0};
+for(var d=1;d<=28;d++){var t=tipo[d],r=t?ordenDia[t[1]]++*.45:0;dias+='<div class="pu-dia'+(t?' t'+t[1]:'')+'" style="--r:'+r+'"><small>'+d+'</small>'+(t?'<span class="pu-'+t[0].toLowerCase()+'" data-desde="'+t[1]+'">'+t[0]+'</span>':'')+'</div>'}
 var redes=
 '<div class="pu">'+
   '<div class="pu-cal"><div class="pu-cal-top"><b>Marzo</b><span class="pu-listo" data-desde="4">✓ 12 piezas listas para publicar</span></div><div class="pu-sem"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="pu-dias">'+dias+'</div></div>'+
@@ -125,6 +128,20 @@ web:[
   '<div class="mn-wire"><i class="n"></i><div><i class="t"></i><i class="t c"></i><i class="b"></i></div><i class="im"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>',
   '<div class="mn-code"><pre><span class="c">// hecho a medida</span>\n<span class="k">section</span>.hero {\n  display: <span class="v">grid</span>;\n  gap: <span class="v">clamp(16px, 4vw, 48px)</span>;\n}</pre><p><span>▯ mobile</span><b>↔</b><span>▭ desktop</span></p></div>',
   '<div class="mn-dom"><p><i class="ok"></i><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></svg>orbitalabs.nodenda.shop</p><small>● En línea · conexión segura</small></div>'
+],
+tienda:[
+  '<div class="mn-chat"><p class="mn-glob a">Hola, quiero que mi tienda se vea más profesional.<small>10:24</small></p><p class="mn-glob b">¡Dale! Pasame el link y contame qué vendés.<small>10:25 <b>✓✓</b></small></p><span class="mn-pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>El tiempo necesario · por mensaje o llamada</span></div>',
+  '<div class="mn-obj"><p>Tu tienda hoy</p><span class="no">Portada poco clara</span><span class="no">Fichas sin buenas fotos</span><span class="si">Productos cargados</span></div>',
+  '<div class="mn-wire mn-shop"><i class="n"></i><i class="ban"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>',
+  '<div class="mn-ajustes"><p><span>Medios de pago</span><i class="sw on"></i></p><p><span>Envíos</span><i class="sw on"></i></p><p><span>Carga de productos</span><b>✓</b></p></div>',
+  '<div class="mn-revision"><div class="cel"><i></i><i></i><i></i></div><div class="pc"><i></i><i></i><i></i></div><p><span>Celular ✓</span><span>Compu ✓</span></p></div>'
+],
+redes:[
+  '<div class="mn-chat"><p class="mn-glob a">Hola, quiero ordenar las redes de mi negocio.<small>10:24</small></p><p class="mn-glob b">¡Buenísimo! Contame a quién le querés hablar este mes.<small>10:25 <b>✓✓</b></small></p><span class="mn-pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>El tiempo necesario · por mensaje o llamada</span></div>',
+  '<div class="mn-cal"><p>Plan del mes</p><div>'+(function(){var s="",m={2:"a",4:"b",6:"c",9:"a",11:"b",13:"c"};for(var i=1;i<=14;i++)s+='<i class="'+(m[i]||"")+'">'+i+'</i>';return s})()+'</div></div>',
+  '<div class="mn-pieza"><div class="pz1"><b>3 errores</b><small>al empezar</small></div><div class="pz2"><span>▶</span></div><div class="pz3"><i></i><i></i><i></i></div></div>',
+  '<div class="mn-copy"><p><b>pulso.run</b> Correr no es ir rápido, es ir constante. 🏃 Guardalo para tu próxima salida.</p><small>#running #constancia</small></div>',
+  '<div class="mn-manual"><div class="mn-tapa"><b></b><p>Tu mes<br>de contenido</p><small>listo para publicar</small></div><div class="mn-arch"><span>PNG</span><span>MP4</span><span class="cv">Canva</span><span class="cv">Copys</span></div></div>'
 ]};
 window.PAGINAS_PROCESO_MINI=MINI_PROCESO;
 window.PAGINAS_ESCENAS_HTML={branding:branding,web:web,tienda:tienda,redes:redes};
