@@ -1,6 +1,6 @@
 /* Foco colgante en la primera pantalla del inicio: cuelga de un cable, hace un cortocircuito y queda prendido.
    Si lo tocan, se apaga o se prende, sin moverse de lugar.
-   Arranca cuando termina la entrada (o enseguida si no hay entrada). En ?vista queda apagado. */
+   Arranca cuando termina la entrada (o enseguida si no hay entrada). En ?vista arranca prendido. */
 (function(){
 "use strict";
 var hero=document.querySelector('body[data-pagina=inicio] .hero');if(!hero)return;
@@ -78,7 +78,7 @@ sw.addEventListener("click",function(){
  else{luz(.7,25);chispas(2);relojes.push(setTimeout(function(){luz(.2,30)},70));relojes.push(setTimeout(function(){luz(1,260);marcar(true)},130))}
 });
 
-if(vista)return;
+if(vista){luz(1);marcar(true);return} /* en ?vista arranca prendido, sin el cortocircuito */
 var listo=false;
 if(quieto){luz(1);marcar(true);return}
 function arrancar(){if(listo)return;listo=true;relojes.push(setTimeout(encender,350))}
