@@ -28,7 +28,7 @@ var marcaHTML='<div class="sw-marca"><span class="studio">'+"Studio".split("").m
 var tablasHTML="";for(var i=0;i<10;i++)tablasHTML+='<div class="tabla" style="--i:'+i+'">'+marcaHTML+'</div>';
 $(".tablas").innerHTML=tablasHTML;$(".solo-punto").innerHTML=marcaHTML;
 var pf=$(".p-fondo");
-var modoPersiana=H>W?(W<=760?"mobile":"tablet"):"desktop";
+var modoPersiana=H>W?(W<=540?"mobile":"tablet"):"desktop";
 var videoPersiana="video/entrada/persiana-"+modoPersiana+".mp4";
 var posterPersiana=F+(H>W?"persiana-vertical.jpg":"persiana-horizontal.jpg");
 pf.innerHTML='<img class="p-respaldo" src="'+posterPersiana+'" alt="" fetchpriority="high" decoding="async"><video class="p-mosaico" muted playsinline webkit-playsinline autoplay loop preload="auto" poster="'+posterPersiana+'" aria-hidden="true"><source src="'+videoPersiana+'" type="video/mp4"></video>';
