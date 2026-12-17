@@ -81,22 +81,23 @@ window.DATOS = {
 
     { id: "tienda", numero: "03", nombre: "Tiendas online", pagina: "tiendas.html", img: "tienda", color: "manteca",
       muestras: ["v:banners", "v:tienda", "v:carrusel"],
-      frase: "Diseño, configuración y puesta en marcha de tu tienda de comercio electrónico sobre Tienda Negocio, Tiendanube o Shopify, lista para vender las 24 horas.",
-      resuelve: "Resuelve el cuello de botella de vender manualmente por mensaje privado, automatizando catálogo, stock, medios de pago y envíos en una experiencia de compra confiable.",
+      frase: "Diseño o rediseño de tu tienda online en Tienda Negocio, Tiendanube o Shopify, para que se vea profesional y venda las 24 horas.",
+      resuelve: "Resuelve la tienda que se ve improvisada o genérica: ordenamos cómo se muestran tus productos y la vestimos con tu marca para que comprar sea claro y confiable, sin depender del mensaje privado.",
       incluye: [
-        "Configuración completa de la plataforma (Tienda Negocio, Tiendanube o Shopify), categorías, menú y políticas",
+        "Diseño o rediseño sobre tu tienda en Tienda Negocio, Tiendanube o Shopify: estructura, categorías y menú",
         "Diseño visual de portada, banners y fichas de producto alineadas a la identidad de tu marca",
-        "Carga inicial de productos acordada, configuración de medios de pago y logística de envíos",
-        "Pruebas de flujo de compra antes de salir en vivo"
+        "Configuración de medios de pago y envíos según lo que necesites, y carga de productos hasta el límite de tu plan",
+        "Revisión del diseño en celular y computadora antes de publicar los cambios"
       ],
-      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Pagos y envíos", "Pruebas antes de salir"],
+      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Pagos y envíos", "Carga de productos"],
       noIncluye: [
         "Suscripción mensual ni comisiones propias de Tienda Negocio, Tiendanube o Shopify",
         "Fotografía de producto",
-        "Carga masiva por encima del volumen acordado"
+        "Creación de la cuenta de la tienda (la cuenta y la suscripción son tuyas)",
+        "Carga de productos por encima del límite de tu plan"
       ],
-      nota: "Studio Nodenda implementa sobre estas plataformas sin atribuirse estatus de partner oficial.",
-      personaliza: "Adaptamos la cantidad de productos, banners y secciones a lo que tu tienda necesite para salir a vender. Podés combinarlo en un combo con Branding o Contenido para Redes y te cotizamos exactamente lo que vas a usar." },
+      nota: "Studio Nodenda diseña sobre estas plataformas sin atribuirse estatus de partner oficial.",
+      personaliza: "Adaptamos la cantidad de banners, fichas y secciones a lo que tu tienda necesite, ya sea un diseño nuevo o un rediseño. Podés combinarlo en un combo con Branding o Contenido para Redes y te cotizamos exactamente lo que vas a usar." },
 
     { id: "redes", numero: "04", nombre: "Contenido para redes", pagina: "contenido.html", img: "redes", color: "rosa",
       muestras: ["v:historia", "v:redes", "v:carrusel", "v:publicacion"],
@@ -127,11 +128,12 @@ window.DATOS = {
       paraQuien: { titulo: ["Para que tu negocio tenga", "un lugar propio."], items: ["Negocios que hoy dependen solo de Instagram para que los encuentren.", "Profesionales que necesitan explicar bien qué hacen y recibir turnos o consultas.", "Proyectos que lanzan algo puntual y necesitan una landing page.", "Webs viejas que ya no se ven bien en el celular."] },
       escena: { titulo: ["De la idea", "a la primera consulta."], pasos: ["Boceto", "Diseño", "Celular", "Consulta"] },
       proceso: [["Charla y objetivo", "Qué tiene que lograr tu web: consultas, turnos, ventas o mostrar tu trabajo."], ["Arquitectura", "Ordenamos el contenido: qué secciones van y en qué orden se leen."], ["Diseño", "Diseñamos cada pantalla alineada a tu marca, para celular y compu."], ["Desarrollo", "La construimos desde cero, con transiciones suaves y micro-interacciones."], ["Publicación", "La subimos con hosting incluido, en un subdominio o en tu dominio propio."]] },
-    tienda: { frase: ["Tu tienda abierta", "las 24 horas."], boton: "Pedir presupuesto de tienda", wa: "Hola, quiero un presupuesto para una tienda online.", cierre: ["Vender por mensaje privado", "ya no tiene que ser la única forma."],
-      paraQuien: { titulo: ["Para dejar de vender", "solo por mensaje privado."], items: ["Emprendimientos que venden por Instagram y responden precios todo el día.", "Marcas con productos propios que quieren lanzar su tienda.", "Negocios con local que quieren sumar ventas online.", "Tiendas que ya existen pero no se ven confiables."] },
+    tienda: { frase: ["Tu tienda abierta", "las 24 horas."], boton: "Pedir presupuesto de tienda", wa: "Hola, quiero un presupuesto para diseñar o rediseñar mi tienda online.", cierre: ["Vender por mensaje privado", "ya no tiene que ser la única forma."],
+      paraQuien: { titulo: ["Para dejar de vender", "solo por mensaje privado."], items: ["Emprendimientos que venden por Instagram y responden precios todo el día.", "Marcas que ya tienen su tienda creada y quieren que se vea profesional.", "Negocios con local que quieren sumar ventas online.", "Tiendas que ya existen pero no se ven confiables."] },
       escena: { titulo: ["Mirá una venta", "mientras dormís."], pasos: ["Elige", "Agrega", "Paga", "Vos dormís"] },
-      plataformas: { titulo: "¿Dónde la armamos?", lista: ["Tienda Negocio", "Tiendanube", "Shopify"], nota: "Studio Nodenda implementa sobre estas plataformas sin atribuirse estatus de partner oficial." },
-      proceso: [["Charla", "Qué vendés, cuántos productos tenés y cómo cobrás y enviás hoy."], ["Plataforma", "Elegimos juntos Tienda Negocio, Tiendanube o Shopify."], ["Diseño", "Portada, banners y fichas de producto alineadas a tu marca."], ["Configuración", "Carga inicial de productos, medios de pago y envíos."], ["Prueba y lanzamiento", "Probamos todo el flujo de compra antes de salir en vivo."]] },
+      plataformas: { titulo: "¿En qué plataforma está tu tienda?", lista: ["Tienda Negocio", "Tiendanube", "Shopify"], nota: "La tienda y su suscripción son tuyas: nosotros la diseñamos o rediseñamos. Studio Nodenda no es partner oficial de estas plataformas." },
+      catalogo: { titulo: ["¿Todavía no tenés tienda?", "Te creamos tu catálogo."], texto: "Un catálogo web propio, con links y carrito: tus clientes eligen, agregan y el pedido completo te llega directo por WhatsApp para que lo cierres vos.", puntos: ["Catálogo web con link propio", "Carrito para sumar productos", "Pedido completo por WhatsApp"], boton: "Quiero un catálogo", wa: "Hola, quiero un catálogo web con carrito y pedidos por WhatsApp." },
+      proceso: [["Charla", "Qué vendés, cómo se ve tu tienda hoy y qué querés lograr."], ["Tu tienda hoy", "Revisamos tu tienda en Tienda Negocio, Tiendanube o Shopify y qué cambiar."], ["Diseño", "Portada, banners y fichas de producto alineadas a tu marca."], ["Aplicación y configuración", "Llevamos el diseño a tu tienda, configuramos pagos y envíos y cargamos tus productos."], ["Revisión final", "Revisamos cada pantalla en celular y compu antes de publicar."]] },
     redes: { frase: ["Tus redes con contenido", "que se ve de marca."], boton: "Pedir presupuesto de contenido", wa: "Hola, quiero un presupuesto de contenido para redes.", cierre: ["Tu marca activa", "sin que tengas que diseñar."],
       paraQuien: { titulo: ["Para marcas que quieren", "estar activas sin diseñar."], items: ["Emprendedores que no tienen tiempo de diseñar cada posteo.", "Negocios con un feed que no se parece a su marca.", "Marcas que lanzan un producto y necesitan contenido para ese mes.", "Cuentas que publican seguido pero sin coherencia visual."] },
       escena: { titulo: ["Tu mes,", "ya resuelto."], pasos: ["Plan", "Placas", "Carruseles", "Reels", "Listo"] },
@@ -144,7 +146,7 @@ window.DATOS = {
     bajada: "Cuando un proyecto necesita más de una solución al mismo tiempo, armamos combos a medida donde todo conversa visual y estratégicamente bajo una misma dirección, ajustando qué entra y qué sale antes de pasar el valor final.",
     lista: [
       { nombre: "Marca + Web", servicios: ["branding", "web"], texto: "Branding + Sitio Web para salir con identidad y presencia propia unificada." },
-      { nombre: "Marca + Tienda", servicios: ["branding", "tienda"], texto: "Branding + Tienda Online para lanzar una marca de productos lista para vender." },
+      { nombre: "Marca + Tienda", servicios: ["branding", "tienda"], texto: "Branding + diseño de tu Tienda Online para que tu marca de productos se vea igual de bien en todos lados." },
       { nombre: "Presencia + Redes", servicios: ["web", "redes"], texto: "Sitio Web o Tienda Online + pack inicial de Contenido para Redes para activar tráfico y lanzamientos." },
       { nombre: "Lanzamiento Completo", servicios: ["branding", "web", "redes"], texto: "Branding + Sitio Web o Tienda Online + Contenido para Redes inicial, todo diseñado en conjunto." }
     ]

@@ -264,3 +264,20 @@ body.pg{background:var(--papel)}
 .quieto .pg-lista li,.quieto .pg-foto{opacity:1;transform:none;animation:none}
 .quieto .pg-proceso li{opacity:1}.quieto .pg-proceso li span{max-height:none}
 @media (max-width:899px){.pg-puerta.abierta .pg-num{opacity:0}.pg-sv-tapa{padding-bottom:14svh}.pg-bajar{display:none}}
+/* catálogo web (página de tiendas) */
+.pg-catalogo{display:grid;gap:40px;align-items:center;padding:clamp(90px,12vw,160px) var(--lado);background:var(--tinta);color:var(--papel)}
+.pg-catalogo .pg-h2 em{color:var(--electrico)}
+.pg-cat-puntos{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:10px;font-size:18px}
+.pg-cat-puntos i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--electrico);color:var(--tinta);font-size:13px}
+.pg-catalogo .boton.lleno{background:var(--fucsia);border-color:var(--fucsia);color:var(--tinta)}
+.pg-cat-arte{position:relative;min-height:380px}
+.pg-cat-lista{width:min(320px,80%);padding:20px;border-radius:24px;background:var(--papel);color:var(--tinta);display:grid;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.pg-cat-lista p{display:flex;justify-content:space-between;font-size:18px;letter-spacing:-.03em}
+.pg-cat-lista div{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#ebe9e1;font-size:14px}
+.pg-cat-lista div i{width:34px;height:34px;border-radius:10px;background:var(--c)}
+.pg-cat-lista div b{margin-left:auto}
+.pg-cat-lista a{display:block;text-align:center;padding:13px;border-radius:12px;background:#25d366;color:#0a2e1a;font-weight:500;font-size:14px}
+.pg-cat-wa{position:absolute;right:0;bottom:0;width:min(290px,72%);padding:14px 16px;border-radius:18px 18px 4px 18px;background:#dcf8c6;color:#0a2e1a;font-size:14px;line-height:1.45;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:translateY(30px);opacity:0;transition:opacity 1.2s var(--pg-ease) .9s,transform 1.4s var(--pg-ease) .9s}
+.pg-cat-arte.pg-in .pg-cat-wa{transform:none;opacity:1}
+.pg-cat-wa small{display:block;opacity:.6;font-size:11px;margin-bottom:4px}
+@media (min-width:960px){.pg-catalogo{grid-template-columns:1.1fr .9fr;gap:6vw}}
