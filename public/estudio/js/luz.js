@@ -147,7 +147,7 @@ function medir(){
   ordenIco.forEach(function(ic,n){
     var c=cen(ic);
     if(n===2&&!fila&&P.length>1){var prev=P[P.length-1];if(prev[1]<tTop&&c[1]>tBot)P.push([Math.max(8,Math.min(prev[0],c[0])*.2),(tTop+tBot)/2,0,1])}
-    if(fila&&n===0)c.push(1,0);
+    if(fila&&n===0)c.push(0,1);
     P.push(c);idx.push(P.length-1);
   });
   if(punto){var d=cen(punto,.74),lap=P[P.length-1],mx=W-Math.max(12,margen());
