@@ -105,3 +105,12 @@ REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
 # [[env.produccion.r2_buckets]]
 # binding = "FOTOS"
 # bucket_name = "nodenda-panel-fotos"
+
+# Vistas previas de ramas (Workers Previews): mismas variables, sin tocar datos de producción.
+[previews.vars]
+ENTORNO = "vista"
+MODO_PRUEBA = "true"
+WHATSAPP_ESTUDIO = "5492644635321"
+EMAIL_ESTUDIO = "studionodenda@gmail.com"
+ADMIN_EMAILS = "studionodenda@gmail.com,sistemanodenda@gmail.com"
+REMITENTE_CORREO = "Studio Nodenda <no-responder@nodenda.shop>"
