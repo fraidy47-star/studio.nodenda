@@ -17,7 +17,7 @@ body[data-pagina=inicio] .hero{--fx:70%;--fy:30%;--f-x:70%;--f-w:clamp(96px,min(
 /* luz que cae sobre la portada */
 .f-ambiente{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at var(--fx) var(--fy),rgba(255,180,90,.26),rgba(255,150,60,.08) 45%,transparent 75%);mix-blend-mode:screen}
 body[data-pagina=inicio] .hero .hero-texto{z-index:2}
-body[data-pagina=inicio] .hero.f-prendido .h-titulo{text-shadow:0 0 42px rgba(255,190,110,.18)}
+body[data-pagina=inicio] .hero.f-prendido .h-titulo{filter:drop-shadow(0 0 28px rgba(255,190,110,.16))}
 
 /* el foco se toca: prende y apaga */
 .foco .f-toque{position:absolute;left:8%;right:8%;top:-4%;bottom:2%;z-index:3;margin:0;padding:0;border:0;border-radius:42% 42% 48% 48%;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
