@@ -1,11 +1,17 @@
 /* Foco colgante de la primera pantalla: cable desde arriba, cortocircuito y queda prendido; al tocarlo se apaga o se prende.
    Celular primero: en el celu el foco se mide con JS para llenar justo el hueco que queda arriba del título. */
 body[data-pagina=inicio] .hero{--fx:70%;--fy:30%;--f-x:70%;--f-w:clamp(96px,min(36vw,19svh),168px);--f-largo:clamp(56px,14svh,170px)}
-@media (min-width:761px){body[data-pagina=inicio] .hero{--f-x:76%;--f-w:clamp(150px,15vw,270px);--f-largo:clamp(110px,19vh,230px)}}
+@media (min-width:761px){body[data-pagina=inicio] .hero{--f-x:76%;--f-w:clamp(150px,15vw,270px);--f-largo:clamp(calc(var(--barra) + var(--f-w) * .38 + 24px),20vh,260px)}}
 
 .foco{position:absolute;z-index:1;top:0;left:var(--f-x);width:var(--f-w);margin-left:calc(var(--f-w) * -.493);transform-origin:50% 0;pointer-events:none;will-change:transform}
-.foco .f-cable{position:relative;width:3px;height:var(--f-largo);margin:0 auto 0 calc(var(--f-w) * .493 - 1.5px);background:linear-gradient(90deg,#030806,#2a3a33 45%,#050b08);border-radius:2px}
-.foco .f-agarre{position:absolute;left:calc(var(--f-w) * .493);top:calc(var(--f-largo) - 12px);width:calc(var(--f-w) * .13);height:calc(var(--f-w) * .12 + 8px);transform:translateX(-50%);border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#050a08,#2c3832 40%,#0a120e 70%,#030605);box-shadow:inset 0 -3px 0 rgba(0,0,0,.45);z-index:2}
+/* cable de tela trenzada, con su sombra sobre la pared */
+.foco{--f-cw:max(3px,calc(var(--f-w) * .03))}
+.foco .f-cable{position:relative;width:var(--f-cw);height:var(--f-largo);margin:0 auto 0 calc(var(--f-w) * .493 - var(--f-cw) / 2);border-radius:var(--f-cw);background:repeating-linear-gradient(-62deg,rgba(255,255,255,.1) 0 1.2px,rgba(0,0,0,.25) 1.2px 2.4px,transparent 2.4px 3.4px),linear-gradient(90deg,#010302,#26332d 38%,#46554e 50%,#101a15 72%,#010302);box-shadow:4px 3px 6px rgba(0,0,0,.32)}
+/* portalámparas: sujetacable, tapa, cuerpo con dos ranuras y aro que abraza la rosca */
+.foco .f-agarre{position:absolute;left:calc(var(--f-w) * .493);top:calc(var(--f-largo) - var(--f-w) * .38);width:calc(var(--f-w) * .4);height:calc(var(--f-w) * .44);transform:translateX(-50%);z-index:2;filter:drop-shadow(4px 4px 5px rgba(0,0,0,.35))}
+.foco .f-agarre svg{display:block;width:100%;height:100%}
+.foco .ag-luz{opacity:0;transition:opacity .5s}
+.foco.encendido .ag-luz{opacity:1}
 .foco .f-bulbo{position:relative;margin-top:calc(var(--f-w) * -.12);width:100%;aspect-ratio:149/217}
 .foco .f-bulbo img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
 .foco .f-on{opacity:0}

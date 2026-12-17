@@ -8,7 +8,7 @@ var raiz=document.documentElement,q=new URLSearchParams(location.search),vista=q
 var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var amb=document.createElement("div");amb.className="f-ambiente";amb.setAttribute("aria-hidden","true");
 var f=document.createElement("div");f.className="foco";
-f.innerHTML='<div class="f-cable" aria-hidden="true"></div><div class="f-agarre" aria-hidden="true"></div><div class="f-bulbo"><div class="f-halo" aria-hidden="true"></div><img class="f-off" src="img/foco-apagado.png" alt="" decoding="async"><img class="f-on" src="img/foco-prendido.png" alt="" decoding="async"><button class="f-toque" type="button" role="switch" aria-checked="false" aria-label="Luz del foco"></button></div>';
+f.innerHTML='<div class="f-cable" aria-hidden="true"></div><div class="f-agarre" aria-hidden="true"><svg viewBox="0 0 100 110" preserveAspectRatio="none"><defs><linearGradient id="fa-m" x1="0" x2="1"><stop offset="0" stop-color="#010302"/><stop offset=".12" stop-color="#121a16"/><stop offset=".27" stop-color="#5a6862"/><stop offset=".35" stop-color="#2b3732"/><stop offset=".6" stop-color="#0c1310"/><stop offset=".86" stop-color="#040706"/><stop offset="1" stop-color="#1b2520"/></linearGradient><linearGradient id="fa-t" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="fa-l" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb35a" stop-opacity="0"/><stop offset="1" stop-color="#ffbe6e" stop-opacity=".75"/></linearGradient></defs><rect x="41" y="0" width="18" height="20" rx="2.5" fill="url(#fa-m)"/><path d="M40 17H60C77 18 87 25 89 35V37H11V35C13 25 23 18 40 17Z" fill="url(#fa-m)"/><path d="M40 17H60C77 18 87 25 89 35V37H11V35C13 25 23 18 40 17Z" fill="url(#fa-t)"/><rect x="11" y="36" width="78" height="62" fill="url(#fa-m)"/><rect x="11" y="55" width="78" height="1.6" fill="#000" opacity=".6"/><rect x="11" y="56.6" width="78" height="1" fill="#fff" opacity=".07"/><rect x="11" y="72" width="78" height="1.6" fill="#000" opacity=".6"/><rect x="11" y="73.6" width="78" height="1" fill="#fff" opacity=".07"/><rect x="8" y="95" width="84" height="15" rx="2.5" fill="url(#fa-m)"/><rect x="8" y="95" width="84" height="2" fill="#fff" opacity=".1"/><rect class="ag-luz" x="8" y="97" width="84" height="13" rx="2.5" fill="url(#fa-l)"/></svg></div><div class="f-bulbo"><div class="f-halo" aria-hidden="true"></div><img class="f-off" src="img/foco-apagado.png" alt="" decoding="async"><img class="f-on" src="img/foco-prendido.png" alt="" decoding="async"><button class="f-toque" type="button" role="switch" aria-checked="false" aria-label="Luz del foco"></button></div>';
 var sw=f.querySelector(".f-toque");
 if(vista)sw.tabIndex=-1;
 hero.insertBefore(amb,hero.firstChild);hero.insertBefore(f,amb.nextSibling);
@@ -22,9 +22,10 @@ function medir(){
  if(!celu.matches||!texto)return;
  var hr=hero.getBoundingClientRect(),hueco=texto.getBoundingClientRect().top-hr.top-18;
  var w=bulbo.getBoundingClientRect().width||140,alto=217/149-.12;
- var minCable=Math.max(58,hr.height*.075);
- if(hueco-minCable<w*alto)w=Math.max(80,(hueco-minCable)/alto);
- var cable=Math.min(320,Math.max(minCable,hueco-w*alto));
+ /* el portalámparas tiene que quedar entero debajo de la barra, con un poco de cable a la vista */
+ var barraH=(document.querySelector(".barra")||{}).offsetHeight||72,minCable=function(w){return Math.max(58,hr.height*.075,barraH+w*.38+18)};
+ if(hueco-minCable(w)<w*alto){var k=Math.max(80,(hueco-barraH-18)/(alto+.38));w=Math.min(w,k)}
+ var cable=Math.min(320,Math.max(minCable(w),hueco-w*alto));
  hero.style.setProperty("--f-w",w.toFixed(1)+"px");hero.style.setProperty("--f-largo",cable.toFixed(1)+"px");
 }
 function ubicar(){medir();var hr=hero.getBoundingClientRect(),br=bulbo.getBoundingClientRect();hero.style.setProperty("--fx",((br.left+br.width/2-hr.left)/hr.width*100).toFixed(1)+"%");hero.style.setProperty("--fy",((br.top+br.height*.6-hr.top)/hr.height*100).toFixed(1)+"%")}

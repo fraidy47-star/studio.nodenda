@@ -2,6 +2,8 @@
 "use strict";
 var D=window.DATOS, quieto=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(quieto)document.documentElement.classList.add("quieto");
+/* ?mini: vista de la primera pantalla sola, para la pantallita de la entrada (más liviana en el celu) */
+if(/[?&]mini(&|=|$)/.test(location.search))document.documentElement.classList.add("mini");
 function uno(s,c){return (c||document).querySelector(s)}
 function todos(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -465,12 +467,12 @@ form.addEventListener("submit",function(e){
 }
 
 /* movimiento ligado al desplazamiento */
-var barra=uno(".barra");
+var barra=uno(".barra"),heroIni=pagina==="inicio"?uno(".hero"):null; /* en el inicio la barra queda verde mientras está sobre la portada, así no tapa el cable del foco */
 function progreso(el){var r=el.getBoundingClientRect();return lim(-r.top/(r.height-innerHeight))}
 var curva=uno(".curva"),flota=uno(".flota"),palabra=uno(".flota .palabra"),piezas=todos(".flota figure"),serv=todos(".servicio"),frase=uno(".frase"),pal=todos(".frase .p"),pasos=todos(".proceso ol>li"),anillo=uno(".anillo"),tambor=uno(".tambor"),flotaCelu=flota&&flota.classList.contains("flota-celu"),lineasFl=todos(".flota .fl"),bloquesFrase=todos(".frase-celu .fb");
 function mover(){
   var vh=innerHeight,p;
-  barra.classList.toggle("bajo",scrollY>10);
+  barra.classList.toggle("bajo",heroIni?heroIni.getBoundingClientRect().bottom<=barra.offsetHeight+2:scrollY>10);
   if(quieto)return;
   if(pagina!=="inicio"){if(servicio(pagina))pasos.forEach(function(l){l.style.setProperty("--t",lim((vh*.95-l.getBoundingClientRect().top)/(vh*.35)))});return}
   curva.style.setProperty("--radio",(lim(curva.getBoundingClientRect().top/vh)*110)+"px");

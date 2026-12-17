@@ -6,7 +6,9 @@ var raiz=document.documentElement,show=document.querySelector(".show");if(!show)
 var q=new URLSearchParams(location.search),en=q.has("en")?+q.get("en"):null,forzar=q.has("entrada")||en!=null;
 var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,ya=false;
 try{ya=sessionStorage.getItem("entrada2")==="1"}catch(e){}
-if(q.has("vista")||(ya&&!forzar)||quieto){show.remove();return}
+var corto=false;try{corto=sessionStorage.getItem("entradaIntento")==="1"}catch(e){}
+if(q.has("vista")||((ya||corto)&&!forzar)||quieto){show.remove();try{sessionStorage.setItem("entrada2","1")}catch(e){}return}
+try{sessionStorage.setItem("entradaIntento","1")}catch(e){}
 raiz.classList.add("entrando","mostrando");
 
 var $=function(s,c){return(c||show).querySelector(s)},$$=function(s,c){return[].slice.call((c||show).querySelectorAll(s))};
@@ -35,7 +37,7 @@ $(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","
 /* medidas: la frase sube y debajo aparece el otro dispositivo entre paréntesis */
 var dev=$(".dev"),pant=$(".d-pant"),ia=$(".d-a"),ib=$(".d-b"),base=$(".d-base"),notch=$(".d-notch");
 var AW=movil?1440:390,AH=movil?900:844;          /* el otro dispositivo: compu si se ve en celu, celu si se ve en compu */
-var url=location.pathname.replace(/[^/]*$/,"")+"?vista";
+var url=location.pathname.replace(/[^/]*$/,"")+"?vista&mini";
 ia.style.width=AW+"px";ia.style.height=AH+"px";ib.style.width=W+"px";ib.style.height=H+"px";
 ia.src=url;ib.src=url;
 function caja(sw,sh,tipo,cx,cy){var b=tipo==="celu"?Math.max(3,Math.round(sw*.045)):Math.max(3,Math.round(sw*.022));var w=sw+2*b,h=sh+2*b;return{x:cx-w/2,y:cy-h/2,w:w,h:h,b:b,r:tipo==="celu"?Math.round(w*.14):Math.round(b*1.6),sw:sw,sh:sh,tipo:tipo}}
@@ -139,6 +141,8 @@ function cierre(t){
 var fn={p:persiana,l:pantallas},t=200,inicios=[];
 seq.forEach(function(k){inicios.push(t);t+=fn[k](t)});
 seq.forEach(function(k,z){if(z<seq.length-1)A(capas[k],[{opacity:0},{opacity:0}],inicios[z+1]+820,1,"linear","forwards")});
+/* cuando la persiana ya no se ve, se suelta el video para liberar memoria del celu */
+C(inicios[1]+900,function(){try{videoPersianaEl.pause();videoPersianaEl.removeAttribute("autoplay");[].slice.call(videoPersianaEl.querySelectorAll("source")).forEach(function(x){x.remove()});videoPersianaEl.load()}catch(e){}});
 var total=(t+cierre(t))*LENTO;
 
 var cerrado=false;

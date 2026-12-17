@@ -1292,3 +1292,6 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 }
 /* logo de arriba más chico en el celu */
 @media (max-width:760px){.barra .marca{width:clamp(122px,33vw,146px)}}
+
+/* ?mini: la pantallita de la entrada muestra solo la portada; el resto no se arma ni carga imágenes */
+html.mini main>:not(.hero),html.mini .asistente{display:none!important}
