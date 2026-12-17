@@ -89,7 +89,7 @@ function cuadro(){
   var alum=false;
   if(er){var ec=er.top+er.height/2;alum=t>.5&&(est.alum?ec<vh*.8:ec<vh*.66);
     if(est.alum!==alum){est.alum=alum;curva.classList.toggle("lz-alumbra",alum);eq.classList.toggle("on",alum)}
-    var cr=rect(curva),ax=bx-cr.left,ay=b.top+b.height*.72-cr.top,abajo=er.bottom-cr.top+er.height*.95,h=Math.max(10,abajo-ay),
+    var cr=rect(curva),ax=bx-cr.left,ay=Math.max(0,b.top+b.height*.72-cr.top),abajo=er.bottom-cr.top+er.height*.95,h=Math.max(10,abajo-ay),
       bw=b.width*.16,iz=er.left-cr.left-er.width*.2,de=er.right-cr.left+er.width*.16;
     cono.style.top=ay.toFixed(1)+"px";cono.style.height=h.toFixed(1)+"px";
     cono.firstChild.style.clipPath="polygon("+(ax-bw).toFixed(1)+"px 0,"+(ax+bw).toFixed(1)+"px 0,"+de.toFixed(1)+"px 100%,"+iz.toFixed(1)+"px 100%)";
