@@ -18,6 +18,8 @@ function videoMuestra(n,etiqueta,clase){return '<video class="auto'+(clase?" "+c
 function dos(n){return (n<10?"0":"")+n}
 function lim(n){return Math.max(0,Math.min(1,n))}
 var main=uno("#contenido"), pagina=document.body.dataset.pagina, h="";
+/* ayudantes que usan las páginas de servicios (js/paginas.js) */
+var AYUDA={esc:esc,wa:wa,flecha:flecha,dos:dos,src:src,explica:explica,videoMuestra:videoMuestra,nodeSvg:nodeSvg,botonNode:botonNode,otros:otros,hosting:hosting,puntoColor:puntoColor,get iconoWa(){return iconoWa}};
 var logo=uno(".marca").innerHTML;
 function flecha(f){return ' <span aria-hidden="true">'+(f||"→")+'</span>'}
 function servicio(id){return D.servicios.filter(function(x){return x.id===id})[0]}
@@ -104,26 +106,10 @@ if(pagina==="inicio"){
   h+='<section class="proceso" data-node="proceso"><h2>Cómo trabajamos</h2><p class="grande proceso-bajada">Cinco pasos, con todo por escrito desde el principio.</p>'+listaPasos()+'<a class="enlace" href="como-trabajamos.html">Ver cada paso'+flecha()+'</a></section>'+otros();
   var T=["web","post","tienda","redes","branding","banner","lanzamiento/historia","lanzamiento/publicacion","lanzamiento/carrusel","frase/web","frase/celular","lanzamiento/identidad"];
   h+='<section class="anillo" data-node="ayuda"><div class="escena"><div class="teatro" aria-hidden="true"><div class="tambor">'+T.map(function(n,i){return '<img src="'+src(n)+'" alt="" loading="lazy" style="--i:'+i+'">'}).join("")+'</div></div><h2>'+esc(D.cierre.titulo)+'</h2><a class="boton lleno" href="contacto.html">'+esc(D.cierre.boton)+flecha()+'</a></div></section>';
-}else if(pagina==="servicios"){
-  h+=cabecera("Servicios","Cuatro servicios, cada uno con su alcance completo. Elegí el tuyo, o combinalos, y te armamos un presupuesto a medida.");
-  h+='<section class="indice">'+D.servicios.map(function(s,i){return '<a class="fila aparece" href="'+s.pagina+'"><img src="'+src(s.img)+'" alt=""><div><h2>'+esc(s.nombre)+'</h2><p>'+esc(s.frase)+'</p></div><span aria-hidden="true">→</span></a>'}).join("")+'<div class="ayuda-node"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>'+combos()+otros();
-}else if(servicio(pagina)){
-  var s=servicio(pagina),G=(D.paginas||{})[s.id]||{};
-  var frase=G.frase||[s.nombre],hablar=wa(G.wa||("Hola, quiero un presupuesto de "+s.nombre+"."));
-  function gota(f,c){return '<svg class="gota '+c+'" viewBox="0 0 100 100" aria-hidden="true"><path d="'+MANCHAS[f]+'"/><circle cx="'+(f%2?78:24)+'" cy="'+(f%2?24:80)+'" r="6"/></svg>'}
-  /* 1. portada en el color del servicio */
-  h+='<section class="tapa tapa-servicio c-'+s.id+'"><div class="tapa-texto"><p class="rotulo sube"><i aria-hidden="true"></i><span class="micro">'+esc(s.numero)+'</span> '+esc(s.nombre)+'</p><h1>'+lineas(frase)+'</h1><p class="sube bajada">'+esc(s.frase)+'</p><div class="botones sube"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+esc(G.boton||"Pedir presupuesto")+flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+flecha("↓")+'</a></div></div><div class="tapa-arte">'+gota(0,"g1")+gota(3,"g2")+'<div class="imagen"><img src="'+src(s.img)+'" alt="Muestra de '+esc(s.nombre.toLowerCase())+'"></div><div class="tapa-nodo" aria-hidden="true">'+nodeSvg("senala")+'</div></div></section>';
-  /* 2. qué es y qué resuelve */
-  h+='<section class="bloque que-resuelve c-'+s.id+'"><div class="qr-item aparece"><p class="micro">Qué es</p><p class="qr-texto">'+explica(s.frase)+'</p></div><div class="qr-item qr-resuelve aparece" style="--n:1"><p class="micro">Qué resuelve</p><p class="qr-texto">'+explica(s.resuelve)+'</p></div></section>';
-  h+='<section class="muestras" aria-label="Piezas de muestra">'+s.muestras.map(function(n,i){var v=n==="video"?"web":(n.indexOf("v:")===0?n.slice(2):null);return '<div class="muestra aparece" style="--n:'+i+'">'+(v?videoMuestra(v,"Video de muestra de "+s.nombre.toLowerCase()):'<img src="'+src(n)+'" alt="Pieza de muestra de '+esc(s.nombre.toLowerCase())+'" loading="lazy">')+'</div>'}).join("")+'</section>';
-  /* 3. qué incluye y qué no incluye */
-  h+='<section class="bloque alcance c-'+s.id+'" id="incluye" data-node="alcance"><div class="alcance-si aparece"><p class="micro">Alcance completo de referencia</p><h2>Qué incluye</h2><ul>'+s.incluye.map(function(x,i){return '<li style="--n:'+i+'">'+explica(x)+'</li>'}).join("")+'</ul></div><div class="alcance-no aparece" style="--n:1"><h2>Qué no incluye</h2><ul>'+s.noIncluye.map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+'</ul>'+(s.nota?'<p class="nota">'+esc(s.nota)+'</p>':'')+'</div></section>';
-  /* 4. personalización y presupuesto */
-  h+='<section class="personaliza c-'+s.id+' aparece"><div><p class="micro">Personalización y combos</p><p class="personaliza-texto">'+esc(s.personaliza)+'</p></div><div class="botones"><a class="boton fucsia" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+'Pedir presupuesto'+flecha()+'</a><a class="boton" href="servicios.html#combos">Ver combos'+flecha()+'</a></div></section>';
-  if(s.id==="web")h+=hosting("chica");
-  /* 5. cierre en el color del servicio */
-  if(G.cierre)h+='<section class="cierre-servicio c-'+s.id+'">'+gota(1,"g3")+gota(2,"g4")+'<h2 class="aparece">'+G.cierre.map(function(l){return '<span>'+esc(l)+'</span>'}).join(" ")+'</h2><div class="botones aparece" style="--n:1"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+esc(G.boton||"Escribinos")+flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+flecha("↑")+'</a></div></section>';
-  h+='<section class="bloque otros"><h2 class="aparece">Otros servicios</h2><nav>'+D.servicios.filter(function(x){return x.id!==s.id}).map(function(x){return '<a href="'+x.pagina+'"><i class="pc pc-'+x.color+'" aria-hidden="true"></i>'+esc(x.nombre)+flecha()+'</a>'}).join("")+'<a href="contacto.html?servicio=otros">Otros proyectos y consultas a medida'+flecha()+'</a></nav></section>';
+}else if(pagina==="servicios"&&window.PAGINAS){
+  h+=window.PAGINAS.servicios(AYUDA);
+}else if(servicio(pagina)&&window.PAGINAS){
+  h+=window.PAGINAS.servicio(AYUDA,servicio(pagina),(D.paginas||{})[servicio(pagina).id]||{});
 }else if(pagina==="proceso"){
   h+=cabecera("Cómo trabajamos","Cinco pasos, con todo por escrito desde el principio.");
   h+='<section class="proceso" data-node="proceso">'+listaPasos()+'</section>'+combos()+otros();
