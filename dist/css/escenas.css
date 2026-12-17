@@ -248,3 +248,9 @@
 .c4 .kv-cab{z-index:2}
 .kv-lienzo{position:absolute;left:50%;top:50%;margin:-240px 0 0 -280px}
 @media (max-width:959px){.e-branding .pg-escenario{height:auto;aspect-ratio:1.1}}
+/* órbita: al pasar a celular el contenido se funde y reaparece ya acomodado (sin salto) */
+.pg-escenario.d2 .ob-dis>*{animation:ob-funde 1.9s var(--pg-ease) both}
+.pg-escenario.d1:not(.d2) .ob-dis>*{animation:ob-funde2 1.6s var(--pg-ease) both}
+@keyframes ob-funde{0%,55%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes ob-funde2{0%,40%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.quieto .ob-dis>*{animation:none!important}

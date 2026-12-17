@@ -1338,3 +1338,15 @@ html.mini main>:not(.hero),html.mini .asistente{display:none!important}
   .anillo h2{font-size:clamp(46px,min(6.6vw,10.5svh),130px)}
   .proceso h2{font-size:clamp(40px,min(5.6vw,10svh),96px)}
 }
+
+/* subdominio: giro vertical sin superposición y candado verde de sitio seguro */
+.subdominio .dom{display:inline-flex;align-items:center}
+.subdominio .candado{flex:none;display:inline-grid;place-items:center;width:.72em;height:.72em;margin-right:.22em;border-radius:50%;background:rgba(94,214,126,.16)}
+.subdominio .candado svg{width:58%;fill:#5ed67e;stroke:#5ed67e;stroke-width:2.2;stroke-linecap:round}
+.subdominio .candado svg path{fill:none}
+.subdominio .rodillo{position:relative;display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom;transition:width .5s cubic-bezier(.22,.8,.18,1)}
+.subdominio .rodillo .maquina{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.15;transition:transform .42s cubic-bezier(.65,0,.25,1),opacity .42s}
+.subdominio .rodillo .maquina.sale{transform:translateY(-105%);opacity:0}
+.subdominio .rodillo .maquina.entra{transform:translateY(105%);opacity:0;transition:none}
+.subdominio .rodillo:only-child,.quieto .subdominio .rodillo{width:auto}
+.quieto .subdominio .rodillo .maquina{position:static}

@@ -113,11 +113,18 @@ var redes=
 
 /* mini detalles dentro de las tarjetas de "Cómo lo hacemos" (por servicio, uno por paso) */
 var MINI_PROCESO={branding:[
-  '<div class="mn-chat"><p class="mn-glob a">Hola, quiero renovar la imagen de mi negocio.</p><p class="mn-glob b">¡Genial! Contame qué vendés y a quién le hablás.</p><span class="mn-pill">◷ ≈ 30 min · por mensaje o llamada</span></div>',
+  '<div class="mn-chat"><p class="mn-glob a">Hola, quiero renovar la imagen de mi negocio.<small>10:24</small></p><p class="mn-glob b">¡Genial! Contame qué vendés y a quién le hablás.<small>10:25 <b>✓✓</b></small></p><span class="mn-pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>El tiempo necesario · por mensaje o llamada</span></div>',
   '<div class="mn-mood"><i class="m1"><small>color</small></i><i class="m2"><small>estilo</small></i><i class="m3"><small>tipo</small><b>Aa</b></i><i class="m4"><small>textura</small></i></div>',
   '<div class="mn-ejes"><svg viewBox="0 0 200 180"><g class="mn-guia"><path d="M100 20 172 145H28z"/><path d="M100 62 136 124H64z"/><path d="M100 20v80M172 145l-72-45M28 145l72-45"/></g><path class="mn-forma" d="M100 34 150 133H58z"/></svg><span class="e1">Cercana</span><span class="e2">Técnica</span><span class="e3">Audaz</span><b>“Energía clara”</b></div>',
   '<div class="mn-ident"><div class="mn-tira"><i style="--c:#0B1020"></i><i style="--c:#C8F04A"></i><i style="--c:#7C5CFF"></i><i style="--c:#E9ECF5"></i><i style="--c:#FF5A4E"></i></div><p class="mn-aa">Aa <small>DM Sans · <em>Fraunces</em></small></p><p class="mn-voz"><small>Tono de voz</small><span>Claro</span><span>Cercano</span><span>Seguro</span></p></div>',
   '<div class="mn-manual"><div class="mn-tapa"><b></b><p>Manual<br>de marca</p><small>PDF · 24 págs.</small></div><div class="mn-arch"><span>PNG</span><span>SVG</span><span>PDF</span><span class="cv">Canva</span></div></div>'
+],
+web:[
+  '<div class="mn-obj"><p>Objetivos de tu web</p><span class="si">Recibir consultas</span><span class="si">Mostrar trabajos</span><span>Turnos online</span></div>',
+  '<div class="mn-mapa"><b class="r">Inicio</b><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M150 0v14M50 14h200M50 14v26M150 14v26M250 14v26"/></svg><div><b>Servicios</b><b>Casos</b><b>Contacto</b></div><div class="h"><i></i><i></i><i></i></div></div>',
+  '<div class="mn-wire"><i class="n"></i><div><i class="t"></i><i class="t c"></i><i class="b"></i></div><i class="im"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>',
+  '<div class="mn-code"><pre><span class="c">// hecho a medida</span>\n<span class="k">section</span>.hero {\n  display: <span class="v">grid</span>;\n  gap: <span class="v">clamp(16px, 4vw, 48px)</span>;\n}</pre><p><span>▯ mobile</span><b>↔</b><span>▭ desktop</span></p></div>',
+  '<div class="mn-dom"><p><i class="ok"></i><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></svg>orbitalabs.nodenda.shop</p><small>● En línea · conexión segura</small></div>'
 ]};
 window.PAGINAS_PROCESO_MINI=MINI_PROCESO;
 window.PAGINAS_ESCENAS_HTML={branding:branding,web:web,tienda:tienda,redes:redes};

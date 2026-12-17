@@ -71,7 +71,7 @@ function resenas(){
     var e=Math.max(0,Math.min(5,x.estrellas||0));return x.texto?'<figure class="resena aparece" style="--n:'+i+'">'+(x.servicio?'<span class="resena-servicio">'+esc(x.servicio)+'</span>':'')+(e?'<p class="estrellas" aria-label="'+e+' de 5 estrellas"><span aria-hidden="true">'+"★★★★★".slice(0,e)+'</span></p>':'')+'<blockquote>“'+esc(x.texto)+'”</blockquote><figcaption><b>'+esc(x.autor||"Cliente de Studio Nodenda")+'</b>'+(x.ciudad?'<span>'+esc(x.ciudad)+'</span>':'')+'</figcaption></figure>'
     :'<figure class="resena vacia aparece" style="--n:'+i+'"><span class="etiqueta">Espacio reservado</span><blockquote>Reseña de un cliente</blockquote><figcaption>Pegá acá el texto real que te mandó el cliente (en js/datos.js, sección reseñas). No se muestra el nombre del negocio.</figcaption></figure>'}).join("")+'</div><div class="resenas-guia" aria-hidden="true">'+r.map(function(x,i){return '<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div></section>';
 }
-function hosting(clase){var H=D.hosting;return '<section class="hosting '+(clase||"")+'" data-node="hosting"><h2 class="aparece">'+esc(H.titulo)+'</h2><div class="hosting-lista">'+H.puntos.map(function(x,i){return '<div class="aparece" style="--n:'+i+'"><i aria-hidden="true"></i><h3>'+esc(x[0])+'</h3><p>'+explica(x[1])+'</p></div>'}).join("")+'</div>'+(H.nota?'<div class="hosting-nota aparece"><h3>'+esc(H.nota[0])+'</h3><p>'+explica(H.nota[1])+'</p></div>':'')+(H.rubros?'<div class="subdominio aparece"><small>Tu página sale online en</small><p><span class="sr">tunegocio.nodenda.shop</span><span aria-hidden="true"><b class="maquina">'+esc(H.rubros[0])+'</b><i class="cursor"></i>.nodenda.shop</span></p></div>':'')+'</section>'}
+function hosting(clase){var H=D.hosting;return '<section class="hosting '+(clase||"")+'" data-node="hosting"><h2 class="aparece">'+esc(H.titulo)+'</h2><div class="hosting-lista">'+H.puntos.map(function(x,i){return '<div class="aparece" style="--n:'+i+'"><i aria-hidden="true"></i><h3>'+esc(x[0])+'</h3><p>'+explica(x[1])+'</p></div>'}).join("")+'</div>'+(H.nota?'<div class="hosting-nota aparece"><h3>'+esc(H.nota[0])+'</h3><p>'+explica(H.nota[1])+'</p></div>':'')+(H.rubros?'<div class="subdominio aparece"><small>Tu página sale online en</small><p><span class="sr">tunegocio.nodenda.shop</span><span aria-hidden="true" class="dom"><i class="candado" title="Conexión segura"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></svg></i><span class="rodillo"><b class="maquina">'+esc(H.rubros[0])+'</b></span>.nodenda.shop</span></p></div>':'')+'</section>'}
 function cajaNodo(){return '<section class="caja-nodo aparece"><div class="caja-nodo-cara">'+nodeSvg("chico")+'</div><div class="caja-nodo-txt"><h2>Escribile a Nodo</h2><p>Preguntale lo que quieras sobre los servicios, los combos, cómo pedir tu presupuesto o las palabras del rubro.</p><form class="caja-nodo-form" data-charla><label class="sr" for="caja-nodo-in">Tu pregunta para Nodo</label><input id="caja-nodo-in" type="text" maxlength="300" autocomplete="off" placeholder="Ej: ¿qué incluye una tienda?"><button type="submit" class="boton lleno">Preguntar</button></form><div class="chips-nodo">'+["¿Qué incluye un sitio web?","¿Cómo pido un presupuesto?","¿Qué es un subdominio?","Quiero vender online"].map(function(q){return '<button type="button" class="chip" data-charla-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div></div></section>'}
 function botonNode(texto){return '<button class="boton boton-node" type="button" data-abrir-node>'+nodeSvg("mini")+esc(texto||"Preguntale a Nodo")+'</button>'}
 function puntoColor(id){var sv=servicio(id);return '<i class="pc pc-'+(sv?sv.color:"fucsia")+'" aria-hidden="true"></i>'}
@@ -381,12 +381,18 @@ if(vit){
   setTimeout(primera,uno(".telon")?3900:2300);
 }
 
-/* subdominio de ejemplo: el rubro se escribe como en una máquina de escribir */
-todos(".maquina").forEach(function(el){
+/* subdominio de ejemplo: el rubro cambia con un giro vertical limpio (sale uno hacia arriba y después entra el otro desde abajo) */
+todos(".rodillo").forEach(function(rod){
   var R=D.hosting.rubros,n=0;if(quieto||!R||R.length<2)return;
-  var escribir=function(pal,k){el.textContent=pal.slice(0,k);if(k<pal.length)setTimeout(function(){escribir(pal,k+1)},95);else setTimeout(function(){borrar(pal,pal.length)},1500)};
-  var borrar=function(pal,k){el.textContent=pal.slice(0,k);if(k>0)setTimeout(function(){borrar(pal,k-1)},45);else{n=(n+1)%R.length;setTimeout(function(){escribir(R[n],1)},250)}};
-  setTimeout(function(){borrar(R[0],R[0].length)},1800);
+  var ancho=function(b){rod.style.width=b.offsetWidth+"px"};
+  var actual=rod.querySelector(".maquina");ancho(actual);addEventListener("resize",function(){ancho(rod.querySelector(".maquina:not(.sale)"))});
+  setInterval(function(){
+    if(document.hidden)return;
+    n=(n+1)%R.length;var viejo=actual,nuevo=document.createElement("b");nuevo.className="maquina entra";nuevo.textContent=R[n];
+    viejo.classList.add("sale");
+    setTimeout(function(){rod.appendChild(nuevo);ancho(nuevo);requestAnimationFrame(function(){requestAnimationFrame(function(){nuevo.classList.remove("entra")})});viejo.remove()},420);
+    actual=nuevo;
+  },2600);
 });
 
 /* cómo trabajamos: los pasos aparecen de a uno */
