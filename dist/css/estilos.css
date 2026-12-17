@@ -1168,6 +1168,9 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
 .combos .micro{color:var(--lima)}
 .combos h2{font-size:clamp(44px,6.4vw,96px)}
 .combos .grande{color:rgba(244,243,238,.82);max-width:52ch}
+.combos-corto .combos-cabeza{margin-bottom:0}
+.combos-corto .boton{justify-self:start;margin-top:6px}
+@media (min-width:900px){.combos-corto .boton{grid-column:2}}
 .combos-lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .combo{display:flex;flex-direction:column;gap:12px;min-height:290px;padding:26px;border-radius:22px;background:rgba(244,243,238,.06);border:1px solid rgba(244,243,238,.16);transition:transform .5s var(--suave),background .4s,border-color .4s}
 .combo:hover{transform:translateY(-8px);background:var(--papel);color:var(--tinta);border-color:var(--papel)}
