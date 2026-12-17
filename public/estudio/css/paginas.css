@@ -281,3 +281,24 @@ body.pg{background:var(--papel)}
 .pg-cat-arte.pg-in .pg-cat-wa{transform:none;opacity:1}
 .pg-cat-wa small{display:block;opacity:.6;font-size:11px;margin-bottom:4px}
 @media (min-width:960px){.pg-catalogo{grid-template-columns:1.1fr .9fr;gap:6vw}}
+/* portada de Servicios: textos arriba, palabra gigante abajo, sin hueco vacío */
+.pg-sv-tapa{justify-content:space-between;padding-top:calc(var(--barra) + 7svh)}
+.pg-sv-sub{margin-bottom:0;align-content:start}
+.pg-sv-sub .pg-h2{font-size:clamp(48px,7.4vw,124px)}
+.pg-sv-sub>p.pg-mono{align-self:start}
+@media (min-width:900px){
+  .pg-sv-sub{grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;row-gap:5svh;align-items:end}
+  .pg-sv-sub>p.pg-mono{grid-column:1/-1}
+  .pg-sv-sub>p:last-child{justify-self:end;padding-bottom:.6em}
+}
+.pg-sv-tapa .pg-gigante{margin-top:6svh}
+.pg-puerta.n-branding .pg-puerta-fondo img{object-position:70% 50%}
+/* algo distinto */
+.pg-distinto{display:grid;gap:24px;align-items:center;margin:0 var(--lado) clamp(80px,10vw,140px);padding:clamp(22px,3vw,36px);border-radius:22px;border:1px solid var(--linea)}
+.pg-distinto h2{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.04em;margin:10px 0 8px}
+.pg-distinto p:not(.pg-mono){font-size:16px;max-width:60ch;opacity:.8}
+.pg-distinto .pg-mono{color:var(--fucsia)}
+.pg-distinto ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.pg-distinto li{padding:5px 12px;border-radius:99px;background:#e9e7df;font-size:13px}
+@media (min-width:900px){.pg-distinto{grid-template-columns:1.5fr 1fr}.pg-distinto-acc{justify-self:end;text-align:right}.pg-distinto ul{justify-content:flex-end}}
+.pg-combo{padding-bottom:clamp(50px,6vw,80px)}

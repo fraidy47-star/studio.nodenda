@@ -6,7 +6,7 @@
 "use strict";
 var D=window.DATOS;
 
-var FOTO_PUERTA={branding:"proyectos/branding-4",web:"proyectos/web-1",tienda:"proyectos/tienda-1",redes:"proyectos/redes-2"};
+var FOTO_PUERTA={branding:"proyectos/branding-raw",web:"proyectos/web-1",tienda:"proyectos/tienda-compra",redes:"proyectos/redes-2"};
 function letras(t,base){return t.split("").map(function(c,i){return '<span class="pg-ch" style="--d:'+(base+i*.07).toFixed(2)+'s">'+(c===" "?"&nbsp;":c)+'</span>'}).join("")}
 /* título en líneas con máscara; la última palabra de la última línea va en Fraunces */
 function titulo(arr,H,acento){
@@ -57,9 +57,9 @@ function servicios(H){
     '<div class="pg-puertas-barra" aria-hidden="true"><i></i></div>'+
   '</div></section>';
   h+=combos(H);
-  /* Nodo ayuda a elegir */
-  h+='<section class="pg-nodo-caja" data-node="ayuda"><div class="pg-nodo-cara pg-rv" aria-hidden="true">'+H.nodeSvg("chico")+'</div><div>'+rotulo("¿No sabés cuál te conviene?",H)+'<h2 class="pg-h2">'+titulo(["Preguntale a Nodo."],H)+'</h2><p class="pg-bajada pg-rv">Respondé tres preguntas y te dice qué servicio o combo te conviene. O escribile lo que quieras.</p><div class="pg-nodo-acciones pg-rv">'+H.botonNode("Responder 3 preguntas")+'</div><div class="chips-nodo pg-rv">'+["¿Qué incluye un sitio web?","¿Qué plataforma me conviene para vender?","¿Cuánto tarda un branding?","¿Qué es un subdominio?"].map(function(q){return '<button type="button" class="chip" data-charla-q="'+H.esc(q)+'">'+H.esc(q)+'</button>'}).join("")+'</div></div></section>';
-  h+=H.otros();
+  /* algo distinto: chico, debajo de los combos */
+  var O=D.otros;
+  h+='<section class="pg-distinto pg-rv"><div><p class="pg-mono">'+H.esc(O.rotulo)+'</p><h2>'+H.esc(O.titulo)+'</h2><p>'+H.esc(O.texto)+'</p></div><div class="pg-distinto-acc"><ul>'+O.ejemplos.map(function(x){return '<li>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton" href="'+H.wa(O.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(O.boton)+H.flecha()+'</a></div></section>';
   h+=cierre(["Elegí por dónde","empezar."],H.wa("Hola, quiero un presupuesto."),"Contanos tu proyecto",H);
   return h;
 }
