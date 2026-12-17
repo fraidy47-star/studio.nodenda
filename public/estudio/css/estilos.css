@@ -1286,6 +1286,7 @@ body[data-pagina=inicio] .barra{transition:background .35s,color .35s,border-col
   .flota-celu .fl1 b{font-size:1em}
   .flota-celu .fl2 b{font-size:1.08em}
   .flota-celu .fl3 b{font-size:.74em}
+  .flota-celu .fl3>span{word-spacing:-.34em}
   .flota-celu .fl4 b{font-size:.98em}
   .flota-celu .fl b{display:inline;letter-spacing:inherit}
 }
