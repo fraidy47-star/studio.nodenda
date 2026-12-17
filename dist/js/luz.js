@@ -105,7 +105,7 @@ function off(e){var x=0,y=0;while(e&&e!==curva){x+=e.offsetLeft;y+=e.offsetTop;e
 function cen(e,fy){var o=off(e);return [o[0]+e.offsetWidth/2,o[1]+e.offsetHeight*(fy||.5)]}
 /* x por donde el hilo entra en la sección: en el celu, justo arriba del primer ícono de la fila */
 function enFila(){return ordenIco.length>1&&Math.abs(cen(ordenIco[0])[1]-cen(ordenIco[ordenIco.length-1])[1])<60&&cen(ordenIco[0])[0]<cen(ordenIco[ordenIco.length-1])[0]}
-function entradaX(){var r=rect(curva);if(enFila())return r.left+cen(ordenIco[0])[0];return r.left+r.width/2-Math.min(90,r.width*.16)}
+function entradaX(){var r=rect(curva);if(enFila())return r.left+Math.max(6,off(ordenIco[0])[0]-8);return r.left+r.width/2-Math.min(90,r.width*.16)}
 if(ult&&/\.$/.test(ult.textContent)){var tx=ult.textContent;ult.textContent=tx.slice(0,-1);punto=document.createElement("span");punto.className="lz-punto";punto.textContent=".";ult.appendChild(punto)}
 
 /* ---------- medidas (al cargar, al cambiar el ancho, cuando cargan letras o fotos) ---------- */
@@ -147,7 +147,7 @@ function medir(){
   ordenIco.forEach(function(ic,n){
     var c=cen(ic);if(fila)c=[c[0],off(ic)[1]+ic.offsetHeight+9]; /* en la fila, el hilo pasa por debajo de cada ícono */
     if(n===2&&!fila&&P.length>1){var prev=P[P.length-1];if(prev[1]<tTop&&c[1]>tBot)P.push([Math.max(8,Math.min(prev[0],c[0])*.2),(tTop+tBot)/2,0,1])}
-    if(fila&&n===0)c.push(0,1);
+    if(fila&&n===0){P.push([P[0][0],c[1]-30,0,1]);c.push(1,0)} /* baja derecho por la izquierda y dobla suave por debajo del primero */
     P.push(c);idx.push(P.length-1);
   });
   if(punto){var d=cen(punto,.74),lap=P[P.length-1],mx=W-Math.max(12,margen());
