@@ -94,7 +94,7 @@ if(pagina==="inicio"){
   var E=D.elegir,pres=E.opciones.map(function(o){return D.servicios.filter(function(x){return x.nombre===o.servicio})[0]}).filter(Boolean);
   h+='<div class="elegir-titulo" id="elegir"><h2>'+esc(E.titulo)+' ↓</h2></div>';
   h+='<section class="servicios" id="servicios" data-node="servicios">'+pres.map(function(s,i){var o=E.opciones[i]||{};return '<article class="servicio n-'+s.id+'"><a class="foto" href="'+s.pagina+'" tabindex="-1" aria-hidden="true"><img src="'+src(o.img||s.img)+'" alt="" loading="lazy"></a><div><p class="para"><small>'+dos(i+1)+'</small>'+esc(o.frase||"")+'</p><h3>'+esc(s.nombre)+'</h3><p class="que">'+esc(s.frase)+'</p><h4>Qué incluye</h4><ul class="tildes">'+(s.resumen||s.incluye).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><a class="enlace" href="'+s.pagina+'">Ver qué incluye'+flecha()+'</a></div></article>'}).join("")+'</section>';
-  h+=combos()+flujo();
+  h+=combos();
   /* en el celular las reseñas van más abajo, después de las piezas de lanzamiento */
   if(!celu)h+=resenas();
   var huecos={a:"frase/web",b:"frase/celular",c:"frase/redes"};
