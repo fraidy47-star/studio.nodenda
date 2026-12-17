@@ -1335,5 +1335,6 @@ html.mini main>:not(.hero),html.mini .asistente{display:none!important}
   .op-arte{width:clamp(140px,min(17vw,30svh),240px)}
 
   /* cierre */
-  .anillo h2{font-size:clamp(48px,min(8vw,13svh),150px)}
+  .anillo h2{font-size:clamp(46px,min(6.6vw,10.5svh),130px)}
+  .proceso h2{font-size:clamp(40px,min(5.6vw,10svh),96px)}
 }
