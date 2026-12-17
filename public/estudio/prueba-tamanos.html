@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Prueba de tamaños</title>
 <style>body{margin:0;background:#222;font:13px system-ui;color:#ddd}#b{position:fixed;top:4px;left:8px;z-index:9;display:flex;gap:6px}#b button{font:13px system-ui;padding:4px 10px}#f{display:flex;gap:12px;padding:34px 8px 8px;align-items:flex-start}#f div{display:flex;flex-direction:column;gap:2px}iframe{border:0;background:#fff;transform-origin:0 0}</style></head><body>
-<div id="b"><button id="arriba">Arriba</button><button id="bajar">Bajar</button><button id="subir">Subir</button><span id="info"></span></div><div id="f"></div>
+<div id="b"><button id="arriba">Arriba</button><button id="bajar">Bajar</button><button id="subir">Subir</button><span id="info"></span></div><div id="f" inert aria-hidden="true"></div>
 <script>
 var q=new URLSearchParams(location.search),T=(q.get("t")||"360x740,390x844,414x896,430x932").split(","),k=parseFloat(q.get("k")||"1"),F=[];
 T.forEach(function(t){var p=t.split("x"),w=+p[0],h=+p[1],d=document.createElement("div"),l=document.createElement("span"),i=document.createElement("iframe");l.textContent=w+"×"+h;i.width=w;i.height=h;i.style.transform="scale("+k+")";i.style.marginRight=(w*k-w)+"px";i.style.marginBottom=(h*k-h)+"px";i.src="/?vista=1&v="+(q.get("v")||"0");d.appendChild(l);d.appendChild(i);document.getElementById("f").appendChild(d);F.push(i)});
