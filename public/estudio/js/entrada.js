@@ -10,7 +10,7 @@ if((ya&&!forzar)||quieto){show.remove();return}
 raiz.classList.add("entrando","mostrando");
 
 var $=function(s,c){return(c||show).querySelector(s)},$$=function(s,c){return[].slice.call((c||show).querySelectorAll(s))};
-var W=innerWidth,H=innerHeight,movil=W<=900&&H>W;
+var W=innerWidth,H=innerHeight,movil=W<=760;
 var ARCO="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z";
 var F="img/proyectos/",S=[
  {id:"branding",n:"01",nombre:"Branding",txt:"Logo y variantes · Paleta y tipografías · Manual de uso",fotos:["branding-4","branding-5","branding-2"]},
@@ -29,12 +29,10 @@ var tablasHTML="";for(var i=0;i<10;i++)tablasHTML+='<div class="tabla" style="--
 $(".tablas").innerHTML=tablasHTML;$(".solo-punto").innerHTML=marcaHTML;
 var pf=$(".p-fondo");
 var modoPersiana=H>W?(W<=540?"mobile":"tablet"):"desktop";
-var videoPersiana="video/entrada/persiana-"+modoPersiana+".mp4";
 var posterPersiana=F+(H>W?"persiana-vertical.jpg":"persiana-horizontal.jpg");
+var videoPersiana="video/entrada/persiana-"+modoPersiana+".mp4";
 pf.innerHTML='<img class="p-respaldo" src="'+posterPersiana+'" alt="" fetchpriority="high" decoding="async"><video class="p-mosaico" muted playsinline webkit-playsinline autoplay loop preload="auto" poster="'+posterPersiana+'" aria-hidden="true"><source src="'+videoPersiana+'" type="video/mp4"></video>';
 var videoPersianaEl=$(".p-mosaico");
-videoPersianaEl.addEventListener("playing",function(){pf.classList.add("p-listo")},{once:true});
-videoPersianaEl.addEventListener("error",function(){pf.classList.remove("p-listo")});
 var promesaVideo=videoPersianaEl.play();
 if(promesaVideo&&promesaVideo.catch)promesaVideo.catch(function(){});
 $(".l-marco").innerHTML=todas.map(function(f){return'<img src="'+F+f+'.jpg" alt="" decoding="async">'}).join("");
@@ -75,7 +73,7 @@ function persiana(t){
  var lejos=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*2.2/Math.max(r.width,4);
  pto.style.transformOrigin="50% 50%";
  A(pto,[{transform:"translateY(105%)",opacity:0},{transform:"none",opacity:1}],t+520+7*45,760,E1);
- AA($$(".p-fondo .p-respaldo,.p-fondo .p-mosaico"),[{transform:"scale(1.12)"},{transform:"scale(1)"}],t+1050,1600,E1,0,"forwards");
+ AA($$(".p-fondo .p-respaldo,.p-fondo .p-mosaico"),[{opacity:1,transform:"scale(1.12)"},{opacity:1,transform:"scale(1)"}],t+1050,1600,E1,0,"forwards");
  AA(tablas,[{transform:"rotateY(0deg) scaleY(1)"},{transform:"rotateY(66deg) scaleY(1)"}],t+1350,620,E2,30);
  AA(tablas,[{transform:"rotateY(66deg) scaleY(1)"},{transform:"rotateY(90deg) scaleY(1)"}],t+2250,380,E2,22);
  A(pto,[{transform:"scale(1)"},{transform:"scale("+lejos+")"}],t+2420,560,"cubic-bezier(.8,0,.6,1)");
