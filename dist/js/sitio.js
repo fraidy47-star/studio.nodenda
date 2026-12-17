@@ -108,7 +108,7 @@ if(pagina==="inicio"){
   h+='<section class="anillo" data-node="ayuda"><div class="escena"><div class="teatro" aria-hidden="true"><div class="tambor">'+T.map(function(n,i){return '<img src="'+src(n)+'" alt="" loading="lazy" style="--i:'+i+'">'}).join("")+'</div></div><h2>'+esc(D.cierre.titulo)+'</h2><a class="boton lleno" href="contacto.html">'+esc(D.cierre.boton)+flecha()+'</a></div></section>';
 }else if(pagina==="servicios"){
   h+=cabecera("Servicios","Cuatro servicios, cada uno con su alcance completo. Elegí el tuyo, o combinalos, y te armamos un presupuesto a medida.");
-  h+='<section class="indice">'+D.servicios.map(function(s,i){return '<a class="fila aparece" href="'+s.pagina+'"><img src="'+src(s.img)+'" alt=""><div><h2>'+esc(s.nombre)+'</h2><p>'+esc(s.frase)+'</p></div><span aria-hidden="true">→</span></a>'}).join("")+'<div class="ayuda-node"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>'+combos()+flujo()+otros();
+  h+='<section class="indice">'+D.servicios.map(function(s,i){return '<a class="fila aparece" href="'+s.pagina+'"><img src="'+src(s.img)+'" alt=""><div><h2>'+esc(s.nombre)+'</h2><p>'+esc(s.frase)+'</p></div><span aria-hidden="true">→</span></a>'}).join("")+'<div class="ayuda-node"><p>'+esc(D.asistente.titulo)+'</p>'+botonNode()+'</div></section>'+combos()+otros();
 }else if(servicio(pagina)){
   var s=servicio(pagina),G=(D.paginas||{})[s.id]||{};
   var frase=G.frase||[s.nombre],hablar=wa(G.wa||("Hola, quiero un presupuesto de "+s.nombre+"."));
@@ -123,7 +123,6 @@ if(pagina==="inicio"){
   /* 4. personalización y presupuesto */
   h+='<section class="personaliza c-'+s.id+' aparece"><div><p class="micro">Personalización y combos</p><p class="personaliza-texto">'+esc(s.personaliza)+'</p></div><div class="botones"><a class="boton fucsia" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+'Pedir presupuesto'+flecha()+'</a><a class="boton" href="servicios.html#combos">Ver combos'+flecha()+'</a></div></section>';
   if(s.id==="web")h+=hosting("chica");
-  h+=flujo("flujo-servicio c-"+s.id);
   /* 5. cierre en el color del servicio */
   if(G.cierre)h+='<section class="cierre-servicio c-'+s.id+'">'+gota(1,"g3")+gota(2,"g4")+'<h2 class="aparece">'+G.cierre.map(function(l){return '<span>'+esc(l)+'</span>'}).join(" ")+'</h2><div class="botones aparece" style="--n:1"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+iconoWa+esc(G.boton||"Escribinos")+flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+flecha("↑")+'</a></div></section>';
   h+='<section class="bloque otros"><h2 class="aparece">Otros servicios</h2><nav>'+D.servicios.filter(function(x){return x.id!==s.id}).map(function(x){return '<a href="'+x.pagina+'"><i class="pc pc-'+x.color+'" aria-hidden="true"></i>'+esc(x.nombre)+flecha()+'</a>'}).join("")+'<a href="contacto.html?servicio=otros">Otros proyectos y consultas a medida'+flecha()+'</a></nav></section>';
