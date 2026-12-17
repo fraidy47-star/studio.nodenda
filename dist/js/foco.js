@@ -16,20 +16,31 @@ var on=f.querySelector(".f-on"),off=f.querySelector(".f-off"),halo=f.querySelect
 var texto=hero.querySelector(".hero-texto"),celu=matchMedia("(max-width:760px)");
 
 /* en el celu, el foco llena el hueco que queda arriba del título: el cable se alarga o se acorta y,
-   si el hueco es chico, la lamparita se achica para no pisar el texto */
+   si el hueco es chico, la lamparita se achica para no pisar el texto.
+   La portada del celu tiene un alto fijo (el de la pantalla al entrar, o más si hace falta para que el foco
+   quepa entero), así no cambia cuando el navegador esconde o muestra sus barras al scrollear.
+   Todo se mide con el layout (offset*), que no lo afectan las animaciones ni el scroll. */
+var alto=217/149-.12,anchoPrev=0,pantallaH=innerHeight;
+function barraAlto(){return (document.querySelector(".barra")||{}).offsetHeight||72}
 function medir(){
  hero.style.removeProperty("--f-largo");hero.style.removeProperty("--f-w");
- if(!celu.matches||!texto)return;
- var hr=hero.getBoundingClientRect(),hueco=texto.getBoundingClientRect().top-hr.top-18;
- var w=bulbo.getBoundingClientRect().width||140,alto=217/149-.12;
- /* el portalámparas tiene que quedar entero debajo de la barra, con un poco de cable a la vista */
- var barraH=(document.querySelector(".barra")||{}).offsetHeight||72,minCable=function(w){return Math.max(58,hr.height*.075,barraH+w*.38+18)};
+ if(!celu.matches||!texto){hero.style.removeProperty("min-height");return}
+ var vw=document.documentElement.clientWidth||innerWidth,barraH=barraAlto();
+ var cs=getComputedStyle(hero),padAbajo=parseFloat(cs.paddingBottom)||0;
+ /* tamaño buscado del foco y lugar que necesita: cable visible, portalámparas debajo de la barra y la lamparita */
+ var meta=Math.max(96,Math.min(150,vw*.29));
+ var lugar=barraH+meta*.38+18+meta*alto+22;
+ var necesita=Math.ceil(lugar+texto.offsetHeight+padAbajo);
+ hero.style.minHeight=Math.max(pantallaH,necesita)+"px";
+ var hueco=texto.offsetTop-22;
+ var w=meta,minCable=function(w){return Math.max(58,barraH+w*.38+18)};
  if(hueco-minCable(w)<w*alto){var k=Math.max(80,(hueco-barraH-18)/(alto+.38));w=Math.min(w,k)}
  var cable=Math.min(320,Math.max(minCable(w),hueco-w*alto));
  hero.style.setProperty("--f-w",w.toFixed(1)+"px");hero.style.setProperty("--f-largo",cable.toFixed(1)+"px");
 }
-function ubicar(){medir();var hr=hero.getBoundingClientRect(),br=bulbo.getBoundingClientRect();hero.style.setProperty("--fx",((br.left+br.width/2-hr.left)/hr.width*100).toFixed(1)+"%");hero.style.setProperty("--fy",((br.top+br.height*.6-hr.top)/hr.height*100).toFixed(1)+"%")}
-ubicar();addEventListener("resize",ubicar,{passive:true});addEventListener("load",ubicar);
+function ubicar(){medir();var hW=hero.offsetWidth||1,hH=hero.offsetHeight||1,bx=f.offsetLeft+bulbo.offsetLeft+bulbo.offsetWidth/2,by=f.offsetTop+bulbo.offsetTop+bulbo.offsetHeight*.6;hero.style.setProperty("--fx",(bx/hW*100).toFixed(1)+"%");hero.style.setProperty("--fy",(by/hH*100).toFixed(1)+"%")}
+function alCambiar(){var a=innerWidth;if(celu.matches&&Math.abs(a-anchoPrev)<2)return;anchoPrev=a;pantallaH=innerHeight;ubicar()}
+anchoPrev=innerWidth;ubicar();addEventListener("resize",alCambiar,{passive:true});addEventListener("orientationchange",function(){anchoPrev=0;setTimeout(alCambiar,250)});addEventListener("load",ubicar);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ubicar);
 
 function luz(v,ms){ms=ms||0;
