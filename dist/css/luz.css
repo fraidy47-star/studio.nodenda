@@ -23,7 +23,7 @@ html.lz .flota figure:not(.on) img{filter:grayscale(1) brightness(.93) contrast(
 
 /* "pantallas.": micro zoom y luz desde atrás, después queda como siempre */
 html.lz .curva .cae span:last-child{transform-origin:50% 60%}
-html.lz .curva.lz-luz .cae.visto span:last-child{animation:lz-pantallas 1.7s cubic-bezier(.22,.7,.2,1) .15s both}
+html.lz .curva.lz-luz .cae.visto span:last-child{animation:lz-pantallas 1.8s cubic-bezier(.22,.7,.2,1) .95s both}
 @keyframes lz-pantallas{
   0%{scale:1;text-shadow:0 0 0 rgba(255,214,150,0),0 0 0 rgba(255,46,126,0)}
   35%{scale:1.075;text-shadow:0 0 .22em rgba(255,226,170,.95),0 0 .75em rgba(255,46,126,.5)}

@@ -65,7 +65,7 @@ function cuadro(){
     capa.style.setProperty("--f-w",mezcla(base.w,d.w,t).toFixed(1)+"px");
     capa.style.setProperty("--f-largo",mezcla(base.largo,d.largo,t).toFixed(1)+"px");
     capa.style.setProperty("--f-x",mezcla(base.x,d.x,t).toFixed(1)+"px");}
-  capa.classList.toggle("lz-baja",t>0.01);
+  capa.classList.toggle("lz-baja",t>0.01);if(t>0.01&&document.activeElement===sw)sw.blur(); /* el foco solo se toca arriba */
   if(amb)amb.style.filter="opacity("+(1-t).toFixed(3)+")";
   var b=rect(bulbo),bx=b.left+b.width/2,by=b.top+b.height*.58;
   /* la luz alcanza un poco más abajo de la lamparita */
