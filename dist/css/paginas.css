@@ -302,3 +302,4 @@ body.pg{background:var(--papel)}
 .pg-distinto li{padding:5px 12px;border-radius:99px;background:#e9e7df;font-size:13px}
 @media (min-width:900px){.pg-distinto{grid-template-columns:1.5fr 1fr}.pg-distinto-acc{justify-self:end;text-align:right}.pg-distinto ul{justify-content:flex-end}}
 .pg-combo{padding-bottom:clamp(50px,6vw,80px)}
+.barra.pg-barra-oscura .hamburguesa{border-color:var(--papel)}.barra.pg-barra-oscura .hamburguesa i{background:var(--papel)}
