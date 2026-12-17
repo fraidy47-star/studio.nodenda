@@ -80,7 +80,7 @@ if(pagina==="inicio"){
   h+='<section class="hero" id="inicio" data-node="hola">'+
     '<div class="hero-signo" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="currentColor" d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z"/><circle class="s-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg></div>'+
     '<div class="hero-texto">'+
-      '<h1 class="h-titulo"><span class="sr">'+esc(P.titulo.join(" ")+" "+P.final)+'</span><span aria-hidden="true">'+P.titulo.map(function(l,k){return '<span class="l"><span style="--i:'+k+'">'+esc(l)+'</span></span>'}).join("")+'<span class="l"><span class="forma" style="--i:'+P.titulo.length+'">'+esc(P.final)+'</span></span></span></h1>'+
+      '<h1 class="h-titulo"><span class="sr">'+esc(P.titulo.join(" ")+" "+P.final)+'</span><span aria-hidden="true">'+P.titulo.map(function(l,k){return '<span class="l"><span style="--i:'+k+'">'+esc(l)+'</span></span>'}).join("")+'<span class="l"><span class="forma" style="--i:'+P.titulo.length+'">'+(/[.!?]$/.test(P.final)?esc(P.final.slice(0,-1))+'<i class="f-punto">'+esc(P.final.slice(-1))+'</i>':esc(P.final))+'</span></span></span></h1>'+
       '<div class="h-abajo"><p>Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema.</p><div><a class="p-boton" href="contacto.html">'+esc(P.boton1)+flecha()+'</a><a class="p-boton linea" href="#elegir">'+esc(P.boton2)+'</a></div></div>'+
     '</div></section>';
   var F=[["web",4,10,30,.9,-3],["lanzamiento/historia",56,4,17,1.7,4],["post",72,46,22,1.2,-2],["tienda",30,58,24,.6,2],["redes",8,62,18,1.5,-5],["branding",46,30,16,2.1,3],["lanzamiento/publicacion",84,8,13,1.9,-4]];

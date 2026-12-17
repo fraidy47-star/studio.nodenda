@@ -1,20 +1,35 @@
-/* Foco colgante de la primera pantalla: cable desde arriba, cortocircuito y queda prendido. */
-body[data-pagina=inicio] .hero{--fx:50%;--fy:30%}
-.foco{position:absolute;z-index:1;top:0;left:var(--f-x,50%);width:var(--f-w,150px);margin-left:calc(var(--f-w,150px) * -.493);transform-origin:50% 0;pointer-events:none;will-change:transform}
-.foco .f-cable{position:relative;width:3px;height:var(--f-largo,200px);margin:0 auto 0 calc(var(--f-w,150px) * .493 - 1.5px);background:linear-gradient(90deg,#030806,#2a3a33 45%,#050b08);border-radius:2px}
-.foco .f-agarre{position:absolute;left:calc(var(--f-w,150px) * .493);top:calc(var(--f-largo,200px) - 12px);width:calc(var(--f-w,150px) * .13);height:calc(var(--f-w,150px) * .12 + 8px);transform:translateX(-50%);border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#050a08,#2c3832 40%,#0a120e 70%,#030605);box-shadow:inset 0 -3px 0 rgba(0,0,0,.45);z-index:2}
-.foco .f-bulbo{position:relative;margin-top:calc(var(--f-w,150px) * -.12);width:100%;aspect-ratio:149/217}
+/* Foco colgante de la primera pantalla: cable desde arriba, cortocircuito, queda prendido, y un interruptor ON/OFF al lado.
+   Celular primero: en el celu el foco se mide con JS para llenar justo el hueco que queda arriba del título. */
+body[data-pagina=inicio] .hero{--fx:70%;--fy:30%;--f-x:70%;--f-w:clamp(96px,min(36vw,19svh),168px);--f-largo:clamp(56px,14svh,170px);--s-w:44px;--s-gap:clamp(14px,5vw,30px)}
+@media (min-width:761px){body[data-pagina=inicio] .hero{--f-x:76%;--f-w:clamp(150px,15vw,270px);--f-largo:clamp(110px,19vh,230px);--s-w:52px;--s-gap:clamp(22px,2.6vw,44px)}}
+
+.foco{position:absolute;z-index:1;top:0;left:var(--f-x);width:var(--f-w);margin-left:calc(var(--f-w) * -.493);transform-origin:50% 0;pointer-events:none;will-change:transform}
+.foco .f-cable{position:relative;width:3px;height:var(--f-largo);margin:0 auto 0 calc(var(--f-w) * .493 - 1.5px);background:linear-gradient(90deg,#030806,#2a3a33 45%,#050b08);border-radius:2px}
+.foco .f-agarre{position:absolute;left:calc(var(--f-w) * .493);top:calc(var(--f-largo) - 12px);width:calc(var(--f-w) * .13);height:calc(var(--f-w) * .12 + 8px);transform:translateX(-50%);border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#050a08,#2c3832 40%,#0a120e 70%,#030605);box-shadow:inset 0 -3px 0 rgba(0,0,0,.45);z-index:2}
+.foco .f-bulbo{position:relative;margin-top:calc(var(--f-w) * -.12);width:100%;aspect-ratio:149/217}
 .foco .f-bulbo img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
 .foco .f-on{opacity:0}
 .foco .f-halo{position:absolute;left:50%;top:62%;width:340%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,160,60,.22) 38%,rgba(255,140,40,.07) 62%,transparent 100%);opacity:0;mix-blend-mode:screen}
 .foco.encendido .f-halo{animation:f-respira 4.2s ease-in-out infinite}
 @keyframes f-respira{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
 .foco .chispa{position:absolute;left:50%;top:7%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff6d8;box-shadow:0 0 6px 2px rgba(255,190,80,.9)}
+
 /* luz que cae sobre la portada */
 .f-ambiente{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at var(--fx) var(--fy),rgba(255,180,90,.26),rgba(255,150,60,.08) 45%,transparent 75%);mix-blend-mode:screen}
 body[data-pagina=inicio] .hero .hero-texto{z-index:2}
 body[data-pagina=inicio] .hero.f-prendido .h-titulo{text-shadow:0 0 42px rgba(255,190,110,.18)}
-/* medidas: celular primero */
-body[data-pagina=inicio] .hero{--f-x:50%;--f-w:min(34vw,150px);--f-largo:clamp(90px,15svh,170px)}
-@media (min-width:761px){body[data-pagina=inicio] .hero{--f-x:76%;--f-w:clamp(130px,12vw,210px);--f-largo:clamp(90px,16vh,190px)}}
-@media (prefers-reduced-motion:reduce){.foco.encendido .f-halo{animation:none}}
+
+/* interruptor de pared, a la izquierda del foco y a la altura de la lamparita */
+.f-switch{position:absolute;z-index:3;left:calc(var(--f-x) - var(--f-w) * .5 - var(--s-gap) - var(--s-w));top:calc(var(--f-largo) + var(--f-w) * .55 - var(--s-w) * .95);width:var(--s-w);padding:calc(var(--s-w) * .2) 0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s-w) * .12);border:0;border-radius:calc(var(--s-w) * .26);background:linear-gradient(160deg,#f7f6f1,#dcdad0);box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.1);color:var(--tinta);font:500 calc(var(--s-w) * .2)/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .25s}
+.f-switch::before,.f-switch::after{content:"";width:3px;height:3px;border-radius:50%;background:#b9b6aa}
+.f-switch .fs-txt{opacity:.38;transition:opacity .2s,color .2s}
+.f-switch .fs-palanca{position:relative;width:calc(var(--s-w) * .46);height:calc(var(--s-w) * .86);border-radius:calc(var(--s-w) * .14);background:#c6c3b7;box-shadow:inset 0 2px 5px rgba(0,0,0,.28)}
+.f-switch .fs-palanca i{position:absolute;left:2px;right:2px;bottom:2px;height:calc(50% - 2px);border-radius:calc(var(--s-w) * .11);background:linear-gradient(#fff,#e6e4da);box-shadow:0 2px 4px rgba(0,0,0,.32);transition:transform .24s cubic-bezier(.3,1.5,.5,1),background .2s}
+.f-switch[aria-checked=true] .fs-palanca i{transform:translateY(-100%);background:linear-gradient(#fff,#ffe1ec)}
+.f-switch[aria-checked=true] .fs-on,.f-switch[aria-checked=false] .fs-off{opacity:1}
+.f-switch[aria-checked=true] .fs-on{color:var(--fucsia)}
+.f-switch:active{transform:scale(.96)}
+.f-switch:focus-visible{outline:2px solid var(--fucsia);outline-offset:4px}
+html.entrando .f-switch{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.foco.encendido .f-halo{animation:none}.f-switch .fs-palanca i{transition:none}}

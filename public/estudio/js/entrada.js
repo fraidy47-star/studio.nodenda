@@ -92,11 +92,11 @@ function pantallas(t){
  var capa=capas.l;circulo(capa,t);
  AA($$(".l-frase .w>span"),[{transform:"translateY(110%) rotate(6deg)"},{transform:"none"}],t+420,760,E1,70);
  var pa=$(".l-frase .forma");pa.style.display="inline-block";
- A(pa,[{color:"#f4f3ee"},{color:"#ff2e7e"}],t+1350,400,"linear");
- A(pa,[{transform:"none"},{transform:"scale(1.08) rotate(-2deg)"},{transform:"none"}],t+1350,700,"ease-out");
- A($(".l-frase .subrayado"),[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],t+1500,520,E2);
+ A(pa,[{color:"#f4f3ee"},{color:"#ff2e7e"}],t+1050,360,"linear");
+ A(pa,[{transform:"none"},{transform:"scale(1.08) rotate(-2deg)"},{transform:"none"}],t+1050,600,"ease-out");
+ A($(".l-frase .subrayado"),[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],t+1180,440,E2);
  /* la frase sube y aparece el otro dispositivo entre paréntesis */
- var T=t+2050;
+ var T=t+1600;
  A($(".l-lockup svg"),[{opacity:1},{opacity:0}],T,320,E2);
  A($(".l-texto"),[{transform:"none"},{transform:"translateY("+(-sube)+"px)"}],T,620,E2);
  A(dev,[Object.assign(kd(s0),{opacity:0,transform:"translateY(24px) scale(.7)"}),Object.assign(kd(s0),{opacity:1,transform:"none"})],T+300,620,E1);
@@ -107,26 +107,26 @@ function pantallas(t){
  else A(notch,[Object.assign(kn(s0),{opacity:0}),Object.assign(kn(s0),{opacity:1})],T+500,420,E1);
  AA($$(".d-par"),[{opacity:0,transform:"translateY(-50%) scale(.6)"},{opacity:1,transform:"translateY(-50%)"}],T+380,560,REBOTE,90);
  /* el otro dispositivo crece al centro */
- var U=T+1500;
+ var U=T+1000;
  A($(".l-texto"),[{opacity:1},{opacity:0}],U,380,E2);
  AA($$(".d-par"),[{opacity:1},{opacity:0}],U,260,"linear");
- A(dev,[kd(s0),kd(s1)],U,900,E2);A(pant,[kp(s0),kp(s1)],U,900,E2);A(ia,[esc(s0,AW,AH),esc(s1,AW,AH)],U,900,E2);
- if(tA==="compu")A(base,[Object.assign(kb(s0),{opacity:1}),Object.assign(kb(s1),{opacity:1})],U,900,E2);
- else A(notch,[kn(s0),kn(s1)],U,900,E2);
- A($(".l-fondo"),[{backgroundColor:"#0f3d2e"},{backgroundColor:"#07110d"}],U,900,E2);
+ A(dev,[kd(s0),kd(s1)],U,700,E2);A(pant,[kp(s0),kp(s1)],U,700,E2);A(ia,[esc(s0,AW,AH),esc(s1,AW,AH)],U,700,E2);
+ if(tA==="compu")A(base,[Object.assign(kb(s0),{opacity:1}),Object.assign(kb(s1),{opacity:1})],U,700,E2);
+ else A(notch,[kn(s0),kn(s1)],U,700,E2);
+ A($(".l-fondo"),[{backgroundColor:"#0f3d2e"},{backgroundColor:"#07110d"}],U,700,E2);
  /* se acomoda al dispositivo de quien mira */
- var V=U+2000;
- A(dev,[kd(s1),kd(s2)],V,950,E2);A(pant,[kp(s1),kp(s2)],V,950,E2);
- A(ia,[Object.assign(esc(s1,AW,AH),{opacity:1}),Object.assign(esc(s2,AW,AH,true),{opacity:0})],V,950,E2);
- A(ib,[Object.assign(esc(s1,W,H,true),{opacity:0}),Object.assign(esc(s2,W,H),{opacity:1})],V,950,E2);
+ var V=U+1250;
+ A(dev,[kd(s1),kd(s2)],V,750,E2);A(pant,[kp(s1),kp(s2)],V,750,E2);
+ A(ia,[Object.assign(esc(s1,AW,AH),{opacity:1}),Object.assign(esc(s2,AW,AH,true),{opacity:0})],V,750,E2);
+ A(ib,[Object.assign(esc(s1,W,H,true),{opacity:0}),Object.assign(esc(s2,W,H),{opacity:1})],V,750,E2);
  if(tA==="compu"){A(base,[Object.assign(kb(s1),{opacity:1}),Object.assign(kb(s2),{opacity:0})],V,500,E2);A(notch,[Object.assign(kn(s2),{opacity:0}),Object.assign(kn(s2),{opacity:1})],V+600,350,E1)}
  else{A(notch,[Object.assign(kn(s1),{opacity:1}),Object.assign(kn(s2),{opacity:0})],V,400,E2);A(base,[Object.assign(kb(s2),{opacity:0}),Object.assign(kb(s2),{opacity:1})],V+600,350,E1)}
  /* zoom hasta que desaparecen los bordes y queda la página */
- var Z=V+2050;
- A(dev,[kd(s2),kd(s3)],Z,850,E2);A(pant,[kp(s2),kp(s3)],Z,850,E2);A(ib,[esc(s2,W,H),esc(s3,W,H)],Z,850,E2);
+ var Z=V+1250;
+ A(dev,[kd(s2),kd(s3)],Z,650,E2);A(pant,[kp(s2),kp(s3)],Z,650,E2);A(ib,[esc(s2,W,H),esc(s3,W,H)],Z,650,E2);
  if(tB==="celu")A(notch,[Object.assign(kn(s2),{opacity:1}),Object.assign(kn(s3),{opacity:0})],Z,500,E2);
  else A(base,[Object.assign(kb(s2),{opacity:1}),Object.assign(kb(s3),{opacity:0})],Z,500,E2);
- return Z+850-t;
+ return Z+650-t;
 }
 /* cierre: la página real ya está debajo, igual a la pantalla; se va el telón */
 function cierre(t){
