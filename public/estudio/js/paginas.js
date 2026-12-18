@@ -47,7 +47,7 @@ function servicios(H){
     '<h1 class="pg-gigante" aria-label="Servicios">'+letras("Servicios",.35)+'</h1>'+
   '</section>';
   /* puertas: al bajar se abre un servicio por vez */
-  h+='<section class="pg-puertas" id="puertas" data-escena="puertas" data-oscuro style="--n:'+D.servicios.length+'"><div class="pg-stick">'+
+  h+='<section class="pg-puertas'+(window.PUERTAS_FILA||/[?&]puertas=fila/.test(location.search)?' pg-en-fila':'')+'" id="puertas" data-escena="puertas" data-oscuro style="--n:'+D.servicios.length+'"><div class="pg-stick">'+
     D.servicios.map(function(s,i){
       return '<article class="pg-puerta n-'+s.id+(i===0?' abierta':'')+'" data-i="'+i+'">'+
         '<div class="pg-puerta-fondo"><img src="img/'+FOTO_PUERTA[s.id]+'.jpg" alt="" loading="lazy" decoding="async"><span class="pg-grilla" aria-hidden="true"></span></div>'+
