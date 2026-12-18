@@ -72,7 +72,7 @@ function cierre(lineas,enlace,boton,H,clase){
 
 /* ---------- una página por servicio ---------- */
 var FOTOS_TAPA={branding:["proyectos/branding-5","proyectos/branding-1"],web:["frase/web","equipos/web"],tienda:["tienda","equipos/tienda"],redes:["redes","proyectos/redes-1"]};
-var MUESTRAS={branding:[],web:[],tienda:[],redes:["v:redes","v:historia","v:publicacion","v:carrusel"]};
+var MUESTRAS={branding:[],web:[],tienda:[],redes:[]};
 var COLOR_PANEL=["var(--fucsia)","var(--acero)","var(--electrico)","var(--lila)","var(--verde)"];
 /* ---------- portada de cada servicio: escena en 3 capas (fondo, pieza principal, satélites) ---------- */
 var ICONO_CARRO='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>';
