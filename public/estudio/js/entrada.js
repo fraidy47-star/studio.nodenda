@@ -26,10 +26,11 @@ var tablasHTML="";for(var i=0;i<10;i++)tablasHTML+='<div class="tabla" style="--
 $(".tablas").innerHTML=tablasHTML;$(".solo-punto").innerHTML=marcaHTML;
 var pf=$(".p-fondo");
 var modoPersiana=H>W?(W<=540?"mobile":"tablet"):"desktop";
-var posterPersiana=F+(H>W?"persiana-vertical.jpg":"persiana-horizontal.jpg");
+/* respaldo: el primer cuadro del mismo video, así si el celu no reproduce el video (por ejemplo, el iPhone en ahorro de batería) se ve el mosaico nuevo quieto */
+var posterPersiana="video/entrada/persiana-"+modoPersiana+".jpg";
 var videoPersiana="video/entrada/persiana-"+modoPersiana+".mp4";
 pf.innerHTML='<img class="p-respaldo" src="'+posterPersiana+'" alt="" fetchpriority="high" decoding="async"><video class="p-mosaico" muted playsinline webkit-playsinline autoplay loop preload="auto" poster="'+posterPersiana+'" aria-hidden="true"><source src="'+videoPersiana+'" type="video/mp4"></video>';
-var videoPersianaEl=$(".p-mosaico");
+var videoPersianaEl=$(".p-mosaico");videoPersianaEl.muted=true;videoPersianaEl.defaultMuted=true;
 var promesaVideo=videoPersianaEl.play();
 if(promesaVideo&&promesaVideo.catch)promesaVideo.catch(function(){});
 $(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","todas","las"],['<em class="forma">pantallas?<i class="subrayado"></i></em>']].map(function(r){return'<span class="r">'+r.map(function(w){return'<span class="w"><span>'+w+"</span></span>"}).join(" ")+"</span>"}).join("");
@@ -39,7 +40,6 @@ var dev=$(".dev"),pant=$(".d-pant"),ia=$(".d-a"),ib=$(".d-b"),base=$(".d-base"),
 var AW=movil?1440:390,AH=movil?900:844;          /* el otro dispositivo: compu si se ve en celu, celu si se ve en compu */
 var url=location.pathname.replace(/[^/]*$/,"")+"?vista&mini";
 ia.style.width=AW+"px";ia.style.height=AH+"px";ib.style.width=W+"px";ib.style.height=H+"px";
-ia.src=url;ib.src=url;
 function caja(sw,sh,tipo,cx,cy){var b=tipo==="celu"?Math.max(3,Math.round(sw*.045)):Math.max(3,Math.round(sw*.022));var w=sw+2*b,h=sh+2*b;return{x:cx-w/2,y:cy-h/2,w:w,h:h,b:b,r:tipo==="celu"?Math.round(w*.14):Math.round(b*1.6),sw:sw,sh:sh,tipo:tipo}}
 var tA=movil?"compu":"celu",tB=movil?"celu":"compu";
 function porAlto(sh,asp){return[sh*asp,sh]}function porAncho(sw,asp){return[sw,sw/asp]}
@@ -64,7 +64,7 @@ var parTam=s0.h*1.35;
 $$(".d-par").forEach(function(p,k){p.style.fontSize=parTam+"px";p.style.top=(s0.y+s0.h/2)+"px";p.style.left=(k?s0.x+s0.w+parTam*.08:s0.x-parTam*.42)+"px"});
 
 /* motor */
-var LENTO=1.2,lista=[],heroLista=[],usados=new Set(),relojes=[];
+var LENTO=1.2,momentos={},lista=[],heroLista=[],usados=new Set(),relojes=[];
 function A(el,kf,t,d,ease,fill,enHero){if(!el)return;var f=fill||(usados.has(el)?"forwards":"both");usados.add(el);var an=el.animate(kf,{duration:Math.max(1,d*LENTO),delay:t*LENTO,easing:ease||"linear",fill:f});lista.push(an);if(enHero)heroLista.push(an)}
 function AA(els,kf,t,d,ease,paso,fill){els.forEach(function(e,k){A(e,kf,t+k*(paso||0),d,ease,fill)})}
 var E1="cubic-bezier(.16,1,.3,1)",E2="cubic-bezier(.7,0,.2,1)",REBOTE="cubic-bezier(.3,1.6,.5,1)";
@@ -99,7 +99,7 @@ function pantallas(t){
  A(pa,[{transform:"none"},{transform:"scale(1.08) rotate(-2deg)"},{transform:"none"}],t+1050,600,"ease-out");
  A($(".l-frase .subrayado"),[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],t+1180,440,E2);
  /* la frase sube y aparece el otro dispositivo entre paréntesis */
- var T=t+1600;
+ var T=t+1600;momentos.T=T;
  A($(".l-lockup svg"),[{opacity:1},{opacity:0}],T,320,E2);
  A($(".l-texto"),[{transform:"none"},{transform:"translateY("+(-sube)+"px)"}],T,620,E2);
  A(dev,[Object.assign(kd(s0),{opacity:0,transform:"translateY(24px) scale(.7)"}),Object.assign(kd(s0),{opacity:1,transform:"none"})],T+300,620,E1);
@@ -118,7 +118,7 @@ function pantallas(t){
  else A(notch,[kn(s0),kn(s1)],U,700,E2);
  A($(".l-fondo"),[{backgroundColor:"#0f3d2e"},{backgroundColor:"#07110d"}],U,700,E2);
  /* se acomoda al dispositivo de quien mira */
- var V=U+1250;
+ var V=U+1250;momentos.V=V;
  A(dev,[kd(s1),kd(s2)],V,750,E2);A(pant,[kp(s1),kp(s2)],V,750,E2);
  A(ia,[Object.assign(esc(s1,AW,AH),{opacity:1}),Object.assign(esc(s2,AW,AH,true),{opacity:0})],V,750,E2);
  A(ib,[Object.assign(esc(s1,W,H,true),{opacity:0}),Object.assign(esc(s2,W,H),{opacity:1})],V,750,E2);
@@ -133,7 +133,7 @@ function pantallas(t){
 }
 /* cierre: la página real ya está debajo, igual a la pantalla; se va el telón */
 function cierre(t){
- C(t-900,function(){raiz.classList.remove("entrando")});
+ C(t-900,function(){raiz.classList.remove("entrando");despertar()});
  A(show,[{opacity:1},{opacity:0}],t+60,260,"linear");
  return 340;
 }
@@ -141,20 +141,48 @@ function cierre(t){
 var fn={p:persiana,l:pantallas},t=200,inicios=[];
 seq.forEach(function(k){inicios.push(t);t+=fn[k](t)});
 seq.forEach(function(k,z){if(z<seq.length-1)A(capas[k],[{opacity:0},{opacity:0}],inicios[z+1]+820,1,"linear","forwards")});
+/* las pantallitas cargan la portada recién cuando termina la persiana (primero la que aparece antes y después la otra):
+   así no le sacan fuerza al celu mientras corre la persiana ni bajan dos veces lo que la página todavía está bajando.
+   Igual sobran más de dos segundos hasta que se ven. */
+var cargoB=false;function cargarB(){if(cargoB)return;cargoB=true;ib.src=url}
+C(inicios[1],function(){ia.addEventListener("load",cargarB);ia.src=url});
+C(momentos.T,cargarB);
 /* cuando la persiana ya no se ve, se suelta el video para liberar memoria del celu */
 C(inicios[1]+900,function(){try{videoPersianaEl.pause();videoPersianaEl.removeAttribute("autoplay");[].slice.call(videoPersianaEl.querySelectorAll("source")).forEach(function(x){x.remove()});videoPersianaEl.load()}catch(e){}});
 var total=(t+cierre(t))*LENTO;
+/* lo que todavía no se ve (o ya no se ve) queda con visibility:hidden: el celu no lo pinta mientras tanto.
+   No cambia nada a la vista: en esos tramos ya está tapado, recortado o con opacidad 0. */
+var fin=total/LENTO;
+function oculto(el,a,b){if(!el)return;var kf=[];
+ if(a>0)kf.push({visibility:"visible",offset:0},{visibility:"visible",offset:a/fin});
+ kf.push({visibility:"hidden",offset:a/fin},{visibility:"hidden",offset:Math.min(b,fin)/fin});
+ if(b<fin)kf.push({visibility:"visible",offset:b/fin},{visibility:"visible",offset:1});
+ A(el,kf,0,fin,"linear","both")}
+oculto(capas.l,0,inicios[1]);                              /* la capa de las pantallas, hasta que abre su círculo */
+oculto(capas.p,inicios[1]+820,fin);                        /* la persiana, desde que queda con opacidad 0 */
+oculto(dev,0,momentos.T+300);                              /* el dispositivo, hasta que aparece */
+oculto(ib,0,momentos.V);                                   /* la pantalla de quien mira, hasta que empieza a fundirse */
+oculto(ia,momentos.V+750,fin);                             /* la otra pantalla, desde que terminó de irse */
 
+/* mientras la intro tapa la página, las animaciones que se repiten sin fin debajo (el halo del foco, los brillos de los botones,
+   la cinta...) quedan en pausa: nadie las ve y el celu no las dibuja. Siguen solas antes de que se vaya el telón. */
+var dormidas=[];
+function dormir(){if(!document.getAnimations)return;document.getAnimations().forEach(function(a){try{var tg=a.effect&&a.effect.target;
+ if(a.playState==="running"&&tg&&!show.contains(tg)&&a.effect.getComputedTiming().iterations===Infinity){a.pause();dormidas.push(a)}}catch(e){}})}
+function despertar(){var d=dormidas;dormidas=[];d.forEach(function(a){try{a.play()}catch(e){}})}
+C(inicios[1],dormir);
+/* si el video no arrancó solo al cargar, se intenta de nuevo justo antes de que aparezca */
+C(inicios[0]+1000,function(){try{if(videoPersianaEl.paused){var pv=videoPersianaEl.play();if(pv&&pv.catch)pv.catch(function(){})}}catch(e){}});
 var cerrado=false;
-function limpiar(){if(cerrado)return;cerrado=true;relojes.forEach(clearTimeout);heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando","mostrando");try{sessionStorage.setItem("entrada2","1")}catch(e){}show.remove();removeEventListener("keydown",tecla)}
-function saltar(){if(cerrado)return;heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando");lista.forEach(function(a){try{a.pause()}catch(e){}});var f=show.animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-out",fill:"forwards"});f.onfinish=limpiar;relojes.push(setTimeout(limpiar,600))}
+function limpiar(){if(cerrado)return;cerrado=true;despertar();relojes.forEach(clearTimeout);heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando","mostrando");try{sessionStorage.setItem("entrada2","1")}catch(e){}show.remove();removeEventListener("keydown",tecla)}
+function saltar(){if(cerrado)return;despertar();heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando");lista.forEach(function(a){try{a.pause()}catch(e){}});var f=show.animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-out",fill:"forwards"});f.onfinish=limpiar;relojes.push(setTimeout(limpiar,600))}
 function tecla(e){if(e.key==="Escape"||e.key===" "||e.key==="Enter"){e.preventDefault();saltar()}}
 $(".s-saltar").addEventListener("click",saltar);
 addEventListener("keydown",tecla);
 
 if(en!=null){lista.forEach(function(a){a.pause();a.currentTime=en});avisos.forEach(function(c){if(c[0]<=en)c[1]()});return}
 lista.forEach(function(a){a.pause()});
-var arranco=false;function arrancar(){if(arranco||cerrado)return;arranco=true;lista.forEach(function(a){a.play()});avisos.forEach(function(c){relojes.push(setTimeout(c[1],c[0]))});relojes.push(setTimeout(limpiar,total+80))}
+var arranco=false;function arrancar(){if(arranco||cerrado)return;arranco=true;dormir();lista.forEach(function(a){a.play()});avisos.forEach(function(c){relojes.push(setTimeout(c[1],c[0]))});relojes.push(setTimeout(limpiar,total+80))}
 Promise.all([document.fonts?document.fonts.ready:0].concat($$(".p-fondo img,.l-marco img").slice(0,6).map(function(i){return i.decode?i.decode().catch(function(){}):0}))).then(arrancar);
 relojes.push(setTimeout(arrancar,1200));
 })();
