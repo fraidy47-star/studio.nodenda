@@ -80,3 +80,36 @@ test('Salud y Nodo responden', async () => {
     await nodo.arrayBuffer();
   });
 });
+
+test('Las páginas viejas que Google tiene guardadas redirigen a los servicios vigentes', async () => {
+  await conServidor({}, async (base) => {
+    const casos = {
+      '/catalogos': '/servicios', '/catalogos/': '/servicios', '/catalogos.html': '/servicios',
+      '/Catalogo': '/servicios', '/servicios/catalogos': '/servicios', '/mantenimiento': '/servicios',
+      '/web': '/sitios-web', '/tienda': '/tiendas', '/redes': '/contenido'
+    };
+    for (const [ruta, destino] of Object.entries(casos)) {
+      const r = await fetch(`${base}${ruta}`, { redirect: 'manual' });
+      assert.equal(r.status, 301, ruta);
+      assert.equal(r.headers.get('location'), destino, ruta);
+      await r.arrayBuffer();
+    }
+  });
+});
+
+test('Una dirección que no existe muestra la página 404 del sitio con estado 404', async () => {
+  await conServidor({}, async (base) => {
+    const r = await fetch(`${base}/no-existe/para-nada`);
+    assert.equal(r.status, 404);
+    assert.match(r.headers.get('content-type'), /text\/html/);
+    const html = await r.text();
+    assert.match(html, /Página no encontrada/);
+    assert.match(html, /<base href="\/">/);
+  });
+});
+
+test('El sitio ya no ofrece catálogos en sus textos públicos', async () => {
+  const fs = await import('node:fs');
+  const datos = fs.readFileSync(new URL('../public/estudio/js/datos.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(datos, /cat[aá]logo/i);
+});
