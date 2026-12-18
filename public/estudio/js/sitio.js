@@ -11,7 +11,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var LETRA="0-9A-Za-zÁÉÍÓÚÑÜáéíóúñü",GLOS=((D.asistente&&D.asistente.glosario)||[]).map(function(g){return {g:g,re:new RegExp("(^|[^"+LETRA+"])("+g.buscar.join("|")+")(?=$|[^"+LETRA+"])","i")}});
 function explica(x){x=String(x==null?"":x);var m=[];GLOS.forEach(function(k){var r=k.re.exec(x);if(r){var a=r.index+r[1].length;m.push({a:a,b:a+r[2].length,g:k.g})}});
   m.sort(function(p,q){return p.a-q.a});var out="",pos=0;
-  m.forEach(function(k){if(k.a<pos)return;out+=esc(x.slice(pos,k.a))+'<button type="button" class="termino" data-termino="'+esc(k.g.id)+'">'+esc(x.slice(k.a,k.b))+'<span class="sr"> (qué significa)</span></button>';pos=k.b});
+  m.forEach(function(k){if(k.a<pos)return;out+=esc(x.slice(pos,k.a))+'<button type="button" class="termino" data-termino="'+esc(k.g.id)+'">'+esc(x.slice(k.a,k.b))+'</button>';pos=k.b});
   return out+esc(x.slice(pos))}
 function src(n){return "img/"+n+".jpg"}
 function videoMuestra(n,etiqueta,clase){return '<video class="auto'+(clase?" "+clase:"")+'" src="video/'+n+'.mp4" poster="video/'+n+'.jpg" muted loop playsinline preload="none" aria-label="'+esc(etiqueta)+'"></video>'}
@@ -145,12 +145,13 @@ window.SECCIONES=Array.prototype.slice.call(main.children).map(function(el,i){
 
 /* Nodo acompaña: botón de WhatsApp con la mascota y un globo que cambia según la sección */
 var compa=document.createElement("div");compa.className="compa";
-compa.innerHTML='<p class="globo" aria-hidden="true"></p><button class="compa-node" type="button" data-abrir-node aria-label="Preguntale a Nodo qué servicio te conviene">'+nodeSvg("chico")+'</button><a class="compa-wa" href="'+wa("Hola, vengo de la web de Studio Nodenda.")+'" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre en otra pestaña)">'+iconoWa+'<span>Escribinos</span></a>';
+/* el Nodo fijo con su globo se sacó porque tapaba contenido; queda solo el botón de WhatsApp */
+compa.innerHTML='<a class="compa-wa" href="'+wa("Hola, vengo de la web de Studio Nodenda.")+'" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp (se abre en otra pestaña)">'+iconoWa+'<span>Escribinos</span></a>';
 document.body.appendChild(compa);
 var globo=uno(".globo",compa),tGlobo=0,dicho="";
 function decir(clave,fijo){
   var t=D.node[clave];if(!t||t===dicho&&!fijo)return;dicho=t;
-  globo.textContent=t;compa.classList.add("habla");
+  if(!globo)return;globo.textContent=t;compa.classList.add("habla");
   if(!quieto){compa.classList.remove("salta");void compa.offsetWidth;compa.classList.add("salta")}
   clearTimeout(tGlobo);tGlobo=setTimeout(function(){compa.classList.remove("habla")},4200);
 }
@@ -275,7 +276,25 @@ function cerrarNode(){dlg.hidden=true;document.body.classList.remove("con-asiste
 uno(".asis-cerrar",dlg).addEventListener("click",cerrarNode);
 dlg.addEventListener("click",function(e){if(e.target===dlg)cerrarNode()});
 document.addEventListener("click",function(e){if(!e.target.closest)return;var b=e.target.closest("[data-abrir-node]");if(b){e.preventDefault();abrirNode();return}
-  var tm=e.target.closest(".termino");if(tm){e.preventDefault();abrirNode(tm.getAttribute("data-termino"))}});
+  var tm=e.target.closest(".termino");if(tm){e.preventDefault();if(defDe===tm&&pop.classList.contains("ver")&&Date.now()-tMos>400)ocultarDef();else mostrarDef(tm)}else if(!e.target.closest(".def-pop"))ocultarDef()});
+/* palabras del rubro: la definición aparece al pasar el mouse (compu) o al tocar (celular) */
+var pop=document.createElement("div");pop.className="def-pop";pop.setAttribute("role","tooltip");pop.id="def-pop";document.body.appendChild(pop);
+var defDe=null,tDef=0,tMos=0;
+function glosa(id){var G=(AS&&AS.glosario)||[];for(var i=0;i<G.length;i++)if(G[i].id===id)return G[i];return null}
+function mostrarDef(tm){var g=glosa(tm.getAttribute("data-termino"));if(!g)return;clearTimeout(tDef);if(defDe!==tm||!pop.classList.contains("ver"))tMos=Date.now();defDe=tm;
+  yDef=scrollY;pop.innerHTML='<b>'+esc(g.termino)+'</b>'+esc(g.texto);pop.classList.add("ver");tm.setAttribute("aria-describedby","def-pop");
+  var r=tm.getBoundingClientRect(),w=Math.min(300,innerWidth-24);pop.style.width=w+"px";
+  var x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),h=pop.offsetHeight,y=r.top-h-10;var abajo=y<70;if(abajo)y=r.bottom+10;
+  pop.style.left=x+"px";pop.style.top=y+"px";pop.classList.toggle("abajo",abajo);pop.style.setProperty("--fx",(r.left+r.width/2-x)+"px")}
+function ocultarDef(){pop.classList.remove("ver");if(defDe)defDe.removeAttribute("aria-describedby");defDe=null}
+if(matchMedia("(hover:hover)").matches){
+  document.addEventListener("mouseover",function(e){var tm=e.target.closest&&e.target.closest(".termino");if(tm)mostrarDef(tm)});
+  document.addEventListener("mouseout",function(e){var tm=e.target.closest&&e.target.closest(".termino");if(tm){tDef=setTimeout(ocultarDef,150)}});
+}
+document.addEventListener("focusin",function(e){var tm=e.target.closest&&e.target.closest(".termino");if(tm)mostrarDef(tm)});
+document.addEventListener("focusout",function(e){if(e.target.closest&&e.target.closest(".termino"))ocultarDef()});
+var yDef=0;addEventListener("scroll",function(){if(defDe&&Math.abs(scrollY-yDef)>40)ocultarDef()},{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")ocultarDef()});
 document.addEventListener("keydown",function(e){
   if(dlg.hidden)return;
   if(e.key==="Escape"){cerrarNode();return}

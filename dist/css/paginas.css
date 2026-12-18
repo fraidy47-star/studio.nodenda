@@ -727,22 +727,5 @@ body.pg{background:var(--papel)}
 @media (max-width:759px){.pg-combo-card span.pg-combo-num{font-size:64px}}
 .pg-distinto-acc{justify-items:stretch!important}.pg-distinto-cinta{width:100%;min-width:0}
 @media (min-width:900px){.pg-distinto-acc .boton{justify-self:end}}
-/* prueba: en el celular las puertas se ven como en la compu (en fila, con títulos verticales) */
-@media (max-width:899px){
-  .pg-puertas.pg-en-fila .pg-stick{flex-direction:row;flex-wrap:wrap;align-content:stretch;gap:6px;padding:10px 12px 18px}
-  .pg-puertas.pg-en-fila .pg-puerta{min-height:0;height:calc(100% - 18px);min-width:40px;border-radius:16px}
-  .pg-puertas.pg-en-fila .pg-puerta.abierta{flex-grow:12}
-  .pg-puertas.pg-en-fila .pg-puertas-barra{flex-basis:100%;order:9}
-  .pg-puertas.pg-en-fila .pg-vertical{writing-mode:vertical-rl;transform:rotate(180deg);align-items:flex-start;justify-content:flex-start;padding:16px 0 18px;font-size:17px;justify-items:center;width:100%;align-items:center}
-  .pg-puertas.pg-en-fila .pg-num{top:12px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:0}
-  .pg-puertas.pg-en-fila .pg-puerta.abierta .pg-num{opacity:0}
-  .pg-puertas.pg-en-fila .pg-puerta-info{left:14px;right:12px;bottom:16px}
-  .pg-puertas.pg-en-fila .pg-puerta-info h2{font-size:32px;margin:6px 0 8px}
-  .pg-puertas.pg-en-fila .pg-puerta-info>p:not(.pg-mono){font-size:14px;line-height:1.4}
-  .pg-puertas.pg-en-fila .pg-chips{gap:5px;margin:12px 0 14px}.pg-puertas.pg-en-fila .pg-chips li{font-size:11px;padding:5px 9px}
-  .pg-puertas.pg-en-fila .pg-puerta-info .boton{min-height:44px;padding:0 16px;font-size:14px}
-  .pg-puertas.pg-en-fila .pg-puerta-fondo::after{background:linear-gradient(0deg,rgba(10,18,15,.95),rgba(10,18,15,.6) 60%,rgba(10,18,15,.25))}
-}
-@media (max-width:899px){.pg-puertas.pg-en-fila .pg-stick{width:100%;box-sizing:border-box}.pg-puertas.pg-en-fila .pg-puerta{flex-basis:0}}
 /* celular: en "Cómo lo hacemos" la tarjeta va arriba de la lista, así no queda tapada por los botones flotantes */
 @media (max-width:959px){.pg-proceso-arte{order:-1;height:36svh}.pg-proceso-stick{padding-top:14px}}
