@@ -29,6 +29,35 @@ function esRutaPanelViejo(pathname) {
   );
 }
 
+// Páginas de servicios que el estudio ya no ofrece (o que cambiaron de dirección) y que
+// Google todavía puede tener guardadas. Se mandan con 301 a la página vigente para que
+// Google reemplace el resultado viejo y quien entre desde la búsqueda vea los servicios actuales.
+const RUTAS_VIEJAS = {
+  '/catalogos': '/servicios',
+  '/catalogo': '/servicios',
+  '/catalogo-digital': '/servicios',
+  '/catalogos-digitales': '/servicios',
+  '/servicios/catalogos': '/servicios',
+  '/servicios/catalogo': '/servicios',
+  '/mantenimiento': '/servicios',
+  '/web': '/sitios-web',
+  '/sitio-web': '/sitios-web',
+  '/servicios/sitios-web': '/sitios-web',
+  '/tienda': '/tiendas',
+  '/tienda-online': '/tiendas',
+  '/tiendas-online': '/tiendas',
+  '/servicios/tiendas': '/tiendas',
+  '/redes': '/contenido',
+  '/contenido-redes': '/contenido',
+  '/servicios/contenido': '/contenido',
+  '/servicios/branding': '/branding'
+};
+
+function destinoRutaVieja(pathname) {
+  const limpia = pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
+  return RUTAS_VIEJAS[limpia] || null;
+}
+
 export async function manejarPeticion(request, { env = {}, serveAsset = null } = {}) {
   const url = new URL(request.url);
   const pathname = url.pathname;
@@ -57,6 +86,10 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
   if (esRutaPanelViejo(pathname)) {
     return new Response(null, { status: 301, headers: { Location: '/' } });
   }
+  const destino = destinoRutaVieja(pathname);
+  if (destino) {
+    return new Response(null, { status: 301, headers: { Location: destino } });
+  }
   if (pathname === '/estudio' || pathname.startsWith('/estudio/')) {
     const resto = pathname.slice('/estudio'.length).replace(/^[\/\\]+/, '').replace(/^index\.html$/, '');
     return new Response(null, { status: 301, headers: { Location: `/${resto}${url.search}` } });
@@ -77,5 +110,23 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
     }
   }
 
+  // 6. Página no encontrada: se muestra la página 404 del sitio (con enlaces a los servicios),
+  // siempre con estado 404 para que Google saque la dirección de sus resultados.
+  if (serveAsset && (method === 'GET' || method === 'HEAD')) {
+    for (const ruta of ['/404', '/404.html']) {
+      const pagina = await serveAsset(new Request(new URL(ruta, url), { method: 'GET' }), new URL(ruta, url));
+      if (pagina && pagina.status === 200) {
+        return new Response(method === 'HEAD' ? null : pagina.body, {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
+            'X-Robots-Tag': 'noindex',
+            'Cache-Control': 'no-store'
+          }
+        });
+      }
+    }
+  }
   return new Response('Página no encontrada', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

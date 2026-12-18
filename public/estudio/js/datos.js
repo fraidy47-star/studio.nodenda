@@ -157,7 +157,7 @@ window.DATOS = {
     rotulo: "Otros proyectos y consultas a medida",
     titulo: "¿Necesitás algo distinto o un proyecto puntual?",
     texto: "Si lo que buscás no entra en ningún servicio, escribinos igual. Evaluamos tu pedido, vemos cómo adaptarnos a lo que estás buscando y te confirmamos si podemos hacerlo junto con un presupuesto personalizado.",
-    ejemplos: ["Catálogos", "Mini apps", "Piezas editoriales"],
+    ejemplos: ["Mini apps", "Piezas editoriales", "Proyectos puntuales"],
     boton: "Consultar un pedido puntual",
     wa: "Hola, tengo un proyecto distinto y quiero consultarlo."
   },
@@ -200,7 +200,7 @@ window.DATOS = {
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
     ["¿Mi web sale con dominio?", "Tu sitio puede salir con un subdominio como tunegocio.nodenda.shop, o con tu propio dominio. El hosting está incluido. El dominio propio se paga aparte y va a nombre del cliente."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
-    ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: catálogos, mini apps o piezas editoriales. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
+    ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: mini apps, piezas editoriales u otro proyecto puntual. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
   ],
 
   resenas: [
@@ -229,7 +229,7 @@ window.DATOS = {
         { t: "Presentar mi marca o mi servicio en una web", v: "web" },
         { t: "Vender online y cobrar con tarjeta", v: "tienda" },
         { t: "Tener contenido para redes todos los meses", v: "redes" },
-        { t: "Otra cosa: un catálogo, una mini app o algo puntual", v: "otros" }
+        { t: "Otra cosa: una mini app o algo puntual", v: "otros" }
       ] },
       { id: "mas", texto: "¿Necesitás algo más al mismo tiempo?", opciones: [
         { t: "No, solo eso", v: "no" },
