@@ -240,6 +240,19 @@ function iniciar(){
   /* lienzos de las escenas: se escalan para entrar enteros en compu y celular */
   function escalar(){document.querySelectorAll(".kv-lienzo").forEach(function(l){var p=l.closest(".pg-escenario");if(!p)return;var m=innerWidth<960?20:56;l.style.setProperty("--s",Math.min(1.25,(p.clientWidth-m)/560,(p.clientHeight-m)/480).toFixed(3))})}
   escalar();addEventListener("resize",escalar);
+  /* Cómo lo hacemos: cada mini detalle se achica lo justo para entrar en su tarjeta sin pisar el título, en cualquier pantalla */
+  function encajarMinis(){
+    document.querySelectorAll(".pg-panel .pg-mini").forEach(function(m){
+      var kids=[].slice.call(m.children);if(!kids.length)return;m.classList.add("encaja");
+      kids.forEach(function(k){k.style.zoom=""});m.parentNode.classList.add("midiendo");
+      var cs=getComputedStyle(m),altoD=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),anchoD=m.clientWidth;
+      var t=1e9,b=-1e9,l=1e9,r=-1e9;kids.forEach(function(k){[k].concat([].slice.call(k.querySelectorAll("*"))).forEach(function(x){var q=x.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)})});var h=b-t,w=r-l;
+      m.parentNode.classList.remove("midiendo");if(!h||!w||altoD<=0)return;
+      var tope=innerWidth>=960&&!m.closest(".pg-proceso-redes")?1.2:1,e=Math.min(tope,altoD/h,anchoD/w);
+      kids.forEach(function(k){k.style.zoom=e.toFixed(3)});
+    });
+  }
+  encajarMinis();addEventListener("resize",encajarMinis);addEventListener("load",encajarMinis);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(encajarMinis);
   /* puertas: tocar una cerrada lleva a su tramo del scroll */
   document.addEventListener("click",function(ev){
     var b=ev.target.closest&&ev.target.closest("[data-abrir]");if(!b)return;

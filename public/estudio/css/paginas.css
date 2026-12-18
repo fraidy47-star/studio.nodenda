@@ -809,3 +809,11 @@ body.pg{background:var(--papel)}
 .pg-proceso ol{border-top:0}
 }
 @media (max-width:959px) and (max-height:700px){.pg-proceso-redes .pg-cuenta{display:none}}
+/* el tamaño de los mini detalles lo calcula encajarMinis(): sin escalas fijas que hagan que se pisen con el título */
+.pg-panel .pg-mini.encaja{transform:none!important;overflow:hidden}
+.mn-manual>*{flex:none}
+.pg-proceso-redes .mn-tapa{width:92px}
+.pg-proceso-redes .mn-tapa p{font-size:14px}
+.pg-mini.midiendo,.pg-mini.midiendo *{transform:none!important;transition:none!important;animation:none!important}
+.pg-panel.midiendo,.pg-panel.midiendo *{transform:none!important;transition:none!important;animation:none!important}
+@media (max-width:959px) and (max-height:620px){.pg-panel strong{font-size:28px}.pg-panel strong.largo{font-size:22px}}
