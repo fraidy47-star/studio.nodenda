@@ -1357,3 +1357,10 @@ html.mini main>:not(.hero),html.mini .asistente{display:none!important}
 .def-pop::after{content:"";position:absolute;left:calc(var(--fx,50%) - 6px);bottom:-6px;width:12px;height:12px;background:var(--tinta);transform:rotate(45deg);border-radius:2px}
 .def-pop.abajo::after{bottom:auto;top:-6px}
 .termino{cursor:help}
+/* tablets paradas (640 a 899): cada servicio con el texto a la izquierda y la foto a la derecha, para no tener una foto gigante y el texto angosto abajo */
+@media (min-width:640px) and (max-width:899px){
+  .servicio{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:32px var(--lado) 56px}
+  .servicio .foto{order:2;aspect-ratio:4/5;margin:0}
+  .servicio h3{font-size:clamp(36px,5.6vw,52px)}
+  .servicio .tildes{grid-template-columns:1fr;gap:8px}
+}

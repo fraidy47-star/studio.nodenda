@@ -26,6 +26,9 @@ function medir(){
  var cs=getComputedStyle(hero),padAbajo=parseFloat(cs.paddingBottom)||0;
  /* tamaño buscado del foco y lugar que necesita: cable visible, portalámparas debajo de la barra y la lamparita */
  var meta=Math.max(96,Math.min(150,vw*.29));
+ /* en celus bajitos el foco se achica (hasta 64px) para que el título y los botones entren en la primera pantalla */
+ var entra=(pantallaH-texto.offsetHeight-padAbajo-barraH-40)/(.38+alto);
+ if(entra<meta)meta=Math.max(54,entra);
  var lugar=barraH+meta*.38+18+meta*alto+22;
  var necesita=Math.ceil(lugar+texto.offsetHeight+padAbajo);
  hero.style.minHeight=Math.max(pantallaH,necesita)+"px";
