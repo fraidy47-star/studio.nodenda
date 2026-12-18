@@ -113,3 +113,21 @@ test('El sitio ya no ofrece catálogos en sus textos públicos', async () => {
   const datos = fs.readFileSync(new URL('../public/estudio/js/datos.js', import.meta.url), 'utf8');
   assert.doesNotMatch(datos, /cat[aá]logo/i);
 });
+
+test('Las páginas traen su texto en el HTML para buscadores que no ejecutan JavaScript', async () => {
+  await conServidor({}, async (base) => {
+    const casos = {
+      '/servicios.html': [/<h1>Servicios de diseño digital/, /Branding/, /Sitios web/, /Tiendas online/, /Contenido para redes/, /Qué no incluye/],
+      '/tiendas.html': [/<h1>Tiendas online<\/h1>/, /Tiendanube/, /Cómo lo hacemos/],
+      '/index.html': [/<h1>Studio Nodenda/, /href="\/contenido"/],
+      '/preguntas.html': [/¿Cómo se paga\?/]
+    };
+    for (const [ruta, patrones] of Object.entries(casos)) {
+      const html = await (await fetch(`${base}${ruta}`)).text();
+      assert.match(html, /<main id="contenido"><div class="pre" data-prerender>/, ruta);
+      assert.match(html, /\.js \.pre\{display:none\}/, ruta);
+      for (const p of patrones) assert.match(html, p, `${ruta} ${p}`);
+      assert.doesNotMatch(html, /cat[aá]logo/i, ruta);
+    }
+  });
+});

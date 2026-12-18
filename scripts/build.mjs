@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { prerenderDist } from './prerender.mjs';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -29,4 +30,5 @@ export function buildProyecto() {
 }
 
 buildProyecto();
-console.log('Build completo en dist/');
+const prerenderizadas = prerenderDist(DIST_DIR);
+console.log(`Build completo en dist/ (${prerenderizadas} páginas con texto para buscadores)`);
