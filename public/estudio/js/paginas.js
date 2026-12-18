@@ -74,6 +74,31 @@ function cierre(lineas,enlace,boton,H,clase){
 var FOTOS_TAPA={branding:["proyectos/branding-5","proyectos/branding-1"],web:["frase/web","equipos/web"],tienda:["tienda","equipos/tienda"],redes:["redes","proyectos/redes-1"]};
 var MUESTRAS={branding:[],web:[],tienda:[],redes:["v:redes","v:historia","v:publicacion","v:carrusel"]};
 var COLOR_PANEL=["var(--fucsia)","var(--acero)","var(--electrico)","var(--lila)","var(--verde)"];
+/* ---------- portada de cada servicio: escena en 3 capas (fondo, pieza principal, satélites) ---------- */
+var ICONO_CARRO='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>';
+function tapaArte(s,fotos){
+  var capa=function(z,cls,html){return '<div class="ta-capa '+cls+'" data-z="'+z+'">'+html+'</div>'};
+  var esc="";
+  if(s.id==="branding"){
+    esc=capa(8,"ta-fondo",'<svg class="ta-grilla" viewBox="0 0 400 400" preserveAspectRatio="none"><g><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="300" x2="400" y2="300"/><line x1="100" y1="0" x2="100" y2="400"/><line x1="200" y1="0" x2="200" y2="400"/><line x1="300" y1="0" x2="300" y2="400"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="92"/><line x1="40" y1="40" x2="360" y2="360"/><line x1="360" y1="40" x2="40" y2="360"/></g></svg>')+
+      capa(20,"ta-principal",'<figure class="ta-pieza"><img src="img/'+fotos[0]+'.jpg" alt="" decoding="async"></figure>')+
+      capa(38,"ta-satelites",'<div class="ta-sat ta-paleta"><i style="--c:#0f231c"></i><i style="--c:#c8e64a"></i><i style="--c:#ff2e7e"></i><i style="--c:#c9bff0"></i><i style="--c:#f4f3ee"></i><small>Paleta · 5 tonos</small></div><div class="ta-sat ta-aa"><b>Aa</b><small>Display<br><em>Acento</em></small></div>');
+  }else if(s.id==="web"){
+    esc=capa(8,"ta-fondo",'<div class="ta-puntos"></div>')+
+      capa(20,"ta-principal",'<div class="ta-ventana"><div class="ta-barra"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></svg>tunegocio.nodenda.shop</span></div><div class="ta-web"><div class="ta-nav"><b>● nativa</b><span></span><span></span><span></span></div><p class="ta-tag">Estudio de yoga</p><h3>Reservá tu clase<br><em>en un minuto.</em></h3><span class="ta-cta">Reservar turno →</span><div class="ta-bloques"><i></i><i></i><i></i></div></div><svg class="ta-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>')+
+      capa(40,"ta-satelites",'<div class="ta-sat ta-movil"><div class="ta-movil-top"></div><b>Reservá tu clase</b><span class="ta-cta">Reservar →</span><i></i><i></i></div><div class="ta-sat ta-online"><i></i>Online</div>');
+  }else if(s.id==="tienda"){
+    esc=capa(8,"ta-fondo",'<div class="ta-vitrina"><i></i><i></i><i></i><i></i><i></i><i></i></div>')+
+      capa(22,"ta-principal",'<div class="ta-producto"><div class="ta-prod-img"><span class="ta-vela"></span><em>Nuevo</em></div><p><b>Vela Ámbar</b><span>Cera de soja · 220 g</span></p><div class="ta-prod-pie"><strong>$18.900</strong><span class="ta-agregar">Agregar</span></div></div>')+
+      capa(40,"ta-satelites",'<div class="ta-sat ta-carro">'+ICONO_CARRO+'<b>3</b><em class="ta-mas">+1</em></div><div class="ta-sat ta-abierta"><i></i>Abierta 24 hs</div>');
+  }else{
+    var tira=function(arr){var x=arr.map(function(n){return '<figure><img src="img/'+n+'.jpg" alt="" loading="lazy" decoding="async"></figure>'}).join("");return '<div class="ta-tira"><div>'+x+x+'</div></div>'};
+    esc=capa(8,"ta-fondo",'<div class="ta-puntos"></div>')+
+      capa(20,"ta-principal",'<div class="ta-tiras">'+tira(["redes","post","proyectos/redes-1","historia"])+tira(["carrusel","proyectos/redes-2","video","redes"])+'</div>')+
+      capa(40,"ta-satelites",'<div class="ta-sat ta-reel">▶ Reel</div><div class="ta-sat ta-like"><b>♥</b><span>+128</span></div>');
+  }
+  return '<div class="pg-tapa-arte ta-'+s.id+'" data-escena="tapa" aria-hidden="true"><span class="ta-halo"></span><div class="ta-escena">'+esc+'</div></div>';
+}
 function servicio(H,s,G){
   var h="",hablar=H.wa(G.wa||("Hola, quiero un presupuesto de "+s.nombre+".")),E=window.PAGINAS_ESCENAS_HTML||{};
   var fotos=FOTOS_TAPA[s.id]||[s.img,s.img];
@@ -83,7 +108,7 @@ function servicio(H,s,G){
     '<h1>'+titulo(G.frase||[s.nombre],H)+'</h1>'+
     '<p class="pg-sube pg-tapa-bajada">'+H.esc(s.frase)+'</p>'+
     '<div class="botones pg-sube" style="animation-delay:1.1s"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(G.boton||"Pedir presupuesto")+H.flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+H.flecha("↓")+'</a></div></div>'+
-    '<div class="pg-tapa-arte" data-escena="tapa" aria-hidden="true"><figure class="pg-foto f1"><img src="img/'+fotos[0]+'.jpg" alt="" decoding="async"></figure><figure class="pg-foto f2"><img src="img/'+fotos[1]+'.jpg" alt="" decoding="async"></figure><span class="pg-orbita"></span>'+(s.id==="branding"?'<div class="pg-tapa-chip"><span><i style="--c:var(--fucsia)"></i><i style="--c:var(--electrico)"></i><i style="--c:var(--lila)"></i><i style="--c:var(--verde)"></i></span><p><small>Sistema completo</small>Logo, paleta, tipografías y manual</p></div>':'')+'</div>'+
+    tapaArte(s,fotos)+
   '</section>';
   /* 2. qué resuelve, palabra por palabra */
   h+='<section class="pg-resuelve" data-oscuro><p class="pg-mono">Qué resuelve</p><p class="pg-resuelve-texto" data-palabras>'+H.esc(s.resuelve)+'</p></section>';
@@ -104,7 +129,7 @@ function servicio(H,s,G){
   /* 6. plataformas (tienda) */
   if(G.plataformas)h+='<section class="pg-plataformas">'+rotulo("La plataforma justa",H)+'<h2 class="pg-h2">'+titulo([G.plataformas.titulo],H,false)+'</h2><div class="pg-plat-lista">'+G.plataformas.lista.map(function(x,i){return '<div class="pg-plat pg-rv" style="--n:'+i+'"><span class="pg-mono">'+H.dos(i+1)+'</span><strong>'+H.esc(x)+'</strong></div>'}).join("")+'</div><p class="pg-nota pg-rv">'+H.esc(G.plataformas.nota)+'</p></section>';
   /* 6b. catálogo web con pedido por WhatsApp (tienda) */
-  if(G.catalogo){var K=G.catalogo;h+='<section class="pg-catalogo" data-oscuro><div>'+rotulo("Catálogo web",H)+'<h2 class="pg-h2">'+titulo(K.titulo,H)+'</h2><p class="pg-bajada pg-rv">'+H.esc(K.texto)+'</p><ul class="pg-cat-puntos pg-rv">'+K.puntos.map(function(x){return '<li><i aria-hidden="true">✓</i>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton lleno pg-rv" href="'+H.wa(K.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(K.boton)+H.flecha()+'</a></div><div class="pg-cat-arte pg-rv" aria-hidden="true"><div class="pg-cat-lista"><p><b>Tu catálogo</b><span>🛒 3</span></p><div><i style="--c:#7C5CFF"></i>Vela de soja<b>x2</b></div><div><i style="--c:#ff2e7e"></i>Taza esmaltada<b>x1</b></div><a>Enviar pedido por WhatsApp</a></div><div class="pg-cat-wa"><small>WhatsApp · ahora</small><p>¡Hola! Quiero hacer este pedido:<br>• 2 Vela de soja<br>• 1 Taza esmaltada<br><b>Total: $34.300</b></p></div></div></section>';}
+  if(G.catalogo){var K=G.catalogo;h+='<section class="pg-catalogo" data-oscuro><div>'+rotulo("Catálogo web",H)+(K.titulo?'<h2 class="pg-h2">'+titulo(K.titulo,H)+'</h2>':'')+'<p class="pg-bajada pg-rv">'+H.esc(K.texto)+'</p><ul class="pg-cat-puntos pg-rv">'+K.puntos.map(function(x){return '<li><i aria-hidden="true">✓</i>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton lleno pg-rv" href="'+H.wa(K.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(K.boton)+H.flecha()+'</a></div><div class="pg-cat-arte pg-rv" aria-hidden="true"><div class="pg-cat-lista"><p><b>Tu catálogo</b><span>🛒 3</span></p><div><i style="--c:#7C5CFF"></i>Vela de soja<b>x2</b></div><div><i style="--c:#ff2e7e"></i>Taza esmaltada<b>x1</b></div><a>Enviar pedido por WhatsApp</a></div><div class="pg-cat-wa"><small>WhatsApp · ahora</small><p>¡Hola! Quiero hacer este pedido:<br>• 2 Vela de soja<br>• 1 Taza esmaltada<br><b>Total: $34.300</b></p></div></div></section>';}
   /* 7. cómo lo hacemos */
   var MINI=(window.PAGINAS_PROCESO_MINI||{})[s.id]||[];
   if(G.proceso)h+='<section class="pg-proceso" data-escena="proceso" style="--n:'+G.proceso.length+'"><div class="pg-proceso-stick"><div class="pg-proceso-txt">'+rotulo("Cómo lo hacemos",H)+'<p class="pg-cuenta"><span>01</span> / '+H.dos(G.proceso.length)+'</p><ol>'+G.proceso.map(function(p,i){return '<li data-k="'+i+'"><strong>'+H.esc(p[0])+'</strong><span>'+H.esc(p[1])+'</span></li>'}).join("")+'</ol></div><div class="pg-proceso-arte" aria-hidden="true">'+G.proceso.map(function(p,i){return '<div class="pg-panel" data-k="'+i+'" style="--c:'+COLOR_PANEL[i%COLOR_PANEL.length]+'"><span class="pg-mono">'+H.dos(i+1)+'</span>'+(MINI[i]?'<div class="pg-mini">'+MINI[i]+'</div>':'')+'<strong'+(p[0].length>16?' class="largo"':'')+'>'+H.esc(p[0])+'</strong></div>'}).join("")+'</div></div></section>';
@@ -173,7 +198,8 @@ function iniciar(){
     }
     ,tapa:function(e){
       var r=e.el.getBoundingClientRect(),t=Math.max(0,Math.min(1,-r.top/(r.height||1)));
-      var f=e.el.querySelectorAll(".pg-foto");if(f[0])f[0].style.transform="translate3d(0,"+(t*-60).toFixed(1)+"px,0) rotate(-4deg)";if(f[1])f[1].style.transform="translate3d(0,"+(t*90).toFixed(1)+"px,0) rotate(5deg)";
+      e.el.style.transform="translate3d(0,"+(t*-70).toFixed(1)+"px,0) scale("+(1-t*.06).toFixed(4)+")";e.el.style.opacity=(1-t*.5).toFixed(3);
+      var tx=e.el.parentNode.querySelector(".pg-tapa-texto");if(tx)tx.style.transform="translate3d(0,"+(t*-30).toFixed(1)+"px,0)";
     }
   };
   for(var k in (window.PAGINAS_ESCENAS||{}))MANEJA[k]=window.PAGINAS_ESCENAS[k];
@@ -226,6 +252,18 @@ function iniciar(){
     function luzCuadro(){gx+=(tx-gx)*.06;gy+=(ty-gy)*.06;tapa.style.setProperty("--mx",gx.toFixed(2)+"%");tapa.style.setProperty("--my",gy.toFixed(2)+"%");if(Math.abs(tx-gx)+Math.abs(ty-gy)>.05)requestAnimationFrame(luzCuadro);else anda=false}
     tapa.addEventListener("pointermove",function(ev){var r=tapa.getBoundingClientRect();tx=(ev.clientX-r.left)/r.width*100;ty=(ev.clientY-r.top)/r.height*100;tapa.classList.add("pg-cursor");if(!anda){anda=true;requestAnimationFrame(luzCuadro)}});
     tapa.addEventListener("pointerdown",function(){tapa.classList.add("pg-pulso");setTimeout(function(){tapa.classList.remove("pg-pulso")},700)});
+  }
+  /* portada de servicio: las capas siguen al mouse a distintas profundidades, con una leve inclinación 3D */
+  var tapaS=document.querySelector(".pg-tapa"),escS=tapaS&&tapaS.querySelector(".ta-escena");
+  if(escS&&!quieto&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var capas=[].slice.call(escS.querySelectorAll(".ta-capa")),ax=0,ay=0,bx=0,by=0,va=false;
+    var mover=function(){ax+=(bx-ax)*.06;ay+=(by-ay)*.06;
+      capas.forEach(function(c){var z=+c.getAttribute("data-z")||10;c.style.translate=(ax*z).toFixed(2)+"px "+(ay*z*.7).toFixed(2)+"px"});
+      escS.style.transform="rotateY("+(ax*4).toFixed(3)+"deg) rotateX("+(-ay*3).toFixed(3)+"deg)";
+      if(Math.abs(bx-ax)+Math.abs(by-ay)>.001)requestAnimationFrame(mover);else va=false};
+    var pedirM=function(){if(!va){va=true;requestAnimationFrame(mover)}};
+    tapaS.addEventListener("pointermove",function(ev){var r=tapaS.getBoundingClientRect();bx=(ev.clientX-r.left)/r.width*2-1;by=(ev.clientY-r.top)/r.height*2-1;pedirM()});
+    tapaS.addEventListener("pointerleave",function(){bx=0;by=0;pedirM()});
   }
   armador();
 }
