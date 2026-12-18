@@ -778,3 +778,34 @@ body.pg{background:var(--papel)}
 .pg-puerta-info>p:not(.pg-mono){-webkit-line-clamp:2}
 .pg-puerta-info .boton{padding-top:10px;padding-bottom:10px}
 }
+/* Redes · Diseño y edición: las tres piezas entran en la historia en cualquier celular */
+.mn-pieza{width:100%;justify-content:center}
+.mn-pieza>div{flex:0 1 86px;width:auto;min-width:0}
+.mn-pieza .pz2{flex-basis:96px;width:auto}
+@media (max-width:959px){.mn-pieza{gap:6px}.mn-pieza .pz1 b{font-size:13px}.mn-pieza .pz1 small{font-size:9px}.mn-pieza .pz2{font-size:18px}}
+/* Redes · historias en celulares bajitos: la tarjeta no baja de 300px y el contenido se achica para no pisar el título */
+@media (max-width:959px){
+.pg-proceso-redes .pg-proceso-arte{--alto:clamp(300px,42svh,440px)}
+.pg-hist-top{white-space:nowrap;font-size:12px}
+.pg-proceso-redes .pg-panel .pg-mini{min-height:0;overflow:hidden;display:grid;place-items:center}
+}
+@media (max-width:959px) and (max-height:700px){
+.pg-proceso-redes .pg-panel .pg-mini{transform:scale(.74)}
+.pg-proceso-redes .pg-panel strong,.pg-proceso-redes .pg-panel strong.largo{font-size:21px}
+.pg-proceso-redes .pg-proceso-stick{gap:10px;padding-top:10px}
+.pg-proceso-redes li{padding:7px 0}
+.pg-proceso-redes li strong{font-size:16px}
+}
+@media (max-width:959px){
+.pg-proceso-redes .mn-manual{gap:10px}
+.pg-proceso-redes .mn-tapa{width:80px}
+.pg-proceso-redes .mn-arch{gap:6px}
+.pg-proceso-redes .mn-arch span{width:40px;height:48px;font-size:9px;padding:5px}
+.pg-proceso-redes .mn-arch span.cv{font-size:9.5px}
+}
+/* Cómo lo hacemos en celulares bajitos: se ve solo el paso activo, así su texto nunca queda fuera de la pantalla */
+@media (max-width:959px) and (max-height:700px){
+.pg-proceso li:not(.on){display:none}
+.pg-proceso ol{border-top:0}
+}
+@media (max-width:959px) and (max-height:700px){.pg-proceso-redes .pg-cuenta{display:none}}
