@@ -15,7 +15,7 @@ var branding=
 '<div class="kv">'+
   /* 0 · boceto: exploración, construcción y la versión elegida */
   '<div class="capa c0"><div class="kv-lienzo">'+kvCab("01","Boceto")+
-    kvE(.1,"kv-const",'<svg viewBox="0 0 400 300" class="kv-boceto"><g><circle cx="200" cy="150" r="118"/><circle cx="200" cy="150" r="74"/><line x1="40" y1="150" x2="360" y2="150"/><line x1="200" y1="14" x2="200" y2="286"/><line x1="86" y1="36" x2="314" y2="264"/><line x1="314" y1="36" x2="86" y2="264"/><rect x="150" y="100" width="20" height="100"/><path d="M178 150 220 100h30l-42 50 42 50h-30z"/><circle cx="262" cy="200" r="9" class="kv-b-punto"/></g></svg><span class="kv-cota c1">x</span><span class="kv-cota c2">1,6x</span>')+
+    kvE(.1,"kv-const",'<svg viewBox="0 0 400 300" class="kv-boceto"><g><circle cx="200" cy="150" r="118" pathLength="1" style="--o:1"/><circle cx="200" cy="150" r="74" pathLength="1" style="--o:2"/><line x1="40" y1="150" x2="360" y2="150" pathLength="1" style="--o:3"/><line x1="200" y1="14" x2="200" y2="286" pathLength="1" style="--o:4"/><line x1="86" y1="36" x2="314" y2="264" pathLength="1" style="--o:5"/><line x1="314" y1="36" x2="86" y2="264" pathLength="1" style="--o:6"/><rect x="150" y="100" width="20" height="100" pathLength="1" style="--o:7"/><path d="M178 150 220 100h30l-42 50 42 50h-30z" pathLength="1" style="--o:8"/><circle cx="262" cy="200" r="9" class="kv-b-punto" pathLength="1" style="--o:9"/></g></svg><span class="kv-cota c1">x</span><span class="kv-cota c2">1,6x</span>')+
     '<div class="kv-explora">'+
       kvE(.5,"kv-mini tachada",'<svg viewBox="0 0 80 60"><circle cx="40" cy="30" r="12"/><path d="M40 8v6M40 46v6M18 30h6M56 30h6M25 15l4 4M51 41l4 4M55 15l-4 4M29 41l-4 4"/></svg><small>v1 · sol</small>')+
       kvE(.7,"kv-mini tachada",'<svg viewBox="0 0 80 60"><path d="M44 8 28 34h12l-4 18 16-26H40z"/></svg><small>v2 · rayo</small>')+
@@ -26,7 +26,7 @@ var branding=
   '</div></div>'+
   /* 1 · logotipo: principal con área de resguardo + variantes */
   '<div class="capa c1"><div class="kv-lienzo">'+kvCab("02","Logotipo")+
-    kvE(.1,"kv-principal",'<div class="kv-logo">'+logoKvanta+'<span>kvanta</span></div><i class="kv-resguardo"></i><span class="kv-x a">x</span><span class="kv-x b">x</span>')+
+    kvE(.1,"kv-principal",'<div class="kv-logo">'+logoKvanta+'<span class="kv-palabra"><span>kvanta</span></span></div><i class="kv-resguardo"></i><span class="kv-x a">x</span><span class="kv-x b">x</span>')+
     '<div class="kv-variantes">'+
       kvE(.45,"kv-var v-iso",marcaK+'<small>Isotipo</small>')+
       kvE(.6,"kv-var v-neg",'<b>'+marcaK+'kvanta</b><small>Negativo</small>')+
@@ -34,6 +34,8 @@ var branding=
       kvE(.9,"kv-var v-min",'<span class="kv-tam"><i style="--t:34px">'+marcaK+'</i><i style="--t:24px">'+marcaK+'</i><i style="--t:16px">'+marcaK+'</i></span><small>Tamaño mínimo 16 px</small>')+
     '</div>'+
   '</div></div>'+
+  /* la K viaja del boceto al logotipo (capa propia, fuera de los pasos) */
+  '<div class="kv-lienzo kv-viaje"><svg class="kv-k" viewBox="0 0 100 100"><rect x="20" y="16" width="16" height="68" rx="3"/><path d="M42 50 70 16h20L62 50l28 34H70z"/><circle cx="80" cy="80" r="9" class="kv-k-punto"/></svg></div>'+
   /* 2 · paleta: valores, proporción de uso y combinaciones */
   '<div class="capa c2"><div class="kv-lienzo">'+kvCab("03","Paleta")+
     '<div class="kv-paleta">'+kvColores.map(function(c,i){return kvE(.1+i*.1,"kv-color",'<b>'+c[0]+'</b><small>'+c[1]+'</small><small>'+c[2]+'</small>','--c:'+c[1])}).join("")+'</div>'+
@@ -76,7 +78,7 @@ var web=
       '<div class="ob-wire"><div class="w-nav"><b></b><span></span><span></span><span></span></div><div class="w-hero"><div><b></b><b></b><span></span><em></em></div><div class="w-img"></div></div><div class="w-cards"><i></i><i></i><i></i></div></div>'+
       '<div class="ob-dis">'+
         '<div class="ob-nav"><strong><span class="ob-orb"></span>órbita labs</strong><nav><span>Producto</span><span>Casos</span><span>Equipo</span></nav><a>Agendar demo</a></div>'+
-        '<div class="ob-hero"><div><p class="ob-tag">● Software + IA</p><h4>Software que <em>piensa</em> con tu negocio.</h4><p>Automatizamos procesos, conectamos datos y armamos herramientas a medida.</p><a class="ob-cta">Agendar demo →</a></div><div class="ob-visual"><span class="ob-anillo a1"></span><span class="ob-anillo a2"></span><span class="ob-nucleo"></span><span class="ob-sat s1"></span><span class="ob-sat s2"></span></div></div>'+
+        '<div class="ob-hero"><div><p class="ob-tag">● Software + IA</p><h4>Software que <em>piensa</em> con tu negocio.</h4><p>Automatizamos procesos, conectamos datos y armamos herramientas a medida.</p><a class="ob-cta">Agendar demo →<svg class="ob-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></a></div><div class="ob-visual"><span class="ob-anillo a1"></span><span class="ob-anillo a2"></span><span class="ob-nucleo"></span><span class="ob-sat s1"></span><span class="ob-sat s2"></span></div></div>'+
         '<div class="ob-cards"><div><b>-42 %</b><span>tiempo en tareas manuales</span></div><div><b>24/7</b><span>monitoreo de sistemas</span></div><div><b>+3</b><span>integraciones por mes</span></div></div>'+
       '</div>'+
     '</div>'+
@@ -89,11 +91,11 @@ function producto(n,p,c,forma){return '<div class="hl-prod"><div class="hl-foto"
 var tienda=
 '<div class="hl">'+
   '<div class="hl-cel">'+
-    '<div class="hl-top"><strong>halo</strong><span class="hl-carro">🛒<i data-desde="1">1</i></span></div>'+
+    '<span class="hl-vuela"></span>'+'<div class="hl-top"><strong>halo</strong><span class="hl-carro">🛒<i data-desde="1">1</i></span></div>'+
     '<div class="capa c0"><p class="hl-tit">Escuchá distinto.</p><div class="hl-grilla">'+producto("Halo Buds","$89.900","#7C5CFF","buds")+producto("Halo Max","$214.000","#0f3d2e","max")+producto("Halo Mini","$54.900","#FF5A4E","mini")+producto("Funda","$12.900","#c8e64a","funda")+'</div></div>'+
     '<div class="capa c1"><div class="hl-foto grande" style="--c:#7C5CFF"><span class="hl-buds"></span></div><p class="hl-tit">Halo Buds</p><p class="hl-precio">$89.900 <small>6 cuotas</small></p><p class="hl-chips"><span class="on">Grafito</span><span>Niebla</span></p><a class="hl-boton">Agregar al carrito</a></div>'+
-    '<div class="capa c2"><p class="hl-tit">Checkout</p><div class="hl-linea"><span>Halo Buds · Grafito</span><b>$89.900</b></div><div class="hl-linea"><span>Envío a domicilio</span><b>Gratis</b></div><div class="hl-linea"><span>Tarjeta · 6 cuotas</span><b>✓</b></div><a class="hl-boton">Pagar $89.900</a><p class="hl-seguro">🔒 Pago seguro</p></div>'+
-    '<div class="capa c3 hl-noche"><p class="hl-hora">03:12</p><p class="hl-dia">jueves</p><div class="hl-noti"><p><b>Nueva venta · $89.900</b></p><span>Halo Buds · Pago aprobado · Envío listo</span></div><div class="hl-noti n2"><p><b>Stock actualizado</b></p><span>Quedan 23 Halo Buds Grafito</span></div></div>'+
+    '<div class="capa c2"><p class="hl-tit">Checkout</p><div class="hl-linea"><span>Halo Buds · Grafito</span><b>$89.900</b></div><div class="hl-linea"><span>Envío a domicilio</span><b>Gratis</b></div><div class="hl-linea"><span>Tarjeta · 6 cuotas</span><b>✓</b></div><a class="hl-boton hl-pagar"><span class="t">Pagar $89.900</span><i class="sp"></i><svg class="ok" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></a><p class="hl-seguro">🔒 Pago seguro</p></div>'+
+    '<div class="capa c3 hl-noche"><p class="hl-hora">03<b>:</b>12</p><p class="hl-dia">jueves</p><div class="hl-noti"><p><b>Nueva venta · $89.900</b></p><span>Halo Buds · Pago aprobado · Envío listo</span></div><div class="hl-noti n2"><p><b>Stock actualizado</b></p><span>Quedan 23 Halo Buds Grafito</span></div></div>'+
   '</div>'+
   '<div class="hl-luna" data-desde="3">🌙 Vos, durmiendo</div>'+
 '</div>';
@@ -101,10 +103,10 @@ var tienda=
 /* REDES · Pulso, app de running */
 /* cada post entra en el feed junto con el destello de su día en el calendario (mismo orden, mismo retraso) */
 var orden={1:0,2:0,3:0};
-function post(k,txt,cls){var r=orden[k]++*.45;return '<div class="pu-post '+cls+'" data-desde="'+k+'" style="--r:'+r+'"><span>'+txt+'</span></div>'}
+function post(k,txt,cls){var r=orden[k]++*.45,reel=k===3;return '<div class="pu-post '+cls+(reel?' reel':'')+'" data-desde="'+k+'" data-j="'+(orden[k]-1)+'" style="--r:'+r+'"><span>'+txt+'</span>'+(reel?'<i class="pu-onda"><b></b><b></b><b></b><b></b></i><i class="pu-barra"></i>':'')+'</div>'}
 var dias="",tipo={1:["Placa",1],3:["Reel",3],5:["Carrusel",2],8:["Placa",1],10:["Reel",3],12:["Carrusel",2],15:["Placa",1],17:["Reel",3],19:["Carrusel",2],22:["Placa",1],24:["Reel",3],26:["Carrusel",2]};
 var ordenDia={1:0,2:0,3:0};
-for(var d=1;d<=28;d++){var t=tipo[d],r=t?ordenDia[t[1]]++*.45:0;dias+='<div class="pu-dia'+(t?' t'+t[1]:'')+'" style="--r:'+r+'"><small>'+d+'</small>'+(t?'<span class="pu-'+t[0].toLowerCase()+'" data-desde="'+t[1]+'">'+t[0]+'</span>':'')+'</div>'}
+for(var d=1;d<=28;d++){var t=tipo[d],r=t?ordenDia[t[1]]++*.45:0;dias+='<div class="pu-dia'+(t?' t'+t[1]:'')+'" style="--r:'+r+'"><small>'+d+'</small>'+(t?'<span class="pu-'+t[0].toLowerCase()+'" data-desde="'+t[1]+'" data-j="'+(ordenDia[t[1]]-1)+'">'+t[0]+'</span>':'')+'</div>'}
 var redes=
 '<div class="pu">'+
   '<div class="pu-cal"><div class="pu-cal-top"><b>Marzo</b><span class="pu-listo" data-desde="4">✓ 12 piezas listas para publicar</span></div><div class="pu-sem"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="pu-dias">'+dias+'</div></div>'+
@@ -144,5 +146,19 @@ redes:[
   '<div class="mn-manual"><div class="mn-tapa"><b></b><p>Tu mes<br>de contenido</p><small>listo para publicar</small></div><div class="mn-arch"><span>PNG</span><span>MP4</span><span class="cv">Canva</span><span class="cv">Copys</span></div></div>'
 ]};
 window.PAGINAS_PROCESO_MINI=MINI_PROCESO;
+document.addEventListener("pgpaso",function(ev){
+  var esc=ev.target,k=ev.detail;if(!esc.closest||!esc.closest(".e-redes")||k<1||k>3||document.documentElement.classList.contains("quieto"))return;
+  var base=esc.getBoundingClientRect();
+  esc.querySelectorAll('.pu-dia span[data-desde="'+k+'"]').forEach(function(d){
+    var j=d.getAttribute("data-j"),p=esc.querySelector('.pu-post[data-desde="'+k+'"][data-j="'+j+'"]');if(!p)return;
+    setTimeout(function(){
+      var a=d.getBoundingClientRect(),b=p.getBoundingClientRect(),v=document.createElement("i");v.className="pu-vuela pu-v"+k;
+      v.style.left=(a.left-base.left+a.width/2-6)+"px";v.style.top=(a.top-base.top+a.height/2-6)+"px";esc.appendChild(v);
+      var dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+      var an=v.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+dx*.5+"px,"+(dy*.5-40)+"px) scale(1.3)",opacity:1,offset:.5},{transform:"translate("+dx+"px,"+dy+"px) scale(.6)",opacity:0}],{duration:760,easing:"cubic-bezier(.22,1,.36,1)"});
+      an.onfinish=function(){v.remove()};
+    },(+j*.45)*1000+150);
+  });
+});
 window.PAGINAS_ESCENAS_HTML={branding:branding,web:web,tienda:tienda,redes:redes};
 })();

@@ -29,7 +29,7 @@ function combos(H){
       '<div class="pg-nodos" role="group" aria-label="Elegí uno o más servicios">'+D.servicios.map(function(s){return '<button type="button" class="pg-nodo n-'+s.id+'" data-servicio="'+s.id+'" aria-pressed="false"><i aria-hidden="true"></i>'+H.esc(s.nombre)+'</button>'}).join("")+'</div>'+
       '<div class="pg-resultado" aria-live="polite"><p class="pg-res-rot">Elegí servicios</p><p class="pg-res-nombre">Tocá uno o más para empezar</p><p class="pg-res-texto">Te decimos qué combo es y lo pedís por WhatsApp con un toque.</p><a class="boton lleno pg-res-boton" href="'+H.wa("Hola, quiero armar un combo de servicios.")+'" target="_blank" rel="noopener">'+H.iconoWa+'Pedir presupuesto'+H.flecha()+'</a></div>'+
     '</div>'+
-    '<div class="pg-combo-lista">'+C.lista.map(function(c,i){return '<button type="button" class="pg-combo-card pg-rv" style="--n:'+i+'" data-combo="'+c.servicios.join(",")+'"><span class="pg-puntos">'+c.servicios.map(H.puntoColor).join("")+'</span><small>Combo '+H.dos(i+1)+'</small><strong>'+H.esc(c.nombre)+'</strong><span>'+H.esc(c.texto)+'</span><em>Armar este'+H.flecha()+'</em></button>'}).join("")+'</div>'+
+    '<div class="pg-combo-lista">'+C.lista.map(function(c,i){var col=function(id){for(var k=0;k<D.servicios.length;k++)if(D.servicios[k].id===id)return "var(--"+D.servicios[k].color+")";return "var(--fucsia)"};var cs=c.servicios.map(col);return '<button type="button" class="pg-combo-card pg-rv" style="--n:'+i+';--c1:'+cs[0]+';--c2:'+(cs[1]||cs[0])+'" data-combo="'+c.servicios.join(",")+'"><span class="pg-combo-num" aria-hidden="true">'+H.dos(i+1)+'</span><span class="pg-venn" aria-hidden="true">'+cs.map(function(x,k){return '<i style="--c:'+x+';--k:'+k+';--t:'+cs.length+'"></i>'}).join("")+'</span><small>Combo '+H.dos(i+1)+'</small><strong>'+H.esc(c.nombre)+'</strong><span>'+H.esc(c.texto)+'</span><em>Armar este'+H.flecha()+'</em></button>'}).join("")+'</div>'+
   '</section>';
 }
 
@@ -61,7 +61,7 @@ function servicios(H){
   h+=combos(H);
   /* algo distinto: chico, debajo de los combos */
   var O=D.otros;
-  h+='<section class="pg-distinto pg-rv"><div><p class="pg-mono">'+H.esc(O.rotulo)+'</p><h2>'+H.esc(O.titulo)+'</h2><p>'+H.esc(O.texto)+'</p></div><div class="pg-distinto-acc"><ul>'+O.ejemplos.map(function(x){return '<li>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton" href="'+H.wa(O.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(O.boton)+H.flecha()+'</a></div></section>';
+  h+='<section class="pg-distinto pg-rv"><div><p class="pg-mono">'+H.esc(O.rotulo)+'</p><h2>'+H.esc(O.titulo)+'</h2><p>'+H.esc(O.texto)+'</p></div><div class="pg-distinto-acc"><div class="pg-distinto-cinta" aria-hidden="true"><ul>'+O.ejemplos.concat(O.ejemplos,O.ejemplos,O.ejemplos).map(function(x){return '<li>'+H.esc(x)+'</li>'}).join("")+'</ul></div><ul class="sr">'+O.ejemplos.map(function(x){return '<li>'+H.esc(x)+'</li>'}).join("")+'</ul><a class="boton" href="'+H.wa(O.wa)+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(O.boton)+H.flecha()+'</a></div></section>';
   h+=cierre(["Elegí por dónde","empezar."],H.wa("Hola, quiero un presupuesto."),"Contanos tu proyecto",H);
   return h;
 }
@@ -134,8 +134,11 @@ function servicio(H,s,G){
   var MINI=(window.PAGINAS_PROCESO_MINI||{})[s.id]||[];
   if(G.proceso)h+='<section class="pg-proceso" data-escena="proceso" style="--n:'+G.proceso.length+'"><div class="pg-proceso-stick"><div class="pg-proceso-txt">'+rotulo("Cómo lo hacemos",H)+'<p class="pg-cuenta"><span>01</span> / '+H.dos(G.proceso.length)+'</p><ol>'+G.proceso.map(function(p,i){return '<li data-k="'+i+'"><strong>'+H.esc(p[0])+'</strong><span>'+H.esc(p[1])+'</span></li>'}).join("")+'</ol></div><div class="pg-proceso-arte" aria-hidden="true">'+G.proceso.map(function(p,i){return '<div class="pg-panel" data-k="'+i+'" style="--c:'+COLOR_PANEL[i%COLOR_PANEL.length]+'"><span class="pg-mono">'+H.dos(i+1)+'</span>'+(MINI[i]?'<div class="pg-mini">'+MINI[i]+'</div>':'')+'<strong'+(p[0].length>16?' class="largo"':'')+'>'+H.esc(p[0])+'</strong></div>'}).join("")+'</div></div></section>';
   /* 8. qué incluye y qué no */
-  h+='<section class="pg-alcance" id="incluye" data-node="alcance"><div class="pg-card si pg-rv"><p class="pg-mono">Alcance completo de referencia</p><h2>Qué incluye</h2><ul>'+s.incluye.map(function(x){return '<li><i aria-hidden="true">✓</i><span>'+H.explica(x)+'</span></li>'}).join("")+'</ul></div><div class="pg-card no pg-rv" style="--n:1"><p class="pg-mono">Para que no haya sorpresas</p><h2>Qué no incluye</h2><ul>'+s.noIncluye.map(function(x){return '<li><i aria-hidden="true">×</i><span>'+H.explica(x)+'</span></li>'}).join("")+'</ul>'+(s.nota?'<p class="pg-nota">'+H.esc(s.nota)+'</p>':'')+'</div></section>';
-  h+='<section class="pg-personaliza pg-rv"><p class="pg-mono">Personalización y combos</p><p class="pg-personaliza-texto">'+H.esc(s.personaliza)+'</p></section>';
+  h+='<section class="pg-alcance" id="incluye" data-node="alcance"><div class="pg-alc-cab pg-rv"><p class="pg-mono">Alcance completo de referencia</p><h2>Qué incluye <em>y qué no</em></h2></div>'+
+    '<div class="pg-tabla pg-rv" role="table" aria-label="Qué incluye y qué no incluye '+H.esc(s.nombre)+'"><div class="pg-tabla-fila cab" role="row"><span role="columnheader">Detalle</span><span role="columnheader">Incluido</span></div>'+
+    s.incluye.map(function(x,i){return '<div class="pg-tabla-fila si" role="row" style="--n:'+i+'"><span role="cell">'+H.explica(x)+'</span><span role="cell" class="pg-estado"><i aria-hidden="true">✓</i><b>Incluido</b></span></div>'}).join("")+
+    s.noIncluye.map(function(x,i){return '<div class="pg-tabla-fila no" role="row" style="--n:'+(s.incluye.length+i)+'"><span role="cell">'+H.explica(x)+'</span><span role="cell" class="pg-estado"><i aria-hidden="true">×</i><b>No incluido</b></span></div>'}).join("")+
+    '</div>'+(s.nota?'<p class="pg-nota pg-rv">'+H.esc(s.nota)+'</p>':'')+'</section>';
   if(s.id==="web")h+=H.hosting("chica");
   /* 9. cierre y otros servicios */
   h+=cierre(G.cierre||["Contanos tu idea."],hablar,G.boton||"Pedir presupuesto",H,"t-"+s.id);
@@ -186,7 +189,7 @@ function iniciar(){
     ,pasos:function(e){
       var n=+getComputedStyle(e.el).getPropertyValue("--n")||4,i=Math.min(n-1,Math.floor(e.p*n*.9999)),esc=e.el.querySelector(".pg-escenario");
       esc.style.setProperty("--p",e.p.toFixed(4));var pr=e.el.querySelector(".pg-pasos");if(pr)pr.style.setProperty("--f",Math.max(0,Math.min(1,(e.p*n-.5)/(n-1))).toFixed(4));
-      if(e.i!==i){e.i=i;esc.setAttribute("data-paso",i);var cl="pg-escenario";for(var j=0;j<=i;j++)cl+=" d"+j;esc.className=cl;e.el.querySelectorAll(".pg-escena-pasos li").forEach(function(l,k){l.classList.toggle("on",k===i);l.classList.toggle("hecho",k<i)})}
+      if(e.i!==i){var antes=e.i;e.i=i;esc.setAttribute("data-paso",i);if(antes!=null&&i>antes)esc.dispatchEvent(new CustomEvent("pgpaso",{detail:i,bubbles:true}));var cl="pg-escenario";for(var j=0;j<=i;j++)cl+=" d"+j;esc.className=cl;e.el.querySelectorAll(".pg-escena-pasos li").forEach(function(l,k){l.classList.toggle("on",k===i);l.classList.toggle("hecho",k<i)})}
     }
     ,proceso:function(e){
       var lis=e.el.querySelectorAll("ol li"),ps=e.el.querySelectorAll(".pg-panel"),n=lis.length,i=Math.min(n-1,Math.floor(e.p*n*.9999));
