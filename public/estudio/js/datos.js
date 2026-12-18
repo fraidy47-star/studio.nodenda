@@ -156,9 +156,9 @@ window.DATOS = {
   otros: {
     rotulo: "Otros proyectos y consultas a medida",
     titulo: "¿Necesitás algo distinto o un proyecto puntual?",
-    texto: "Contanos qué tenés en mente. Evaluamos tu pedido, vemos cómo adaptarnos a lo que estás buscando y te confirmamos si podemos hacerlo junto con un presupuesto personalizado.",
+    texto: "Si lo que buscás no entra en ningún servicio, escribinos igual. Evaluamos tu pedido, vemos cómo adaptarnos a lo que estás buscando y te confirmamos si podemos hacerlo junto con un presupuesto personalizado.",
     ejemplos: ["Catálogos", "Mini apps", "Piezas editoriales"],
-    boton: "Contanos tu proyecto",
+    boton: "Consultar un pedido puntual",
     wa: "Hola, tengo un proyecto distinto y quiero consultarlo."
   },
 
@@ -253,6 +253,26 @@ window.DATOS = {
       { id: "reels", termino: "Reels y TikToks", buscar: ["Reels / TikToks", "reels", "tiktoks"], texto: "Son videos cortos y verticales. Son los que más alcance suelen tener." },
       { id: "copys", termino: "Copys", buscar: ["copys"], texto: "Son los textos que acompañan cada publicación." },
       { id: "plataforma", termino: "Tienda Negocio, Tiendanube y Shopify", buscar: ["Tienda Negocio, Tiendanube o Shopify", "Tienda Negocio", "Tiendanube", "Shopify"], texto: "Son plataformas para tener una tienda online y cobrar con tarjeta. Cobran una suscripción mensual que pagás directo a ellas." },
+      { id: "branding", termino: "Branding", buscar: ["branding"], texto: "Es todo lo que hace que tu marca se reconozca: el nombre, el logo, los colores, las letras y la forma de hablar." },
+      { id: "identidad", termino: "Identidad visual", buscar: ["identidad visual"], texto: "Es la parte que se ve de tu marca: logo, colores, tipografías y el estilo de las imágenes, siempre igual en todos lados." },
+      { id: "logotipo", termino: "Logotipo", buscar: ["logotipo"], texto: "Es el nombre de tu marca escrito con una letra y un diseño propio. Si va acompañado del símbolo, se lo suele llamar logo completo." },
+      { id: "tipografia", termino: "Tipografía", buscar: ["tipografías", "tipografía"], texto: "Es el tipo de letra que usa tu marca. Elegirla bien hace que todo se lea claro y que tenga la misma personalidad." },
+      { id: "moodboard", termino: "Moodboard", buscar: ["moodboard"], texto: "Es un tablero de referencias, con imágenes, colores y estilos, que usamos al principio para ponernos de acuerdo en hacia dónde va el diseño." },
+      { id: "packaging", termino: "Packaging", buscar: ["packaging"], texto: "Es el envase o envoltorio de tu producto: cajas, bolsas, etiquetas o stickers. Nosotros lo diseñamos; la impresión la hace una imprenta." },
+      { id: "papeleria", termino: "Papelería", buscar: ["papelería"], texto: "Son las piezas impresas o digitales de todos los días con tu marca, como tarjetas personales, hojas membretadas o facturas." },
+      { id: "aplicaciones", termino: "Aplicaciones de marca", buscar: ["aplicaciones iniciales", "aplicaciones de marca"], texto: "Son ejemplos de tu marca ya puesta en uso, por ejemplo en un posteo, una tarjeta o un envase, para ver cómo queda en la vida real." },
+      { id: "formatos", termino: "PNG, SVG y Canva", buscar: ["PNG", "SVG", "Canva"], texto: "PNG es una imagen lista para usar, con fondo transparente. SVG es un archivo que se puede agrandar sin perder calidad, ideal para imprimir. Canva es una herramienta online donde vas a poder editar tus plantillas vos mismo." },
+      { id: "checkout", termino: "Checkout", buscar: ["checkout"], texto: "Es el último paso de la compra en una tienda online, donde la persona pone sus datos, elige el envío y paga." },
+      { id: "pasarela", termino: "Medios de pago", buscar: ["pasarela de pago", "pasarela", "medios de pago"], texto: "Son los servicios que cobran por vos en la tienda, como Mercado Pago, con tarjeta, transferencia o efectivo." },
+      { id: "variantes", termino: "Variantes", buscar: ["variantes"], texto: "Son las versiones de un mismo producto, como talles, colores o sabores, cada una con su propio stock." },
+      { id: "feed", termino: "Feed", buscar: ["feed"], texto: "Es la grilla de publicaciones que se ve cuando alguien entra a tu perfil de Instagram o TikTok." },
+      { id: "grilla", termino: "Grilla mensual", buscar: ["grilla mensual", "grilla"], texto: "Es el plan del mes: qué se publica, en qué formato y qué día, todo armado antes de empezar." },
+      { id: "placa", termino: "Placa", buscar: ["placas", "placa"], texto: "Es una publicación de una sola imagen con diseño, por ejemplo un anuncio, una frase o una promo." },
+      { id: "community", termino: "Community manager", buscar: ["community management", "community manager"], texto: "Es la persona que responde mensajes y comentarios y publica todos los días. Ese servicio no está incluido en nuestros packs de contenido." },
+      { id: "pauta", termino: "Pauta publicitaria", buscar: ["pauta publicitaria", "pauta", "Meta Ads", "TikTok Ads"], texto: "Es pagar anuncios en Instagram, Facebook o TikTok para llegar a más gente. La gestión de anuncios no está incluida en nuestros packs de contenido." },
+      { id: "cta", termino: "Llamado a la acción", buscar: ["llamado a la acción", "CTA"], texto: "Es el botón o la frase que invita a hacer algo, como escribir por WhatsApp o comprar." },
+      { id: "responsive", termino: "Adaptado a celular", buscar: ["responsive", "adaptado a celular"], texto: "Quiere decir que tu página se acomoda sola a cualquier pantalla: celular, tablet o computadora." },
+      { id: "anticipo", termino: "Anticipo", buscar: ["anticipo"], texto: "Es la parte del pago que se hace al aprobar el presupuesto para reservar el lugar y empezar a trabajar. El resto se paga al entregar." },
       { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final. Quedan escritas en tu presupuesto." }
     ]
   },

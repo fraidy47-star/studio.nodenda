@@ -1364,3 +1364,65 @@ html.mini main>:not(.hero),html.mini .asistente{display:none!important}
   .servicio h3{font-size:clamp(36px,5.6vw,52px)}
   .servicio .tildes{grid-template-columns:1fr;gap:8px}
 }
+
+/* Llamados a la acción con vida en todo el sitio: brillo que cruza, se elevan al pasar, la flecha se mueve sola cada tanto */
+:where(.boton){position:relative;overflow:hidden;isolation:isolate}
+:where(.boton){transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s,opacity .8s}
+.boton::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.4) 48%,transparent 66%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.boton:hover::after,.boton:focus-visible::after{transform:translateX(120%)}
+.boton:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.boton.lleno:hover{box-shadow:0 14px 30px -10px rgba(255,46,126,.6)}
+.boton:active{transform:scale(.97);transition-duration:.12s}
+.boton>span{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.boton:hover>span{transform:translateX(4px)}
+.boton .ico-wa{transition:transform .5s cubic-bezier(.34,1.45,.55,1)}
+.boton:hover .ico-wa{transform:rotate(-12deg) scale(1.1)}
+/* sin tocar nada: el botón lleno brilla cada tanto y la flecha empuja hacia adelante */
+.boton.lleno::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-120%);animation:boton-brillo 6s cubic-bezier(.22,1,.36,1) 2.5s infinite}
+@keyframes boton-brillo{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.boton.lleno>span{animation:boton-empuja 3.2s cubic-bezier(.22,1,.36,1) 1.5s infinite}
+.boton.lleno:hover>span{animation:none}
+@keyframes boton-empuja{0%,70%,100%{transform:none}80%{transform:translateX(5px)}90%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.boton::before,.boton>span{animation:none!important}.boton,.boton::after{transition:none}}
+.quieto .boton::before,.quieto .boton>span{animation:none!important}
+
+/* pie: dos llamados distintos debajo de ¿Empezamos? */
+.llamado-botones{display:flex;flex-wrap:wrap;gap:12px}
+.pie .boton.lleno{background:var(--fucsia);border-color:var(--fucsia);color:var(--tinta)}
+.pie .boton-wa{color:var(--papel);border-color:rgba(244,243,238,.4)}
+.pie .boton-wa:hover{background:#25d366;border-color:#25d366;color:#0b2416}
+.pie .boton-wa .ico-wa{width:20px;height:20px}
+@media (max-width:599px){.llamado-botones{width:100%}.llamado-botones .boton{flex:1 1 100%;justify-content:center}}
+
+/* menú: Servicios se despliega con "Todos los servicios" y cada servicio */
+.nav-desp{position:relative}
+.nav-desp-btn{display:inline-flex;align-items:center;gap:6px}
+.desp-flecha{width:12px;height:12px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-desp:hover .desp-flecha,.nav-desp.abierto .desp-flecha,.nav-desp:focus-within .desp-flecha{transform:rotate(180deg)}
+.nav-desp-panel{position:absolute;top:100%;left:50%;min-width:240px;padding:8px;margin-top:6px;border-radius:14px;background:var(--papel);color:var(--tinta);box-shadow:0 24px 50px -16px rgba(10,18,15,.35),0 0 0 1px var(--linea);display:grid;opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.98);transform-origin:50% 0;transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s;z-index:40}
+.nav-desp-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-desp:hover .nav-desp-panel,.nav-desp:focus-within .nav-desp-panel,.nav-desp.abierto .nav-desp-panel{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.nav-ancha .nav-desp-panel a{display:flex;justify-content:space-between;align-items:center;padding:11px 14px!important;border-radius:9px;font-size:15px;text-decoration:none!important;transition:background .2s,padding .3s cubic-bezier(.22,1,.36,1)}
+.nav-ancha .nav-desp-panel a:hover,.nav-ancha .nav-desp-panel a:focus-visible{background:rgba(15,61,46,.07);padding-left:18px!important}
+.nav-desp-panel a.todos{font-weight:600;border-bottom:1px solid var(--linea);border-radius:9px 9px 0 0;margin-bottom:4px}
+.menu-desp{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--linea);background:none;color:inherit;font:inherit;font-size:30px;letter-spacing:-.03em;text-align:left;cursor:pointer;animation:sube .5s .05s both}
+.menu-desp span{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.menu-desp[aria-expanded="true"] span{transform:rotate(45deg)}
+.menu-hijos{display:grid;border-bottom:1px solid var(--linea)}
+.menu-hijos a.hijo{border-bottom:0!important;animation:sube .4s both!important}
+.menu-hijos a.hijo:nth-child(2){animation-delay:.04s!important}.menu-hijos a.hijo:nth-child(3){animation-delay:.08s!important}.menu-hijos a.hijo:nth-child(4){animation-delay:.12s!important}.menu-hijos a.hijo:nth-child(5){animation-delay:.16s!important}
+.menu-hijos a.hijo:first-child{font-weight:600}
+
+/* Preguntas: glosario con todas las palabras del rubro */
+.palabras{padding:90px var(--lado) 110px;background:var(--papel)}
+.palabras h2{font-size:clamp(34px,5vw,72px);letter-spacing:-.045em;max-width:16ch;margin:10px 0 16px}
+.palabras-bajada{max-width:56ch;opacity:.75;margin-bottom:36px}
+.palabras-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.palabra-item{border:1px solid var(--linea);border-radius:16px;background:#fff;transition:border-color .3s,box-shadow .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.palabra-item:hover{transform:translateY(-2px);box-shadow:0 16px 34px -20px rgba(10,18,15,.4)}
+.palabra-item[open]{border-color:var(--tinta)}
+.palabra-item summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;list-style:none;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.palabra-item summary::-webkit-details-marker{display:none}
+.palabra-item summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(15,61,46,.07);transition:transform .35s cubic-bezier(.34,1.45,.55,1),background .3s}
+.palabra-item[open] summary::after{transform:rotate(45deg);background:var(--electrico)}
+.palabra-item p{padding:0 20px 20px;font-size:15.5px;line-height:1.5;opacity:.85;animation:aparece .4s}

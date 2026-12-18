@@ -761,3 +761,20 @@ body.pg{background:var(--papel)}
 .pg-proceso-redes .pg-panel .pg-mini{transform:scale(.84)}
 }
 .quieto .pg-proceso-redes .pg-panel{transform:none;opacity:0}.quieto .pg-proceso-redes .pg-panel.on{opacity:1}
+
+/* Puertas en celulares y tablets bajitos: el texto de la puerta abierta siempre entra entero */
+@media (max-width:899px){
+.pg-puerta-info{left:18px;right:18px;bottom:18px}
+.pg-puerta-info h2{font-size:clamp(28px,min(11vw,6.4svh),44px);margin:6px 0 10px;line-height:1.02}
+}
+@media (max-width:899px) and (max-height:800px){
+.pg-stick{gap:8px}
+.pg-puerta{min-height:50px}
+.pg-puerta-info .pg-chips{display:none}
+.pg-puerta-info>p:not(.pg-mono){font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px}
+}
+@media (max-width:899px) and (max-height:620px){
+.pg-puerta{min-height:44px}
+.pg-puerta-info>p:not(.pg-mono){-webkit-line-clamp:2}
+.pg-puerta-info .boton{padding-top:10px;padding-bottom:10px}
+}
