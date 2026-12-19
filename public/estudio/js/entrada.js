@@ -5,6 +5,13 @@
 var raiz=document.documentElement,show=document.querySelector(".show");if(!show)return;
 var q=new URLSearchParams(location.search),en=q.has("en")?+q.get("en"):null,forzar=q.has("entrada")||en!=null;
 var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,ya=false;
+/* visita nueva (otro navegador, otro equipo, o el navegador cerrado y abierto de nuevo): la intro vuelve a salir y la página arranca arriba de todo.
+   Recargar o volver desde otra página del sitio sigue como antes. */
+var nueva=false;try{var ult=+sessionStorage.getItem("entradaUltima")||0;nueva=!ult||Date.now()-ult>30*60*1000;if(nueva){sessionStorage.removeItem("entrada2");sessionStorage.removeItem("entradaIntento")}}catch(e){nueva=true}
+var marcarVisita=function(){try{sessionStorage.setItem("entradaUltima",String(Date.now()))}catch(e){}};
+marcarVisita();
+var arriba=function(){if(nueva)scrollTo(0,0)};
+if(nueva){if("scrollRestoration" in history)history.scrollRestoration="manual";arriba();addEventListener("load",function(){arriba();setTimeout(arriba,0)},{once:true})}
 try{ya=sessionStorage.getItem("entrada2")==="1"}catch(e){}
 var corto=false;try{corto=sessionStorage.getItem("entradaIntento")==="1"}catch(e){}
 if(q.has("vista")||((ya||corto)&&!forzar)||quieto){show.remove();try{sessionStorage.setItem("entrada2","1")}catch(e){}return}
@@ -174,7 +181,7 @@ C(inicios[1],dormir);
 /* si el video no arrancó solo al cargar, se intenta de nuevo justo antes de que aparezca */
 C(inicios[0]+1000,function(){try{if(videoPersianaEl.paused){var pv=videoPersianaEl.play();if(pv&&pv.catch)pv.catch(function(){})}}catch(e){}});
 var cerrado=false;
-function limpiar(){if(cerrado)return;cerrado=true;despertar();relojes.forEach(clearTimeout);heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando","mostrando");try{sessionStorage.setItem("entrada2","1")}catch(e){}show.remove();removeEventListener("keydown",tecla)}
+function limpiar(){if(cerrado)return;cerrado=true;despertar();relojes.forEach(clearTimeout);heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando","mostrando");try{sessionStorage.setItem("entrada2","1")}catch(e){}show.remove();arriba();if("scrollRestoration" in history)history.scrollRestoration="auto";removeEventListener("keydown",tecla)}
 function saltar(){if(cerrado)return;despertar();heroLista.forEach(function(a){try{a.cancel()}catch(e){}});raiz.classList.remove("entrando");lista.forEach(function(a){try{a.pause()}catch(e){}});var f=show.animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-out",fill:"forwards"});f.onfinish=limpiar;relojes.push(setTimeout(limpiar,600))}
 function tecla(e){if(e.key==="Escape"||e.key===" "||e.key==="Enter"){e.preventDefault();saltar()}}
 $(".s-saltar").addEventListener("click",saltar);

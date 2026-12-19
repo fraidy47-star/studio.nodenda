@@ -2,6 +2,8 @@
 "use strict";
 var D=window.DATOS, quieto=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(quieto)document.documentElement.classList.add("quieto");
+/* última vez que se usó el sitio en esta pestaña: la intro del inicio la usa para saber si es una visita nueva */
+var marcarVisita=function(){try{sessionStorage.setItem("entradaUltima",String(Date.now()))}catch(e){}};addEventListener("pagehide",marcarVisita);document.addEventListener("visibilitychange",function(){if(document.hidden)marcarVisita()});
 /* ?mini: vista de la primera pantalla sola, para la pantallita de la entrada (más liviana en el celu) */
 var mini=/[?&]mini(&|=|$)/.test(location.search);if(mini)document.documentElement.classList.add("mini");
 function uno(s,c){return (c||document).querySelector(s)}
