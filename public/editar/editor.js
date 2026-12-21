@@ -63,7 +63,7 @@
       }
       return '<article class="pedido ' + esc(p.estado) + '"><h2>' + esc(p.nombre) + (p.negocio ? ' (' + esc(p.negocio) + ')' : '') + ' · ' + esc(p.servicioNombre || '') + '</h2>' +
         '<div class="meta"><span class="total">' + (p.total ? pesos(p.total) : 'Sin plan elegido') + '</span><span>' + esc(fecha) + '</span>' + (p.estado === 'nuevo' ? '<span>Escribirle antes del ' + esc(limite) + '</span>' : '') + '<span>N.º ' + esc(p.id) + '</span></div>' +
-        '<dl>' + fila('Plan', p.planNombre ? esc(p.planNombre) + ' · ' + pesos(p.precioPlan) : '') + fila('Adicional', p.adicionalNombre ? esc(p.adicionalNombre) + ' · ' + pesos(p.precioAdicional) : '') + fila('WhatsApp', esc(p.whatsapp)) + fila('Mail', p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') +
+        '<dl>' + fila('Plan', p.planNombre ? esc(p.planNombre) + (p.precioPlan ? ' · ' + pesos(p.precioPlan) : '') : '') + fila('Adicional', p.adicionalNombre ? esc(p.adicionalNombre) + ' · ' + pesos(p.precioAdicional) : '') + fila('WhatsApp', esc(p.whatsapp)) + fila('Mail', p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') +
         fila('Qué necesita', esc(p.quiere)) + fila('Funcionalidades especiales', esc(p.especial)) +
         fila('Referencias', (p.referencias || []).map(enlace).join('<br>')) + fila('Instagram o web actual', p.instagram ? enlace(p.instagram) : '') +
         fila('Web actual (rediseño)', p.webActual ? enlace(p.webActual) : '') + (fotos ? '<div><dt>Archivos</dt><dd class="fotos">' + fotos + '</dd></div>' : '') + '</dl>' +

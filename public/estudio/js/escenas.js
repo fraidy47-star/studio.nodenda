@@ -140,7 +140,7 @@ tienda:[
 ],
 redes:[
   '<div class="mn-chat"><p class="mn-glob a">Hola, quiero ordenar las redes de mi negocio.<small>10:24</small></p><p class="mn-glob b">¡Buenísimo! Contame a quién le querés hablar este mes.<small>10:25 <b>✓✓</b></small></p><span class="mn-pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>El tiempo necesario · por mensaje o llamada</span></div>',
-  '<div class="mn-cal"><p>Plan del mes</p><div>'+(function(){var s="",m={2:"a",4:"b",6:"c",9:"a",11:"b",13:"c"};for(var i=1;i<=14;i++)s+='<i class="'+(m[i]||"")+'">'+i+'</i>';return s})()+'</div></div>',
+  '<div class="mn-cal"><p>Plan del pack</p><div>'+(function(){var s="",m={2:"a",4:"b",6:"c",9:"a",11:"b",13:"c"};for(var i=1;i<=14;i++)s+='<i class="'+(m[i]||"")+'">'+i+'</i>';return s})()+'</div></div>',
   '<div class="mn-pieza"><div class="pz1"><b>3 errores</b><small>al empezar</small></div><div class="pz2"><span>▶</span></div><div class="pz3"><i></i><i></i><i></i></div></div>',
   '<div class="mn-copy"><p><b>pulso.run</b> Correr no es ir rápido, es ir constante. 🏃 Guardalo para tu próxima salida.</p><small>#running #constancia</small></div>',
   '<div class="mn-manual"><div class="mn-tapa"><b></b><p>Tu mes<br>de contenido</p><small>listo para publicar</small></div><div class="mn-arch"><span>PNG</span><span>MP4</span><span class="cv">Canva</span><span class="cv">Copys</span></div></div>'

@@ -28,7 +28,7 @@ window.DATOS = {
   },
 
   /* ---- PLANES Y PRECIOS (único lugar donde se cargan; la web, el resumen, WhatsApp y el servidor salen de acá) ----
-     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). "plazo" es el tiempo estimado de entrega del servicio (vacío = no se muestra). */
+     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). "plazo" es el tiempo estimado de entrega del servicio (vacío = no se muestra). "consulta" es un plan sin precio que se consulta por WhatsApp o el formulario. */
   ofertas: {
     web: { titulo: "Elegí tu sitio web", plazo: "5 a 15 días", nota: "Las funcionalidades especiales, integraciones adicionales y desarrollos fuera del alcance se cotizan por separado. A partir del segundo año, la renovación del dominio y el hosting se informa y se cobra por separado.",
       planes: [
@@ -37,13 +37,16 @@ window.DATOS = {
         { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
           incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
       ] },
-    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
+    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. Los videos de los packs los hacemos nosotros y duran hasta 20 segundos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
       planes: [
-        { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video editado"]],
-          incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video editado"] },
-        { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "12 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [4, "publicaciones"], [2, "carruseles"], [2, "videos editados"]],
-          incluye: ["4 historias", "4 publicaciones individuales", "2 carruseles", "2 videos editados"] }
-      ] },
+        { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video de hasta 20 s"]],
+          incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video de hasta 20 segundos"] },
+        { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "12 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [4, "publicaciones"], [2, "carruseles"], [2, "videos de hasta 20 s"]],
+          incluye: ["4 historias", "4 publicaciones individuales", "2 carruseles", "2 videos de hasta 20 segundos"] }
+      ],
+      consulta: { id: "personalizado", nombre: "Pack Personalizado", para: "Armamos el pack a tu medida. También si ya tenés tus videos grabados y solo querés que los editemos.",
+        incluye: ["Cantidad de piezas según lo que necesites", "Edición de tus videos, de hasta 20 segundos cada uno", "Combinación de historias, publicaciones, carruseles y videos"],
+        whatsapp: "Hola, Nodenda. Quiero consultar por un Pack Personalizado de contenido." } },
     tienda: { titulo: "Elegí cómo arrancamos tu tienda", plazo: "5 a 15 días", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, las funcionalidades especiales y los productos adicionales se cotizan aparte.",
       planes: [
         { id: "diseno", nombre: "Diseño visual de tienda existente", precio: 150000, recomienda: "esencial", para: "Si ya tenés tu tienda creada y querés que se vea mejor.",
@@ -152,21 +155,21 @@ window.DATOS = {
 
     { id: "redes", numero: "04", nombre: "Contenido para redes", pagina: "contenido.html", img: "redes", color: "rosa",
       muestras: ["v:historia", "v:redes", "v:carrusel", "v:publicacion"],
-      frase: "Sistema mensual de piezas gráficas y audiovisuales pensadas para Instagram y TikTok, listas para publicar con coherencia visual y criterio comercial.",
+      frase: "Packs de piezas gráficas y audiovisuales pensadas para Instagram y TikTok, listas para publicar con coherencia visual y criterio comercial. Cada pack se paga una sola vez.",
       resuelve: "Resuelve el feed desordenado, la falta de tiempo para diseñar y la inconsistencia visual, manteniendo tu marca activa y profesional frente a potenciales clientes.",
       incluye: [
-        "Grilla mensual de piezas estáticas y carruseles diseñados a medida en alta definición",
-        "Edición de videos verticales (Reels / TikToks) con títulos dinámicos, subtítulos limpios y ritmo visual",
+        "Historias, publicaciones y carruseles diseñados a medida en alta definición",
+        "Videos verticales (Reels / TikToks) de hasta 20 segundos, con títulos dinámicos, subtítulos limpios y ritmo visual",
         "Copys y estructura de publicación listos para subir"
       ],
-      resumen: ["Grilla mensual a medida", "Reels y TikToks editados", "Copys listos para subir"],
+      resumen: ["Piezas a medida", "Reels y TikToks de hasta 20 s", "Copys listos para subir"],
       noIncluye: [
         "Community management (respuesta de mensajes o comentarios)",
         "Programación o publicación diaria en las cuentas",
         "Gestión de pauta publicitaria (Meta Ads o TikTok Ads)",
         "Rodaje presencial"
       ],
-      personaliza: "Definimos juntos la cantidad exacta de placas, carruseles o videos que necesitás por mes. También podés sumarlo como primer mes de lanzamiento dentro de un combo con Branding, Sitio Web o Tienda Online." }
+      personaliza: "Si necesitás otra cantidad de piezas o solo querés que editemos tus videos, pedí el Pack Personalizado. Cuando quieras más contenido, sumás otro pack. También podés sumarlo a tu Branding, Sitio Web o Tienda Online." }
   ],
 
   /* ---- TEXTOS DE CADA PÁGINA DE SERVICIO ---- */
@@ -186,9 +189,9 @@ window.DATOS = {
       
       proceso: [["Charla", "Qué vendés, cómo se ve tu tienda hoy y qué querés lograr."], ["Tu tienda hoy", "Revisamos tu tienda en Tienda Negocio, Tiendanube o Shopify y qué cambiar."], ["Diseño", "Portada, banners y fichas de producto alineadas a tu marca."], ["Aplicación y configuración", "Llevamos el diseño a tu tienda, configuramos pagos y envíos y cargamos tus productos."], ["Revisión final", "Revisamos cada pantalla en celular y compu antes de publicar."]] },
     redes: { frase: ["Tus redes con contenido", "que se ve de marca."], boton: "Pedir presupuesto de contenido", wa: "Hola, quiero un presupuesto de contenido para redes.", cierre: ["Tu marca activa", "sin que tengas que diseñar."],
-      paraQuien: { titulo: ["Para marcas que quieren", "estar activas sin diseñar."], items: ["Emprendedores que no tienen tiempo de diseñar cada posteo.", "Negocios con un feed que no se parece a su marca.", "Marcas que lanzan un producto y necesitan contenido para ese mes.", "Cuentas que publican seguido pero sin coherencia visual."] },
-      escena: { titulo: ["Tu mes,", "ya resuelto."], pasos: ["Plan", "Placas", "Carruseles", "Reels", "Listo"] },
-      proceso: [["Charla", "Tu negocio, tu público y qué querés comunicar este mes."], ["Plan del mes", "Armamos la grilla: qué se publica y qué día."], ["Diseño y edición", "Placas, carruseles y reels con títulos dinámicos y subtítulos."], ["Copys", "Textos y estructura de publicación listos para subir."], ["Entrega", "Te pasamos todo ordenado para que solo publiques."]] }
+      paraQuien: { titulo: ["Para marcas que quieren", "estar activas sin diseñar."], items: ["Emprendedores que no tienen tiempo de diseñar cada posteo.", "Negocios con un feed que no se parece a su marca.", "Marcas que lanzan un producto y necesitan contenido para ese lanzamiento.", "Cuentas que publican seguido pero sin coherencia visual."] },
+      escena: { titulo: ["Tu contenido,", "ya resuelto."], pasos: ["Plan", "Placas", "Carruseles", "Reels", "Listo"] },
+      proceso: [["Charla", "Tu negocio, tu público y qué querés comunicar."], ["Plan del pack", "Armamos la grilla: qué se publica y en qué orden."], ["Diseño y edición", "Placas, carruseles y reels con títulos dinámicos y subtítulos."], ["Copys", "Textos y estructura de publicación listos para subir."], ["Entrega", "Te pasamos todo ordenado para que solo publiques."]] }
   },
 
   /* ---- COMBOS ---- */
@@ -317,7 +320,7 @@ window.DATOS = {
       { id: "pasarela", termino: "Medios de pago", buscar: ["pasarela de pago", "pasarela", "medios de pago"], texto: "Son los servicios que cobran por vos en la tienda, como Mercado Pago, con tarjeta, transferencia o efectivo." },
       { id: "variantes", termino: "Variantes", buscar: ["variantes"], texto: "Son las versiones de un mismo producto, como talles, colores o sabores, cada una con su propio stock." },
       { id: "feed", termino: "Feed", buscar: ["feed"], texto: "Es la grilla de publicaciones que se ve cuando alguien entra a tu perfil de Instagram o TikTok." },
-      { id: "grilla", termino: "Grilla mensual", buscar: ["grilla mensual", "grilla"], texto: "Es el plan del mes: qué se publica, en qué formato y qué día, todo armado antes de empezar." },
+      { id: "grilla", termino: "Grilla", buscar: ["grilla"], texto: "Es el plan del pack: qué se publica, en qué formato y en qué orden, todo armado antes de empezar." },
       { id: "placa", termino: "Placa", buscar: ["placas", "placa"], texto: "Es una publicación de una sola imagen con diseño, por ejemplo un anuncio, una frase o una promo." },
       { id: "community", termino: "Community manager", buscar: ["community management", "community manager"], texto: "Es la persona que responde mensajes y comentarios y publica todos los días. Ese servicio no está incluido en nuestros packs de contenido." },
       { id: "pauta", termino: "Pauta publicitaria", buscar: ["pauta publicitaria", "pauta", "Meta Ads", "TikTok Ads"], texto: "Es pagar anuncios en Instagram, Facebook o TikTok para llegar a más gente. La gestión de anuncios no está incluida en nuestros packs de contenido." },

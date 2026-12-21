@@ -75,6 +75,13 @@ var FOTOS_TAPA={branding:["proyectos/branding-5","proyectos/branding-1"],web:["f
 var MUESTRAS={branding:[],web:[],tienda:[],redes:[]};
 var COLOR_PANEL=["var(--fucsia)","var(--acero)","var(--electrico)","var(--lila)","var(--verde)"];
 /* ---------- planes de cada servicio: precios de D.ofertas, el botón abre el embudo (embudo.js) ---------- */
+/* plan sin precio: se consulta por WhatsApp o con el formulario */
+function consulta(H,s,O,n){var C=O.consulta;if(!C)return "";
+  return '<article class="plan-card plan-consulta pg-rv" style="--n:'+n+'"><h3>'+H.esc(C.nombre)+'</h3><p class="plan-para">'+H.esc(C.para)+'</p>'+
+    '<p class="plan-precio plan-a-consultar"><b>A consultar</b></p>'+(O.plazo?'<p class="plan-plazo">Entrega estimada: <b>'+H.esc(O.plazo)+'</b></p>':'')+
+    '<ul class="tildes">'+C.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>'+
+    '<a class="boton lleno" href="https://wa.me/'+H.esc(D.contacto.whatsapp)+'?text='+encodeURIComponent(C.whatsapp)+'" target="_blank" rel="noopener" data-ev="consulta_whatsapp" data-sv="'+H.esc(s.id)+'">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>'+
+    '<a class="enlace plan-form" href="contacto.html?servicio='+H.esc(s.id)+'&amp;plan='+H.esc(C.id)+'#solicitud">Prefiero completar el formulario'+H.flecha()+'</a></article>'}
 function planes(H,s){
   var O=(D.ofertas||{})[s.id];if(!O||!O.planes.length)return "";
   var uno=O.planes.length===1;
@@ -87,7 +94,7 @@ function planes(H,s){
         (O.plazo?'<p class="plan-plazo">Entrega estimada: <b>'+H.esc(O.plazo)+'</b></p>':'')+
         (p.piezas?'':'<ul class="tildes">'+p.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>')+
         (p.noIncluye&&p.noIncluye.length?'<p class="plan-no">No incluye: '+p.noIncluye.map(H.esc).join(", ")+'.</p>':'')+
-        '<button type="button" class="boton lleno" data-elegir-plan="'+H.esc(s.id)+':'+H.esc(p.id)+'">Elegir este plan'+H.flecha()+'</button></article>'}).join("")+'</div>'+
+        '<button type="button" class="boton lleno" data-elegir-plan="'+H.esc(s.id)+':'+H.esc(p.id)+'">Elegir este plan'+H.flecha()+'</button></article>'}).join("")+consulta(H,s,O,O.planes.length)+'</div>'+
     (O.nota?'<p class="pg-nota pg-rv">'+H.esc(O.nota)+'</p>':'')+'</section>';
 }
 

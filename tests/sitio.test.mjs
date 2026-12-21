@@ -153,6 +153,8 @@ test('El formulario de solicitud guarda el pedido con el precio de datos.js y se
     assert.equal(ok.total, 288000); // 210.000 + 78.000, calculado en el servidor
     const sinPlan = await (await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, servicio: 'otros', plan: '', adicional: 'esencial', fotos: [] }) })).json();
     assert.equal(sinPlan.total, 0);
+    const consulta = await (await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, servicio: 'redes', plan: 'personalizado', adicional: 'esencial', fotos: [] }) })).json();
+    assert.equal(consulta.total, 0); // el Pack Personalizado no tiene precio y no suma adicional
 
     const sinSesion = await fetch(`${base}/api/editor/pedidos`);
     assert.equal(sinSesion.status, 401);

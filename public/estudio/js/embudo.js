@@ -182,8 +182,10 @@
     function pintarPlanes(elegido) {
       var P = (O[selSv.value] || {}).planes || [];
       selPlan.innerHTML = '<option value="">' + (P.length ? 'Todavía no sé' : 'A medida') + '</option>' + P.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.nombre) + ' — ' + pesos(p.precio) + '</option>'; }).join('');
+      var C = (O[selSv.value] || {}).consulta;
+      if (C) selPlan.innerHTML += '<option value="' + esc(C.id) + '">' + esc(C.nombre) + ' — a consultar</option>';
       selPlan.disabled = !P.length;
-      if (elegido && plan(selSv.value, elegido)) selPlan.value = elegido;
+      if (elegido && (plan(selSv.value, elegido) || (C && C.id === elegido))) selPlan.value = elegido;
     }
     function pintarAdicional(marcado) {
       var p = plan(selSv.value, selPlan.value), a = p && p.recomienda ? plan('redes', p.recomienda) : null;

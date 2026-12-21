@@ -32,7 +32,7 @@ const pesos = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function planes(D, id) {
   const O = D.ofertas && D.ofertas[id];
   if (!O) return '';
-  return `<h2>Planes y precios</h2>` + O.planes.map((p) => `<section><h3>${esc(p.nombre)}: ${pesos(p.precio)}</h3><p>${esc(p.para)}</p>${O.plazo ? '<p>Entrega estimada: ' + esc(O.plazo) + '.</p>' : ''}${lista(p.incluye)}${p.noIncluye ? '<p>No incluye: ' + esc(p.noIncluye.join(', ')) + '.</p>' : ''}</section>`).join('') + (O.nota ? `<p>${esc(O.nota)}</p>` : '');
+  return `<h2>Planes y precios</h2>` + O.planes.map((p) => `<section><h3>${esc(p.nombre)}: ${pesos(p.precio)}</h3><p>${esc(p.para)}</p>${O.plazo ? '<p>Entrega estimada: ' + esc(O.plazo) + '.</p>' : ''}${lista(p.incluye)}${p.noIncluye ? '<p>No incluye: ' + esc(p.noIncluye.join(', ')) + '.</p>' : ''}</section>`).join('') + (O.consulta ? `<section><h3>${esc(O.consulta.nombre)}: a consultar</h3><p>${esc(O.consulta.para)}</p>${lista(O.consulta.incluye)}</section>` : '') + (O.nota ? `<p>${esc(O.nota)}</p>` : '');
 }
 
 function desde(D, id) {

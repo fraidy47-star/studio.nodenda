@@ -35,7 +35,7 @@ export function generarOfertas() {
   const ofertas = {};
   for (const s of D.servicios) {
     const O = D.ofertas && D.ofertas[s.id];
-    if (O) ofertas[s.id] = { nombre: s.nombre, planes: O.planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, recomienda: p.recomienda || null })) };
+    if (O) ofertas[s.id] = { nombre: s.nombre, planes: O.planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, recomienda: p.recomienda || null })), consulta: O.consulta ? { id: O.consulta.id, nombre: O.consulta.nombre } : null };
   }
   const texto = '// Generado por scripts/build.mjs desde public/estudio/js/datos.js. No editar a mano.\n' +
     'export const OFERTAS = ' + JSON.stringify(ofertas, null, 2) + ';\n';

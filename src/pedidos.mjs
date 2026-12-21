@@ -62,6 +62,7 @@ export function validarPedido(body) {
   if (texto(body.sitio, 100)) return { error: 'No se pudo enviar.' }; // campo trampa para robots
   const servicio = OFERTAS[body.servicio] || body.servicio === 'otros' ? body.servicio : '';
   const planes = (OFERTAS[servicio] && OFERTAS[servicio].planes) || [];
+  const consulta = OFERTAS[servicio] && OFERTAS[servicio].consulta && OFERTAS[servicio].consulta.id === body.plan ? OFERTAS[servicio].consulta : null; // plan sin precio
   const plan = planes.find((p) => p.id === body.plan) || null;
   const adicional = plan && body.adicional ? (OFERTAS.redes.planes.find((p) => p.id === body.adicional) || null) : null;
   const nombre = texto(body.nombre, 80);
@@ -88,8 +89,8 @@ export function validarPedido(body) {
     estado: 'nuevo',
     servicio,
     servicioNombre: servicio === 'otros' ? 'Otro proyecto' : OFERTAS[servicio].nombre,
-    plan: plan ? plan.id : '',
-    planNombre: plan ? plan.nombre : '',
+    plan: plan ? plan.id : (consulta ? consulta.id : ''),
+    planNombre: plan ? plan.nombre : (consulta ? consulta.nombre + ' (a consultar)' : ''),
     precioPlan: plan ? plan.precio : 0,
     adicional: adicional ? adicional.id : '',
     adicionalNombre: adicional ? adicional.nombre : '',

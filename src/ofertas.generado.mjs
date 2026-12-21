@@ -9,7 +9,8 @@ export const OFERTAS = {
         "precio": 150000,
         "recomienda": "esencial"
       }
-    ]
+    ],
+    "consulta": null
   },
   "web": {
     "nombre": "Sitios web",
@@ -26,7 +27,8 @@ export const OFERTAS = {
         "precio": 350000,
         "recomienda": "integral"
       }
-    ]
+    ],
+    "consulta": null
   },
   "tienda": {
     "nombre": "Tiendas online",
@@ -43,7 +45,8 @@ export const OFERTAS = {
         "precio": 340000,
         "recomienda": "integral"
       }
-    ]
+    ],
+    "consulta": null
   },
   "redes": {
     "nombre": "Contenido para redes",
@@ -60,6 +63,10 @@ export const OFERTAS = {
         "precio": 135000,
         "recomienda": null
       }
-    ]
+    ],
+    "consulta": {
+      "id": "personalizado",
+      "nombre": "Pack Personalizado"
+    }
   }
 };
