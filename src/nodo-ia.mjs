@@ -82,7 +82,7 @@ export async function responderNodo(request, env = {}) {
 }
 
 // Llama a Gemini probando los modelos en orden. Devuelve { texto } o { error, estado }.
-export async function pedirGemini(env, cuerpo) {
+export async function pedirGemini(env, cuerpo, valido = null) {
   const lista = env.GEMINI_MODELO ? [env.GEMINI_MODELO, ...MODELOS] : MODELOS;
   let ultimo = 0;
   for (const modelo of lista) {
@@ -94,10 +94,11 @@ export async function pedirGemini(env, cuerpo) {
         body: JSON.stringify(cuerpo)
       });
     } catch { ultimo = 0; continue; }
-    if (!r.ok) { ultimo = r.status; await r.arrayBuffer().catch(() => {}); if ([400, 404, 429, 500, 503].includes(r.status)) continue; break; }
+    if (!r.ok) { ultimo = r.status; console.warn('Gemini', modelo, 'respondió', r.status); await r.arrayBuffer().catch(() => {}); if ([400, 404, 429, 500, 503].includes(r.status)) continue; break; }
     const datos = await r.json().catch(() => null);
     const texto = (datos?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-    if (texto) return { texto, modelo };
+    if (texto && (!valido || valido(texto))) return { texto, modelo };
+    console.warn('Gemini: respuesta vacía o incompleta de', modelo, datos?.candidates?.[0]?.finishReason);
     ultimo = 204;
   }
   return { error: 'La IA no respondió.', estado: ultimo };

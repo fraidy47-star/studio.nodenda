@@ -171,6 +171,19 @@ export async function imagenesParaIA(urls, fetchFn = fetch) {
   return out;
 }
 
+const MODELO_CF = '@cf/meta/llama-4-scout-17b-16e-instruct';
+export async function pedirIACloudflare(env, sistema, datos, imagenes = []) {
+  const ai = env.__ai || env.AI;
+  const contenido = [{ type: 'text', text: datos + '\nRespondé solo con el JSON, sin texto antes ni después.' },
+    ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
+  try {
+    const r = await ai.run(MODELO_CF, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], max_tokens: 3000, temperature: 0.6 });
+    const t = typeof r?.response === 'string' ? r.response : (r?.response ? JSON.stringify(r.response) : '');
+    if (!t) console.warn('IA de Cloudflare: respuesta vacía');
+    return t || null;
+  } catch (e) { console.warn('IA de Cloudflare falló:', String(e?.message || e).slice(0, 200)); return null; }
+}
+
 export function textoInstagramParaIA(u, d) {
   if (!d) return '';
   if (!d.encontrado) return `Instagram: @${u} (no lo encontramos como cuenta pública de empresa o creador: puede ser personal o estar mal escrita; no inventes datos de la cuenta)`;
@@ -241,12 +254,48 @@ export function creativoPorReglas(rubro, dolor) {
   ];
   const colores = (paletas.find(([re]) => re.test(r)) || [null, ['#0f3d2e', '#ff2e7e', '#f4f3ee']])[1];
   const nombre = rubro.charAt(0).toUpperCase() + rubro.slice(1);
-  const ideas = {
-    vender: [['Lo más pedido de la semana', 'Mostrá tu producto estrella con precio y cómo pedirlo.'], ['Así lo comprás', 'Explicá en 3 pasos cómo te compran y cómo pagan.'], ['Opiniones reales', 'Compartí el mensaje de un cliente contento (con su permiso).']],
-    encontrar: [['¿Dónde estamos?', 'Contá tu zona y cómo llegar o hacer un pedido.'], ['3 cosas que no sabías', 'Datos curiosos de tu rubro que la gente guarda y comparte.'], ['Conocé al equipo', 'Las caras detrás de ' + nombre + ' generan confianza.']],
-    profesional: [['Nuestra forma de trabajar', 'Mostrá el proceso, cuidado y detalle de lo que hacés.'], ['Antes y después', 'El resultado habla solo: mostralo con buena luz.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.']],
-    publicar: [['Detrás de escena', 'Un día normal en ' + nombre + ', contado en historias.'], ['Pregunta del día', 'Una encuesta simple para que tu público participe.'], ['Tip rápido', 'Un consejo útil de tu rubro en un carrusel de 3 láminas.']]
-  }[dolor] || [];
+  // Tipo de negocio: no es lo mismo un local que da turnos que una tienda que vende productos.
+  const tipo = /barber|peluquer|est[eé]tica|belleza|u[ñn]as|spa|maquill|tatu|masaj|depil|lash|pesta|ce[jñ]as/.test(r) ? 'turnos'
+    : /gim|fitness|deporte|entren|yoga|pilates|crossfit|danza|baile/.test(r) ? 'clases'
+    : /odont|m[eé]dic|salud|kine|nutri|psico|veterin|abogad|contad|consult|arquitect|inmobil|seguro|profesor|clases|escuela|academia/.test(r) ? 'profesional'
+    : /pan|pasteler|caf|comida|resto|cocina|torta|dulce|pizza|burger|hamburg|helad|gastr|vino|cerve/.test(r) ? 'comida' : 'productos';
+  const T = {
+    turnos: { cta: 'Consultá por DM', etiqueta: 'ESTILO', accion: 'Escribinos por DM o WhatsApp y coordinamos',
+      vender: [['Tu próximo cambio de look', 'Mostrá un corte o trabajo terminado y cómo sacar turno.'], ['Así sacás turno', 'Explicá en 3 pasos cómo reservar y los horarios.'], ['Los servicios más pedidos', 'Un carrusel con cada servicio y qué incluye.']],
+      encontrar: [['¿Dónde estamos?', 'Contá tu zona, cómo llegar y tus horarios.'], ['Conocé al equipo', 'Las caras detrás de ' + nombre + ' generan confianza.'], ['Antes y después', 'El resultado habla solo: mostralo con buena luz.']],
+      profesional: [['Antes y después', 'El resultado habla solo: mostralo con buena luz.'], ['Nuestra forma de trabajar', 'El cuidado y el detalle de cada servicio.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.']],
+      publicar: [['Detrás de escena', 'Un día normal en ' + nombre + ', contado en historias.'], ['¿Cuál elegís?', 'Dos estilos y una encuesta para que tu público vote.'], ['Tip rápido', 'Un consejo de cuidado entre visita y visita.']] },
+    clases: { cta: 'Reservá tu clase', etiqueta: 'CLASES', accion: 'Escribinos por DM o WhatsApp para reservar tu clase',
+      vender: [['Tu primera clase', 'Contá cómo es la primera clase y cómo anotarse.'], ['Horarios y planes', 'Los días, horarios y cómo anotarse, en una sola imagen.'], ['Lo que vas a lograr', 'Qué cambia después de un mes de entrenar.']],
+      encontrar: [['¿Dónde estamos?', 'Tu zona, cómo llegar y horarios.'], ['Conocé a los profes', 'Quién te acompaña en cada clase.'], ['Un día en ' + nombre, 'Mostrá el ambiente de una clase real.']],
+      profesional: [['Cómo trabajamos', 'El método y el seguimiento de cada alumno.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.'], ['Preguntas frecuentes', 'Respondé las dudas de quien nunca vino.']],
+      publicar: [['Ejercicio del día', 'Un movimiento simple explicado en un video corto.'], ['Mito o verdad', 'Una creencia común de tu rubro, aclarada.'], ['Detrás de escena', 'Cómo se prepara una clase.']] },
+    profesional: { cta: 'Pedí tu consulta', etiqueta: 'CONSULTAS', accion: 'Escribinos por DM o WhatsApp para coordinar tu consulta',
+      vender: [['¿Cuándo consultar?', 'Las señales de que es momento de pedir ayuda.'], ['Así es tu primera consulta', 'Qué pasa paso a paso, sin sorpresas.'], ['Lo que resolvemos', 'Los casos en los que más podemos ayudarte.']],
+      encontrar: [['Dónde atendemos', 'Zona, modalidad y horarios.'], ['Quién te atiende', 'La experiencia y la forma de trabajar.'], ['3 cosas que no sabías', 'Datos útiles de tu especialidad.']],
+      profesional: [['Cómo trabajamos', 'El proceso, claro y en orden.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.'], ['Preguntas frecuentes', 'Respondé las dudas más comunes.']],
+      publicar: [['Mito o verdad', 'Una creencia común, aclarada por un profesional.'], ['Tip rápido', 'Un consejo útil en un carrusel de 3 láminas.'], ['Pregunta del día', 'Una encuesta para conocer a tu público.']] },
+    comida: { cta: 'Pedí por DM', etiqueta: 'HOY', accion: 'Hacé tu pedido por DM o WhatsApp',
+      vender: [['Lo más pedido de la semana', 'Tu plato o producto estrella y cómo pedirlo.'], ['Así hacés tu pedido', 'En 3 pasos: elegís, escribís y retirás o te llega.'], ['Recién salido', 'El producto del día, con buena luz.']],
+      encontrar: [['¿Dónde estamos?', 'Tu zona, horarios y si hacés envíos.'], ['Detrás de la cocina', 'Quién prepara todo en ' + nombre + '.'], ['3 cosas que no sabías', 'Curiosidades de lo que hacés.']],
+      profesional: [['Hecho a mano', 'El proceso y los ingredientes, paso a paso.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.'], ['Nuestra historia', 'Cómo empezó ' + nombre + '.']],
+      publicar: [['Detrás de escena', 'Un día en la cocina, contado en historias.'], ['¿Cuál elegís?', 'Dos productos y una encuesta.'], ['Receta o tip', 'Un consejo para disfrutarlo mejor.']] },
+    productos: { cta: 'Escribinos por DM', etiqueta: 'NUEVO', accion: 'Escribinos por DM o WhatsApp y te respondemos',
+      vender: [['Lo más elegido', 'Tu producto estrella, con precio y cómo comprarlo.'], ['Así comprás', 'Explicá en 3 pasos cómo te compran y cómo pagan.'], ['Llegó lo nuevo', 'Mostrá la novedad con buena luz.']],
+      encontrar: [['¿Dónde estamos?', 'Contá tu zona y si hacés envíos.'], ['3 cosas que no sabías', 'Datos curiosos de tu rubro que la gente guarda.'], ['Conocé al equipo', 'Las caras detrás de ' + nombre + ' generan confianza.']],
+      profesional: [['Nuestra forma de trabajar', 'El proceso, el cuidado y el detalle.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.'], ['Cómo elegir el tuyo', 'Una guía corta para decidir.']],
+      publicar: [['Detrás de escena', 'Un día normal en ' + nombre + ', contado en historias.'], ['Pregunta del día', 'Una encuesta simple para que tu público participe.'], ['Tip rápido', 'Un consejo útil en un carrusel de 3 láminas.']] }
+  }[tipo];
+  const ideas = T[dolor] || T.vender;
+  // Lo que va escrito sobre el post le habla al cliente final, no al dueño.
+  const POST = {
+    turnos: ['Renová tu estilo', 'Atención personalizada y un resultado que se nota.', 'Te esperamos para dejarte como querés: con tiempo, detalle y buena onda. ✂️', ['estilo', 'cuidadopersonal', 'look']],
+    clases: ['Tu primera clase te espera', 'Entrená acompañado, a tu ritmo y sin vueltas.', 'No importa si nunca entrenaste: arrancás con alguien que te guía. 💪', ['entrenamiento', 'vidasana', 'motivacion']],
+    profesional: ['Resolvelo con un profesional', 'Te escuchamos y te explicamos cada paso, claro.', 'Atención cercana y con experiencia, para que tomes la mejor decisión. 🤝', ['profesional', 'consulta', 'confianza']],
+    comida: ['Recién hecho para vos', 'Sabor casero, preparado en el día.', 'Ingredientes frescos y mucho cariño en cada preparación. 😋', ['comidacasera', 'antojo', 'hechoamano']],
+    productos: ['Lo que estabas buscando', 'Elegido con cuidado, listo para vos.', 'Cada producto está pensado para que lo disfrutes de verdad. ✨', ['tiendaonline', 'comprasonline', 'novedades']]
+  }[tipo];
+  const etiquetaRubro = r.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '') || 'emprendimiento';
   const escenas = [
     [/pan|pasteler|torta|dulce/, 'fresh artisan pastries and bread on a rustic wooden table, warm morning light, shallow depth of field', 'artisan bakery pastries'],
     [/caf/, 'latte art coffee cup on a marble counter in a cozy cafe, soft window light, warm tones', 'latte art coffee'],
@@ -266,11 +315,10 @@ export function creativoPorReglas(rubro, dolor) {
   ];
   const elegida = escenas.find(([re]) => re.test(r)) || [null, 'stylish flat lay of products for a small local business, soft natural light, clean background', 'small business products'];
   const escena = elegida[1], busqueda = elegida[2] || escena.split(/[ ,]+/).slice(0, 4).join(' ');
-  const p1 = ideas[0] || ['Conocé ' + nombre, 'Lo que hacemos, contado simple.'];
   const publicacion = {
-    titulo: p1[0], bajada: p1[1],
-    copy: '✨ ' + p1[0] + '\n\n' + p1[1] + ' Lo hacemos con dedicación para que lo disfrutes de verdad. 🙌\n\n📩 ¿Querés saber más o hacer tu pedido? Escribinos por DM o WhatsApp y te respondemos.\n\n#' + (r.replace(/[^a-záéíóúñ0-9]/gi, '') || 'emprendimiento') + ' #emprendimiento #hechoenargentina #comprelocal #pymesargentinas',
-    escena, busqueda, etiqueta: 'NUEVO', cta: 'Escribinos por DM'
+    titulo: POST[0], bajada: POST[1],
+    copy: '✨ ' + POST[0] + '\n\n' + POST[2] + '\n\n📩 ' + T.accion + '.\n\n' + [etiquetaRubro, ...POST[3], 'argentina'].map((h) => '#' + h).join(' '),
+    escena, busqueda, etiqueta: T.etiqueta, cta: T.cta
   };
   return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })), publicacion };
 }
@@ -350,29 +398,34 @@ export async function responderDiagnostico(request, env = {}) {
   ]);
   let reco = recomendarPorReglas({ dolor, web, chequeo });
   let ia = null;
-  const delPerfil = env.GEMINI_API_KEY && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
+  const delPerfil = (env.GEMINI_API_KEY || env.AI || env.__ai) && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
 
-  if (env.GEMINI_API_KEY) {
-    const datos = [
+  if (env.GEMINI_API_KEY || env.AI || env.__ai) {
+    let datos = [
       `Rubro: ${rubro}`, `Qué le cuesta: ${DOLORES[dolor]}`, detalle ? `Lo que cuenta: ${detalle}` : '',
       cuenta ? textoInstagramParaIA(instagram, cuenta) + (capturas.length ? ` (además adjunta ${capturas.length} imagen(es))` : '') :
       instagram ? `Instagram: @${instagram}` + (capturas.length ? ` (adjunta ${capturas.length} imagen(es): pueden ser capturas de su perfil o fotos de referencia como productos, logo o local)` : ' (sin capturas: no lo podemos ver por dentro, no inventes seguidores ni datos de la cuenta)') : 'No pasó Instagram.' + (capturas.length ? ` Adjunta ${capturas.length} foto(s) de referencia.` : ''),
       chequeo ? `Web ${web}: ${chequeo.abre ? 'abre' : 'no abre'}; segura ${!!chequeo.segura}; celular ${!!chequeo.celular}; WhatsApp ${!!chequeo.whatsapp}; descripción "${chequeo.descripcion || ''}"; título "${chequeo.titulo || ''}"; plataforma ${chequeo.plataforma || 'desconocida'}; texto: ${chequeo.extracto || ''}` : 'No tiene web.'
     ].filter(Boolean).join('\n');
-    const r = await pedirGemini(env, {
-      systemInstruction: { parts: [{ text: [
+    const sistema = [
         'Sos el consultor de Studio Nodenda, un estudio argentino de branding, sitios web, tiendas online y contenido para redes. Escribís en español rioplatense (vos), cálido y concreto.',
         'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (si hay datos reales de su cuenta o alguna imagen es una captura de su perfil de Instagram: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay datos reales ni captura de perfil, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay imágenes, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20), publicacion {titulo (máx 6 palabras, gancho potente que frene el scroll, va escrito grande sobre la imagen del post), bajada (máx 12 palabras, el beneficio concreto para el cliente, también va sobre la imagen), etiqueta (máx 2 palabras en mayúsculas para un sticker del post, por ejemplo NUEVO, TIP, ¿SABÍAS?, HECHO A MANO; sin promociones ni descuentos inventados), cta (máx 4 palabras, la acción que tiene que hacer quien lo ve, por ejemplo Escribinos por DM o Reservá tu turno), copy (el texto para la descripción del post, pensado para convertir: primera línea gancho con un emoji, después 2 o 3 frases cortas con el beneficio y algún emoji (entre 3 y 6 emojis en total, sin exagerar), un llamado a la acción claro con emoji como escribir por DM o WhatsApp; en español rioplatense, cálido; sin inventar precios, promociones ni datos; separá en párrafos cortos con saltos de línea; al final EXACTAMENTE 5 hashtags en minúscula del rubro, el producto y la zona si se conoce), busqueda (EN INGLÉS: 2 a 4 palabras clave para buscar una foto de stock que represente al rubro y al producto, por ejemplo artisan bread bakery; si adjuntó fotos, NO las vamos a usar: buscá una foto nueva con la misma idea, el mismo tipo de producto y la misma estética), escena (EN INGLÉS: descripción de una foto realista y nueva para el fondo del post, propia del rubro y del estilo de la marca (si adjuntó fotos, inspirada en su estética, colores y tipo de producto, sin copiarlas), con luz y encuadre; sin personas de frente, sin texto, sin letras, sin logos)}}.',
         'Si hay imágenes, usalas: describí solo lo que se ve en ellas, y tomá de ahí los colores y el estilo para el creativo y las mejoras. Si no se ve algo, dejalo vacío.',
         'recomendacion.servicio y recomendacion.plan tienen que ser uno de estos (formato servicio:plan). adicional es "" o un plan de redes (esencial o integral) si suma valor y el servicio no es redes:',
         catalogo(),
+        'El post le habla al cliente final del negocio, no al dueño. Adaptalo al tipo de negocio: una barbería, peluquería o centro de estética ofrece servicios (corte, estilo, turnos o atención), no pedidos ni envíos; un profesional ofrece consultas; una tienda vende productos. Nunca uses una idea que no corresponda al rubro.',
         'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
-      ].join('\n') }] },
-      contents: [{ role: 'user', parts: [{ text: datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '') }, ...capturas, ...delPerfil] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' }
-    });
-    if (r.texto) {
-      try { ia = JSON.parse(r.texto.replace(/^```json|```$/g, '').trim()); } catch { ia = null; }
+      ].join('\n');
+    const r = !env.GEMINI_API_KEY ? {} : await pedirGemini(env, {
+      systemInstruction: { parts: [{ text: sistema }] },
+      contents: [{ role: 'user', parts: [{ text: (datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '')) }, ...capturas, ...delPerfil] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
+    }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } });
+    let salida = r.texto;
+    // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
+    if (!salida && (env.__ai || env.AI)) salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]);
+    if (salida) {
+      try { ia = JSON.parse(String(salida).replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { ia = null; }
     }
     const v = ia && validarRecomendacion(ia.recomendacion);
     if (v) reco = v;
