@@ -25,6 +25,10 @@ class_name = "Ediciones"
 tag = "v1"
 new_sqlite_classes = ["Ediciones"]
 
+# Workers AI: la imagen del post de regalo del diagnóstico (cupo gratis diario, con tope propio en src/creativo.mjs)
+[ai]
+binding = "AI"
+
 [vars]
 ENTORNO = "produccion"
 

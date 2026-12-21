@@ -8,13 +8,6 @@
   /* Branding deja de ser servicio principal: sale del menú (queda como "otros proyectos") */
   [].forEach.call(document.querySelectorAll('.barra a[href="branding.html"], #menu a[href="branding.html"], .pie a[href="branding.html"]'), function (a) { a.remove(); });
 
-  /* Safari no reproduce webm con transparencia: ahí va el webp animado */
-  var v = document.createElement('video');
-  var alfa = !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')) && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  [].forEach.call(document.querySelectorAll('.nodo-video'), function (n) {
-    if (!alfa) { n.classList.add('sin-alfa'); var vid = n.querySelector('video'); if (vid) vid.remove(); }
-    else { var im = n.querySelector('img'); if (im) im.remove(); }
-  });
   if (quieto) return;
 
   /* las fotos de los servicios, el diagnóstico y los combos giran en 3D al entrar y salir de la pantalla */

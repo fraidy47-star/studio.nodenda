@@ -250,3 +250,19 @@ test('diagnóstico gratis: revisa la web y recomienda un plan que existe', async
   assert.equal(d.recomendacion.servicio, 'web');
   assert.ok(d.recomendacion.total > 0);
 });
+
+test('imagen del post de regalo: tope diario, prompt sin texto y respuesta con la foto', async () => {
+  const { responderImagen, sumarCupo, armarPrompt, TOPE_DIARIO } = await import('../src/creativo.mjs');
+  const mapa = new Map(); const storage = { get: async (k) => mapa.get(k), put: async (k, v) => { mapa.set(k, v); } };
+  assert.equal(await sumarCupo(storage), true);
+  for (let i = 1; i < TOPE_DIARIO; i++) await sumarCupo(storage);
+  assert.equal(await sumarCupo(storage), false);
+  const pr = armarPrompt('skincare bottles <b>on</b> travertine', ['#c98ca3', 'rojo']);
+  assert.match(pr, /no text/); assert.match(pr, /#c98ca3/); assert.doesNotMatch(pr, /<|rojo/);
+  const pedido = (cuerpo) => new Request('https://nodenda.shop/api/creativo-imagen', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '9.9.9.' + Math.random() }, body: JSON.stringify(cuerpo) });
+  assert.equal((await responderImagen(pedido({ escena: 'skincare bottles' }), {})).status, 503);
+  const env = { AI: { run: async (m, o) => { assert.match(m, /flux/); assert.match(o.prompt, /skincare/); return { image: 'QUJD' }; } } };
+  const r = await responderImagen(pedido({ escena: 'skincare bottles on travertine', colores: ['#c98ca3'] }), env);
+  assert.equal(r.status, 200); assert.equal((await r.json()).imagen, 'data:image/jpeg;base64,QUJD');
+  assert.equal((await responderImagen(pedido({ escena: 'x' }), env)).status, 400);
+});

@@ -25,12 +25,12 @@
   /* rediseño (?nuevo): la mascota Nodo en 3D acompaña el diagnóstico */
   var NUEVO = document.documentElement.classList.contains('con-nuevo');
   var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  function nodoVid(p) { return safari ? '<img src="img/nodo/nodo-' + p + '-anim.webp" alt="">' : '<video muted playsinline autoplay loop poster="img/nodo/nodo-' + p + '.webp"><source src="img/nodo/nodo-' + p + '.webm" type="video/webm"></video>'; }
+  function nodoVid(p) { return safari ? '<img class="nodo-quieto n-' + p + '" src="img/nodo/nodo-' + p + '.webp" alt="">' : '<video muted playsinline autoplay loop preload="auto" poster="img/nodo/nodo-' + p + '-cuadro.webp"><source src="img/nodo/nodo-' + p + '.webm" type="video/webm"></video>'; }
 
   /* ---------- 1. Formulario en tres pasos ---------- */
   function pintarFormulario() {
     raiz.innerHTML =
-      '<div class="dg-cab">' + (NUEVO ? '<div class="dg-mascota" aria-hidden="true">' + nodoVid('saluda') + '</div>' : '') + '<p class="dg-rotulo">' + NODO + '<span>' + esc(G.rotulo || 'Gratis · 1 minuto') + '</span></p>' +
+      '<div class="dg-cab"><p class="dg-rotulo">' + NODO + '<span>' + esc(G.rotulo || 'Gratis · 1 minuto') + '</span></p>' +
       '<h1>' + esc(G.titulo || 'Diagnóstico gratis de tu marca') + '</h1>' +
       '<p class="dg-bajada">' + esc(G.texto || '') + '</p>' +
       '<ul class="dg-beneficios"><li>Puntaje de tu presencia digital</li><li>3 mejoras concretas</li><li>Un creativo de regalo</li><li>El plan que te conviene</li></ul></div>' +
@@ -211,14 +211,121 @@
     var col = n >= 70 ? '#2f7d4a' : n >= 45 ? '#e0a100' : '#ff2e7e';
     return '<div class="dg-puntaje" style="--n:' + n + ';--col:' + col + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dg-pista" cx="60" cy="60" r="52"/><circle class="dg-progreso" cx="60" cy="60" r="52"/></svg><div><b>' + n + '</b><small>de 100</small></div></div>';
   }
+  /* ---------- resultado del rediseño (?nuevo): por pasos y con el post de regalo listo para publicar ---------- */
+  function lineas(ctx, t, ancho) {
+    var pal = String(t || '').split(' '), out = [], l = '';
+    pal.forEach(function (w) { var prueba = l ? l + ' ' + w : w; if (ctx.measureText(prueba).width > ancho && l) { out.push(l); l = w; } else l = prueba; });
+    if (l) out.push(l);
+    return out;
+  }
+  function componerPost(lienzo, foto, P, colores, firma) {
+    var W = 1080, H = 1350, c = lienzo.getContext('2d');
+    lienzo.width = W; lienzo.height = H;
+    var c0 = colores[0] || '#0f3d2e', c1 = colores[1] || '#ff2e7e', c2 = colores[2] || '#f4f3ee';
+    if (foto) {
+      var r = Math.max(W / foto.width, H / foto.height), w = foto.width * r, h = foto.height * r;
+      c.drawImage(foto, (W - w) / 2, (H - h) / 2, w, h);
+    } else {
+      var g0 = c.createLinearGradient(0, 0, W, H); g0.addColorStop(0, c0); g0.addColorStop(1, c2); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+    }
+    var g = c.createLinearGradient(0, H * 0.38, 0, H); g.addColorStop(0, 'rgba(10,14,12,0)'); g.addColorStop(0.55, 'rgba(10,14,12,.55)'); g.addColorStop(1, 'rgba(10,14,12,.85)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    /* firma arriba */
+    c.font = '600 34px "DM Sans", system-ui, sans-serif';
+    var fw = c.measureText(firma).width + 56;
+    c.fillStyle = 'rgba(255,255,255,.82)'; redondo(c, 64, 64, fw, 64, 32); c.fill();
+    c.fillStyle = '#0f231c'; c.fillText(firma, 92, 108);
+    /* título y bajada abajo */
+    c.fillStyle = '#ffffff'; c.font = '700 96px "DM Sans", system-ui, sans-serif';
+    var tl = lineas(c, P.titulo, W - 160).slice(0, 3), y = H - 150 - (P.bajada ? 110 : 0) - (tl.length - 1) * 104;
+    c.fillStyle = c1; c.fillRect(80, y - 130, 110, 12);
+    c.fillStyle = '#ffffff';
+    tl.forEach(function (l, i) { c.fillText(l, 80, y + i * 104); });
+    if (P.bajada) { c.font = '400 46px "DM Sans", system-ui, sans-serif'; c.fillStyle = 'rgba(255,255,255,.9)'; lineas(c, P.bajada, W - 160).slice(0, 2).forEach(function (l, i) { c.fillText(l, 80, y + tl.length * 104 + 14 + i * 58); }); }
+  }
+  function redondo(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function armarPostRegalo(C, firma) {
+    var caja = raiz.querySelector('.dgr-post'), lienzo = caja && caja.querySelector('canvas');
+    if (!lienzo) return;
+    var P = C.publicacion || { titulo: C.posts[0].titulo, bajada: C.posts[0].texto, copy: '', escena: '' };
+    var fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('700 96px "DM Sans"'), document.fonts.load('400 42px "DM Sans"')]).catch(function () {}) : Promise.resolve();
+    var listo = function (foto) {
+      fuentes.then(function () {
+        componerPost(lienzo, foto, P, C.colores, firma);
+        caja.classList.remove('creando'); caja.classList.add('lista');
+        medir('diagnostico_post', foto ? 'con_foto' : 'sin_foto');
+      });
+    };
+    if (!P.escena) { listo(null); return; }
+    var ctl = window.AbortController ? new AbortController() : null, corte = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    fetch('/api/creativo-imagen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ escena: P.escena, colores: C.colores }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(corte);
+        if (!j || !j.imagen) { listo(null); return; }
+        var im = new Image(); im.onload = function () { listo(im); }; im.onerror = function () { listo(null); }; im.src = j.imagen;
+      }, function () { clearTimeout(corte); listo(null); });
+    caja.querySelector('.dgr-bajar').addEventListener('click', function () {
+      lienzo.toBlob(function (b) {
+        if (!b) return;
+        var nombreArchivo = 'post-' + (firma || 'nodenda').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() + '.jpg';
+        var archivo = window.File ? new File([b], nombreArchivo, { type: 'image/jpeg' }) : null;
+        medir('diagnostico_post_bajar', '');
+        if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) { navigator.share({ files: [archivo], text: P.copy }).catch(function () {}); return; }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nombreArchivo; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }, 'image/jpeg', 0.92);
+    });
+    caja.querySelector('.dgr-copiar').addEventListener('click', function (e) {
+      var b = e.currentTarget, ok = function () { b.textContent = '¡Texto copiado!'; setTimeout(function () { b.textContent = 'Copiar el texto'; }, 2200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(P.copy).then(ok, function () {}); else { var t = caja.querySelector('.dgr-copy'); var rg = document.createRange(); rg.selectNodeContents(t); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); document.execCommand('copy'); ok(); }
+      medir('diagnostico_post_copiar', '');
+    });
+  }
+  function resultadoNuevo(d, msg) {
+    var R = d.recomendacion, C = d.creativo, I = d.instagramAnalisis, nombre = arroba() || datos.rubro;
+    var P = C.publicacion || { titulo: C.posts[0].titulo, bajada: C.posts[0].texto, copy: '' };
+    var paso = function (n, t, sub) { return '<header class="dgr-cab"><span class="dgr-n">' + n + '</span><div><h2>' + t + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>'; };
+    var vistos = [];
+    if (I) {
+      if (I.seguidores || I.publicaciones) vistos.push('<li class="dato"><b>Instagram</b>' + (I.seguidores ? esc(I.seguidores) + ' seguidores' : '') + (I.seguidores && I.publicaciones ? ' · ' : '') + (I.publicaciones ? esc(I.publicaciones) + ' publicaciones' : '') + '</li>');
+      if (I.bio) vistos.push('<li><b>Bio</b>' + esc(I.bio) + '</li>');
+      if (I.estilo) vistos.push('<li><b>Estilo</b>' + esc(I.estilo) + '</li>');
+      (I.puntos || []).forEach(function (x) { vistos.push('<li class="mal">' + esc(x) + '</li>'); });
+    }
+    d.chequeo.forEach(function (c) { vistos.push('<li class="' + (c.ok ? 'ok' : 'mal') + '">' + esc(c.t) + '</li>'); });
+    raiz.innerHTML =
+      '<div class="dgr">' +
+      '<div class="dgr-hola"><img class="dg-festeja" src="img/nodo/nodo-festeja.webp" alt="" aria-hidden="true"><div><p class="dg-rotulo"><span>Listo' + (nombre ? ' · ' + esc(nombre) : '') + '</span></p><h1>' + esc(d.resumen || 'Esto es lo que vemos para tu marca') + '</h1></div></div>' +
+      '<nav class="dgr-indice" aria-label="Partes del diagnóstico"><a href="#dgr-1">1 · Puntaje</a><a href="#dgr-2">2 · Tu post</a><a href="#dgr-3">3 · Qué vimos</a><a href="#dgr-4">4 · Mejoras</a><a href="#dgr-5">5 · Tu plan</a></nav>' +
+      '<section class="dgr-bloque" id="dgr-1">' + paso('1', 'Tu puntaje', 'Qué tan lista está tu presencia digital para vender.') + '<div class="dgr-puntaje">' + anilloPuntaje(d.puntaje) + '<p>' + (d.puntaje >= 70 ? 'Vas muy bien. Con unos ajustes podés vender más.' : d.puntaje >= 45 ? 'Tenés una base, pero hay cosas que te están haciendo perder clientes.' : 'Hoy tu marca no está mostrando todo lo que vale. Hay mucho para ganar.') + '</p></div></section>' +
+      '<section class="dgr-bloque dgr-regalo" id="dgr-2">' + paso('2', 'Tu post de regalo, listo para publicar', 'Lo creamos con los colores de tu marca. Descargalo y copiá el texto para la descripción.') +
+        '<div class="dgr-post creando"><div class="dgr-lienzo"><canvas width="1080" height="1350" role="img" aria-label="Post para Instagram: ' + esc(P.titulo) + '"></canvas><div class="dgr-creando" aria-live="polite"><span></span>Nodo está creando tu imagen…</div></div>' +
+        '<div class="dgr-texto"><p class="dgr-mono">Texto para la descripción</p><p class="dgr-copy">' + esc(P.copy).replace(/\n/g, '<br>') + '</p>' +
+        '<div class="dgr-acc"><button type="button" class="boton lleno dgr-bajar">Descargar imagen</button><button type="button" class="boton dgr-copiar">Copiar el texto</button></div>' +
+        '<div class="dgr-paleta" aria-label="Tu paleta">' + C.colores.map(function (c) { return '<span style="background:' + c + '" title="' + c + '"></span>'; }).join('') + '<small>Tu paleta</small></div></div></div>' +
+        '<details class="dgr-mas"><summary>2 ideas más para publicar</summary><ul>' + C.posts.slice(1).map(function (p) { return '<li><b>' + esc(p.titulo) + '</b> ' + esc(p.texto) + '</li>'; }).join('') + '</ul></details></section>' +
+      (vistos.length || arroba() ? '<section class="dgr-bloque" id="dgr-3">' + paso('3', 'Qué vimos', (d.web ? 'Revisamos tu web' : '') + (d.web && arroba() ? ' y ' : '') + (arroba() ? (I ? 'leímos tu Instagram' : 'tomamos tu Instagram') : '') + '.') +
+        '<ul class="dgr-vistos">' + vistos.join('') + '</ul>' + (!I && arroba() ? '<p class="dgr-nota">Para leer tu Instagram por dentro sumá una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Repetir con una captura</button></p>' : '') + '</section>' : '') +
+      '<section class="dgr-bloque" id="dgr-4">' + paso(vistos.length || arroba() ? '4' : '3', '3 mejoras para empezar hoy', 'Las podés hacer vos, sin contratar nada.') + '<ol class="dgr-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></section>' +
+      '<section class="dgr-bloque dgr-plan" id="dgr-5">' + paso(vistos.length || arroba() ? '5' : '4', 'El plan que te recomendamos', R.porque ? esc(R.porque) : 'Es el que mejor resuelve lo que nos contaste.') +
+        '<div class="dgr-plan-caja"><div><p class="dgr-mono">' + esc(R.servicioNombre) + '</p><h3>' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3><p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado · pago único</small></p><p class="dgr-mono">50% para empezar y 50% al terminar, por transferencia</p></div>' +
+        '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan →</button>' +
+        '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Consultar por WhatsApp</a></div></div>' +
+        '<p class="dg-legal"><button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>' +
+      '</div>' +
+      '<div class="dgr-fijo"><span><b>' + esc(R.planNombre) + '</b> ' + pesos(R.total) + '</span><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Lo quiero</button></div>';
+    armarPostRegalo(C, arroba() || (datos.rubro ? datos.rubro : 'tu marca'));
+  }
   function resultado(d) {
     medir('diagnostico_listo', d.recomendacion.servicio + ':' + d.recomendacion.plan);
     raiz.classList.remove('cargando');
     var R = d.recomendacion, C = d.creativo, I = d.instagramAnalisis, nombre = arroba() || datos.rubro;
     var msg = [((D.ofertas && D.ofertas.mensajeWa) || {}).saludo || 'Hola, Nodenda.', '', 'Hice el diagnóstico gratis en la web' + (arroba() ? ' (Instagram: ' + arroba() + ')' : '') + (d.web ? ' (web: ' + d.web + ')' : '') + '. Mi puntaje: ' + d.puntaje + '/100.',
       'Me recomendaron: ' + R.servicioNombre + ' · ' + R.planNombre + ' — ' + pesos(R.precio) + (R.adicional ? ' + ' + R.adicionalNombre + ' — ' + pesos(R.precioAdicional) : '') + '.', 'Total estimado: ' + pesos(R.total) + '.', '', 'Me gustaría recibir más información para comenzar.'].join('\n');
-    raiz.innerHTML =
-      '<div class="dg-res-cab">' + (NUEVO ? '<img class="dg-festeja" src="img/nodo/nodo-festeja.webp" alt="" aria-hidden="true">' : '') + anilloPuntaje(d.puntaje) + '<div><p class="dg-rotulo">' + NODO + '<span>Tu diagnóstico' + (nombre ? ' · ' + esc(nombre) : '') + '</span></p><h1>' + esc(d.resumen || 'Esto es lo que vemos para tu marca') + '</h1>' +
+    if (NUEVO) {
+      resultadoNuevo(d, msg);
+    } else raiz.innerHTML =
+      '<div class="dg-res-cab">' + anilloPuntaje(d.puntaje) + '<div><p class="dg-rotulo">' + NODO + '<span>Tu diagnóstico' + (nombre ? ' · ' + esc(nombre) : '') + '</span></p><h1>' + esc(d.resumen || 'Esto es lo que vemos para tu marca') + '</h1>' +
         '<p class="dg-bajada">Tu presencia digital está en <b>' + d.puntaje + ' de 100</b>. Abajo tenés qué mejorar, tu creativo de regalo y el plan que te recomendamos.</p></div></div>' +
       '<div class="dg-res-grid">' +
       (I ? '<section class="dg-card"><h2>Tu Instagram</h2>' + (I.seguidores || I.publicaciones ? '<p class="dg-datos">' + (I.seguidores ? '<span><b>' + esc(I.seguidores) + '</b> seguidores</span>' : '') + (I.publicaciones ? '<span><b>' + esc(I.publicaciones) + '</b> publicaciones</span>' : '') + '</p>' : '') +

@@ -68,7 +68,7 @@ function precio(clave,unidad,primerMes){
 /* ---- Nodo, la mascota: un nodo de la marca con dos conexiones ---- */
 var POSE={saluda:"saluda",piensa:"piensa",chico:"saluda",mini:"saluda",lupa:"lupa",compu:"compu",festeja:"festeja"};
 function nodo3d(c){var p=POSE[(c||"").split(" ")[0]]||"festeja";return '<img class="node nodo3d '+(c||"")+'" src="img/nodo/nodo-'+p+'.webp" alt="" aria-hidden="true" decoding="async">'}
-function nodoVideo(p,c){return '<span class="nodo-video '+(c||"")+'" aria-hidden="true"><video muted playsinline autoplay loop preload="metadata" poster="img/nodo/nodo-'+(p==="lupa"?"lupa":"saluda")+'.webp"><source src="img/nodo/nodo-'+p+'.webm" type="video/webm"></video><img src="img/nodo/nodo-'+p+'-anim.webp" alt="" loading="lazy"></span>'}
+function nodoVideo(p,c){var safari=/^((?!chrome|android).)*safari/i.test(navigator.userAgent);return '<span class="nodo-video '+(c||"")+'" aria-hidden="true">'+(safari?'<img class="nodo-quieto n-'+p+'" src="img/nodo/nodo-'+p+'.webp" alt="" decoding="async">':'<video muted playsinline autoplay loop preload="auto" poster="img/nodo/nodo-'+p+'-cuadro.webp"><source src="img/nodo/nodo-'+p+'.webm" type="video/webm"></video>')+'</span>'}
 function nodeSvg(c){if(nuevo)return nodo3d(c);return '<svg class="node '+(c||"")+'" viewBox="0 0 160 184" aria-hidden="true" focusable="false">'+
   '<ellipse class="sombra" cx="80" cy="176" rx="46" ry="5"/>'+
   '<g class="pierna"><path d="M54 128v38"/><path class="pie-n" d="M40 170h22"/></g><g class="pierna p2"><path d="M106 128v38"/><path class="pie-n" d="M104 170h22"/></g>'+

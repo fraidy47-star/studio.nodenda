@@ -1,3 +1,4 @@
+import { sumarCupo } from './creativo.mjs';
 // Editor del sitio institucional: guarda el HTML editado de cada sección.
 // Acceso con la contraseña del secreto EDITOR_PASSWORD (mínimo 10 caracteres).
 // También guarda los pedidos de los packs (ver pedidos.mjs).
@@ -122,6 +123,7 @@ export class Ediciones {
   }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === '/interno/cupo-imagen') return new Response(JSON.stringify({ ok: await sumarCupo(this.state.storage) }), { headers: { 'Content-Type': 'application/json' } });
     return manejarEditor(request, this.env, this.state.storage);
   }
 }

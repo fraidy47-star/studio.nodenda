@@ -129,7 +129,31 @@ export function creativoPorReglas(rubro, dolor) {
     profesional: [['Nuestra forma de trabajar', 'Mostrá el proceso, cuidado y detalle de lo que hacés.'], ['Antes y después', 'El resultado habla solo: mostralo con buena luz.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.']],
     publicar: [['Detrás de escena', 'Un día normal en ' + nombre + ', contado en historias.'], ['Pregunta del día', 'Una encuesta simple para que tu público participe.'], ['Tip rápido', 'Un consejo útil de tu rubro en un carrusel de 3 láminas.']]
   }[dolor] || [];
-  return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })) };
+  const escenas = [
+    [/pan|pasteler|torta|dulce/, 'fresh artisan pastries and bread on a rustic wooden table, warm morning light, shallow depth of field'],
+    [/caf/, 'latte art coffee cup on a marble counter in a cozy cafe, soft window light, warm tones'],
+    [/comida|resto|cocina|gastr/, 'beautifully plated dish on a dark table, restaurant ambience, moody warm light'],
+    [/est[eé]tica|belleza|spa|skin|facial/, 'minimalist skincare bottles on a pale pink travertine pedestal, soft daylight with leaf shadows'],
+    [/u[ñn]as/, 'elegant manicure tools and nail polish bottles on a soft pastel surface, clean studio light'],
+    [/peluquer|barber/, 'modern barber shop chair and tools, warm light, clean composition'],
+    [/ropa|indumentaria|moda|boutique/, 'folded clothing and a garment on a hanger in a minimalist boutique, soft natural light'],
+    [/calzado|zapat/, 'pair of shoes on a clean concrete plinth, editorial studio light'],
+    [/gim|fitness|deporte|entren/, 'gym equipment, dumbbells and a towel in a bright modern gym, energetic light'],
+    [/yoga|pilates/, 'yoga mat and plants in a calm bright studio, morning sun'],
+    [/odont|m[eé]dic|salud|kine|nutri|psico/, 'calm modern clinic interior with plants, bright clean light, trustworthy mood'],
+    [/veterin|mascota/, 'happy dog sitting in a bright modern room, soft light'],
+    [/deco|mueble|hogar|dise[ñn]o/, 'styled interior corner with ceramic vases and a linen chair, soft daylight'],
+    [/flor|planta|vivero/, 'bouquet of fresh flowers on a table, soft natural light'],
+    [/joy|accesorio/, 'delicate gold jewelry on silk fabric, macro, soft light']
+  ];
+  const escena = (escenas.find(([re]) => re.test(r)) || [null, 'stylish flat lay of products for a small local business, soft natural light, clean background'])[1];
+  const p1 = ideas[0] || ['Conocé ' + nombre, 'Lo que hacemos, contado simple.'];
+  const publicacion = {
+    titulo: p1[0], bajada: p1[1],
+    copy: p1[1] + ' Si querés saber más o hacer tu pedido, escribinos por WhatsApp y te respondemos. 💬\n\n#' + r.replace(/[^a-záéíóúñ0-9]/gi, '') + ' #emprendimiento #hechoenargentina #comprelocal',
+    escena
+  };
+  return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })), publicacion };
 }
 
 export function puntajePorReglas(web, c, instagram) {
@@ -189,7 +213,7 @@ export async function responderDiagnostico(request, env = {}) {
     const r = await pedirGemini(env, {
       systemInstruction: { parts: [{ text: [
         'Sos el consultor de Studio Nodenda, un estudio argentino de branding, sitios web, tiendas online y contenido para redes. Escribís en español rioplatense (vos), cálido y concreto.',
-        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (solo si alguna imagen es una captura de su perfil de Instagram: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay ninguna captura de perfil, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay imágenes, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20)}.',
+        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (solo si alguna imagen es una captura de su perfil de Instagram: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay ninguna captura de perfil, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay imágenes, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20), publicacion {titulo (máx 6 palabras, va escrito sobre la imagen del post), bajada (máx 12 palabras, también va sobre la imagen), copy (el texto para la descripción del post: 2 a 4 oraciones en español rioplatense, cálido, con un llamado a la acción claro como escribir por WhatsApp o reservar; sin inventar precios, promociones ni datos; al final 4 a 6 hashtags en minúscula del rubro y la zona si se conoce), escena (EN INGLÉS: descripción de una foto realista para el fondo del post, propia del rubro y del estilo de la marca, con luz y encuadre; sin personas de frente, sin texto, sin letras, sin logos)}}.',
         'Si hay imágenes, usalas: describí solo lo que se ve en ellas, y tomá de ahí los colores y el estilo para el creativo y las mejoras. Si no se ve algo, dejalo vacío.',
         'recomendacion.servicio y recomendacion.plan tienen que ser uno de estos (formato servicio:plan). adicional es "" o un plan de redes (esencial o integral) si suma valor y el servicio no es redes:',
         catalogo(),
@@ -209,6 +233,14 @@ export async function responderDiagnostico(request, env = {}) {
   let colores = (ia?.creativo?.colores || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 3);
   let posts = (ia?.creativo?.posts || []).map((x) => ({ titulo: texto(x?.titulo, 60), texto: texto(x?.texto, 160) })).filter((x) => x.titulo).slice(0, 3);
   let eslogan = texto(ia?.creativo?.eslogan, 80);
+  const reglas = creativoPorReglas(rubro, dolor);
+  const pi = ia?.creativo?.publicacion || {};
+  const publicacion = {
+    titulo: texto(pi.titulo, 60) || reglas.publicacion.titulo,
+    bajada: texto(pi.bajada, 110) || reglas.publicacion.bajada,
+    copy: String(pi.copy || '').trim().slice(0, 900) || reglas.publicacion.copy,
+    escena: texto(pi.escena, 300) || reglas.publicacion.escena
+  };
   if (colores.length < 3 || posts.length < 3) { const f = creativoPorReglas(rubro, dolor); colores = colores.length === 3 ? colores : f.colores; posts = posts.length === 3 ? posts : f.posts; eslogan = eslogan || f.eslogan; }
   return json({
     ok: true,
@@ -231,6 +263,6 @@ export async function responderDiagnostico(request, env = {}) {
       total: p.precio + (a ? a.precio : 0),
       porque: texto(ia?.recomendacion?.porque, 300)
     },
-    creativo: { eslogan, colores, posts }
+    creativo: { eslogan, colores, posts, publicacion }
   });
 }
