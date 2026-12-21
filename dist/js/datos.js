@@ -196,21 +196,21 @@ window.DATOS = {
 
   /* ---- TEXTOS DE CADA PÁGINA DE SERVICIO ---- */
   paginas: {
-    branding: { frase: ["Tu negocio ya es bueno.", "Ahora tiene que parecerlo."], boton: "Pedir presupuesto de branding", wa: "Hola, quiero un presupuesto de branding para mi marca.", cierre: ["Que te reconozcan", "empieza por cómo te ves."],
+    branding: { frase: ["Tu negocio ya es bueno.", "Ahora tiene que parecerlo."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por el plan de branding.", cierre: ["Que te reconozcan", "empieza por cómo te ves."],
       paraQuien: { titulo: ["Para negocios que quieren", "verse como lo que son."], items: ["Emprendimientos que recién arrancan y quieren salir bien desde el día uno.", "Negocios que venden bien pero todavía se ven improvisados.", "Marcas que van a dar un salto: local nuevo, producto nuevo, mercado nuevo.", "Logos que ya no representan lo que hoy es tu negocio."] },
       escena: { titulo: ["Así nace", "una marca."], pasos: ["Boceto", "Logotipo", "Paleta", "Tipografía", "Aplicaciones"] },
       proceso: [["Charla inicial", "Una charla por mensaje o por llamada para conocer tu negocio, tu público y a dónde querés llegar."], ["Referencias", "Armamos un moodboard con estilos e inspiraciones y lo definimos juntos."], ["Concepto", "La idea detrás de tu marca: personalidad, tono y lo que promete."], ["Identidad visual", "Logo, paleta, tipografías y recursos gráficos."], ["Manual y entrega", "Aplicaciones de muestra, el manual en PDF y tus archivos en PNG, SVG y Canva."]] },
-    web: { frase: ["Cada web, pensada", "para lo que tiene que hacer."], boton: "Pedir presupuesto de sitio web", wa: "Hola, quiero un presupuesto para un sitio web.", cierre: ["Nos contás tu idea.", "Del resto nos encargamos nosotros."],
+    web: { frase: ["Cada web, pensada", "para lo que tiene que hacer."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por los planes de sitio web.", cierre: ["Nos contás tu idea.", "Del resto nos encargamos nosotros."],
       paraQuien: { titulo: ["Para que tu negocio tenga", "un lugar propio."], items: ["Negocios que hoy dependen solo de Instagram para que los encuentren.", "Profesionales que necesitan explicar bien qué hacen y recibir turnos o consultas.", "Proyectos que lanzan algo puntual y necesitan una landing page.", "Webs viejas que ya no se ven bien en el celular."] },
       escena: { titulo: ["De la idea", "a la primera consulta."], pasos: ["Boceto", "Diseño", "Celular", "Consulta"] },
       proceso: [["Charla y objetivo", "Qué tiene que lograr tu web: consultas, turnos, ventas o mostrar tu trabajo."], ["Arquitectura", "Ordenamos el contenido: qué secciones van y en qué orden se leen."], ["Diseño", "Diseñamos cada pantalla alineada a tu marca, para celular y compu."], ["Desarrollo", "La construimos desde cero, con transiciones suaves y micro-interacciones."], ["Publicación", "La subimos con hosting incluido, en un subdominio o en tu dominio propio."]] },
-    tienda: { frase: ["Tu tienda abierta", "las 24 horas."], boton: "Pedir presupuesto de tienda", wa: "Hola, quiero un presupuesto para diseñar o rediseñar mi tienda online.", cierre: ["Vender por mensaje privado", "ya no tiene que ser la única forma."],
+    tienda: { frase: ["Tu tienda abierta", "las 24 horas."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por los planes de tienda online.", cierre: ["Vender por mensaje privado", "ya no tiene que ser la única forma."],
       paraQuien: { titulo: ["Para dejar de vender", "solo por mensaje privado."], items: ["Emprendimientos que venden por Instagram y responden precios todo el día.", "Marcas que ya tienen su tienda creada y quieren que se vea profesional.", "Negocios con local que quieren sumar ventas online.", "Tiendas que ya existen pero no se ven confiables."] },
       escena: { titulo: ["Mirá una venta", "mientras dormís."], pasos: ["Elige", "Agrega", "Paga", "Vos dormís"] },
       plataformas: { titulo: "¿En qué plataforma está tu tienda?", lista: ["Tienda Negocio", "Tiendanube", "Shopify"], nota: "La tienda y su suscripción son tuyas: nosotros la diseñamos o rediseñamos. Studio Nodenda no es partner oficial de estas plataformas." },
       
       proceso: [["Charla", "Qué vendés, cómo se ve tu tienda hoy y qué querés lograr."], ["Tu tienda hoy", "Revisamos tu tienda en Tienda Negocio, Tiendanube o Shopify y qué cambiar."], ["Diseño", "Portada, banners y fichas de producto alineadas a tu marca."], ["Aplicación y configuración", "Llevamos el diseño a tu tienda, configuramos pagos y envíos y cargamos tus productos."], ["Revisión final", "Revisamos cada pantalla en celular y compu antes de publicar."]] },
-    redes: { frase: ["Tus redes con contenido", "que se ve de marca."], boton: "Pedir presupuesto de contenido", wa: "Hola, quiero un presupuesto de contenido para redes.", cierre: ["Tu marca activa", "sin que tengas que diseñar."],
+    redes: { frase: ["Tus redes con contenido", "que se ve de marca."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por los packs de contenido.", cierre: ["Tu marca activa", "sin que tengas que diseñar."],
       paraQuien: { titulo: ["Para marcas que quieren", "estar activas sin diseñar."], items: ["Emprendedores que no tienen tiempo de diseñar cada posteo.", "Negocios con un feed que no se parece a su marca.", "Marcas que lanzan un producto y necesitan contenido para ese lanzamiento.", "Cuentas que publican seguido pero sin coherencia visual."] },
       escena: { titulo: ["Tu contenido,", "ya resuelto."], pasos: ["Plan", "Placas", "Carruseles", "Reels", "Listo"] },
       proceso: [["Charla", "Tu negocio, tu público y qué querés comunicar."], ["Plan del pack", "Armamos la grilla: qué se publica y en qué orden."], ["Diseño y edición", "Placas, carruseles y reels con títulos dinámicos y subtítulos."], ["Copys", "Textos y estructura de publicación listos para subir."], ["Entrega", "Te pasamos todo ordenado para que solo publiques."]] }
@@ -240,11 +240,11 @@ window.DATOS = {
 
   /* ---- CÓMO SE PIDE UN PRESUPUESTO ---- */
   flujo: {
-    titulo: "Cómo pedís tu presupuesto",
+    titulo: "Cómo pedís tu proyecto",
     pasos: [
-      ["Leés qué hace cada servicio", "Cada servicio muestra qué es, qué resuelve, qué incluye y qué no incluye, para que sepas qué pedir."],
-      ["Nos escribís", "Nos contás qué necesitás por WhatsApp, por mail o desde el formulario. Si no sabés cuál te conviene, te ayudamos a elegir."],
-      ["Te armamos un presupuesto personalizado", "Servicio suelto, con extras o en combo, con alcance cerrado, rondas de revisión claras y validez de 30 días corridos."]
+      ["Elegís tu plan", "Cada servicio muestra sus planes con precio cerrado, qué incluyen, qué no y en cuánto tiempo se entregan."],
+      ["Nos escribís", "Nos mandás tu pedido por WhatsApp o desde el formulario. Si no sabés cuál te conviene, te ayudamos a elegir."],
+      ["Confirmamos y arrancamos", "Validamos el alcance, pagás el 50% por transferencia y empezamos. Si necesitás algo fuera del plan, te lo cotizamos antes por escrito."]
     ]
   },
 
@@ -262,18 +262,18 @@ window.DATOS = {
 
   pasos: [
     { titulo: "Contar tu [idea]", texto: "Nos escribís y nos contás qué hacés, qué querés lograr y para cuándo. Miramos tu marca, tus redes y lo que ya tenés para entender por dónde empezar.", sale: ["Charla por WhatsApp o mail", "Revisión de lo que ya tenés"] },
-    { titulo: "Recibir tu [presupuesto] personalizado", texto: "Te pasamos por escrito qué incluye, qué no, las rondas de revisión, el plazo y el valor. Puede ser un servicio suelto, con extras o un combo, y el presupuesto vale 30 días corridos.", sale: ["Alcance cerrado por escrito", "Validez de 30 días corridos"] },
-    { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el anticipo y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad y las piezas acordadas.", sale: ["Diseño con tu identidad", "Desarrollo de lo acordado"] },
-    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular y ajustamos lo que haga falta dentro de las rondas de revisión acordadas.", sale: ["Vista previa en tu celular", "Rondas de revisión acordadas"] },
-    { titulo: "Entregar tu [proyecto listo]", texto: "Con el saldo, te lo entregamos listo para usar: online o en archivos, con una explicación de cómo manejarlo.", sale: ["Proyecto entregado", "Archivos y cómo usarlo"] }
+    { titulo: "Elegir tu [plan]", texto: "Elegís el plan con precio cerrado o un combo. Si necesitás algo que no entra en ningún plan, te pasamos por escrito qué incluye, el plazo y el valor, válido 30 días corridos.", sale: ["Precio cerrado", "Extras cotizados antes, por escrito"] },
+    { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el 50% por transferencia y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad y las piezas acordadas.", sale: ["Diseño con tu identidad", "Desarrollo de lo acordado"] },
+    { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular y ajustamos lo que haga falta: el plan más simple trae 1 ronda de revisión y el más completo, 2.", sale: ["Vista previa en tu celular", "1 o 2 rondas de revisión"] },
+    { titulo: "Entregar tu [proyecto listo]", texto: "Con el 50% restante, te lo entregamos listo para usar: online o en archivos, con una explicación de cómo manejarlo.", sale: ["Proyecto entregado", "Archivos y cómo usarlo"] }
   ],
 
   preguntas: [
     ["¿Tienen precios fijos?", "Sí. Cada servicio tiene planes con precio cerrado en pesos argentinos: los ves en la página de cada servicio, con lo que incluye cada uno. Lo que quede fuera del plan, como funcionalidades especiales, se cotiza aparte."],
-    ["¿Cuánto vale el presupuesto?", "Te lo pasamos por escrito, con alcance cerrado y rondas de revisión claras, y vale 30 días corridos."],
-    ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
+    ["¿Y si necesito algo que no está en los planes?", "Te pasamos un presupuesto por escrito, sin costo, con alcance cerrado y rondas de revisión claras. Vale 30 días corridos."],
+    ["¿Cómo se paga?", "Por transferencia: 50% para empezar y 50% cuando el trabajo está terminado."],
     ["¿Cuánto tarda?", "Los packs de contenido y el branding se entregan en 3 a 7 días. Las landing pages, los sitios web y las tiendas, en 5 a 15 días. El plazo corre desde que llegan el anticipo y tu material."],
-    ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
+    ["¿Puedo pedir cambios?", "Sí. El plan más simple de cada servicio incluye 1 ronda de revisión y el más completo, 2. Los cambios que superen esas rondas, o que cambien lo acordado, se cotizan aparte."],
     ["¿Mi web sale con dominio?", "Sí. En los planes de sitio web, el dominio y el hosting del primer año están incluidos. A partir del segundo año, la renovación se informa y se cobra por separado."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
     ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: mini apps, piezas editoriales u otro proyecto puntual. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
@@ -314,7 +314,7 @@ window.DATOS = {
         { t: "Sí, también contenido para redes", v: "redes" }
       ] }
     ],
-    pasos: ["Escribinos por WhatsApp con lo que elegiste.", "Te armamos un presupuesto personalizado, con alcance cerrado y válido 30 días corridos.", "Con el anticipo y tu material, arrancamos."],
+    pasos: ["Elegí tu plan en la página del servicio o escribinos por WhatsApp.", "Validamos el alcance y, si hace falta algo fuera del plan, te lo cotizamos antes.", "Con el 50% por transferencia y tu material, arrancamos."],
     glosario: [
       { id: "hosting", termino: "Hosting", buscar: ["hosting"], texto: "Es el lugar donde vive tu página para que esté online las 24 horas. Sin hosting, nadie la puede ver." },
       { id: "dominio", termino: "Dominio", buscar: ["dominio propio", "dominio"], texto: "Es la dirección propia de tu página, la que la gente escribe para entrar, como tunegocio.com.ar. Se paga una vez por año y va a nombre del cliente." },
@@ -348,8 +348,8 @@ window.DATOS = {
       { id: "pauta", termino: "Pauta publicitaria", buscar: ["pauta publicitaria", "pauta", "Meta Ads", "TikTok Ads"], texto: "Es pagar anuncios en Instagram, Facebook o TikTok para llegar a más gente. La gestión de anuncios no está incluida en nuestros packs de contenido." },
       { id: "cta", termino: "Llamado a la acción", buscar: ["llamado a la acción", "CTA"], texto: "Es el botón o la frase que invita a hacer algo, como escribir por WhatsApp o comprar." },
       { id: "responsive", termino: "Adaptado a celular", buscar: ["responsive", "adaptado a celular"], texto: "Quiere decir que tu página se acomoda sola a cualquier pantalla: celular, tablet o computadora." },
-      { id: "anticipo", termino: "Anticipo", buscar: ["anticipo"], texto: "Es la parte del pago que se hace al aprobar el presupuesto para reservar el lugar y empezar a trabajar. El resto se paga al entregar." },
-      { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final. Quedan escritas en tu presupuesto." }
+      { id: "anticipo", termino: "Anticipo", buscar: ["anticipo"], texto: "Es el 50% que se paga por transferencia al confirmar tu plan, para reservar el lugar y empezar a trabajar. El otro 50% se paga cuando el trabajo está terminado." },
+      { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final. El plan más simple trae 1 y el más completo, 2." }
     ]
   },
 

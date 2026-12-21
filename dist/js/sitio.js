@@ -302,7 +302,7 @@ function resultado(){
     uno("h3",cuerpo).focus();return;
   }
   var nombre=combo?"Combo "+combo.nombre:(extra?sv.nombre+" + "+extra.nombre:sv.nombre);
-  var msg="Hola, Nodo me recomendó "+nombre+". Quiero un presupuesto personalizado.";
+  var msg="Hola, Nodo me recomendó "+nombre+". Quiero más información para empezar.";
   cuerpo.innerHTML='<p class="asis-cuenta">Te recomiendo</p><h3 tabindex="-1">'+esc(nombre)+'</h3><p>'+esc(combo?combo.texto:sv.resuelve)+'</p>'+
     '<h4>'+esc(sv.nombre)+': qué incluye</h4>'+items(sv.incluye)+(extra?'<h4>'+esc(extra.nombre)+': qué incluye</h4>'+items(extra.incluye):'')+
     '<p class="asis-nota">'+esc(sv.personaliza)+'</p><h4>Próximos pasos</h4><ol>'+AS.pasos.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>'+

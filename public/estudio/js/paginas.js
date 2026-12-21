@@ -42,7 +42,7 @@ function servicios(H){
     '<svg class="pg-iso" viewBox="0 0 100 100" aria-hidden="true"><path d="'+arco+'"/><circle class="pg-iso-punto" cx="80" cy="80" r="13"/><circle class="pg-iso-onda" cx="80" cy="80" r="13"/></svg>'+
     '<div class="pg-sv-sub"><p class="pg-mono">Studio Nodenda · '+D.servicios.length+' servicios</p>'+
     '<h2 class="pg-h2">'+titulo(["Elegí el tuyo,","o combinalos."],H)+'</h2>'+
-    '<p class="pg-sube">Cuatro servicios, cada uno con su alcance completo. Contanos qué necesitás y te armamos un presupuesto a medida, válido '+H.esc(D.validez)+'.</p></div>'+
+    '<p class="pg-sube">Cuatro servicios, cada uno con planes de precio cerrado. Si necesitás algo que no está en los planes, te armamos un presupuesto a medida, válido '+H.esc(D.validez)+'.</p></div>'+
     '<div class="pg-guia" aria-hidden="true"><i></i></div>'+
     '<h1 class="pg-gigante" aria-label="Servicios">'+letras("Servicios",.35)+'</h1>'+
   '</section>';
@@ -82,6 +82,8 @@ function consulta(H,s,O,n){var C=O.consulta;if(!C)return "";
     '<ul class="tildes">'+C.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>'+
     '<a class="boton lleno" href="https://wa.me/'+H.esc(D.contacto.whatsapp)+'?text='+encodeURIComponent(C.whatsapp)+'" target="_blank" rel="noopener" data-ev="consulta_whatsapp" data-sv="'+H.esc(s.id)+'">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>'+
     '<a class="enlace plan-form" href="contacto.html?servicio='+H.esc(s.id)+'&amp;plan='+H.esc(C.id)+'#solicitud">Prefiero completar el formulario'+H.flecha()+'</a></article>'}
+/* el plan más barato trae 1 ronda de revisión y el más caro, 2 (con un solo plan no se muestra) */
+function rondas(O,p){if(O.planes.length<2)return "";var v=O.planes.map(function(x){return x.precio});return p.precio===Math.min.apply(null,v)?"1 ronda de revisión":p.precio===Math.max.apply(null,v)?"2 rondas de revisión":""}
 function planes(H,s){
   var O=(D.ofertas||{})[s.id];if(!O||!O.planes.length)return "";
   var uno=O.planes.length===1;
@@ -91,11 +93,11 @@ function planes(H,s){
         '<h3>'+H.esc(p.nombre)+'</h3><p class="plan-para">'+H.esc(p.para)+'</p>'+
         (p.piezas?'<ul class="plan-piezas" aria-label="Piezas incluidas">'+p.piezas.map(function(x){return '<li><b>'+x[0]+'</b><span>'+H.esc(x[1])+'</span></li>'}).join("")+'</ul>':'')+
         '<p class="plan-precio"><b>'+H.pesos(p.precio)+'</b><small>ARS</small></p>'+
-        (O.plazo?'<p class="plan-plazo">Entrega estimada: <b>'+H.esc(O.plazo)+'</b></p>':'')+
+        (O.plazo?'<p class="plan-plazo">Entrega estimada: <b>'+H.esc(O.plazo)+'</b>'+(rondas(O,p)?' · <b>'+rondas(O,p)+'</b>':'')+'</p>':'')+
         (p.piezas?'':'<ul class="tildes">'+p.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>')+
         (p.noIncluye&&p.noIncluye.length?'<p class="plan-no">No incluye: '+p.noIncluye.map(H.esc).join(", ")+'.</p>':'')+
         '<button type="button" class="boton lleno" data-elegir-plan="'+H.esc(s.id)+':'+H.esc(p.id)+'">Elegir este plan'+H.flecha()+'</button></article>'}).join("")+consulta(H,s,O,O.planes.length)+'</div>'+
-    (O.nota?'<p class="pg-nota pg-rv">'+H.esc(O.nota)+'</p>':'')+'</section>';
+    '<p class="pg-nota pg-pago pg-rv"><b>Cómo se paga:</b> por transferencia, 50% para empezar y 50% cuando el trabajo está terminado.</p>'+(O.nota?'<p class="pg-nota pg-rv">'+H.esc(O.nota)+'</p>':'')+'</section>';
 }
 
 /* ---------- portada de cada servicio: escena en 3 capas (fondo, pieza principal, satélites) ---------- */
