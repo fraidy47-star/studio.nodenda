@@ -94,7 +94,7 @@ export async function pedirGemini(env, cuerpo) {
         body: JSON.stringify(cuerpo)
       });
     } catch { ultimo = 0; continue; }
-    if (!r.ok) { ultimo = r.status; await r.arrayBuffer().catch(() => {}); if ([404, 429, 500, 503].includes(r.status)) continue; break; }
+    if (!r.ok) { ultimo = r.status; await r.arrayBuffer().catch(() => {}); if ([400, 404, 429, 500, 503].includes(r.status)) continue; break; }
     const datos = await r.json().catch(() => null);
     const texto = (datos?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
     if (texto) return { texto, modelo };

@@ -63,13 +63,16 @@ export async function revisarWeb(url, fetchFn = fetch) {
   c.titulo = texto(((html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '').replace(/&amp;/g, '&'), 120);
   c.descripcion = texto(contenido(meta('description')), 200);
   c.celular = /width=device-width/i.test(meta('viewport'));
-  c.whatsapp = /wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//i.test(html);
+  // WhatsApp: enlaces directos, widgets que se cargan con un script (Tiendanube, Wix, WordPress) o la palabra en botones
+  c.whatsapp = /wa\.me|api\.whatsapp|web\.whatsapp|whatsapp:\/\/|wa\.link|walink|whatsapp/i.test(html);
+  c.dinamica = false;
   c.instagram = /instagram\.com\//i.test(html);
   c.formulario = /<form[\s>]/i.test(html);
   c.imagenRedes = !!contenido(meta('og:image'));
   c.plataforma = /cdn\.shopify\.com/i.test(html) ? 'Shopify' : /tiendanube|nuvemshop/i.test(html) ? 'Tiendanube' : /wp-content/i.test(html) ? 'WordPress' : /wix\.com|wixstatic/i.test(html) ? 'Wix' : '';
   const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   c.palabras = visible ? visible.split(' ').length : 0;
+  c.dinamica = c.palabras < 60; // páginas armadas con JavaScript: lo que no está en el HTML puede no verse
   c.extracto = visible.slice(0, 1200);
   return c;
 }
@@ -108,13 +111,34 @@ export function mejorasPorReglas(dolor, c) {
   return m.concat(base).slice(0, 3);
 }
 
+// Creativo de base si Gemini no responde: paleta y 3 ideas de publicación según el rubro.
+export function creativoPorReglas(rubro, dolor) {
+  const r = rubro.toLowerCase();
+  const paletas = [
+    [/pan|pasteler|caf|comida|resto|cocina|torta|dulce/, ['#7a4a2b', '#e8b872', '#f6efe2']],
+    [/est[eé]tica|belleza|u[ñn]as|spa|maquill|peluquer|barber/, ['#c98ca3', '#f3dde3', '#3d2b33']],
+    [/ropa|indumentaria|moda|tienda|boutique|calzado/, ['#1f1f24', '#e9e4dc', '#d14d5b']],
+    [/gim|fitness|deporte|entren|yoga/, ['#14342b', '#c8e64a', '#f4f3ee']],
+    [/salud|odont|m[eé]dic|psico|nutri|kine|veterin/, ['#1f4e79', '#a9d6e5', '#f5fbff']]
+  ];
+  const colores = (paletas.find(([re]) => re.test(r)) || [null, ['#0f3d2e', '#ff2e7e', '#f4f3ee']])[1];
+  const nombre = rubro.charAt(0).toUpperCase() + rubro.slice(1);
+  const ideas = {
+    vender: [['Lo más pedido de la semana', 'Mostrá tu producto estrella con precio y cómo pedirlo.'], ['Así lo comprás', 'Explicá en 3 pasos cómo te compran y cómo pagan.'], ['Opiniones reales', 'Compartí el mensaje de un cliente contento (con su permiso).']],
+    encontrar: [['¿Dónde estamos?', 'Contá tu zona y cómo llegar o hacer un pedido.'], ['3 cosas que no sabías', 'Datos curiosos de tu rubro que la gente guarda y comparte.'], ['Conocé al equipo', 'Las caras detrás de ' + nombre + ' generan confianza.']],
+    profesional: [['Nuestra forma de trabajar', 'Mostrá el proceso, cuidado y detalle de lo que hacés.'], ['Antes y después', 'El resultado habla solo: mostralo con buena luz.'], ['Por qué elegirnos', 'Tres razones claras, sin vueltas.']],
+    publicar: [['Detrás de escena', 'Un día normal en ' + nombre + ', contado en historias.'], ['Pregunta del día', 'Una encuesta simple para que tu público participe.'], ['Tip rápido', 'Un consejo útil de tu rubro en un carrusel de 3 láminas.']]
+  }[dolor] || [];
+  return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })) };
+}
+
 function puntosDeLaWeb(c) {
   if (!c) return [];
   if (!c.abre) return [{ ok: false, t: 'Tu web no abrió cuando la revisamos' + (c.estado ? ' (error ' + c.estado + ')' : '') + '.' }];
   return [
     { ok: c.segura, t: c.segura ? 'Es segura (https)' : 'No es segura: el navegador puede mostrar "No seguro"' },
     { ok: c.celular, t: c.celular ? 'Se adapta al celular' : 'No está preparada para celular' },
-    { ok: c.whatsapp, t: c.whatsapp ? 'Tiene botón de WhatsApp' : 'No tiene botón de WhatsApp para que te escriban' },
+    { ok: c.whatsapp, t: c.whatsapp ? 'Tiene WhatsApp para que te escriban' : 'No encontramos un botón de WhatsApp' + (c.dinamica ? ' (tu web se arma al cargar, puede que no lo hayamos visto)' : '') },
     { ok: !!c.descripcion, t: c.descripcion ? 'Tiene descripción para Google' : 'No tiene descripción para Google' },
     { ok: c.imagenRedes, t: c.imagenRedes ? 'Se ve bien al compartirla en redes' : 'Al compartirla en redes no muestra imagen' }
   ];
@@ -160,7 +184,7 @@ export async function responderDiagnostico(request, env = {}) {
         'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
       ].join('\n') }] },
       contents: [{ role: 'user', parts: [{ text: datos }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 900, responseMimeType: 'application/json' }
+      generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' }
     });
     if (r.texto) {
       try { ia = JSON.parse(r.texto.replace(/^```json|```$/g, '').trim()); } catch { ia = null; }
@@ -170,8 +194,10 @@ export async function responderDiagnostico(request, env = {}) {
   }
 
   const p = plan(reco.servicio, reco.plan), a = reco.adicional ? plan('redes', reco.adicional) : null;
-  const colores = (ia?.creativo?.colores || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 3);
-  const posts = (ia?.creativo?.posts || []).map((x) => ({ titulo: texto(x?.titulo, 60), texto: texto(x?.texto, 160) })).filter((x) => x.titulo).slice(0, 3);
+  let colores = (ia?.creativo?.colores || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 3);
+  let posts = (ia?.creativo?.posts || []).map((x) => ({ titulo: texto(x?.titulo, 60), texto: texto(x?.texto, 160) })).filter((x) => x.titulo).slice(0, 3);
+  let eslogan = texto(ia?.creativo?.eslogan, 80);
+  if (colores.length < 3 || posts.length < 3) { const f = creativoPorReglas(rubro, dolor); colores = colores.length === 3 ? colores : f.colores; posts = posts.length === 3 ? posts : f.posts; eslogan = eslogan || f.eslogan; }
   return json({
     ok: true,
     instagram, web,
@@ -186,6 +212,6 @@ export async function responderDiagnostico(request, env = {}) {
       total: p.precio + (a ? a.precio : 0),
       porque: texto(ia?.recomendacion?.porque, 300)
     },
-    creativo: colores.length === 3 && posts.length ? { eslogan: texto(ia.creativo.eslogan, 80), colores, posts } : null
+    creativo: { eslogan, colores, posts }
   });
 }
