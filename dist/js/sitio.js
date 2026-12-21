@@ -247,6 +247,7 @@ function entender(texto){
   Object.keys(CLAVES).forEach(function(k){if(tiene(t,CLAVES[k])){if(k==="otros")hayOtros=true;else svs.push(servicio(k))}});
   var plata=tiene(t,["precio","precios","cuesta","cuestan","cuanto sale","sale","valor","cobran","costo","presupuesto","tarifa","cotizacion","cotizar"]);
   if(/^(hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(t)&&t.split(" ").length<=4)return '<p>¡Hola! Contame qué necesitás para tu negocio: tu marca, un sitio web, una tienda online o contenido para redes. También te explico cualquier palabra del rubro.</p>';
+  if(/\b(boludo|pelotudo|forro|idiota|tarado|estupido|inutil|mierda|puto|puta|concha|choto|verga|carajo|tonto|basura|chupa|garca)\b/.test(t))return '<p>Uh, arrancamos picantes 😅 Igual no me ofendo: soy un robot con buena onda. ¿Te ayudo con tu marca, tu web o tus redes?</p>'+botonesContacto(texto);
   if(tiene(t,["gracias","genial","perfecto","buenisimo","joya"]))return '<p>¡De nada! Si querés seguir, escribime o hablá directo con el estudio por WhatsApp.</p>'+botonesContacto(texto);
   if(tiene(t,["whatsapp","hablar","contacto","contactar","persona","humano","llamar","telefono","mail","correo","email"]))return '<p>Hablá directo con el estudio, te responde una persona:</p>'+botonesContacto(texto);
   if(tiene(t,["descuento","promo","promocion","oferta","combo","combos","juntos"]))return '<p>'+esc(D.combos.bajada)+'</p><ul>'+D.combos.lista.map(function(c){return '<li><b>'+esc(c.nombre)+':</b> '+esc(c.texto)+'</li>'}).join("")+'</ul>'+botonesContacto(texto);
@@ -261,7 +262,7 @@ function entender(texto){
   D.preguntas.forEach(function(q){var qt=normal(q[0]+" "+q[1]),n=0;ws.forEach(function(w){if(qt.indexOf(w.slice(0,5))>=0)n++});if(n>pts){pts=n;mejor=q}});
   var claves={tarda:2,demora:2,plazo:2,dias:2,cuando:1,pago:2,pagar:2,cuotas:2,anticipo:2,hosting:2,dominio:2,cambios:2,revision:2,suscripcion:2};
   if(mejor&&(pts>=2||ws.some(function(w){return claves[w]})))return '<p><b>'+esc(mejor[0])+'</b> '+explica(mejor[1])+'</p>';
-  return '<p>Mmm, eso no lo entendí del todo. Puedo contarte sobre branding, sitios web, tiendas online, contenido para redes, combos o cómo pedir tu presupuesto. También podés hablar con el estudio.</p><div class="chat-botones"><button type="button" class="chip asis-elegir">Ayudame a elegir un servicio</button><button type="button" class="chip asis-glos">Palabras del rubro</button></div>'+botonesContacto(texto);
+  return '<p>¡Buena pregunta! Para eso lo mejor es que te responda el estudio directo. Mientras, te cuento: hacemos branding, sitios web, tiendas online y contenido para redes, con planes de precio cerrado. ¿Qué tenés en mente para tu negocio?</p><div class="chat-botones"><button type="button" class="chip asis-elegir">Ayudame a elegir un servicio</button><button type="button" class="chip asis-glos">Palabras del rubro</button></div>'+botonesContacto(texto);
 }
 function botonesContacto(texto){return '<div class="chat-botones"><a class="chip chip-wa" href="'+wa("Hola, vengo de la web. "+texto)+'" target="_blank" rel="noopener">'+iconoWa+' WhatsApp</a><a class="chip" href="mailto:'+esc(D.contacto.email)+'">Mail</a></div>'}
 function pintarCharla(){
