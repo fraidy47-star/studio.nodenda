@@ -1,11 +1,11 @@
 // Editor del sitio institucional: guarda el HTML editado de cada sección.
 // Acceso con la contraseña del secreto EDITOR_PASSWORD (mínimo 10 caracteres).
 // También guarda los pedidos de los packs (ver pedidos.mjs).
-import { recibirPedido, manejarPedidosAdmin } from './pedidos.mjs';
+import { recibirPedido, recibirEvento, manejarPedidosAdmin } from './pedidos.mjs';
 
 export const PAGINAS_EDITABLES = [
   'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding', 'mantenimiento',
-  'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404', 'packs'
+  'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404'
 ];
 
 const MAX_HTML = 100000;
@@ -14,7 +14,7 @@ const COOKIE = 'nodenda_editor';
 const enc = new TextEncoder();
 
 export function esRutaEditor(pathname) {
-  return pathname === '/js/ediciones.js' || pathname === '/api/pedido' || pathname.startsWith('/api/editor/');
+  return pathname === '/js/ediciones.js' || pathname === '/api/pedido' || pathname === '/api/evento' || pathname.startsWith('/api/editor/');
 }
 
 function json(datos, status = 200, extra = {}) {
@@ -60,6 +60,7 @@ export async function manejarEditor(request, env, storage) {
 
   // El formulario público de los packs funciona aunque el editor esté apagado.
   if (url.pathname === '/api/pedido') return recibirPedido(request, storage);
+  if (url.pathname === '/api/evento') return recibirEvento(request, storage);
 
   const secreto = String(env?.EDITOR_PASSWORD || '');
   if (secreto.length < 10) {
@@ -89,7 +90,7 @@ export async function manejarEditor(request, env, storage) {
   if (url.pathname === '/api/editor/sesion' && method === 'GET') return json({ ok: true });
   if (url.pathname === '/api/editor/salir' && method === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
 
-  if (url.pathname.startsWith('/api/editor/pedido')) {
+  if (url.pathname.startsWith('/api/editor/pedido') || url.pathname === '/api/editor/embudo') {
     const r = await manejarPedidosAdmin(request, storage);
     if (r) return r;
   }

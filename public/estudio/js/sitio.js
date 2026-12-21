@@ -21,7 +21,7 @@ function dos(n){return (n<10?"0":"")+n}
 function lim(n){return Math.max(0,Math.min(1,n))}
 var main=uno("#contenido"), pagina=document.body.dataset.pagina, h="";
 /* ayudantes que usan las páginas de servicios (js/paginas.js) */
-var AYUDA={esc:esc,wa:wa,flecha:flecha,dos:dos,src:src,explica:explica,videoMuestra:videoMuestra,nodeSvg:nodeSvg,botonNode:botonNode,otros:otros,hosting:hosting,puntoColor:puntoColor,get iconoWa(){return iconoWa}};
+var AYUDA={esc:esc,wa:wa,flecha:flecha,dos:dos,src:src,explica:explica,videoMuestra:videoMuestra,nodeSvg:nodeSvg,botonNode:botonNode,otros:otros,hosting:hosting,puntoColor:puntoColor,pesos:pesos,get iconoWa(){return iconoWa}};
 var logo=uno(".marca").innerHTML;
 function flecha(f){return ' <span aria-hidden="true">'+(f||"→")+'</span>'}
 function servicio(id){return D.servicios.filter(function(x){return x.id===id})[0]}
@@ -81,25 +81,28 @@ function botonNode(texto){return '<button class="boton boton-node" type="button"
 function puntoColor(id){var sv=servicio(id);return '<i class="pc pc-'+(sv?sv.color:"fucsia")+'" aria-hidden="true"></i>'}
 function combos(corto){var C=D.combos;return '<section class="combos'+(corto?' combos-corto':'')+'" id="combos" data-node="combos"><div class="combos-cabeza"><p class="micro aparece">Combos</p><h2 class="aparece">'+esc(C.titulo)+'</h2><p class="grande aparece">'+esc(C.bajada)+'</p>'+(corto?'<a class="boton lleno aparece" href="servicios.html#combos">Ver combos'+flecha()+'</a></div></section>':'</div><div class="combos-lista">'+C.lista.map(function(c,i){return '<article class="combo aparece" style="--n:'+i+'"><div class="combo-puntos">'+c.servicios.map(puntoColor).join("")+'</div><small>Combo '+dos(i+1)+'</small><h3>'+esc(c.nombre)+'</h3><p>'+esc(c.texto)+'</p><a class="enlace" href="'+wa("Hola, quiero un presupuesto del Combo "+c.nombre+".")+'" target="_blank" rel="noopener">Pedir este combo'+flecha()+'</a></article>'}).join("")+'</div></section>')}
 function flujo(clase){var F=D.flujo;return '<section class="flujo '+(clase||"")+'" data-node="proceso"><p class="micro aparece">Presupuesto a medida</p><h2 class="aparece">'+esc(F.titulo)+'</h2><ol class="flujo-lista">'+F.pasos.map(function(x,i){return '<li class="aparece" style="--n:'+i+'"><span class="flujo-num">'+dos(i+1)+'</span><h3>'+esc(x[0])+'</h3><p>'+explica(x[1])+'</p></li>'}).join("")+'</ol></section>'}
-/* packs de lanzamiento: landing y web institucional con precio cerrado (datos en D.packs) */
-function textoPacks(){var K=D.packs;return K?K.lista.map(function(p){return p.nombre+" "+pesos(p.precio)}).join(" · "):""}
-function packs(principal){var K=D.packs;if(!K)return "";var en=principal?"":"packs.html";return '<section class="packs'+(principal?' packs-tapa':'')+'" id="packs" data-node="packs"><div class="packs-cabeza"><p class="micro aparece">'+esc(K.rotulo)+'</p>'+(principal?'<h1>'+lineas(K.titulo)+'</h1>':'<h2 class="aparece">'+K.titulo.map(esc).join("<br>")+'</h2>')+'<p class="grande aparece">'+esc(K.bajada)+'</p></div><div class="packs-lista">'+K.lista.map(function(p,i){return '<article class="pack pack-'+esc(p.color||"menta")+' aparece" style="--n:'+i+'">'+(p.destacado?'<span class="pack-sello">'+esc(p.destacado)+'</span>':'')+'<h3>'+esc(p.nombre)+'</h3><p class="pack-para">'+esc(p.para)+'</p><p class="pack-precio"><b>'+pesos(p.precio)+'</b><small>pago único</small></p><ul class="tildes">'+p.incluye.map(function(x){return '<li>'+explica(x)+'</li>'}).join("")+'</ul><dl class="pack-datos"><div><dt>Entrega</dt><dd>'+esc(p.plazo)+'</dd></div><div><dt>Cambios</dt><dd>'+esc(p.cambios)+'</dd></div></dl><a class="boton lleno" href="'+en+'?pack='+p.id+'#pedir" data-elige-pack="'+p.id+'">Quiero este pack'+flecha()+'</a></article>'}).join("")+'</div><p class="packs-nota aparece">'+esc(K.pago)+' '+esc(K.renovacion)+'</p></section>'}
-function pasosPacks(){var K=D.packs;return '<section class="packs-pasos" data-node="proceso"><p class="micro aparece">Cómo funciona</p><ol>'+K.pasos.map(function(x,i){return '<li class="aparece" style="--n:'+i+'"><span class="flujo-num">'+dos(i+1)+'</span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></li>'}).join("")+'</ol></section>'}
-function formPedido(){var K=D.packs,op='<span class="opc">(opcional)</span>';return '<section class="pedido" id="pedir" data-node="contacto"><div class="pedido-cabeza"><p class="micro aparece">Pedí tu pack</p><h2 class="aparece">Contanos tu idea.</h2><p class="aparece">'+esc(K.regla)+'</p></div><form class="form-pedido" novalidate>'+
-  '<fieldset class="elige-pack"><legend>¿Qué querés? *</legend>'+K.lista.map(function(p){return '<label class="opcion-pack"><input type="radio" name="pack" value="'+p.id+'"><span><b>'+esc(p.nombre)+'</b><small>'+pesos(p.precio)+'</small></span></label>'}).join("")+'</fieldset>'+
-  '<label>Tu nombre *<input name="nombre" autocomplete="name" maxlength="80" required></label>'+
+/* planes y precios: salen de D.ofertas (un solo lugar) */
+function planesDe(id){return ((D.ofertas||{})[id]||{}).planes||[]}
+function precioDesde(id){var P=planesDe(id);if(!P.length)return "";var m=Math.min.apply(null,P.map(function(p){return p.precio}));return (P.length>1?"Desde ":"")+pesos(m)}
+function textoPrecios(){return D.servicios.map(function(s){var P=planesDe(s.id);return P.length?s.nombre+": "+P.map(function(p){return p.nombre+" "+pesos(p.precio)}).join(", "):""}).filter(Boolean).join(". ")}
+/* formulario de solicitud (contacto.html): lo envía embudo.js a /api/pedido */
+function formSolicitud(){var op=' <span class="opc">(opcional)</span>';return '<form class="form-pedido" novalidate>'+
+  '<div class="sol-resumen" hidden></div>'+
+  '<label>Nombre y apellido *<input name="nombre" autocomplete="name" maxlength="80" required></label>'+
+  '<label>Nombre del negocio'+op+'<input name="negocio" autocomplete="organization" maxlength="100"></label>'+
+  '<div class="sol-fila"><label>Servicio que necesitás *<select name="servicio">'+D.servicios.map(function(s){return '<option value="'+s.id+'">'+esc(s.nombre)+'</option>'}).join("")+'<option value="otros">Otro proyecto o consulta a medida</option></select></label>'+
+  '<label>Plan'+op+'<select name="plan"></select></label></div>'+
+  '<label class="sol-adicional" hidden><input type="checkbox" name="adicional"> <span></span></label>'+
   '<label>Tu WhatsApp * <small class="ayuda-campo">Te escribimos acá dentro de las 48 horas.</small><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej: 264 463 5321" required></label>'+
-  '<label>Tu mail '+op+'<input name="email" type="email" autocomplete="email" maxlength="120"></label>'+
-  '<label>¿Qué querés en tu página? *<textarea name="quiere" rows="4" maxlength="3000" placeholder="A qué se dedica tu negocio, qué secciones querés y qué tiene que lograr la página." required></textarea></label>'+
-  '<label>¿Algo especial que quieras sumar o que ya tengas pensado? '+op+'<textarea name="especial" rows="3" maxlength="2000"></textarea></label>'+
-  '<label>Webs que te gusten o de referencia '+op+'<textarea name="referencias" rows="2" maxlength="2000" placeholder="Pegá los links, uno por línea"></textarea></label>'+
-  '<div class="campo-fotos"><p>Fotos o imágenes '+op+' <small class="ayuda-campo">Hasta 3: tu logo, tus productos o una idea que te guste.</small></p><label class="boton subir"><input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple>Elegir fotos</label><div class="fotos-previa" aria-live="polite"></div></div>'+
-  '<label>Tu Instagram '+op+'<input name="instagram" maxlength="200" placeholder="@tunegocio o el link"></label>'+
-  '<label>¿Ya tenés web y querés un rediseño? Pegá el link '+op+'<input name="webActual" maxlength="300" placeholder="tunegocio.com.ar"></label>'+
+  '<label>Instagram o sitio web actual'+op+'<input name="instagram" maxlength="300" placeholder="@tunegocio o tunegocio.com.ar"></label>'+
+  '<label>¿Qué necesitás? *<textarea name="quiere" rows="4" maxlength="3000" placeholder="A qué se dedica tu negocio y qué querés lograr." required></textarea></label>'+
+  '<label>Funcionalidades especiales que quieras sumar'+op+'<textarea name="especial" rows="3" maxlength="2000" placeholder="Ej: turnos online, catálogo, varios idiomas"></textarea></label>'+
+  '<label>Enlaces de referencia'+op+'<textarea name="referencias" rows="2" maxlength="2000" placeholder="Pegá los links que te gusten, uno por línea"></textarea></label>'+
+  '<div class="campo-fotos"><p>Imágenes, capturas, logos o documentos'+op+' <small class="ayuda-campo">Hasta 3 archivos: JPG, PNG, WEBP o PDF de hasta 1,4 MB.</small></p><label class="boton subir"><input type="file" name="archivos" accept="image/jpeg,image/png,image/webp,application/pdf" multiple>Adjuntar archivos</label><div class="fotos-previa" aria-live="polite"></div></div>'+
+  '<p class="sol-fuera">'+esc((D.solicitud||{}).fuera||"")+'</p>'+
   '<label class="trampa" aria-hidden="true">No completar<input name="sitio" tabindex="-1" autocomplete="off"></label>'+
   '<label class="acepto"><input type="checkbox" name="acepta"> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>'+
-  '<button class="boton lleno" type="submit">Enviar pedido'+flecha()+'</button><p class="aviso" role="status"></p></form></section>'}
-function masServicios(){var M=D.packs.masServicios;return '<section class="mas-servicios" data-node="servicios"><p class="micro aparece">Más servicios</p><h2 class="aparece">'+esc(M.titulo)+'</h2><p class="grande aparece">'+esc(M.bajada)+'</p><div class="mas-lista">'+M.ids.map(servicio).filter(Boolean).map(function(s,i){return '<a class="mas-item aparece" style="--n:'+i+'" href="'+s.pagina+'">'+puntoColor(s.id)+'<span><b>'+esc(s.nombre)+'</b><small>'+esc(s.frase)+'</small></span>'+flecha()+'</a>'}).join("")+'<a class="mas-item aparece" style="--n:'+M.ids.length+'" href="servicios.html#combos"><i class="pc pc-fucsia" aria-hidden="true"></i><span><b>Combos a medida</b><small>'+esc(D.combos.lista.map(function(c){return c.nombre}).join(", "))+'.</small></span>'+flecha()+'</a></div></section>'}
+  '<button class="boton lleno" type="submit">Enviar solicitud'+flecha()+'</button><p class="aviso" role="status"></p></form>'}
 function otros(){var O=D.otros;return '<section class="otros-proyectos" data-node="otros"><div class="op-arte" aria-hidden="true">'+nodeSvg("piensa")+'</div><div class="op-texto"><p class="micro aparece">'+esc(O.rotulo)+'</p><h2 class="aparece">'+esc(O.titulo)+'</h2><p class="grande aparece">'+esc(O.texto)+'</p><ul class="op-chips aparece">'+O.ejemplos.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><div class="botones aparece"><a class="boton lleno" href="'+wa(O.wa)+'" target="_blank" rel="noopener">'+iconoWa+esc(O.boton)+flecha()+'</a><a class="boton" href="contacto.html?servicio=otros">Usar el formulario'+flecha()+'</a></div></div></section>'}
 
 if(pagina==="inicio"){
@@ -108,11 +111,10 @@ if(pagina==="inicio"){
     '<div class="hero-signo" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="currentColor" d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z"/><circle class="s-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg></div>'+
     '<div class="hero-texto">'+
       '<h1 class="h-titulo"><span class="sr">'+esc(P.titulo.join(" ")+" "+P.final)+'</span><span aria-hidden="true">'+P.titulo.map(function(l,k){return '<span class="l"><span style="--i:'+k+'">'+esc(l)+'</span></span>'}).join("")+'<span class="l"><span class="forma" style="--i:'+P.titulo.length+'">'+(/[.!?]$/.test(P.final)?esc(P.final.slice(0,-1))+'<i class="f-punto">'+esc(P.final.slice(-1))+'</i>':esc(P.final))+'</span></span></span></h1>'+
-      '<div class="h-abajo"><p>Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema.</p><div><a class="p-boton" href="'+(D.packs?"#packs":"contacto.html")+'">'+esc(P.boton1)+flecha()+'</a><a class="p-boton linea" href="#elegir">'+esc(P.boton2)+'</a></div></div>'+
+      '<div class="h-abajo"><p>Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema.</p><div><a class="p-boton" href="contacto.html">'+esc(P.boton1)+flecha()+'</a><a class="p-boton linea" href="#elegir">'+esc(P.boton2)+'</a></div></div>'+
     '</div></section>';
   /* ?mini (la pantallita de la entrada) solo muestra la portada: el resto no se arma, así el celu no lo procesa dos veces más */
   if(!mini){
-  h+=packs(false);
   var F=[["web",4,10,30,.9,-3],["lanzamiento/historia",56,4,17,1.7,4],["post",72,46,22,1.2,-2],["tienda",30,58,24,.6,2],["redes",8,62,18,1.5,-5],["branding",46,30,16,2.1,3],["lanzamiento/publicacion",84,8,13,1.9,-4]];
   /* "Marca + web + tienda + redes": la misma composición en el celu y en la compu (en la compu las fotos van a los costados) */
   if(true){
@@ -124,7 +126,7 @@ if(pagina==="inicio"){
   h+='<section class="curva"><div class="equipos" aria-hidden="true"><div class="eq-compu"><div class="eq-tapa"><div class="eq-pantalla"><div class="eq-nav"><i></i><i></i><i></i><b></b></div><img src="img/equipos/web.jpg" alt="" loading="lazy" decoding="async"></div></div><div class="eq-base"></div></div><div class="eq-tablet"><div class="eq-pantalla"><img src="img/equipos/marca.jpg" alt="" loading="lazy" decoding="async"></div></div><div class="eq-celu"><div class="eq-pantalla"><img src="img/equipos/tienda.jpg" alt="" loading="lazy" decoding="async"></div></div></div><div class="node-asoma aparece" aria-hidden="true">'+nodeSvg()+'</div><h2 class="cae">'+esc(D.intro.titulo).split(" ").map(function(w,i){return '<span style="--i:'+i+'">'+w+'</span>'}).join(" ")+'</h2><p class="aparece">'+esc(D.intro.texto)+'</p></section>';
   var E=D.elegir,pres=E.opciones.map(function(o){return D.servicios.filter(function(x){return x.nombre===o.servicio})[0]}).filter(Boolean);
   h+='<div class="elegir-titulo" id="elegir"><h2>'+esc(E.titulo)+' ↓</h2></div>';
-  h+='<section class="servicios" id="servicios" data-node="servicios">'+pres.map(function(s,i){var o=E.opciones[i]||{};return '<article class="servicio n-'+s.id+'"><a class="foto" href="'+s.pagina+'" tabindex="-1" aria-hidden="true"><img src="'+src(o.img||s.img)+'" alt="" loading="lazy"></a><div><p class="para"><small>'+dos(i+1)+'</small>'+esc(o.frase||"")+'</p><h3>'+esc(s.nombre)+'</h3><p class="que">'+esc(s.frase)+'</p><h4>Qué incluye</h4><ul class="tildes">'+(s.resumen||s.incluye).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><a class="enlace" href="'+s.pagina+'">Ver qué incluye'+flecha()+'</a></div></article>'}).join("")+'</section>';
+  h+='<section class="servicios" id="servicios" data-node="servicios">'+pres.map(function(s,i){var o=E.opciones[i]||{};return '<article class="servicio n-'+s.id+'"><a class="foto" href="'+s.pagina+'" tabindex="-1" aria-hidden="true"><img src="'+src(o.img||s.img)+'" alt="" loading="lazy"></a><div><p class="para"><small>'+dos(i+1)+'</small>'+esc(o.frase||"")+'</p><h3>'+esc(s.nombre)+'</h3><p class="que">'+esc(s.frase)+'</p><h4>Qué incluye</h4><ul class="tildes">'+(s.resumen||s.incluye).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+(precioDesde(s.id)?'<p class="sv-precio"><b>'+esc(precioDesde(s.id))+'</b><small>ARS</small></p>':'')+'<div class="sv-acciones"><a class="boton lleno" href="'+s.pagina+'#planes" data-ev="ver_planes" data-sv="'+s.id+'">Ver planes'+flecha()+'</a><a class="enlace" href="'+s.pagina+'#incluye">Qué incluye'+flecha()+'</a></div></div></article>'}).join("")+'</section>';
   h+=combos(true);
   var huecos={a:"frase/web",b:"frase/celular",c:"frase/redes"};
   if(celu&&D.fraseCelu)h+='<section class="frase frase-celu" aria-label="'+esc(D.fraseCelu.map(function(b){return b.texto}).join(" "))+'">'+D.fraseCelu.map(function(b,i){return '<div class="fb '+(i%2?"izq":"der")+'"><p class="ft" aria-hidden="true">'+b.texto.split(" ").map(function(w){return '<span class="p">'+esc(w)+'</span>'}).join(" ")+'</p><figure aria-hidden="true"><img src="'+src(b.img)+'" alt="" loading="lazy"></figure></div>'}).join("")+'</section>';
@@ -133,8 +135,6 @@ if(pagina==="inicio"){
   var T=["web","post","tienda","redes","branding","banner","lanzamiento/historia","lanzamiento/publicacion","lanzamiento/carrusel","frase/web","frase/celular","lanzamiento/identidad"];
   h+='<section class="anillo" data-node="ayuda"><div class="escena"><div class="teatro" aria-hidden="true"><div class="tambor">'+T.map(function(n,i){return '<img src="'+src(n)+'" alt="" loading="lazy" style="--i:'+i+'">'}).join("")+'</div></div><h2>'+esc(D.cierre.titulo)+'</h2><a class="boton lleno" href="contacto.html">'+esc(D.cierre.boton)+flecha()+'</a></div></section>';
   }
-}else if(pagina==="packs"&&D.packs){
-  h+=packs(true)+pasosPacks()+formPedido()+masServicios();
 }else if(pagina==="servicios"&&window.PAGINAS){
   h+=window.PAGINAS.servicios(AYUDA);
 }else if(servicio(pagina)&&window.PAGINAS){
@@ -151,9 +151,10 @@ if(pagina==="inicio"){
   h+=cabecera(LG.titulo,LG.bajada)+'<section class="legales">'+LG.secciones.map(function(s){return '<h2>'+esc(s[0])+'</h2><p>'+rell(s[1])+'</p>'}).join("")+'</section>';
 }else if(pagina==="contacto"){
   h+=cabecera("Contanos qué estás construyendo.",D.ayuda);
-  h+='<section class="formulario"><form novalidate><label>Tu nombre<input name="nombre" autocomplete="name" required></label><label>Qué necesitás<select name="servicio">'+D.servicios.map(function(s){return '<option value="'+s.id+'">'+esc(s.nombre)+'</option>'}).join("")+'<option value="otros">Otro proyecto o consulta a medida</option><option value="">No lo sé todavía</option></select></label><label>Contanos un poco<textarea name="mensaje" rows="4" required></textarea></label><button class="boton lleno" type="submit">Enviar consulta'+flecha()+'</button><p class="aviso" role="status"></p></form><div class="directo" data-node="contacto"><p>O escribinos directo</p><a class="boton lleno" href="'+wa("Hola, vengo de la web de Studio Nodenda.")+'" target="_blank" rel="noopener">'+iconoWa+' WhatsApp'+flecha("↗")+'</a><a class="boton" href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a></div></section>';
+  var directo_html='<div class="directo" data-node="contacto"><p>O escribinos directo</p><a class="boton lleno" href="'+wa("Hola, vengo de la web de Studio Nodenda.")+'" target="_blank" rel="noopener">'+iconoWa+' WhatsApp'+flecha("↗")+'</a><a class="boton" href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a></div></section>';
+  h+='<section class="solicitud" id="solicitud" data-node="contacto">'+formSolicitud()+directo_html;
 }
-h+='<footer class="pie">'+(pagina==="contacto"?'':'<div class="llamado"><h2>¿Empezamos?</h2><div class="llamado-botones"><a class="boton lleno" href="contacto.html">Contanos qué necesitás'+flecha()+'</a><a class="boton boton-wa" href="'+wa("Hola, quiero hacer una consulta.")+'" target="_blank" rel="noopener">'+iconoWa+'Escribinos por WhatsApp</a></div></div>')+'<nav aria-label="Secciones"><div>'+D.servicios.map(function(s){return '<a href="'+s.pagina+'">'+esc(s.nombre)+'</a>'}).join("")+'</div><div><a href="index.html">Inicio</a><a href="packs.html">Packs con precio</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a><a href="'+wa()+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a><a href="https://www.instagram.com/'+esc(D.contacto.instagram)+'/" target="_blank" rel="noopener">Instagram @'+esc(D.contacto.instagram)+'</a></div></nav><div class="gigante">'+logo+'</div><div class="legal"><span>© '+new Date().getFullYear()+' Studio Nodenda. Todos los derechos reservados. Prohibida la copia o reproducción total o parcial del diseño y el contenido de este sitio sin autorización.</span><span class="legal-links"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></span></div></footer>';
+h+='<footer class="pie">'+(pagina==="contacto"?'':'<div class="llamado"><h2>¿Empezamos?</h2><div class="llamado-botones"><a class="boton lleno" href="contacto.html">Contanos qué necesitás'+flecha()+'</a><a class="boton boton-wa" href="'+wa("Hola, quiero hacer una consulta.")+'" target="_blank" rel="noopener">'+iconoWa+'Escribinos por WhatsApp</a></div></div>')+'<nav aria-label="Secciones"><div>'+D.servicios.map(function(s){return '<a href="'+s.pagina+'">'+esc(s.nombre)+'</a>'}).join("")+'</div><div><a href="index.html">Inicio</a><a href="como-trabajamos.html">Cómo trabajamos</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a><a href="'+wa()+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+esc(D.contacto.email)+'" target="_blank" rel="noopener">'+esc(D.contacto.email)+'</a><a href="https://www.instagram.com/'+esc(D.contacto.instagram)+'/" target="_blank" rel="noopener">Instagram @'+esc(D.contacto.instagram)+'</a></div></nav><div class="gigante">'+logo+'</div><div class="legal"><span>© '+new Date().getFullYear()+' Studio Nodenda. Todos los derechos reservados. Prohibida la copia o reproducción total o parcial del diseño y el contenido de este sitio sin autorización.</span><span class="legal-links"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></span></div></footer>';
 main.innerHTML=h;
 /* SEO: preguntas frecuentes como datos estructurados para Google (salen de datos.js, así siempre coinciden) */
 var FAQ=pagina==="preguntas"?D.preguntas:(servicio(pagina)&&D.paginas&&D.paginas[pagina]&&D.paginas[pagina].preguntas);
@@ -220,11 +221,11 @@ var CLAVES={
   otros:["catalogo","menu","carta","mini app","app","aplicacion","editorial","revista","folleto","algo distinto","a medida","puntual"]
 };
 function respServicio(sv){
-  return '<p><b>'+esc(sv.nombre)+'.</b> '+esc(sv.frase)+'</p><p>'+esc(sv.resuelve)+'</p>'+
-    '<div class="chat-botones"><a class="chip" href="'+sv.pagina+'#incluye">Ver qué incluye</a><a class="chip chip-wa" href="'+wa("Hola, quiero un presupuesto de "+sv.nombre+".")+'" target="_blank" rel="noopener">'+iconoWa+' Pedir presupuesto</a></div>';
+  return '<p><b>'+esc(sv.nombre)+'.</b> '+esc(sv.frase)+'</p><p>'+esc(sv.resuelve)+'</p>'+(precioDesde(sv.id)?'<p>'+esc(precioDesde(sv.id))+' ('+esc(planesDe(sv.id).map(function(p){return p.nombre+" "+pesos(p.precio)}).join(", "))+').</p>':'')+
+    '<div class="chat-botones"><a class="chip" href="'+sv.pagina+'#planes">Ver planes</a><a class="chip chip-wa" href="'+wa("Hola, quiero un presupuesto de "+sv.nombre+".")+'" target="_blank" rel="noopener">'+iconoWa+' Pedir presupuesto</a></div>';
 }
 function respOtros(texto){return '<p>'+esc(D.otros.titulo)+' '+esc(D.otros.texto)+'</p>'+botonesContacto(texto)}
-function respPresupuesto(texto){return (D.packs?'<p>Tenemos packs con precio cerrado: '+esc(textoPacks())+', en un solo pago y con dominio y hosting el primer año.</p><div class="chat-botones"><a class="chip" href="packs.html">Ver los packs</a></div><p>Lo demás (branding, tiendas y contenido) se cotiza a medida.':'<p>No publicamos precios fijos: cada proyecto se cotiza a medida.')+' Con lo que nos contás te armamos un presupuesto personalizado, con alcance cerrado, rondas de revisión claras y validez de '+esc(D.validez)+'.</p>'+botonesContacto(texto)}
+function respPresupuesto(texto){var t=textoPrecios();return (t?'<p>Cada servicio tiene planes con precio cerrado: '+esc(t)+'.</p><p>En la página de cada servicio elegís el plan y te armamos el pedido. Lo que quede fuera del plan se cotiza aparte.</p>':'<p>Cada proyecto se cotiza a medida.</p>')+botonesContacto(texto)}
 function entender(texto){
   var t=normal(texto),svs=[],hayOtros=false;
   Object.keys(CLAVES).forEach(function(k){if(tiene(t,CLAVES[k])){if(k==="otros")hayOtros=true;else svs.push(servicio(k))}});
@@ -235,7 +236,7 @@ function entender(texto){
   if(tiene(t,["descuento","promo","promocion","oferta","combo","combos","juntos"]))return '<p>'+esc(D.combos.bajada)+'</p><ul>'+D.combos.lista.map(function(c){return '<li><b>'+esc(c.nombre)+':</b> '+esc(c.texto)+'</li>'}).join("")+'</ul>'+botonesContacto(texto);
   var G=AS.glosario||[],g=null;G.forEach(function(x){if(g)return;var ws=(x.buscar||[x.termino]).map(normal);if(tiene(t,ws)&&(tiene(t,["que es","que significa","significa","que quiere decir","explica","explicame"])||t.split(" ").length<=3))g=x});
   if(g)return '<p><b>'+esc(g.termino)+':</b> '+esc(g.texto)+'</p>';
-  if(D.packs&&tiene(t,["landing","institucional","pack","packs"]))return respPresupuesto(texto);
+  if(D.ofertas&&tiene(t,["landing","institucional","pack","packs","plan","planes"]))return respPresupuesto(texto);
   if(svs.length===1&&!plata)return respServicio(svs[0]);
   if(svs.length>1)return '<p>Eso se puede armar en combo, con todo bajo una misma dirección:</p>'+svs.map(function(s){return respServicio(s)}).join("");
   if(plata)return respPresupuesto(texto);
@@ -336,8 +337,8 @@ document.addEventListener("keydown",function(e){
 var iaApagada=false;
 function contextoNodo(){
   var L=[];
-  if(D.packs){L.push("PACKS CON PRECIO CERRADO (se piden en nodenda.shop/packs): "+D.packs.lista.map(function(p){return p.nombre+" "+pesos(p.precio)+" ("+p.incluye.join("; ")+"; entrega "+p.plazo+"; "+p.cambios+")"}).join(" | ")+". "+D.packs.pago+" "+D.packs.renovacion+" Extra opcional: "+D.packs.extra.nombre+" por "+pesos(D.packs.extra.precio)+". "+D.packs.regla);L.push("")}
-  L.push("Fuera de los packs no hay precios publicados: cada proyecto se cotiza a medida con un presupuesto personalizado (servicio suelto, con extras o combo), con alcance cerrado, rondas de revisión claras y validez de "+D.validez+".");
+  if(D.ofertas){L.push("PLANES CON PRECIO CERRADO EN PESOS ARGENTINOS (se eligen en la página de cada servicio):");D.servicios.forEach(function(sv){var O=D.ofertas[sv.id];if(!O)return;O.planes.forEach(function(p){L.push("- "+sv.nombre+", "+p.nombre+": "+pesos(p.precio)+". "+p.para+" Incluye: "+p.incluye.join("; ")+(p.noIncluye?". No incluye: "+p.noIncluye.join("; "):""))});if(O.nota)L.push("  "+O.nota)});L.push("")}
+  L.push("Lo que no entra en un plan se cotiza a medida con un presupuesto personalizado (servicio suelto, con extras o combo), con alcance cerrado, rondas de revisión claras y validez de "+D.validez+".");
   D.servicios.forEach(function(sv){L.push("");L.push("SERVICIO "+sv.numero+": "+sv.nombre);L.push("Qué es: "+sv.frase);L.push("Qué resuelve: "+sv.resuelve);L.push("Incluye: "+sv.incluye.join("; "));L.push("No incluye: "+sv.noIncluye.join("; ")+(sv.nota?". "+sv.nota:""));L.push("Personalización: "+sv.personaliza)});
   L.push("");L.push("COMBOS: "+D.combos.bajada);D.combos.lista.forEach(function(c){L.push("- Combo "+c.nombre+": "+c.texto)});
   L.push("");L.push("OTROS PROYECTOS Y CONSULTAS A MEDIDA ("+D.otros.ejemplos.join(", ")+"): "+D.otros.texto);
@@ -495,22 +496,6 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(e){carVisi
 /* "¿Qué necesitás?": lleva al plan y lo hace brillar */
 todos("[data-plan]").forEach(function(a){a.addEventListener("click",function(){var pl=document.getElementById(a.getAttribute("data-plan"));if(!pl)return;pl.classList.add("visto");pl.classList.remove("brilla");void pl.offsetWidth;setTimeout(function(){pl.classList.add("brilla")},quieto?0:450)})});
 
-/* formulario */
-var form=uno(".formulario form");
-if(form){
-var q=new URLSearchParams(location.search),qs=q.get("servicio"),qp=q.get("plan");
-if(qs&&(servicio(qs)||qs==="otros"))form.servicio.value=qs;
-if(qs==="otros")form.mensaje.value="Tengo un proyecto distinto: ";
-form.addEventListener("submit",function(e){
-  e.preventDefault();
-  var f=e.target,av=uno(".aviso",f),c=D.contacto;
-  if(!f.nombre.value.trim()||!f.mensaje.value.trim()){av.textContent="Completá tu nombre y contanos un poco.";return}
-  var t="Hola, soy "+f.nombre.value.trim()+". Me interesa: "+f.servicio.options[f.servicio.selectedIndex].text+". "+f.mensaje.value.trim();
-  if(c.destinoFormulario==="email"&&c.email)location.href="mailto:"+c.email+"?subject="+encodeURIComponent("Consulta desde la web")+"&body="+encodeURIComponent(t);
-  else if(c.whatsapp)window.open("https://wa.me/"+c.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener");
-  else av.textContent="Tu consulta todavía no se envió: falta cargar el WhatsApp o el correo del estudio.";
-});
-}
 
 /* movimiento ligado al desplazamiento */
 var barra=uno(".barra"),heroIni=pagina==="inicio"?uno(".hero"):null; /* en el inicio la barra queda verde mientras está sobre la portada, así no tapa el cable del foco */

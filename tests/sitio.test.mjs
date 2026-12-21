@@ -132,12 +132,14 @@ test('Las páginas traen su texto en el HTML para buscadores que no ejecutan Jav
   });
 });
 
-test('El formulario de packs guarda el pedido y se ve en la bandeja del editor', async () => {
+test('El formulario de solicitud guarda el pedido con el precio de datos.js y se ve en la bandeja', async () => {
   await conServidor({ EDITOR_PASSWORD: 'clave-de-prueba-123' }, async (base) => {
     const foto = 'data:image/jpeg;base64,' + Buffer.from('foto de prueba').toString('base64');
+    const pdf = 'data:application/pdf;base64,' + Buffer.from('%PDF-1.4 prueba').toString('base64');
     const pedido = {
-      pack: 'landing', nombre: 'Ana Prueba', whatsapp: '+54 9 264 555-1234', quiere: 'Una landing para mi panadería con el menú.',
-      referencias: ['ejemplo.com', 'javascript:alert(1)'], instagram: '@panaderia.ana', webActual: '', acepta: true, creativos: true, fotos: [foto]
+      servicio: 'web', plan: 'landing', adicional: 'esencial', nombre: 'Ana Prueba', negocio: 'Panadería Ana', whatsapp: '264 555-1234',
+      quiere: 'Una landing para mi panadería con el menú.', referencias: ['ejemplo.com', 'javascript:alert(1)'], instagram: '@panaderia.ana',
+      acepta: true, fotos: [foto, pdf], total: 1
     };
     const mal = await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, acepta: false }) });
     assert.equal(mal.status, 400);
@@ -148,7 +150,9 @@ test('El formulario de packs guarda el pedido y se ve en la bandeja del editor',
     const r = await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify(pedido) });
     assert.equal(r.status, 200);
     const ok = await r.json();
-    assert.equal(ok.total, 215000);
+    assert.equal(ok.total, 288000); // 210.000 + 78.000, calculado en el servidor
+    const sinPlan = await (await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, servicio: 'otros', plan: '', adicional: 'esencial', fotos: [] }) })).json();
+    assert.equal(sinPlan.total, 0);
 
     const sinSesion = await fetch(`${base}/api/editor/pedidos`);
     assert.equal(sinSesion.status, 401);
@@ -160,12 +164,14 @@ test('El formulario de packs guarda el pedido y se ve en la bandeja del editor',
     const p = pedidos.find((x) => x.id === ok.id);
     assert.ok(p);
     assert.equal(p.whatsapp, '5492645551234');
+    assert.equal(p.planNombre, 'Landing page');
+    assert.equal(p.adicionalNombre, 'Pack Esencial');
     assert.deepEqual(p.referencias, ['https://ejemplo.com/']);
     assert.equal(p.instagram, 'https://www.instagram.com/panaderia.ana/');
-    assert.equal(p.estado, 'nuevo');
-    const img = await fetch(`${base}/api/editor/pedido-foto?id=${p.id}&n=0`, { headers: { cookie } });
-    assert.equal(img.headers.get('content-type'), 'image/jpeg');
-    assert.equal(Buffer.from(await img.arrayBuffer()).toString(), 'foto de prueba');
+    assert.equal(p.fotos, 2);
+    const img = await fetch(`${base}/api/editor/pedido-foto?id=${p.id}&n=1`, { headers: { cookie } });
+    assert.equal(img.headers.get('content-type'), 'application/pdf');
+    assert.equal(Buffer.from(await img.arrayBuffer()).toString(), '%PDF-1.4 prueba');
     const est = await fetch(`${base}/api/editor/pedido-estado`, { method: 'POST', headers: { cookie }, body: JSON.stringify({ id: p.id, estado: 'contactado' }) });
     assert.equal(est.status, 200);
     await est.arrayBuffer();
@@ -177,11 +183,49 @@ test('El formulario de packs guarda el pedido y se ve en la bandeja del editor',
   });
 });
 
-test('La página de packs trae precios y formulario en el HTML', async () => {
+test('El embudo cuenta eventos anónimos y se ven en /editar', async () => {
+  await conServidor({ EDITOR_PASSWORD: 'clave-de-prueba-123' }, async (base) => {
+    for (const d of ['web:landing', 'web:landing', 'tienda:diseno']) {
+      const r = await fetch(`${base}/api/evento`, { method: 'POST', body: JSON.stringify({ e: 'plan_elegido', d }) });
+      assert.equal(r.status, 200);
+      await r.arrayBuffer();
+    }
+    const malo = await fetch(`${base}/api/evento`, { method: 'POST', body: JSON.stringify({ e: 'cualquier_cosa' }) });
+    assert.equal(malo.status, 400);
+    await malo.arrayBuffer();
+    const ingreso = await fetch(`${base}/api/editor/ingresar`, { method: 'POST', body: JSON.stringify({ password: 'clave-de-prueba-123' }) });
+    const cookie = ingreso.headers.get('set-cookie').split(';')[0];
+    await ingreso.arrayBuffer();
+    const { eventos } = await (await fetch(`${base}/api/editor/embudo`, { headers: { cookie } })).json();
+    assert.equal(eventos.plan_elegido['web:landing'], 2);
+    assert.equal(eventos.plan_elegido['tienda:diseno'], 1);
+  });
+});
+
+test('Los precios salen de un solo lugar: datos.js y el servidor coinciden', async () => {
+  const { cargarDatos } = await import('../scripts/prerender.mjs');
+  const { OFERTAS } = await import('../src/ofertas.generado.mjs');
+  const D = cargarDatos(new URL('../public/estudio/js/datos.js', import.meta.url).pathname);
+  for (const [id, O] of Object.entries(D.ofertas).filter(([k]) => OFERTAS[k])) {
+    assert.equal(JSON.stringify(O.planes.map((p) => [p.id, p.precio])), JSON.stringify(OFERTAS[id].planes.map((p) => [p.id, p.precio])), id);
+  }
+  assert.equal(OFERTAS.web.planes[0].precio, 210000);
+  assert.equal(OFERTAS.redes.planes[1].precio, 135000);
+});
+
+test('Las páginas de servicio traen sus planes y precios en el HTML', async () => {
   await conServidor({}, async (base) => {
-    const html = await (await fetch(`${base}/packs.html`)).text();
-    assert.match(html, /Landing page: \$190\.000/);
-    assert.match(html, /Web institucional: \$330\.000/);
-    assert.match(html, /js\/packs\.js/);
+    const casos = {
+      '/sitios-web.html': [/Landing page: \$210\.000/, /Sitio web institucional: \$350\.000/],
+      '/contenido.html': [/Pack Esencial: \$78\.000/, /Pack Integral: \$135\.000/],
+      '/tiendas.html': [/Diseño visual de tienda existente: \$150\.000/, /Diseño \+ configuración inicial: \$340\.000/],
+      '/branding.html': [/Identidad visual: \$150\.000/],
+      '/index.html': [/Desde \$210\.000/, /Desde \$78\.000/]
+    };
+    for (const [ruta, patrones] of Object.entries(casos)) {
+      const html = await (await fetch(`${base}${ruta}`)).text();
+      for (const p of patrones) assert.match(html, p, `${ruta} ${p}`);
+      assert.match(html, /js\/embudo\.js/, ruta);
+    }
   });
 });

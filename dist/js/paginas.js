@@ -74,6 +74,22 @@ function cierre(lineas,enlace,boton,H,clase){
 var FOTOS_TAPA={branding:["proyectos/branding-5","proyectos/branding-1"],web:["frase/web","equipos/web"],tienda:["tienda","equipos/tienda"],redes:["redes","proyectos/redes-1"]};
 var MUESTRAS={branding:[],web:[],tienda:[],redes:[]};
 var COLOR_PANEL=["var(--fucsia)","var(--acero)","var(--electrico)","var(--lila)","var(--verde)"];
+/* ---------- planes de cada servicio: precios de D.ofertas, el botón abre el embudo (embudo.js) ---------- */
+function planes(H,s){
+  var O=(D.ofertas||{})[s.id];if(!O||!O.planes.length)return "";
+  var uno=O.planes.length===1;
+  return '<section class="pg-planes t-'+s.id+(uno?' pg-planes-uno':'')+'" id="planes" data-node="planes"><div class="pg-planes-cab">'+rotulo(uno?"Plan y precio":"Planes y precios",H)+'<h2 class="pg-h2">'+titulo([O.titulo],H)+'</h2></div>'+
+    '<div class="pg-planes-lista">'+O.planes.map(function(p,i){
+      return '<article class="plan-card'+(p.destacado?' plan-top':'')+' pg-rv" style="--n:'+i+'">'+(p.destacado?'<span class="plan-sello">'+H.esc(p.destacado)+'</span>':'')+
+        '<h3>'+H.esc(p.nombre)+'</h3><p class="plan-para">'+H.esc(p.para)+'</p>'+
+        (p.piezas?'<ul class="plan-piezas" aria-label="Piezas incluidas">'+p.piezas.map(function(x){return '<li><b>'+x[0]+'</b><span>'+H.esc(x[1])+'</span></li>'}).join("")+'</ul>':'')+
+        '<p class="plan-precio"><b>'+H.pesos(p.precio)+'</b><small>ARS</small></p>'+
+        (p.piezas?'':'<ul class="tildes">'+p.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>')+
+        (p.noIncluye&&p.noIncluye.length?'<p class="plan-no">No incluye: '+p.noIncluye.map(H.esc).join(", ")+'.</p>':'')+
+        '<button type="button" class="boton lleno" data-elegir-plan="'+H.esc(s.id)+':'+H.esc(p.id)+'">Elegir este plan'+H.flecha()+'</button></article>'}).join("")+'</div>'+
+    (O.nota?'<p class="pg-nota pg-rv">'+H.esc(O.nota)+'</p>':'')+'</section>';
+}
+
 /* ---------- portada de cada servicio: escena en 3 capas (fondo, pieza principal, satélites) ---------- */
 var ICONO_CARRO='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>';
 function tapaArte(s,fotos){
@@ -107,7 +123,7 @@ function servicio(H,s,G){
     '<div class="pg-tapa-texto"><p class="pg-pastilla pg-sube" style="animation-delay:.2s"><i aria-hidden="true"></i>'+H.esc(s.numero)+' · '+H.esc(s.nombre)+'</p>'+
     '<h1>'+titulo(G.frase||[s.nombre],H)+'</h1>'+
     '<p class="pg-sube pg-tapa-bajada">'+H.esc(s.frase)+'</p>'+
-    '<div class="botones pg-sube" style="animation-delay:1.1s"><a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(G.boton||"Pedir presupuesto")+H.flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+H.flecha("↓")+'</a></div></div>'+
+    '<div class="botones pg-sube" style="animation-delay:1.1s">'+((D.ofertas||{})[s.id]?'<a class="boton lleno" href="#planes">Ver planes y precios'+H.flecha("↓")+'</a><a class="boton" href="#incluye">Ver qué incluye'+H.flecha("↓")+'</a>':'<a class="boton lleno" href="'+hablar+'" target="_blank" rel="noopener">'+H.iconoWa+H.esc(G.boton||"Pedir presupuesto")+H.flecha()+'</a><a class="boton" href="#incluye">Ver qué incluye'+H.flecha("↓")+'</a>')+'</div></div>'+
     tapaArte(s,fotos)+
   '</section>';
   /* 2. qué resuelve, palabra por palabra */
@@ -133,6 +149,8 @@ function servicio(H,s,G){
   /* 7. cómo lo hacemos */
   var MINI=(window.PAGINAS_PROCESO_MINI||{})[s.id]||[];
   if(G.proceso)h+='<section class="pg-proceso pg-proceso-'+s.id+'" data-escena="proceso" style="--n:'+G.proceso.length+'"><div class="pg-proceso-stick"><div class="pg-proceso-txt">'+rotulo("Cómo lo hacemos",H)+'<p class="pg-cuenta"><span>01</span> / '+H.dos(G.proceso.length)+'</p><ol>'+G.proceso.map(function(p,i){return '<li data-k="'+i+'"><strong>'+H.esc(p[0])+'</strong><span>'+H.esc(p[1])+'</span></li>'}).join("")+'</ol></div><div class="pg-proceso-arte" aria-hidden="true">'+(s.id==="redes"?'<div class="pg-historias">'+G.proceso.map(function(){return '<i><b></b></i>'}).join("")+'</div>':'')+G.proceso.map(function(p,i){return '<div class="pg-panel" data-k="'+i+'" style="--c:'+COLOR_PANEL[i%COLOR_PANEL.length]+'">'+(s.id==="redes"?'<span class="pg-hist-top"><i>N</i><b>nodenda</b><small>paso '+(i+1)+'</small></span>':'<span class="pg-mono">'+H.dos(i+1)+'</span>')+(MINI[i]?'<div class="pg-mini">'+MINI[i]+'</div>':'')+'<strong'+(p[0].length>16?' class="largo"':'')+'>'+H.esc(p[0])+'</strong></div>'}).join("")+'</div></div></section>';
+  /* 7b. planes y precios */
+  h+=planes(H,s);
   /* 8. qué incluye y qué no */
   h+='<section class="pg-alcance" id="incluye" data-node="alcance"><div class="pg-alc-cab pg-rv"><p class="pg-mono">Alcance completo de referencia</p><h2>Qué incluye <em>y qué no</em></h2></div>'+
     '<div class="pg-tabla pg-rv" role="table" aria-label="Qué incluye y qué no incluye '+H.esc(s.nombre)+'"><div class="pg-tabla-fila cab" role="row"><span role="columnheader">Detalle</span><span role="columnheader">Incluido</span></div>'+

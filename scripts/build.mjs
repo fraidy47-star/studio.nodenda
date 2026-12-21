@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { prerenderDist } from './prerender.mjs';
+import { prerenderDist, cargarDatos } from './prerender.mjs';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -29,6 +29,20 @@ export function buildProyecto() {
   fs.rmSync(path.join(DIST_DIR, 'estudio'), { recursive: true, force: true });
 }
 
+// Los precios viven en datos.js; el servidor los usa para validar pedidos y calcular totales.
+export function generarOfertas() {
+  const D = cargarDatos(path.join(PUBLIC_DIR, 'estudio', 'js', 'datos.js'));
+  const ofertas = {};
+  for (const s of D.servicios) {
+    const O = D.ofertas && D.ofertas[s.id];
+    if (O) ofertas[s.id] = { nombre: s.nombre, planes: O.planes.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, recomienda: p.recomienda || null })) };
+  }
+  const texto = '// Generado por scripts/build.mjs desde public/estudio/js/datos.js. No editar a mano.\n' +
+    'export const OFERTAS = ' + JSON.stringify(ofertas, null, 2) + ';\n';
+  fs.writeFileSync(path.join(ROOT, 'src', 'ofertas.generado.mjs'), texto);
+}
+
+generarOfertas();
 buildProyecto();
 const prerenderizadas = prerenderDist(DIST_DIR);
 console.log(`Build completo en dist/ (${prerenderizadas} páginas con texto para buscadores)`);

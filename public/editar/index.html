@@ -16,6 +16,7 @@
 </form>
 <nav id="pestanas" class="pestanas" hidden aria-label="Secciones del panel">
   <button type="button" data-pestana="pedidos" aria-pressed="true">Pedidos <span id="nuevos"></span></button>
+  <button type="button" data-pestana="embudo" aria-pressed="false">Embudo</button>
   <button type="button" data-pestana="editor" aria-pressed="false">Editar el sitio</button>
 </nav>
 <main id="pedidos" hidden>
@@ -26,6 +27,11 @@
   </header>
   <p class="aviso pedidos-aviso" role="status"></p>
   <div id="lista-pedidos" class="lista-pedidos"></div>
+</main>
+<main id="embudo" hidden>
+  <header><p class="ayuda">Cuenta pasos del pedido de forma anónima, sin cookies. <span id="embudo-desde"></span></p><button type="button" id="recargar-embudo">Actualizar</button><button type="button" class="salir">Salir</button></header>
+  <p class="aviso embudo-aviso" role="status"></p>
+  <div id="tablero" class="tablero"></div>
 </main>
 <main id="editor" hidden>
   <header>

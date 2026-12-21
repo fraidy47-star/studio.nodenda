@@ -1,6 +1,5 @@
 /* STUDIO NODENDA · textos y contacto. Es el único archivo para editar el contenido.
-   Precios publicados: solo los packs de lanzamiento (landing y web institucional).
-   Branding, tiendas y contenido para redes siguen cotizándose a medida. */
+   Los precios de los planes viven solo en "ofertas" (más abajo). */
 window.DATOS = {
   /* ---- CONTACTO ---- */
   contacto: {
@@ -21,52 +20,70 @@ window.DATOS = {
     titulo: ["Ideas que", "toman"],      // la palabra final ("forma.") va aparte, en Fraunces y fucsia
     final: "forma.",
     bajada: "Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema para que tu marca se vea, se entienda y venda.",
-    boton1: "Ver packs con precio",
+    boton1: "Pedí tu presupuesto",
     boton2: "Ver servicios",
     piezas: ["web", "branding", "tienda", "redes"],
     globo: "¡Hola! Soy Nodo. ¿Qué idea tenés?",
     sello: "Presupuesto a medida · válido 30 días corridos"
   },
 
-  /* ---- PACKS DE LANZAMIENTO (precio cerrado, se piden desde packs.html) ----
-     Para cambiar un precio, cambiá solo el número. "plazo" y "cambios" son la propuesta inicial: confirmalos. */
-  packs: {
-    rotulo: "Packs de lanzamiento",
-    titulo: ["Tu web,", "con precio cerrado."],
-    bajada: "Elegí tu pack, completá el formulario y en 48 horas te escribimos para coordinar el pago y arrancar. Sin presupuestos ni vueltas.",
-    lista: [
-      { id: "landing", nombre: "Landing page", precio: 190000, color: "rosa",
-        para: "Una sola página pensada para que te escriban o te compren.",
-        incluye: ["Una página con tus secciones: quién sos, qué ofrecés y cómo contactarte", "Diseño con tu marca, adaptado a celular y computadora", "Botón directo a WhatsApp y a tus redes", "Dominio y hosting incluidos el primer año"],
-        plazo: "7 días hábiles", cambios: "1 ronda de cambios" },
-      { id: "web", nombre: "Web institucional", precio: 330000, color: "menta", destacado: "La más completa",
-        para: "Varias páginas para presentar tu negocio con todo el detalle.",
-        incluye: ["Hasta 5 páginas: inicio, nosotros, servicios, galería y contacto", "Diseño con tu marca, adaptado a celular y computadora", "Formulario de contacto, WhatsApp y redes", "Dominio y hosting incluidos el primer año"],
-        plazo: "15 días hábiles", cambios: "2 rondas de cambios" }
-    ],
-    pago: "Pago único. Lo coordinamos por WhatsApp cuando confirmás.",
-    renovacion: "Desde el segundo año, la renovación del dominio y el hosting se paga aparte. Te avisamos el valor antes de que venza.",
-    regla: "Armamos tu página solo con lo que pongas en el formulario. Lo que no esté ahí no se suma, así que si querés algo, anotalo.",
-    pasos: [
-      ["Completás el formulario", "Contanos tu negocio, qué querés y pasanos referencias, fotos y tu Instagram o tu web actual."],
-      ["Te escribimos en 48 horas", "Por WhatsApp, para confirmar que seguís con ganas y aclarar cualquier duda."],
-      ["Pagás y arrancamos", "Coordinamos el pago único y empezamos a diseñar con lo que nos mandaste."]
-    ],
-    extra: { id: "creativos", nombre: "5 creativos para Instagram", precio: 25000,
-      titulo: "¡Esperá! ¿Querés sumar creativos?",
-      texto: "Te diseñamos 5 piezas para Instagram con la misma estética de tu página, así el día que sale ya tenés con qué mostrarla.",
-      si: "Sí, sumalos", no: "No, enviar así" },
-    masServicios: { titulo: "¿Necesitás algo más?", bajada: "Seguimos haciendo todo lo demás, a medida.", ids: ["branding", "tienda", "redes"] }
+  /* ---- PLANES Y PRECIOS (único lugar donde se cargan; la web, el resumen, WhatsApp y el servidor salen de acá) ----
+     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). */
+  ofertas: {
+    web: { titulo: "Elegí tu sitio web", nota: "Las funcionalidades especiales, integraciones adicionales y desarrollos fuera del alcance se cotizan por separado. A partir del segundo año, la renovación del dominio y el hosting se informa y se cobra por separado.",
+      planes: [
+        { id: "landing", nombre: "Landing page", precio: 210000, recomienda: "esencial", para: "Una sola página pensada para que te escriban o te compren.",
+          incluye: ["Una página, hasta 6 secciones", "Diseño personalizado", "Adaptado a celular y computadora", "Integración con WhatsApp y redes", "Formulario de contacto", "SEO técnico básico", "Dominio y hosting el primer año"] },
+        { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
+          incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
+      ] },
+    redes: { titulo: "Elegí tu pack de contenido", nota: "También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
+      planes: [
+        { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video editado"]],
+          incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video editado"] },
+        { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "12 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [4, "publicaciones"], [2, "carruseles"], [2, "videos editados"]],
+          incluye: ["4 historias", "4 publicaciones individuales", "2 carruseles", "2 videos editados"] }
+      ] },
+    tienda: { titulo: "Elegí cómo arrancamos tu tienda", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, las funcionalidades especiales y los productos adicionales se cotizan aparte.",
+      planes: [
+        { id: "diseno", nombre: "Diseño visual de tienda existente", precio: 150000, recomienda: "esencial", para: "Si ya tenés tu tienda creada y querés que se vea mejor.",
+          incluye: ["Diseño visual con la identidad de tu marca", "Mejor experiencia de compra", "Adaptada a celular y computadora"], noIncluye: ["Configuración inicial de una tienda nueva"] },
+        { id: "configurada", nombre: "Diseño + configuración inicial", precio: 340000, recomienda: "integral", destacado: "Más completo", para: "Te dejamos la tienda armada y lista para vender.",
+          incluye: ["Diseño visual de la tienda", "Configuración inicial de la plataforma", "Organización de categorías", "Carga inicial de hasta 10 productos", "Adaptada a celular y computadora", "Personalización visual de la tienda"], noIncluye: ["Capacitación básica de administración"] }
+      ] },
+    branding: { titulo: "Tu identidad visual", nota: "",
+      planes: [
+        { id: "identidad", nombre: "Identidad visual", precio: 150000, recomienda: "esencial", para: "Una imagen de marca coherente, reconocible y profesional.",
+          incluye: ["Logotipo principal y sus variantes", "Paleta cromática y tipografías", "Recursos gráficos y dirección de arte", "Aplicaciones iniciales de muestra", "Manual de uso y archivos listos para usar"] }
+      ] },
+    recomendacion: { titulo: "¡Hacé que tu marca también se destaque en redes!", si: "Sumar al pedido", no: "No, gracias" },
+    mensajeWa: { saludo: "Hola, Nodenda. Quiero solicitar un proyecto.", cierre: "Me gustaría recibir más información para comenzar con el proyecto." }
   },
+
+  /* ---- CARTEL DE SALIDA (una vez por visita) ---- */
+  salida: {
+    titulo: "¡Ey, todavía no te vayas!",
+    texto: "Quizás todavía no encontraste lo que necesitás para tu marca. Podemos ayudarte a darle forma a tu próxima idea.",
+    si: "Quiero asesorarme", no: "Seguir mirando",
+    porPagina: {
+      web: "¿Todavía estás pensando en renovar tu web? Hablemos de tu proyecto.",
+      tienda: "¿Te gustaría empezar a vender por internet? Podemos ayudarte.",
+      redes: "¡No dejes tus redes para después! Hagamos que tu marca se destaque.",
+      branding: "Tu marca merece una identidad propia. ¿Empezamos a construirla?"
+    }
+  },
+
+  /* ---- FORMULARIO DE SOLICITUD (contacto.html) ---- */
+  solicitud: { gracias: "¡Recibimos tu solicitud! En Nodenda vamos a revisar la información y nos pondremos en contacto dentro de las próximas 48 horas para validar el alcance y coordinar los siguientes pasos.", fuera: "Las funcionalidades o elementos fuera del alcance contratado se cotizan por separado." },
 
   flotantes: "Marca + web + tienda + redes",
   intro: { titulo: "Tu negocio, en todas las pantallas.", texto: "Conectamos tu marca con su presencia digital: la identidad, la web, la tienda y las piezas para redes, con una misma dirección de principio a fin." },
 
   elegir: { titulo: "¿Qué necesita tu negocio?", opciones: [
-    { frase: "Crear o renovar mi marca", servicio: "Branding", img: "branding" },
     { frase: "Presentar lo que hago", servicio: "Sitios web", img: "web" },
+    { frase: "Moverme en redes", servicio: "Contenido para redes", img: "redes" },
     { frase: "Vender online", servicio: "Tiendas online", img: "tienda" },
-    { frase: "Moverme en redes", servicio: "Contenido para redes", img: "redes" }
+    { frase: "Crear o renovar mi marca", servicio: "Branding", img: "branding" }
   ] },
 
   /* ---- LOS 4 SERVICIOS ----
@@ -105,7 +122,7 @@ window.DATOS = {
       ],
       resumen: ["Diseño a medida de tu marca", "Celular y computadora", "WhatsApp y formularios", "Hosting incluido"],
       noIncluye: [
-        "Pago del dominio propio, si querés uno (va a nombre del cliente)",
+        "Renovación del dominio y el hosting desde el segundo año",
         "Redacción integral de textos largos desde cero (salvo que se agregue como extra)",
         "Pasarelas de pago o carrito de compras (para eso corresponde Tienda Online)"
       ],
@@ -118,15 +135,17 @@ window.DATOS = {
       incluye: [
         "Diseño o rediseño sobre tu tienda en Tienda Negocio, Tiendanube o Shopify: estructura, categorías y menú",
         "Diseño visual de portada, banners y fichas de producto alineadas a la identidad de tu marca",
-        "Configuración de medios de pago y envíos según lo que necesites, y carga de productos hasta el límite de tu plan",
+        "Según el plan: configuración inicial de la plataforma, organización de categorías y carga de hasta 10 productos",
         "Revisión del diseño en celular y computadora antes de publicar los cambios"
       ],
-      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Pagos y envíos", "Carga de productos"],
+      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Configuración inicial", "Hasta 10 productos cargados"],
       noIncluye: [
         "Suscripción mensual ni comisiones propias de Tienda Negocio, Tiendanube o Shopify",
         "Fotografía de producto",
         "Creación de la cuenta de la tienda (la cuenta y la suscripción son tuyas)",
-        "Carga de productos por encima del límite de tu plan"
+        "Productos adicionales por encima de los incluidos en el plan",
+        "Capacitación de administración de la tienda",
+        "Aplicaciones pagas de la plataforma"
       ],
       nota: "Studio Nodenda diseña sobre estas plataformas sin atribuirse estatus de partner oficial.",
       personaliza: "Adaptamos la cantidad de banners, fichas y secciones a lo que tu tienda necesite, ya sea un diseño nuevo o un rediseño. Podés combinarlo en un combo con Branding o Contenido para Redes y te cotizamos exactamente lo que vas a usar." },
@@ -225,12 +244,12 @@ window.DATOS = {
   ],
 
   preguntas: [
-    ["¿Tienen precios fijos?", "Sí, para las webs: la landing page sale $190.000 y la web institucional $330.000, en un solo pago y con dominio y hosting el primer año. Las pedís desde la página Packs. Branding, tiendas online y contenido para redes se cotizan a medida con un presupuesto personalizado."],
+    ["¿Tienen precios fijos?", "Sí. Cada servicio tiene planes con precio cerrado en pesos argentinos: los ves en la página de cada servicio, con lo que incluye cada uno. Lo que quede fuera del plan, como funcionalidades especiales, se cotiza aparte."],
     ["¿Cuánto vale el presupuesto?", "Te lo pasamos por escrito, con alcance cerrado y rondas de revisión claras, y vale 30 días corridos."],
-    ["¿Cómo se paga?", "Los packs de landing y web institucional se pagan en un solo pago, que coordinamos por WhatsApp. Los demás servicios, 50% de anticipo y 50% al entregar."],
+    ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
     ["¿Cuánto tarda?", "Depende del servicio y del alcance. El plazo queda escrito en tu presupuesto y corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
-    ["¿Mi web sale con dominio?", "En los packs de landing y web institucional, el dominio y el hosting del primer año están incluidos; desde el segundo año la renovación se paga aparte. En los sitios a medida, tu web puede salir con un subdominio como tunegocio.nodenda.shop o con tu propio dominio, que se paga aparte y va a nombre del cliente."],
+    ["¿Mi web sale con dominio?", "Sí. En los planes de sitio web, el dominio y el hosting del primer año están incluidos. A partir del segundo año, la renovación se informa y se cobra por separado."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
     ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: mini apps, piezas editoriales u otro proyecto puntual. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
   ],
@@ -247,7 +266,7 @@ window.DATOS = {
     rubros: ["tunegocio", "barberia", "estetica", "indumentaria", "cafeteria", "panaderia", "veterinaria", "gimnasio", "floreria"],
     puntos: [
       ["Subdominio", "Tu sitio sale online con hosting incluido y un subdominio sin costo, como tunegocio.nodenda.shop."],
-      ["Dominio propio", "Si ya tenés tu dominio, o querés uno, lo conectamos. El hosting sigue incluido y el dominio se paga aparte, a nombre del cliente."]
+      ["Dominio propio", "El primer año, el dominio y el hosting están incluidos en tu plan. Si ya tenés tu dominio, lo conectamos. Desde el segundo año, la renovación se informa y se cobra aparte."]
     ]
   },
 
@@ -335,16 +354,16 @@ window.DATOS = {
       ["Con quién se comparten", "Solo con los servicios que usamos para trabajar, como WhatsApp, el correo, el alojamiento de las páginas o la plataforma de tu tienda, y únicamente lo necesario. También si una autoridad lo pide por ley."],
       ["Cuánto tiempo los guardamos", "Mientras dure la consulta o el servicio, y después el tiempo que pidan las normas impositivas y contables."],
       ["Tus derechos", "Podés pedirnos ver, corregir, actualizar o borrar tus datos escribiendo a {email}. Según la Ley 25.326 de Protección de Datos Personales, podés pedir acceso gratis cada seis meses, salvo que tengas un interés legítimo para hacerlo antes. La Agencia de Acceso a la Información Pública es el órgano de control de la ley y recibe denuncias y reclamos."],
-      ["Este sitio", "El sitio no usa cookies de publicidad ni te pide registrarte. El formulario de Packs guarda en nuestro servidor lo que nos mandás (incluidas las fotos y los enlaces) para preparar tu página; el de Contacto abre WhatsApp o tu correo para que nos escribas vos."],
+      ["Este sitio", "El sitio no usa cookies de publicidad ni te pide registrarte. El formulario de solicitud guarda en nuestro servidor lo que nos mandás (incluidos los archivos y los enlaces) para preparar tu proyecto. Para saber qué servicios y planes interesan más, el sitio cuenta de forma anónima las visitas y los pasos del pedido, sin cookies ni datos personales."],
       ["Cambios", "Si cambiamos esta política, la actualizamos en esta página. Última actualización: {actualizado}."] ] },
     terminos: { titulo: "Términos y condiciones", bajada: "Las reglas claras de cómo trabajamos con vos.", secciones: [
       ["Quiénes somos", "Studio Nodenda diseña branding, sitios web, tiendas online y contenido para redes. Contacto: {email} y WhatsApp {telefono}."],
-      ["Packs con precio", "La landing page y la web institucional tienen precio cerrado y se pagan en un solo pago. Incluyen lo que figura en la página Packs y se arman solo con lo que el cliente pone en el formulario; lo que no está ahí no se suma. El dominio y el hosting del primer año están incluidos y desde el segundo año la renovación se paga aparte. Los plazos corren desde que recibimos el pago y tu material."],
-      ["Presupuesto", "Fuera de los packs, cada proyecto se cotiza a medida. Antes de empezar te pasamos por escrito qué incluye, qué no incluye, las rondas de revisión, el plazo y el valor. El presupuesto vale 30 días corridos. Los valores están en pesos argentinos."],
-      ["Pagos", "En los servicios a medida, para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
+      ["Planes y precios", "Cada servicio tiene planes con precio cerrado que se ven en su página. El plan incluye lo que figura ahí; lo que quede fuera, como funcionalidades especiales, integraciones adicionales o desarrollos a medida, se cotiza por separado. En los sitios web, el dominio y el hosting del primer año están incluidos y a partir del segundo año la renovación se informa y se cobra por separado."],
+      ["Presupuesto", "Lo que no entra en un plan se cotiza a medida. Antes de empezar te pasamos por escrito qué incluye, qué no incluye, las rondas de revisión, el plazo y el valor. El presupuesto vale 30 días corridos. Los valores están en pesos argentinos."],
+      ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Las rondas de revisión quedan definidas en el presupuesto. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
-      ["Hosting, dominio y plataformas", "En los sitios web el hosting está incluido. El dominio propio, si lo querés, se paga aparte y va a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
+      ["Hosting, dominio y plataformas", "En los planes de sitio web, el dominio y el hosting del primer año están incluidos; desde el segundo año la renovación se informa y se cobra aparte. El dominio queda a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],
       ["Propiedad del trabajo", "Cuando el trabajo está pagado completo, el diseño final es tuyo. No mostramos tu proyecto ni el nombre de tu negocio sin tu permiso."],
       ["Arrepentimiento", "Si contratás a distancia, podés revocar la aceptación dentro de los 10 días corridos, según la Ley 24.240 de Defensa del Consumidor. Para hacerlo, escribinos a {email} o por WhatsApp al {telefono}."],
       ["Ley y jurisdicción", "Rigen las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales competentes de la República Argentina. Última actualización: {actualizado}."] ] }

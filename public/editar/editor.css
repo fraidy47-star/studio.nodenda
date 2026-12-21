@@ -36,3 +36,12 @@ iframe{width:100%;height:80vh;border:1px solid #0f231c55;border-radius:9px;backg
 .pedido .acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
 .pedido .wa{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;background:#25d366;color:#0f231c;text-decoration:none;font-weight:600}
 .vacio{opacity:.7}
+.tablero{display:grid;gap:12px;padding:0 16px 40px;max-width:980px}
+.tablero .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tablero .cifra{background:#fff;border:1px solid #0f231c33;border-radius:12px;padding:12px}
+.tablero .cifra b{display:block;font-size:28px}
+.tablero .cifra span{font-size:13px;opacity:.75}
+.tablero table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+.tablero th,.tablero td{padding:8px 10px;border-bottom:1px solid #0f231c1a;text-align:left}
+.tablero td:last-child,.tablero th:last-child{text-align:right}
+.tablero h2{font-size:17px;margin:14px 0 4px}

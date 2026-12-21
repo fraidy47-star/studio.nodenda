@@ -68,6 +68,7 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
   if (esRutaEditor(pathname)) {
     if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
     if (env?.ENTORNO === 'desarrollo') return manejarEditor(request, env, memoriaEditor);
+    if (pathname === '/api/evento') return respuestaJson({ ok: true, ignorado: true });
     if (pathname === '/api/pedido') return respuestaJson({ error: 'El formulario no está disponible en este momento. Escribinos por WhatsApp.' }, 503);
     return new Response('window.EDICIONES={};', { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
   }
