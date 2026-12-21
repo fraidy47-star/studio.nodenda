@@ -144,6 +144,20 @@ var items=c.innerHTML;c.innerHTML='<div class="cinta-pista">'+items+'</div><div 
     addEventListener('scroll', function () { if (!pidePila) { pidePila = true; requestAnimationFrame(achicar); } }, { passive: true });
   }
 
+  /* --- entradas alternadas (Ori): una sube, la otra entra de un costado, otra sube, la otra entra del otro costado --- */
+  var conEntrada = [].slice.call(document.querySelectorAll('.servicios > .servicio, .p-combos-lista > .p-combo, .pg-cn-lista > .pg-cn'));
+  if (!quieto && conEntrada.length && 'IntersectionObserver' in window) {
+    var modos = ['ent-sube', 'ent-izq', 'ent-sube', 'ent-der'], cuenta = new Map();
+    conEntrada.forEach(function (c) {
+      var g = c.parentNode, n = cuenta.get(g) || 0; cuenta.set(g, n + 1);
+      c.classList.add('ent', modos[n % 4]);
+    });
+    var vigia = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ent-ya'); vigia.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    conEntrada.forEach(function (c) { vigia.observe(c); });
+  }
+
   /* --- cursor propio (solo compu con mouse) --- */
   if (fino && !quieto) {
     var cur = document.createElement('div'); cur.className = 'cursor-n'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i>';
