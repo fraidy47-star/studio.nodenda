@@ -1,6 +1,8 @@
 // Diagnóstico gratis de la marca: el visitante deja su Instagram, su web (opcional), su rubro y qué le cuesta.
-// La web se revisa de verdad (se abre desde el Worker); el Instagram NO se mira por dentro (Instagram lo bloquea):
-// se usa solo lo que la persona cuenta. Gemini arma mejoras, un creativo de regalo y elige un plan que exista.
+// La web se revisa de verdad (se abre desde el Worker). El Instagram se lee con la API oficial de Meta
+// (Business Discovery, app "Nodenda Diagnos"): solo cuentas de empresa o creador, sin que la persona inicie sesión.
+// Secretos del Worker: IG_ACCESS_TOKEN (también se acepta IG_ACCES_TOKEN) e IG_USER_ID. El token vence cada ~60 días.
+// Gemini arma mejoras, un creativo de regalo y elige un plan que exista.
 import { OFERTAS } from './ofertas.generado.mjs';
 import { pedirGemini } from './nodo-ia.mjs';
 
@@ -80,6 +82,79 @@ export async function revisarWeb(url, fetchFn = fetch) {
 function plan(sv, id) { return ((OFERTAS[sv] || {}).planes || []).find((p) => p.id === id) || null; }
 
 // Recomendación por reglas: se usa si Gemini no responde o elige algo que no existe.
+// ------------------------------------------------------------------------------
+// Instagram por la API de Meta (Business Discovery)
+// ------------------------------------------------------------------------------
+const GRAPH = 'https://graph.facebook.com/v23.0';
+const numero = (n) => (Number.isFinite(n) ? Math.round(n).toLocaleString('es-AR') : '');
+
+// Devuelve null si no hay credenciales o Meta falla por su lado (token vencido, caída);
+// { encontrado: false } si la cuenta no existe o es personal; y los datos si la encuentra.
+export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
+  const token = String(env.IG_ACCESS_TOKEN || env.IG_ACCES_TOKEN || '').trim();
+  const id = String(env.IG_USER_ID || '').trim();
+  if (!usuario || !token || !/^\d+$/.test(id) || !/^[A-Za-z0-9._]{1,30}$/.test(usuario)) return null;
+  const campos = `business_discovery.username(${usuario}){username,name,biography,website,followers_count,follows_count,media_count,media.limit(12){media_type,like_count,comments_count,timestamp}}`;
+  let r, j;
+  try {
+    r = await fetchFn(`${GRAPH}/${id}?fields=${encodeURIComponent(campos)}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6000) });
+    j = await r.json().catch(() => null);
+  } catch { return null; }
+  const bd = j?.business_discovery;
+  if (!r.ok || !bd) {
+    const e = j?.error || {};
+    // 110 / 2207013: la cuenta no existe o no es de empresa ni creador. Otros errores (190 = token vencido) son nuestros.
+    if (e.code === 110 || e.error_subcode === 2207013 || /cannot find user|not.*business/i.test(e.message || '')) return { encontrado: false };
+    console.warn('Instagram (Meta) no respondió bien:', r.status, e.code, e.error_subcode);
+    return null;
+  }
+  const medios = (bd.media?.data || []).filter((m) => m && m.timestamp);
+  const prom = (k) => { const l = medios.map((m) => Number(m[k])).filter(Number.isFinite); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
+  const megusta = prom('like_count'), comentarios = prom('comments_count');
+  const fechas = medios.map((m) => Date.parse(m.timestamp)).filter(Number.isFinite).sort((a, b) => b - a);
+  const diasDesdeUltima = fechas.length ? Math.max(0, Math.floor((Date.now() - fechas[0]) / 86400000)) : null;
+  const semanas = fechas.length > 1 ? (fechas[0] - fechas[fechas.length - 1]) / (7 * 86400000) : 0;
+  const porSemana = semanas > 0 ? Math.round(((fechas.length - 1) / semanas) * 10) / 10 : null;
+  const formatos = { reels: 0, fotos: 0, carruseles: 0 };
+  for (const m of medios) { if (m.media_type === 'VIDEO') formatos.reels++; else if (m.media_type === 'CAROUSEL_ALBUM') formatos.carruseles++; else formatos.fotos++; }
+  const seguidores = Number(bd.followers_count);
+  const interaccion = seguidores > 0 && megusta !== null ? Math.round(((megusta + (comentarios || 0)) / seguidores) * 1000) / 10 : null;
+  return {
+    encontrado: true,
+    usuario: texto(bd.username, 30), nombre: texto(bd.name, 80), bio: texto(bd.biography, 300), web: texto(bd.website, 200),
+    seguidores: Number.isFinite(seguidores) ? seguidores : null,
+    siguiendo: Number.isFinite(Number(bd.follows_count)) ? Number(bd.follows_count) : null,
+    publicaciones: Number.isFinite(Number(bd.media_count)) ? Number(bd.media_count) : null,
+    revisadas: medios.length, megusta, comentarios, interaccion, diasDesdeUltima, porSemana, formatos
+  };
+}
+
+export function textoInstagramParaIA(u, d) {
+  if (!d) return '';
+  if (!d.encontrado) return `Instagram: @${u} (no lo encontramos como cuenta pública de empresa o creador: puede ser personal o estar mal escrita; no inventes datos de la cuenta)`;
+  return [
+    `Instagram @${d.usuario} (datos reales de la API de Meta):`,
+    `seguidores ${numero(d.seguidores)}, siguiendo ${numero(d.siguiendo)}, publicaciones ${numero(d.publicaciones)}`,
+    d.nombre ? `nombre "${d.nombre}"` : '', d.bio ? `bio "${d.bio}"` : 'sin bio', d.web ? `link en la bio ${d.web}` : 'sin link en la bio',
+    d.revisadas ? `últimas ${d.revisadas} publicaciones: promedio ${numero(d.megusta)} me gusta y ${numero(d.comentarios)} comentarios` + (d.interaccion !== null ? ` (interacción ${d.interaccion}% sobre seguidores)` : '') : 'sin publicaciones visibles',
+    d.diasDesdeUltima !== null ? `última publicación hace ${d.diasDesdeUltima} días` : '',
+    d.porSemana !== null ? `ritmo ~${d.porSemana} por semana` : '',
+    d.revisadas ? `formatos: ${d.formatos.reels} reels, ${d.formatos.fotos} fotos, ${d.formatos.carruseles} carruseles` : ''
+  ].filter(Boolean).join('; ');
+}
+
+// Observaciones por reglas cuando la IA no da puntos sobre la cuenta.
+export function puntosInstagramPorReglas(d) {
+  if (!d?.encontrado) return [];
+  const l = [];
+  if (!d.bio) l.push('Tu perfil no tiene bio: contá en una línea qué vendés y para quién.');
+  if (!d.web) l.push('No tenés un link en la bio: sumá tu web o tu WhatsApp para que te escriban.');
+  if (d.diasDesdeUltima !== null && d.diasDesdeUltima > 14) l.push(`Tu última publicación fue hace ${d.diasDesdeUltima} días: publicar seguido te mantiene visible.`);
+  if (d.revisadas && d.formatos.reels === 0) l.push('En tus últimas publicaciones no hay reels, que son los que más alcance consiguen.');
+  if (d.interaccion !== null && d.interaccion < 1) l.push(`Tu interacción ronda el ${d.interaccion}%: pocas personas comentan o dan me gusta.`);
+  return l.slice(0, 3);
+}
+
 export function recomendarPorReglas({ dolor, web, chequeo }) {
   if (dolor === 'profesional') return { servicio: 'branding', plan: 'identidad', adicional: 'esencial' };
   if (dolor === 'publicar') return { servicio: 'redes', plan: 'esencial', adicional: '' };
@@ -157,9 +232,10 @@ export function creativoPorReglas(rubro, dolor) {
   return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })), publicacion };
 }
 
-export function puntajePorReglas(web, c, instagram) {
+export function puntajePorReglas(web, c, instagram, cuenta = null) {
   let n = 25;
   if (instagram) n += 10;
+  if (cuenta?.encontrado) { if (cuenta.bio) n += 3; if (cuenta.web) n += 3; if (cuenta.diasDesdeUltima !== null && cuenta.diasDesdeUltima <= 14) n += 4; }
   if (web && c && c.abre) { n += 15; ['segura', 'celular', 'whatsapp', 'descripcion', 'imagenRedes'].forEach((k) => { if (c[k]) n += 8; }); }
   return Math.min(n, 90);
 }
@@ -186,6 +262,24 @@ export function hastaCincoHashtags(copy) {
   return String(copy || '').replace(/#[\p{L}\p{N}_]+/gu, (h) => { const k = h.toLowerCase(); if (vistos.has(k) || n >= 5) return ''; vistos.add(k); n++; return h; }).replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
 }
 
+// Lo que se muestra en "Tu Instagram": números reales de Meta si los hay; si no, lo que la IA leyó de una captura.
+function analisisInstagram(cuenta, capturas, iaIg) {
+  const ig = iaIg && typeof iaIg === 'object' ? iaIg : null;
+  const puntosIA = (Array.isArray(ig?.puntos) ? ig.puntos : []).map((x) => texto(x, 200)).filter(Boolean).slice(0, 3);
+  if (cuenta?.encontrado) {
+    return {
+      seguidores: numero(cuenta.seguidores), publicaciones: numero(cuenta.publicaciones),
+      bio: texto(ig?.bio, 240) || texto(cuenta.bio, 240), estilo: texto(ig?.estilo, 240),
+      puntos: puntosIA.length ? puntosIA : puntosInstagramPorReglas(cuenta),
+      interaccion: cuenta.interaccion, diasDesdeUltima: cuenta.diasDesdeUltima, fuente: 'meta'
+    };
+  }
+  if (capturas && ig) {
+    return { seguidores: texto(ig.seguidores, 30), publicaciones: texto(ig.publicaciones, 30), bio: texto(ig.bio, 240), estilo: texto(ig.estilo, 240), puntos: puntosIA, fuente: 'captura' };
+  }
+  return null;
+}
+
 export async function responderDiagnostico(request, env = {}) {
   if (request.method !== 'POST') return json({ error: 'Método no permitido.' }, 405);
   const origen = request.headers.get('Origin');
@@ -207,20 +301,24 @@ export async function responderDiagnostico(request, env = {}) {
   if (!dolor) return json({ error: 'Elegí qué te cuesta más hoy.' }, 400);
   if (b?.web && !web) return json({ error: 'La dirección de tu web no parece válida. Probá con algo como tunegocio.com.ar.' }, 400);
 
-  const chequeo = web ? await revisarWeb(web, env.__fetch || fetch) : null;
+  const [chequeo, cuenta] = await Promise.all([
+    web ? revisarWeb(web, env.__fetch || fetch) : null,
+    instagram ? leerInstagram(instagram, env, env.__fetch || fetch) : null
+  ]);
   let reco = recomendarPorReglas({ dolor, web, chequeo });
   let ia = null;
 
   if (env.GEMINI_API_KEY) {
     const datos = [
       `Rubro: ${rubro}`, `Qué le cuesta: ${DOLORES[dolor]}`, detalle ? `Lo que cuenta: ${detalle}` : '',
+      cuenta ? textoInstagramParaIA(instagram, cuenta) + (capturas.length ? ` (además adjunta ${capturas.length} imagen(es))` : '') :
       instagram ? `Instagram: @${instagram}` + (capturas.length ? ` (adjunta ${capturas.length} imagen(es): pueden ser capturas de su perfil o fotos de referencia como productos, logo o local)` : ' (sin capturas: no lo podemos ver por dentro, no inventes seguidores ni datos de la cuenta)') : 'No pasó Instagram.' + (capturas.length ? ` Adjunta ${capturas.length} foto(s) de referencia.` : ''),
       chequeo ? `Web ${web}: ${chequeo.abre ? 'abre' : 'no abre'}; segura ${!!chequeo.segura}; celular ${!!chequeo.celular}; WhatsApp ${!!chequeo.whatsapp}; descripción "${chequeo.descripcion || ''}"; título "${chequeo.titulo || ''}"; plataforma ${chequeo.plataforma || 'desconocida'}; texto: ${chequeo.extracto || ''}` : 'No tiene web.'
     ].filter(Boolean).join('\n');
     const r = await pedirGemini(env, {
       systemInstruction: { parts: [{ text: [
         'Sos el consultor de Studio Nodenda, un estudio argentino de branding, sitios web, tiendas online y contenido para redes. Escribís en español rioplatense (vos), cálido y concreto.',
-        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (solo si alguna imagen es una captura de su perfil de Instagram: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay ninguna captura de perfil, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay imágenes, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20), publicacion {titulo (máx 6 palabras, gancho potente que frene el scroll, va escrito grande sobre la imagen del post), bajada (máx 12 palabras, el beneficio concreto para el cliente, también va sobre la imagen), etiqueta (máx 2 palabras en mayúsculas para un sticker del post, por ejemplo NUEVO, TIP, ¿SABÍAS?, HECHO A MANO; sin promociones ni descuentos inventados), cta (máx 4 palabras, la acción que tiene que hacer quien lo ve, por ejemplo Escribinos por DM o Reservá tu turno), copy (el texto para la descripción del post, pensado para convertir: primera línea gancho con un emoji, después 2 o 3 frases cortas con el beneficio y algún emoji (entre 3 y 6 emojis en total, sin exagerar), un llamado a la acción claro con emoji como escribir por DM o WhatsApp; en español rioplatense, cálido; sin inventar precios, promociones ni datos; separá en párrafos cortos con saltos de línea; al final EXACTAMENTE 5 hashtags en minúscula del rubro, el producto y la zona si se conoce), busqueda (EN INGLÉS: 2 a 4 palabras clave para buscar una foto de stock que represente al rubro y al producto, por ejemplo artisan bread bakery; si adjuntó fotos, NO las vamos a usar: buscá una foto nueva con la misma idea, el mismo tipo de producto y la misma estética), escena (EN INGLÉS: descripción de una foto realista y nueva para el fondo del post, propia del rubro y del estilo de la marca (si adjuntó fotos, inspirada en su estética, colores y tipo de producto, sin copiarlas), con luz y encuadre; sin personas de frente, sin texto, sin letras, sin logos)}}.',
+        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (si hay datos reales de su cuenta o alguna imagen es una captura de su perfil de Instagram: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay datos reales ni captura de perfil, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay imágenes, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20), publicacion {titulo (máx 6 palabras, gancho potente que frene el scroll, va escrito grande sobre la imagen del post), bajada (máx 12 palabras, el beneficio concreto para el cliente, también va sobre la imagen), etiqueta (máx 2 palabras en mayúsculas para un sticker del post, por ejemplo NUEVO, TIP, ¿SABÍAS?, HECHO A MANO; sin promociones ni descuentos inventados), cta (máx 4 palabras, la acción que tiene que hacer quien lo ve, por ejemplo Escribinos por DM o Reservá tu turno), copy (el texto para la descripción del post, pensado para convertir: primera línea gancho con un emoji, después 2 o 3 frases cortas con el beneficio y algún emoji (entre 3 y 6 emojis en total, sin exagerar), un llamado a la acción claro con emoji como escribir por DM o WhatsApp; en español rioplatense, cálido; sin inventar precios, promociones ni datos; separá en párrafos cortos con saltos de línea; al final EXACTAMENTE 5 hashtags en minúscula del rubro, el producto y la zona si se conoce), busqueda (EN INGLÉS: 2 a 4 palabras clave para buscar una foto de stock que represente al rubro y al producto, por ejemplo artisan bread bakery; si adjuntó fotos, NO las vamos a usar: buscá una foto nueva con la misma idea, el mismo tipo de producto y la misma estética), escena (EN INGLÉS: descripción de una foto realista y nueva para el fondo del post, propia del rubro y del estilo de la marca (si adjuntó fotos, inspirada en su estética, colores y tipo de producto, sin copiarlas), con luz y encuadre; sin personas de frente, sin texto, sin letras, sin logos)}}.',
         'Si hay imágenes, usalas: describí solo lo que se ve en ellas, y tomá de ahí los colores y el estilo para el creativo y las mejoras. Si no se ve algo, dejalo vacío.',
         'recomendacion.servicio y recomendacion.plan tienen que ser uno de estos (formato servicio:plan). adicional es "" o un plan de redes (esencial o integral) si suma valor y el servicio no es redes:',
         catalogo(),
@@ -257,12 +355,9 @@ export async function responderDiagnostico(request, env = {}) {
     ok: true,
     instagram, web,
     conIA: !!ia,
-    puntaje: (() => { const n = Math.round(Number(ia?.puntaje)); if (n >= 0 && n <= 100) return n; return puntajePorReglas(web, chequeo, instagram); })(),
-    instagramAnalisis: capturas.length && ia?.instagram && typeof ia.instagram === 'object' ? {
-      seguidores: texto(ia.instagram.seguidores, 30), publicaciones: texto(ia.instagram.publicaciones, 30),
-      bio: texto(ia.instagram.bio, 240), estilo: texto(ia.instagram.estilo, 240),
-      puntos: (Array.isArray(ia.instagram.puntos) ? ia.instagram.puntos : []).map((x) => texto(x, 200)).filter(Boolean).slice(0, 3)
-    } : null,
+    puntaje: (() => { const n = Math.round(Number(ia?.puntaje)); if (n >= 0 && n <= 100) return n; return puntajePorReglas(web, chequeo, instagram, cuenta); })(),
+    instagramAnalisis: analisisInstagram(cuenta, capturas.length, ia?.instagram),
+    instagramEncontrado: cuenta ? cuenta.encontrado : null,
     capturas: capturas.length,
     resumen: texto(ia?.resumen, 300),
     mejoras: (() => { const l = (Array.isArray(ia?.mejoras) ? ia.mejoras : []).map((m) => texto(m, 240)).filter(Boolean).slice(0, 3); return l.length ? l : mejorasPorReglas(dolor, chequeo); })(),

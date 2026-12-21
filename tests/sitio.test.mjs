@@ -277,3 +277,41 @@ test('imagen del post de regalo: tope diario, prompt sin texto y respuesta con l
   const h = hastaCincoHashtags('Hola ✨\n\n#a #b #c #A #d #e #f');
   assert.equal((h.match(/#/g) || []).length, 5); assert.doesNotMatch(h, /#f/);
 });
+
+test('diagnóstico: lee el Instagram por la API de Meta (Business Discovery)', async () => {
+  const { responderDiagnostico, leerInstagram, puntosInstagramPorReglas } = await import('../src/diagnostico.mjs');
+  const hoy = Date.now(), dia = 86400000;
+  const medios = Array.from({ length: 6 }, (_, i) => ({ media_type: i % 2 ? 'VIDEO' : 'IMAGE', like_count: 40, comments_count: 4, timestamp: new Date(hoy - (3 + i * 7) * dia).toISOString() }));
+  const llamadas = [];
+  const meta = async (u, o) => {
+    llamadas.push({ u, o });
+    if (/graph\.facebook\.com/.test(u)) {
+      if (/username\(personal\.x\)/.test(decodeURIComponent(u))) return new Response(JSON.stringify({ error: { code: 110, error_subcode: 2207013, message: 'Cannot find User' } }), { status: 400 });
+      if (/username\(caido\)/.test(decodeURIComponent(u))) return new Response(JSON.stringify({ error: { code: 190, message: 'expired' } }), { status: 400 });
+      return new Response(JSON.stringify({ business_discovery: { username: 'pan.lu', name: 'Pan Lu', biography: 'Panadería de masa madre', followers_count: 2000, follows_count: 300, media_count: 120, media: { data: medios } } }));
+    }
+    return new Response('<html></html>', { status: 200 });
+  };
+  const env = { IG_ACCES_TOKEN: 'tok', IG_USER_ID: '178414', __fetch: meta };
+  // sin credenciales no llama a Meta
+  assert.equal(await leerInstagram('pan.lu', {}, meta), null);
+  assert.equal(llamadas.length, 0);
+  const d = await leerInstagram('pan.lu', env, meta);
+  assert.equal(d.encontrado, true); assert.equal(d.seguidores, 2000); assert.equal(d.publicaciones, 120);
+  assert.equal(d.revisadas, 6); assert.equal(d.interaccion, 2.2); assert.equal(d.diasDesdeUltima, 3); assert.equal(d.formatos.reels, 3);
+  assert.equal(llamadas[0].o.headers.Authorization, 'Bearer tok');
+  assert.doesNotMatch(llamadas[0].u, /tok/);
+  assert.match(decodeURIComponent(llamadas[0].u), /\/178414\?fields=business_discovery\.username\(pan\.lu\)/);
+  assert.deepEqual(await leerInstagram('personal.x', env, meta), { encontrado: false });
+  assert.equal(await leerInstagram('caido', env, meta), null);
+  assert.ok(puntosInstagramPorReglas({ ...d, web: '' }).some((p) => /link en la bio/.test(p)));
+  // el diagnóstico devuelve los números reales sin captura
+  const pedir = (b) => responderDiagnostico(new Request('https://nodenda.shop/api/diagnostico', { method: 'POST', body: JSON.stringify(b), headers: { 'CF-Connecting-IP': 'test-' + Math.random() } }), env);
+  const r = await (await pedir({ instagram: '@pan.lu', rubro: 'panadería', dolor: 'vender' })).json();
+  assert.equal(r.instagramEncontrado, true);
+  assert.equal(r.instagramAnalisis.fuente, 'meta');
+  assert.equal(r.instagramAnalisis.seguidores, (2000).toLocaleString('es-AR'));
+  assert.ok(r.instagramAnalisis.puntos.length > 0);
+  const r2 = await (await pedir({ instagram: 'personal.x', rubro: 'panadería', dolor: 'vender' })).json();
+  assert.equal(r2.instagramEncontrado, false); assert.equal(r2.instagramAnalisis, null);
+});

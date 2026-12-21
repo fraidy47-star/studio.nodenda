@@ -378,6 +378,7 @@
     var vistos = [];
     if (I) {
       if (I.seguidores || I.publicaciones) vistos.push('<li class="dato"><b>Instagram</b>' + (I.seguidores ? esc(I.seguidores) + ' seguidores' : '') + (I.seguidores && I.publicaciones ? ' · ' : '') + (I.publicaciones ? esc(I.publicaciones) + ' publicaciones' : '') + '</li>');
+      if (I.interaccion != null) vistos.push('<li><b>Interacción</b>' + esc(String(I.interaccion).replace('.', ',')) + '% por publicación' + (I.diasDesdeUltima != null ? ' · última hace ' + esc(String(I.diasDesdeUltima)) + ' días' : '') + '</li>');
       if (I.bio) vistos.push('<li><b>Bio</b>' + esc(I.bio) + '</li>');
       if (I.estilo) vistos.push('<li><b>Estilo</b>' + esc(I.estilo) + '</li>');
       (I.puntos || []).forEach(function (x) { vistos.push('<li class="mal">' + esc(x) + '</li>'); });
@@ -396,7 +397,7 @@
         '<div class="dgr-paleta" aria-label="Tu paleta">' + C.colores.map(function (c) { return '<span style="background:' + c + '" title="' + c + '"></span>'; }).join('') + '<small>Tu paleta</small></div></div></div>' +
         '<details class="dgr-mas"><summary>2 ideas más para publicar</summary><ul>' + C.posts.slice(1).map(function (p) { return '<li><b>' + esc(p.titulo) + '</b> ' + esc(p.texto) + '</li>'; }).join('') + '</ul></details></section>' +
       (vistos.length || arroba() ? '<section class="dgr-bloque" id="dgr-3">' + paso('3', 'Qué vimos', (d.web ? 'Revisamos tu web' : '') + (d.web && arroba() ? ' y ' : '') + (arroba() ? (I ? 'leímos tu Instagram' : 'tomamos tu Instagram') : '') + '.') +
-        '<ul class="dgr-vistos">' + vistos.join('') + '</ul>' + (!I && arroba() ? '<p class="dgr-nota">Para leer tu Instagram por dentro sumá una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Repetir con una captura</button></p>' : '') + '</section>' : '') +
+        '<ul class="dgr-vistos">' + vistos.join('') + '</ul>' + (!I && arroba() ? '<p class="dgr-nota">' + (d.instagramEncontrado === false ? 'No encontramos @' + esc(arroba().replace(/^@/, '')) + ' como cuenta de empresa o creador. ' : '') + 'Para leer tu Instagram por dentro sumá una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Repetir con una captura</button></p>' : '') + '</section>' : '') +
       '<section class="dgr-bloque" id="dgr-4">' + paso(vistos.length || arroba() ? '4' : '3', '3 mejoras para empezar hoy', 'Las podés hacer vos, sin contratar nada.') + '<ol class="dgr-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="dgr-bloque dgr-plan" id="dgr-5">' + paso(vistos.length || arroba() ? '5' : '4', 'El plan que te recomendamos', R.porque ? esc(R.porque) : 'Es el que mejor resuelve lo que nos contaste.') +
         '<div class="dgr-plan-caja"><div><p class="dgr-mono">' + esc(R.servicioNombre) + '</p><h3>' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3><p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado · pago único</small></p><p class="dgr-mono">' + (R.servicio === 'redes' ? 'Pago total por adelantado, por transferencia' : '50% para empezar y 50% al terminar, por transferencia') + '</p></div>' +
