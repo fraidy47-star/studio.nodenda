@@ -146,3 +146,14 @@ img.nodo3d{object-fit:contain;filter:drop-shadow(0 14px 22px rgba(15,35,28,.25))
   .dgr{padding-bottom:70px}
 }
 .dgr-hola>div{flex:1;min-width:0}
+
+/* auditoría: barra oscura legible, Nodo del inicio lleva al diagnóstico */
+.con-nuevo .barra.pg-barra-oscura{background:rgba(14,22,20,.58);border-color:rgba(255,255,255,.14);box-shadow:0 8px 30px -12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.con-nuevo body[data-pagina=inicio] .barra:not(.bajo),body[data-pagina=inicio].con-nuevo .barra:not(.bajo){background:rgba(18,52,38,.55);border-color:rgba(255,255,255,.16)}
+.con-nuevo .hero .hero-nodo{pointer-events:auto;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-globo b{display:block;margin-top:2px;font-weight:700;color:#c2185b}
+.hero-nodo:hover .hero-globo,.hero-nodo:focus-visible .hero-globo{transform:translateY(-3px) scale(1.03)}
+.hero-globo{transition:transform .25s cubic-bezier(.34,1.45,.55,1)}
+.hero-nodo:focus-visible{outline:3px solid #ff2d87;outline-offset:6px;border-radius:24px}
+.con-nuevo .hero .hero-globo{top:20%}
+@media(max-width:760px){.con-nuevo .hero .hero-globo{white-space:normal;width:118px;top:4%;left:86%;font-size:11.5px;line-height:1.25}}

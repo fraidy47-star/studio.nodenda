@@ -32,8 +32,8 @@
     raiz.innerHTML =
       '<div class="dg-cab"><p class="dg-rotulo">' + NODO + '<span>' + esc(G.rotulo || 'Gratis · 1 minuto') + '</span></p>' +
       '<h1>' + esc(G.titulo || 'Diagnóstico gratis de tu marca') + '</h1>' +
-      '<p class="dg-bajada">' + esc(G.texto || '') + '</p>' +
-      '<ul class="dg-beneficios"><li>Puntaje de tu presencia digital</li><li>3 mejoras concretas</li><li>Un creativo de regalo</li><li>El plan que te conviene</li></ul></div>' +
+      '<p class="dg-bajada">' + esc(NUEVO ? 'Dejanos tu Instagram y tu web, si tenés. En un minuto te damos tu puntaje, 3 mejoras concretas, un post listo para publicar con su texto y el plan que más te conviene.' : (G.texto || '')) + '</p>' +
+      '<ul class="dg-beneficios"><li>Puntaje de tu presencia digital</li><li>3 mejoras concretas</li><li>' + (NUEVO ? 'Un post listo para publicar' : 'Un creativo de regalo') + '</li><li>El plan que te conviene</li></ul></div>' +
       '<form class="dg-card dg-form" novalidate>' +
       '<ol class="dg-pasos" aria-label="Pasos"><li data-p="1">Tu marca</li><li data-p="2">Tu negocio</li><li data-p="3">Fotos</li></ol>' +
       '<fieldset class="dg-paso" data-paso="1"><legend>¿Dónde te encontramos?</legend>' +
