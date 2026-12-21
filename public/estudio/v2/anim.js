@@ -153,3 +153,26 @@
     requestAnimationFrame(bucle);
   })();
 })();
+/* frase: palabra que rota y fotos sueltas con profundidad */
+(function () {
+  var q = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var r = document.querySelector('.rota');
+  if (r && !q) {
+    var w = r.getAttribute('data-palabras').split('|'), i = 0;
+    setInterval(function () {
+      r.classList.add('sale');
+      setTimeout(function () { i = (i + 1) % w.length; r.textContent = w[i]; r.classList.remove('sale'); r.classList.add('entra-p'); requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.remove('entra-p'); }); }); }, 380);
+    }, 2200);
+  }
+  var sec = document.querySelector('.frase'); if (!sec || q) return;
+  var fs = [].slice.call(sec.querySelectorAll('.fs')), mx = 0, my = 0;
+  sec.addEventListener('pointermove', function (e) { var b = sec.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5; });
+  (function loop() {
+    var b = sec.getBoundingClientRect();
+    if (b.bottom > 0 && b.top < innerHeight) {
+      var c = (b.top + b.height / 2 - innerHeight / 2);
+      fs.forEach(function (f, k) { var v = parseFloat(f.dataset.v); f.style.transform = 'translate3d(' + (mx * v * 160).toFixed(1) + 'px,' + (c * v + my * v * 120).toFixed(1) + 'px,0) rotate(' + ((k % 2 ? 1 : -1) * (3 + k)) + 'deg)'; });
+    }
+    requestAnimationFrame(loop);
+  })();
+})();

@@ -5,6 +5,13 @@
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raiz = document.documentElement;
   raiz.classList.add('js');
+  /* paleta de prueba: ?paleta=lima|lila|naranja (queda guardada en la visita) */
+  try {
+    var pq = new URLSearchParams(location.search).get('paleta');
+    if (pq) sessionStorage.setItem('nd-paleta', pq);
+    var pg = sessionStorage.getItem('nd-paleta');
+    if (pg && pg !== 'lima') raiz.setAttribute('data-paleta', pg);
+  } catch (e) {}
   function $(s) { return document.querySelector(s); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pesos(n) { return '$' + Number(n).toLocaleString('es-AR'); }

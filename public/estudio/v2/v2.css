@@ -561,3 +561,74 @@ html{overflow-x:clip}
   .datos-pago{grid-template-columns:1fr;gap:22px}
 }
 .cierre .pie-marca{font-size:clamp(56px,18.4vw,420px)}
+
+/* ============ v2.3 · ritmo y color ============ */
+:root{--dos:#D9FF3F;--dos-t:#111111}
+html[data-paleta=lila]{--dos:#C4B2FF}
+html[data-paleta=naranja]{--dos:#FF6B1F}
+::selection{background:var(--fucsia);color:var(--tinta)}
+.carga{background:var(--dos);color:var(--dos-t)}
+.menu{background:var(--dos);color:var(--dos-t)}
+.menu nav small{color:var(--dos-t)}
+.menu-abierto .barra{color:var(--dos-t)}.menu-abierto .marca path{fill:var(--dos-t)}
+.menu-pie a{color:var(--dos-t)}
+.cursor span{background:var(--dos);color:var(--dos-t)}
+.barra-cta::after{background:var(--fucsia)}.barra-cta:hover{color:var(--tinta)}
+
+/* cinta inclinada a todo color */
+.cinta-color{background:var(--dos);color:var(--dos-t);border:0;padding:20px 0;transform:rotate(-2.2deg);margin:3vh -2vw;width:104vw;font:600 clamp(18px,2vw,30px)/1 var(--titulo);letter-spacing:-.02em;text-transform:none;position:relative;z-index:5}
+.cinta-color span{gap:30px;padding-right:30px}
+.cinta-color span::after,.cinta-color span:nth-child(even)::after{width:14px;height:14px;background:var(--fucsia);border-radius:0;transform:rotate(45deg)}
+
+/* frase con fotos sueltas */
+.frase{position:relative;min-height:100svh;display:grid;place-content:center;text-align:center;padding:16vh var(--m);overflow:hidden}
+.frase-t{position:relative;z-index:2;font-size:clamp(52px,9.4vw,170px);font-weight:750;font-stretch:112%;letter-spacing:-.06em;line-height:.9;margin:22px 0}
+.frase-t em{color:var(--fucsia);display:inline-block;transition:transform .38s var(--suave),opacity .38s,filter .38s}
+.frase-t em.sale{transform:translateY(-40%);opacity:0;filter:blur(8px)}
+.frase-t em.entra-p{transform:translateY(40%);opacity:0;transition:none}
+.frase-rot,.frase-pie{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 18px;margin:0;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.frase-rot span:first-child{color:var(--fucsia)}
+.frase-pie i{width:6px;height:6px;align-self:center;background:var(--tinta);border-radius:50%}
+.fs{position:absolute;z-index:1;margin:0;padding:8px 8px 26px;background:#fff;box-shadow:0 30px 60px -30px rgba(17,17,17,.45);will-change:transform}
+.fs img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fs-1{width:clamp(120px,15vw,250px);left:6%;top:9%}
+.fs-2{width:clamp(110px,13vw,220px);right:7%;top:7%}
+.fs-3{width:clamp(120px,14vw,240px);left:11%;bottom:6%}
+.fs-4{width:clamp(130px,16vw,270px);right:9%;bottom:8%}
+
+/* proyectos sobre negro */
+.proyectos{background:var(--tinta);color:var(--papel)}
+.proyectos .pr-cab p:not(.rotulo){color:rgba(236,234,228,.7)}
+.proyectos .rotulo{color:rgba(236,234,228,.6)}
+
+/* proceso a todo color */
+.proceso{background:var(--dos);color:var(--dos-t)}
+.proceso .rotulo span{color:var(--dos-t)}
+.pc-lista li{border-top-color:var(--dos-t)}
+.pc-lista b{color:transparent;-webkit-text-stroke:1.4px var(--dos-t)}
+.pc-lista li:hover b{color:var(--fucsia);-webkit-text-stroke-color:var(--fucsia)}
+.pc-lista p{color:var(--dos-t);opacity:.8}
+
+/* diagnóstico en fucsia */
+.diag{background:var(--fucsia);color:var(--tinta)}
+.diag .rotulo,.diag .rotulo span{color:var(--tinta)}
+.diag::after{background:var(--tinta);opacity:1}
+.diag .boton-claro{background:var(--tinta);color:var(--papel)}
+.diag .boton::before{background:var(--papel)}
+.diag .boton:hover{color:var(--tinta)}
+.diag+*{border-top:0}
+
+/* rótulos */
+.rotulo span{color:var(--fucsia)}
+.proceso .rotulo span{color:var(--dos-t)}
+
+/* internas: planes con el color en el destacado */
+.pl-tag{background:var(--dos);color:var(--dos-t)}
+.datos-pago small{color:var(--tinta)}
+.datos-pago small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--fucsia)}
+
+@media (max-width:900px){
+  .frase{min-height:86svh;padding:12vh var(--m)}
+  .fs-1{left:-4%;top:6%}.fs-2{right:-5%;top:4%}.fs-3{left:-3%;bottom:4%}.fs-4{right:-6%;bottom:5%}
+  .cinta-color{padding:16px 0;font-size:18px}
+}
