@@ -31,17 +31,18 @@
   var pp = $('#precio-portada');
   if (pp && desde('web') && desde('redes')) pp.textContent = 'Webs desde ' + pesos(desde('web')) + ' · Contenido desde ' + pesos(desde('redes'));
 
-  /* lista de servicios: filas compactas que llevan a cada página */
+  /* servicios: tarjetas que se apilan al bajar, cada una con su color */
+  var TAG = { web: 'Una web que convierte', tienda: 'Tu tienda lista para vender', redes: 'Tu marca activa en redes' };
   var ls = $('#lista-servicios');
   if (ls) ls.innerHTML = SV.map(function (x, i) {
-    var plazo = (O[x.id] || {}).plazo;
-    return '<li class="sl-item"><a href="' + x.ruta + '">' +
-      '<span class="sl-n">0' + (i + 1) + '</span>' +
-      '<span class="sl-nombre">' + esc(x.corto) + '</span>' +
-      '<span class="sl-linea">' + esc(x.linea) + (plazo ? '<small>Entrega en ' + esc(plazo) + '</small>' : '') + '</span>' +
-      '<span class="sl-precio"><small>desde</small>' + pesos(desde(x.id)) + '</span>' +
-      '<span class="sl-flecha" aria-hidden="true"></span>' +
-      '<img class="sl-img" src="' + x.img + '" alt="" loading="lazy" decoding="async"></a></li>';
+    var plazo = (O[x.id] || {}).plazo, P = planes(x.id);
+    return '<li class="st st-' + (i + 1) + '" style="--k:' + i + '"><article class="st-card">' +
+      '<div class="st-texto"><p class="st-tag"><b>0' + (i + 1) + '</b> · ' + esc(TAG[x.id]) + '</p>' +
+      '<h3 class="st-nombre rodar">' + esc(x.corto) + '</h3><p class="st-linea">' + esc(x.linea) + '</p>' +
+      '<ul class="st-planes">' + P.map(function (p) { return '<li><span>' + esc(p.nombre) + '</span><b>' + pesos(p.precio) + '</b></li>'; }).join('') + '</ul>' +
+      '<div class="st-pie"><span class="st-plazo">' + (plazo ? 'Entrega en ' + esc(plazo) : '') + '</span><a class="boton" href="' + x.ruta + '"><span>Ver planes</span><i aria-hidden="true"></i></a></div></div>' +
+      '<figure class="st-foto"><img src="' + x.img + '" alt="' + esc(x.corto) + ': ejemplo de trabajo" loading="lazy" decoding="async"></figure>' +
+      '</article></li>';
   }).join('');
 
   /* proyectos conceptuales: grilla compacta, cada uno con su lenguaje */
@@ -56,7 +57,7 @@
     return '<article class="pjc ' + p.clase + '" style="--f:' + p.fondo + ';--t:' + p.tinta + '">' +
       '<figure class="pjc-foto"><img src="' + p.img + '" alt="' + esc(p.n) + ', proyecto conceptual" loading="lazy" decoding="async"></figure>' +
       '<div class="pjc-txt"><p class="pjc-tipo">Concepto · 0' + (i + 1) + ' · ' + p.hecho.map(esc).join(' · ') + '</p>' +
-      '<h3 class="pjc-nombre">' + esc(p.n) + '</h3><p class="pjc-linea">' + esc(p.t) + '</p></div></article>';
+      '<h3 class="pjc-nombre rodar">' + esc(p.n) + '</h3><p class="pjc-linea">' + esc(p.t) + '</p></div></article>';
   }).join('');
 
   /* combos con el precio real (suma de los planes de entrada) */
@@ -127,7 +128,7 @@
   }
 
   /* entradas */
-  var ent = [].slice.call(document.querySelectorAll('[data-entra], .pjc, .pc-lista li, .cb, .sl-item, .pl-card, .diag, .cierre h2'));
+  var ent = [].slice.call(document.querySelectorAll('[data-entra], .pjc, .pc-lista li, .cb, .pl-card, .diag, .cierre h2'));
   ent.forEach(function (e) { e.classList.add('entra'); });
   if ('IntersectionObserver' in window && !quieto) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('ya'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });

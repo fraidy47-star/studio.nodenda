@@ -176,3 +176,50 @@
     requestAnimationFrame(loop);
   })();
 })();
+/* v2.4 · letras que ruedan, índice lateral y tarjetas apiladas */
+(function () {
+  var q = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* letras que ruedan al pasar el mouse (como Axus) */
+  if (!q) [].forEach.call(document.querySelectorAll('.rodar, .barra-nav a, .menu nav a, .pie-datos a'), function (el) {
+    var nodos = [].slice.call(el.childNodes), i = 0;
+    el.setAttribute('aria-label', el.textContent.trim());
+    nodos.forEach(function (n) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+        var pal = document.createElement('span'); pal.className = 'rp';
+        w.split('').forEach(function (c) {
+          var s = document.createElement('span'); s.className = 'rl'; s.setAttribute('aria-hidden', 'true');
+          var b = document.createElement('b'); b.setAttribute('data-c', c); b.textContent = c; b.style.setProperty('--j', i++);
+          s.appendChild(b); pal.appendChild(s);
+        });
+        f.appendChild(pal);
+      });
+      n.replaceWith(f);
+    });
+    el.classList.add('rueda-l');
+  });
+  /* índice lateral: marca la sección en pantalla */
+  var ind = document.querySelector('.indice'), secs = [].slice.call(document.querySelectorAll('[data-indice]'));
+  if (ind && secs.length > 2) {
+    ind.innerHTML = secs.map(function (s) { return '<a href="#' + s.id + '"><i></i><span>' + s.getAttribute('data-indice') + '</span></a>'; }).join('');
+    var links = [].slice.call(ind.children);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { var k = secs.indexOf(x.target); links.forEach(function (l, j) { l.classList.toggle('on', j === k); }); document.documentElement.setAttribute('data-oscuro', /proyectos|diagnostico|contacto/.test(x.target.id) ? '1' : '0'); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+  /* tarjetas de servicio: la de atrás se achica cuando llega la siguiente */
+  var st = [].slice.call(document.querySelectorAll('.st'));
+  if (st.length && !q) (function loop() {
+    st.forEach(function (s, i) {
+      var sig = st[i + 1], c = s.firstChild;
+      if (!sig) { c.style.transform = ''; return; }
+      var r = sig.getBoundingClientRect(), p = Math.max(0, Math.min(1, 1 - (r.top - 120) / (innerHeight * .8)));
+      c.style.transform = 'scale(' + (1 - p * .05).toFixed(4) + ')'; c.style.filter = 'brightness(' + (1 - p * .25).toFixed(3) + ')';
+    });
+    requestAnimationFrame(loop);
+  })();
+})();

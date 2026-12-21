@@ -632,3 +632,114 @@ html[data-paleta=naranja]{--dos:#FF6B1F}
   .fs-1{left:-4%;top:6%}.fs-2{right:-5%;top:4%}.fs-3{left:-3%;bottom:4%}.fs-4{right:-6%;bottom:5%}
   .cinta-color{padding:16px 0;font-size:18px}
 }
+
+/* ============ v2.4 · Manrope, Axus y lila ============ */
+@font-face{font-family:"Manrope";src:url(fonts/manrope-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--titulo:"Manrope",system-ui,sans-serif;--lila:#C4B2FF;--lima:#D9FF3F}
+body{font-family:var(--titulo);font-weight:500;letter-spacing:-.01em}
+h1,h2,h3,.p-titulo,.sp-titulo,.frase-t,.sl-nombre,.cb-nombre,.st-nombre,.menu nav a,.pie-marca,.carga-num,.pl-precio,.sv-num,.pc-lista b{font-stretch:100%!important;letter-spacing:-.04em}
+h2,.sp-titulo,.frase-t{font-weight:600}
+em{font-family:inherit;font-style:normal;font-weight:300;letter-spacing:inherit}
+.p-titulo{font-weight:700;letter-spacing:-.055em;line-height:.9}
+.pl3 em{font-weight:300;font-size:1em;letter-spacing:-.05em}
+.frase-t em{font-weight:700}
+.pie-marca{font-weight:800}
+/* marcas de los proyectos conservan su propia letra */
+.pj-koro .pjc-nombre,.pj-bate .pjc-nombre,.pj-calma .pjc-nombre{font-family:"Archivo",sans-serif}
+.pj-cuque .pjc-nombre{font-family:var(--serif);font-style:italic}
+
+/* botones píldora con flecha en círculo */
+.boton{border-radius:999px;padding:0 8px 0 26px;gap:18px;min-height:54px}
+.boton i{width:40px;height:40px;border-radius:50%;background:var(--fucsia)}
+.boton i::before{display:none}
+.boton i::after{inset:13px;opacity:1;transform:none;transition:transform .5s var(--suave)}
+.boton:hover i::after{transform:rotate(45deg)}
+.boton::before{right:28px;border-radius:50%}
+.boton:hover::before{transform:scale(70)}
+.barra-cta{border-radius:999px;padding:10px 18px}
+.barra-cta::before{order:2;border-radius:50%}
+.menu-boton{display:inline-flex;align-items:center;gap:10px;background:var(--papel)}
+.menu-boton .mb-p{width:16px;display:flex;gap:4px}
+.menu-boton .mb-p::before,.menu-boton .mb-p::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;transition:transform .4s var(--suave)}
+.menu-boton:hover .mb-p::before{transform:translateX(9px)}.menu-boton:hover .mb-p::after{transform:translateX(-9px)}
+.menu-abierto .menu-boton{background:transparent}
+@media (min-width:901px){.menu-boton{display:inline-flex}}
+.menu{background:var(--lima)}
+
+/* letras que ruedan */
+.rp{display:inline-block;white-space:nowrap}
+.rl{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.rl>b{display:block;position:relative;font:inherit;transition:transform .5s var(--suave);transition-delay:calc(var(--j) * 16ms)}
+.rl>b::after{content:attr(data-c);position:absolute;left:0;top:calc(100% + .12em)}
+@media (hover:hover){.rueda-l:hover .rl>b,a:hover .rueda-l .rl>b,.pjc:hover .rl>b,.st-card:hover .rl>b{transform:translateY(calc(-100% - .12em))}}
+
+/* sello giratorio */
+.sello{position:fixed;z-index:56;right:24px;bottom:24px;width:112px;height:112px;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;text-decoration:none;opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s var(--suave),background .3s}
+.pasada .sello{opacity:1;transform:none}
+.sello-giro{position:absolute;inset:0;width:100%;height:100%;animation:gira 12s linear infinite}
+.sello-giro text{font:600 13px var(--titulo);letter-spacing:.22em;text-transform:uppercase;fill:currentColor}
+.sello-marca{width:30px;height:30px}.sello-marca path{fill:currentColor}.sello-marca circle{fill:var(--fucsia)}
+.sello:hover{background:var(--fucsia);color:var(--tinta)}.sello:hover .sello-marca circle{fill:var(--tinta)}
+.sello:hover .sello-giro{animation-duration:4s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.subir{right:auto;left:var(--m)}
+
+/* índice lateral */
+.indice{position:fixed;z-index:44;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:8px;padding:14px 12px;border-radius:18px;background:rgba(236,234,228,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.pasada .indice{opacity:1;pointer-events:auto}
+.indice a{display:flex;align-items:center;gap:9px;text-decoration:none;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.indice i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .3s,background .3s}
+.indice a.on{color:var(--tinta)}.indice a.on i{background:var(--fucsia);transform:scale(1.6)}
+.indice span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--suave)}
+.indice:hover span,.indice a.on span{max-width:120px}
+@media (max-width:1100px){.indice{display:none}}
+
+/* servicios en tarjetas apiladas */
+.sl{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.st{position:sticky;top:calc(var(--barra) + 14px + var(--k) * 16px)}
+.st-card{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,50px);padding:clamp(24px,3vw,44px);border-radius:28px;min-height:min(74svh,640px);transform-origin:50% 0;will-change:transform;background:var(--tinta);color:var(--papel)}
+.st-2 .st-card{background:var(--lila);color:var(--tinta)}
+.st-3 .st-card{background:var(--lima);color:var(--tinta)}
+.st-texto{display:flex;flex-direction:column}
+.st-tag{margin:0 0 auto;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.st-tag b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;font-weight:500;margin-right:4px}
+.st-nombre{font-size:clamp(40px,5vw,86px);font-weight:600;line-height:.95;margin:28px 0 14px}
+.st-linea{margin:0 0 22px;max-width:40ch;opacity:.85}
+.st-planes{list-style:none;margin:0 0 22px;padding:0}
+.st-planes li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent)}
+.st-planes b{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.st-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.st-plazo{font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.st-1 .boton{background:var(--papel);color:var(--tinta)}
+.st-foto{margin:0;border-radius:20px;overflow:hidden}
+.st-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--suave)}
+.st-card:hover .st-foto img{transform:scale(1.05)}
+
+/* proceso en papel con números a color, cinta lima, carga lila */
+.proceso{background:var(--papel);color:var(--tinta)}
+.proceso .rotulo span{color:var(--fucsia)}
+.pc-lista li{border-top-color:var(--tinta)}
+.pc-lista li:nth-child(1) b{-webkit-text-stroke:0;color:var(--fucsia)}
+.pc-lista li:nth-child(2) b{-webkit-text-stroke:0;color:var(--lila)}
+.pc-lista li:nth-child(3) b{-webkit-text-stroke:0;color:var(--tinta)}
+.pc-lista p{color:#3a3833;opacity:1}
+.pc-lista li{background:#fff;border:0;border-radius:22px;padding:26px}
+.carga{background:var(--lila);color:var(--tinta)}
+.cinta-color{background:var(--lima)}
+.frase-pie i:nth-of-type(1){background:var(--fucsia)}.frase-pie i:nth-of-type(2){background:var(--lila)}.frase-pie i:nth-of-type(3){background:var(--lima)}
+.pjc{border-radius:22px}
+.pl-card{border-radius:24px}.pl-tag{border-radius:0 24px 0 14px;background:var(--lila)}
+.diag::after{background:var(--lila)}
+.sp-foto{border-radius:28px}
+.fs{border-radius:6px}
+
+@media (max-width:900px){
+  .st-card{grid-template-columns:1fr;min-height:0;padding:22px;border-radius:22px}
+  .st-foto{order:-1;aspect-ratio:16/10}
+  .st-nombre{margin:16px 0 10px}
+  .st-tag{margin-bottom:0}
+  .st-planes li{padding:9px 0;font-size:15px}
+  .sello{display:none}
+  .subir{left:auto;right:14px}
+  .boton{min-height:50px}.boton i{width:36px;height:36px}
+}
