@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /editar
 Disallow: /api/
+Disallow: /prototipo/
 
 Sitemap: https://nodenda.shop/sitemap.xml
