@@ -37,7 +37,7 @@ window.DATOS = {
         { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
           incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
       ] },
-    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. Los videos de los packs los hacemos nosotros y duran hasta 20 segundos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
+    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. Los videos de los packs los hacemos nosotros y duran hasta 20 segundos. No hacemos grabaciones presenciales: trabajamos con los videos que hacemos nosotros o con el material que nos mandás.",
       planes: [
         { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video de hasta 20 s"]],
           incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video de hasta 20 segundos"] },
@@ -167,7 +167,7 @@ window.DATOS = {
         "Community management (respuesta de mensajes o comentarios)",
         "Programación o publicación diaria en las cuentas",
         "Gestión de pauta publicitaria (Meta Ads o TikTok Ads)",
-        "Rodaje presencial"
+        "Grabaciones presenciales (trabajamos con videos propios o con el material que nos mandás)"
       ],
       personaliza: "Si necesitás otra cantidad de piezas o solo querés que editemos tus videos, pedí el Pack Personalizado. Cuando quieras más contenido, sumás otro pack. También podés sumarlo a tu Branding, Sitio Web o Tienda Online." }
   ],
