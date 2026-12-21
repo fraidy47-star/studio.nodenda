@@ -263,7 +263,7 @@
     for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n, rr = i % 2 ? r * 0.9 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
     c.closePath(); c.fill();
     c.strokeStyle = rgba(R.sobreAcento, 0.5); c.lineWidth = 3; c.setLineDash([8, 8]); c.beginPath(); c.arc(0, 0, r * 0.74, 0, 7); c.stroke(); c.setLineDash([]);
-    var b = bloqueTexto(c, txt, '800', 40, 22, r * 1.35, 2); c.fillStyle = R.sobreAcento; c.textAlign = 'center';
+    var b = bloqueTexto(c, txt, '800', 40, 18, r * 1.15, 2); c.fillStyle = R.sobreAcento; c.textAlign = 'center';
     b.lineas.forEach(function (l, i) { c.fillText(l, 0, (i - (b.lineas.length - 1) / 2) * b.tam * 1.05 + b.tam * 0.35); });
     c.textAlign = 'left'; c.restore();
   }
