@@ -1,0 +1,191 @@
+// Diagnóstico gratis de la marca: el visitante deja su Instagram, su web (opcional), su rubro y qué le cuesta.
+// La web se revisa de verdad (se abre desde el Worker); el Instagram NO se mira por dentro (Instagram lo bloquea):
+// se usa solo lo que la persona cuenta. Gemini arma mejoras, un creativo de regalo y elige un plan que exista.
+import { OFERTAS } from './ofertas.generado.mjs';
+import { pedirGemini } from './nodo-ia.mjs';
+
+export const DOLORES = {
+  vender: 'Vender más',
+  encontrar: 'Que me encuentren',
+  profesional: 'Verme más profesional',
+  publicar: 'Publicar seguido en redes'
+};
+const LIMITE_POR_MINUTO = 4;
+const visitas = new Map();
+
+function json(datos, status = 200) {
+  return new Response(JSON.stringify(datos), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+function texto(v, max) { return String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max); }
+function pasaElLimite(ip) {
+  const ahora = Date.now();
+  const lista = (visitas.get(ip) || []).filter((t) => ahora - t < 60000);
+  if (lista.length >= LIMITE_POR_MINUTO) { visitas.set(ip, lista); return false; }
+  lista.push(ahora); visitas.set(ip, lista);
+  if (visitas.size > 5000) visitas.clear();
+  return true;
+}
+
+export function limpiarInstagram(v) {
+  let t = texto(v, 120).replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#\s]/)[0];
+  return /^[A-Za-z0-9._]{1,30}$/.test(t) ? t : '';
+}
+
+// Solo direcciones públicas con nombre de dominio (sin IP, sin puertos raros, sin localhost).
+export function limpiarWeb(v) {
+  let t = texto(v, 300);
+  if (!t) return '';
+  if (!/^https?:\/\//i.test(t)) t = 'https://' + t;
+  let u;
+  try { u = new URL(t); } catch { return ''; }
+  const h = u.hostname.toLowerCase();
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) || /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.endsWith('.local') || h.endsWith('.internal')) return '';
+  if (u.port && u.port !== '80' && u.port !== '443') return '';
+  if (/(^|\.)instagram\.com$/.test(h)) return '';
+  u.hash = '';
+  return u.toString();
+}
+
+// Revisa la web: responde, es segura, se adapta al celular, tiene WhatsApp, título y descripción para Google.
+export async function revisarWeb(url, fetchFn = fetch) {
+  const c = { url, abre: false };
+  let r;
+  try {
+    r = await fetchFn(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NodendaDiagnostico/1.0)', Accept: 'text/html' }, signal: AbortSignal.timeout(7000) });
+  } catch { return c; }
+  c.estado = r.status;
+  c.abre = r.ok;
+  c.segura = String(r.url || url).startsWith('https://');
+  if (!r.ok) { await r.arrayBuffer().catch(() => {}); return c; }
+  const html = (await r.text().catch(() => '')).slice(0, 400000);
+  const meta = (n) => (html.match(new RegExp('<meta[^>]+(?:name|property)=["\']' + n + '["\'][^>]*>', 'i')) || [''])[0];
+  const contenido = (tag) => ((tag.match(/content=["']([^"']*)["']/i) || [])[1] || '').trim();
+  c.titulo = texto(((html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '').replace(/&amp;/g, '&'), 120);
+  c.descripcion = texto(contenido(meta('description')), 200);
+  c.celular = /width=device-width/i.test(meta('viewport'));
+  c.whatsapp = /wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//i.test(html);
+  c.instagram = /instagram\.com\//i.test(html);
+  c.formulario = /<form[\s>]/i.test(html);
+  c.imagenRedes = !!contenido(meta('og:image'));
+  c.plataforma = /cdn\.shopify\.com/i.test(html) ? 'Shopify' : /tiendanube|nuvemshop/i.test(html) ? 'Tiendanube' : /wp-content/i.test(html) ? 'WordPress' : /wix\.com|wixstatic/i.test(html) ? 'Wix' : '';
+  const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  c.palabras = visible ? visible.split(' ').length : 0;
+  c.extracto = visible.slice(0, 1200);
+  return c;
+}
+
+function plan(sv, id) { return ((OFERTAS[sv] || {}).planes || []).find((p) => p.id === id) || null; }
+
+// Recomendación por reglas: se usa si Gemini no responde o elige algo que no existe.
+export function recomendarPorReglas({ dolor, web, chequeo }) {
+  if (dolor === 'profesional') return { servicio: 'branding', plan: 'identidad', adicional: 'esencial' };
+  if (dolor === 'publicar') return { servicio: 'redes', plan: 'esencial', adicional: '' };
+  if (dolor === 'vender' && chequeo && chequeo.plataforma && /Shopify|Tiendanube/.test(chequeo.plataforma)) return { servicio: 'tienda', plan: 'diseno', adicional: 'esencial' };
+  if (dolor === 'vender' && !web) return { servicio: 'tienda', plan: 'configurada', adicional: '' };
+  if (!web || !chequeo || !chequeo.abre) return { servicio: 'web', plan: 'landing', adicional: 'esencial' };
+  return { servicio: 'web', plan: 'institucional', adicional: '' };
+}
+
+export function validarRecomendacion(r) {
+  if (!r || !plan(r.servicio, r.plan)) return null;
+  const adicional = r.adicional && r.servicio !== 'redes' && plan('redes', r.adicional) ? r.adicional : '';
+  return { servicio: r.servicio, plan: r.plan, adicional };
+}
+
+// Mejoras de base si Gemini no responde (según lo que le cuesta y lo que vimos en la web).
+export function mejorasPorReglas(dolor, c) {
+  const m = [];
+  if (c && c.abre && !c.whatsapp) m.push('Sumá un botón de WhatsApp visible en tu web para que te escriban en un toque.');
+  if (c && c.abre && !c.celular) m.push('Adaptá tu web al celular: la mayoría de tus clientes la va a abrir desde ahí.');
+  if (c && c.abre && !c.descripcion) m.push('Agregá una descripción para Google, así aparecés mejor cuando te buscan.');
+  if (!c) m.push('Tené un lugar propio con tus servicios, precios y WhatsApp, para no depender solo de Instagram.');
+  const base = {
+    vender: ['Mostrá precios y cómo comprar en un solo lugar: cada pregunta de más es una venta que se enfría.', 'Fijá historias destacadas con productos, precios y formas de pago.'],
+    encontrar: ['Usá en tu perfil y tu web las palabras con las que te buscan (rubro + ciudad).', 'Publicá con constancia: el algoritmo muestra más a las cuentas que suben seguido.'],
+    profesional: ['Unificá logo, colores y tipografía en tu perfil, tu web y tus publicaciones.', 'Cuidá la foto de perfil y la portada: es lo primero que ve un cliente nuevo.'],
+    publicar: ['Armá una grilla con anticipación: es más fácil publicar seguido si ya está todo listo.', 'Alterná historias, publicaciones, carruseles y videos cortos para llegar a más gente.']
+  }[dolor] || [];
+  return m.concat(base).slice(0, 3);
+}
+
+function puntosDeLaWeb(c) {
+  if (!c) return [];
+  if (!c.abre) return [{ ok: false, t: 'Tu web no abrió cuando la revisamos' + (c.estado ? ' (error ' + c.estado + ')' : '') + '.' }];
+  return [
+    { ok: c.segura, t: c.segura ? 'Es segura (https)' : 'No es segura: el navegador puede mostrar "No seguro"' },
+    { ok: c.celular, t: c.celular ? 'Se adapta al celular' : 'No está preparada para celular' },
+    { ok: c.whatsapp, t: c.whatsapp ? 'Tiene botón de WhatsApp' : 'No tiene botón de WhatsApp para que te escriban' },
+    { ok: !!c.descripcion, t: c.descripcion ? 'Tiene descripción para Google' : 'No tiene descripción para Google' },
+    { ok: c.imagenRedes, t: c.imagenRedes ? 'Se ve bien al compartirla en redes' : 'Al compartirla en redes no muestra imagen' }
+  ];
+}
+
+function catalogo() {
+  return Object.entries(OFERTAS).map(([sv, o]) => o.planes.map((p) => `${sv}:${p.id} = ${o.nombre}, ${p.nombre}, $${p.precio}`).join('\n')).join('\n');
+}
+
+export async function responderDiagnostico(request, env = {}) {
+  if (request.method !== 'POST') return json({ error: 'Método no permitido.' }, 405);
+  const origen = request.headers.get('Origin');
+  if (origen && new URL(origen).host !== new URL(request.url).host) return json({ error: 'Origen no permitido.' }, 403);
+  const ip = request.headers.get('CF-Connecting-IP') || 'sin-ip';
+  if (!pasaElLimite(ip)) return json({ error: 'Pediste varios diagnósticos seguidos. Probá en un minuto.' }, 429);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'Pedido inválido.' }, 400); }
+  const instagram = limpiarInstagram(b?.instagram);
+  const web = limpiarWeb(b?.web);
+  const rubro = texto(b?.rubro, 80);
+  const dolor = DOLORES[b?.dolor] ? b.dolor : '';
+  const detalle = texto(b?.detalle, 300);
+  if (!rubro) return json({ error: 'Contanos a qué se dedica tu negocio.' }, 400);
+  if (!dolor) return json({ error: 'Elegí qué te cuesta más hoy.' }, 400);
+  if (b?.web && !web) return json({ error: 'La dirección de tu web no parece válida. Probá con algo como tunegocio.com.ar.' }, 400);
+
+  const chequeo = web ? await revisarWeb(web, env.__fetch || fetch) : null;
+  let reco = recomendarPorReglas({ dolor, web, chequeo });
+  let ia = null;
+
+  if (env.GEMINI_API_KEY) {
+    const datos = [
+      `Rubro: ${rubro}`, `Qué le cuesta: ${DOLORES[dolor]}`, detalle ? `Lo que cuenta: ${detalle}` : '',
+      instagram ? `Instagram: @${instagram} (no lo podemos ver por dentro; no inventes seguidores ni datos de la cuenta)` : 'No pasó Instagram.',
+      chequeo ? `Web ${web}: ${chequeo.abre ? 'abre' : 'no abre'}; segura ${!!chequeo.segura}; celular ${!!chequeo.celular}; WhatsApp ${!!chequeo.whatsapp}; descripción "${chequeo.descripcion || ''}"; título "${chequeo.titulo || ''}"; plataforma ${chequeo.plataforma || 'desconocida'}; texto: ${chequeo.extracto || ''}` : 'No tiene web.'
+    ].filter(Boolean).join('\n');
+    const r = await pedirGemini(env, {
+      systemInstruction: { parts: [{ text: [
+        'Sos el consultor de Studio Nodenda, un estudio argentino de branding, sitios web, tiendas online y contenido para redes. Escribís en español rioplatense (vos), cálido y concreto.',
+        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex que combinen con el rubro), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20)}.',
+        'recomendacion.servicio y recomendacion.plan tienen que ser uno de estos (formato servicio:plan). adicional es "" o un plan de redes (esencial o integral) si suma valor y el servicio no es redes:',
+        catalogo(),
+        'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
+      ].join('\n') }] },
+      contents: [{ role: 'user', parts: [{ text: datos }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 900, responseMimeType: 'application/json' }
+    });
+    if (r.texto) {
+      try { ia = JSON.parse(r.texto.replace(/^```json|```$/g, '').trim()); } catch { ia = null; }
+    }
+    const v = ia && validarRecomendacion(ia.recomendacion);
+    if (v) reco = v;
+  }
+
+  const p = plan(reco.servicio, reco.plan), a = reco.adicional ? plan('redes', reco.adicional) : null;
+  const colores = (ia?.creativo?.colores || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 3);
+  const posts = (ia?.creativo?.posts || []).map((x) => ({ titulo: texto(x?.titulo, 60), texto: texto(x?.texto, 160) })).filter((x) => x.titulo).slice(0, 3);
+  return json({
+    ok: true,
+    instagram, web,
+    conIA: !!ia,
+    resumen: texto(ia?.resumen, 300),
+    mejoras: (() => { const l = (Array.isArray(ia?.mejoras) ? ia.mejoras : []).map((m) => texto(m, 240)).filter(Boolean).slice(0, 3); return l.length ? l : mejorasPorReglas(dolor, chequeo); })(),
+    chequeo: puntosDeLaWeb(chequeo),
+    recomendacion: {
+      servicio: reco.servicio, servicioNombre: OFERTAS[reco.servicio].nombre,
+      plan: reco.plan, planNombre: p.nombre, precio: p.precio,
+      adicional: a ? a.id : '', adicionalNombre: a ? a.nombre : '', precioAdicional: a ? a.precio : 0,
+      total: p.precio + (a ? a.precio : 0),
+      porque: texto(ia?.recomendacion?.porque, 300)
+    },
+    creativo: colores.length === 3 && posts.length ? { eslogan: texto(ia.creativo.eslogan, 80), colores, posts } : null
+  });
+}

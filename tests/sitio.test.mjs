@@ -231,3 +231,22 @@ test('Las páginas de servicio traen sus planes y precios en el HTML', async () 
     }
   });
 });
+
+test('diagnóstico gratis: revisa la web y recomienda un plan que existe', async () => {
+  const { responderDiagnostico, limpiarWeb } = await import('../src/diagnostico.mjs');
+  assert.equal(limpiarWeb('http://10.0.0.1/'), '');
+  assert.equal(limpiarWeb('localhost'), '');
+  const html = '<html><head><title>Pan Lu</title><meta name="viewport" content="width=device-width"></head><body><a href="https://wa.me/549">wa</a></body></html>';
+  const env = { __fetch: async (u) => { const r = new Response(html, { status: 200 }); Object.defineProperty(r, 'url', { value: 'https://panlu.com.ar/' }); return r; } };
+  const pedir = (b) => responderDiagnostico(new Request('https://nodenda.shop/api/diagnostico', { method: 'POST', body: JSON.stringify(b), headers: { 'CF-Connecting-IP': 'test-' + Math.random() } }), env);
+  const mal = await pedir({ rubro: '', dolor: 'vender' });
+  assert.equal(mal.status, 400);
+  const r = await pedir({ instagram: '@pan.lu', web: 'panlu.com.ar', rubro: 'panadería', dolor: 'encontrar' });
+  assert.equal(r.status, 200);
+  const d = await r.json();
+  assert.equal(d.instagram, 'pan.lu');
+  assert.ok(d.chequeo.some((c) => c.ok && /celular/.test(c.t)));
+  assert.ok(d.chequeo.some((c) => !c.ok && /descripción/.test(c.t)));
+  assert.equal(d.recomendacion.servicio, 'web');
+  assert.ok(d.recomendacion.total > 0);
+});

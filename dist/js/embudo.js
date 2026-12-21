@@ -117,6 +117,53 @@
     if (p.recomienda && plan('redes', p.recomienda)) pasoRecomendacion(s);
     else pasoResumen(s);
   }
+  /* ---------- Diagnóstico gratis (inicio): /api/diagnostico ---------- */
+  var formDiag = document.querySelector('.p-diag-form');
+  if (formDiag) {
+    var resDiag = document.querySelector('.p-diag-resultado'), avisoDiag = formDiag.querySelector('.aviso'), botonDiag = formDiag.querySelector('button[type=submit]');
+    formDiag.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = formDiag, dolor = (f.querySelector('input[name=dolor]:checked') || {}).value || '';
+      if (!f.rubro.value.trim()) { avisoDiag.textContent = 'Contanos a qué se dedica tu negocio.'; f.rubro.focus(); return; }
+      if (!dolor) { avisoDiag.textContent = 'Elegí qué te cuesta más hoy.'; return; }
+      avisoDiag.textContent = ''; botonDiag.disabled = true; botonDiag.dataset.t = botonDiag.dataset.t || botonDiag.innerHTML;
+      botonDiag.textContent = 'Analizando tu marca…';
+      resDiag.hidden = false; resDiag.innerHTML = '<p class="p-diag-cargando">Revisando tu web y armando tu creativo… puede tardar unos segundos.</p>';
+      medir('diagnostico_pedido', dolor);
+      fetch('/api/diagnostico', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instagram: f.instagram.value, web: f.web.value, rubro: f.rubro.value, dolor: dolor, detalle: f.detalle.value }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'No se pudo armar el diagnóstico.'); return d; }); })
+        .then(function (d) { medir('diagnostico_listo', d.recomendacion.servicio + ':' + d.recomendacion.plan); pintarDiag(d, f.rubro.value.trim()); })
+        .catch(function (err) { resDiag.hidden = true; avisoDiag.textContent = err.message || 'No se pudo armar el diagnóstico. Probá de nuevo o escribinos.'; })
+        .then(function () { botonDiag.disabled = false; botonDiag.innerHTML = botonDiag.dataset.t; });
+    });
+    function pintarDiag(d, rubro) {
+      var R = d.recomendacion, C = d.creativo, nombre = d.instagram ? '@' + d.instagram : rubro;
+      var msg = [M0(), '', 'Hice el diagnóstico gratis en la web' + (d.instagram ? ' (Instagram: @' + d.instagram + ')' : '') + (d.web ? ' (web: ' + d.web + ')' : '') + '.', 'Me recomendaron: ' + R.servicioNombre + ' · ' + R.planNombre + ' — ' + pesos(R.precio) + (R.adicional ? ' + ' + R.adicionalNombre + ' — ' + pesos(R.precioAdicional) : '') + '.', 'Total estimado: ' + pesos(R.total) + '.', '', 'Me gustaría recibir más información para comenzar.'].join('\n');
+      resDiag.innerHTML = '<div class="p-diag-card"><p class="micro">Tu diagnóstico' + (nombre ? ' · ' + esc(nombre) : '') + '</p>' +
+        (d.resumen ? '<h3>' + esc(d.resumen) + '</h3>' : '<h3>Esto es lo que vemos para tu marca</h3>') +
+        (d.chequeo.length ? '<h4>Tu web</h4><ul class="p-diag-chequeo">' + d.chequeo.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'mal') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul>' : '') +
+        (d.mejoras.length ? '<h4>3 mejoras para empezar hoy</h4><ol class="p-diag-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol>' : '') + '</div>' +
+        (C ? '<div class="p-diag-card p-diag-creativo" style="--c1:' + C.colores[0] + ';--c2:' + C.colores[1] + ';--c3:' + C.colores[2] + '"><p class="micro">Tu creativo de regalo</p>' + (C.eslogan ? '<p class="p-diag-eslogan">“' + esc(C.eslogan) + '”</p>' : '') +
+          '<div class="p-diag-paleta">' + C.colores.map(function (c) { return '<span style="background:' + c + '" title="' + c + '"><small>' + c + '</small></span>'; }).join('') + '</div>' +
+          '<div class="p-diag-posts">' + C.posts.map(function (p, i) { var col = C.colores[i % 3]; return '<figure class="p-diag-post' + (claro(col) ? ' claro' : '') + '" style="--fondo:' + col + '"><figcaption>' + esc(nombre || 'tu marca') + '</figcaption><div><b>' + esc(p.titulo) + '</b><span>' + esc(p.texto) + '</span></div></figure>'; }).join('') + '</div>' +
+          '<p class="p-diag-nota">Son ideas para que arranques. Con un pack las diseñamos con tu marca, listas para publicar.</p></div>' : '') +
+        '<div class="p-diag-card p-diag-reco"><p class="micro">Lo que te recomendamos</p><h3>' + esc(R.servicioNombre) + ' · ' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3>' +
+          (R.porque ? '<p>' + esc(R.porque) + '</p>' : '') + '<p class="p-diag-total"><b>' + pesos(R.total) + '</b><small>ARS</small></p>' +
+          '<div class="extra-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan <span aria-hidden="true">→</span></button>' +
+          '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Mandar mi diagnóstico por WhatsApp</a></div></div>';
+      resDiag.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
+    }
+    function claro(h) { var n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 160; }
+    function M0() { return (O.mensajeWa || {}).saludo || 'Hola, Nodenda.'; }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-diag-plan]'); if (!b) return;
+      var v = b.getAttribute('data-diag-plan').split(':'), p = plan(v[0], v[1]); if (!p) return;
+      var s = { servicio: v[0], plan: v[1], precio: p.precio, adicional: v[2] && plan('redes', v[2]) ? v[2] : '' };
+      guardar(SEL, s); medir('diagnostico_plan', v[0] + ':' + v[1]); abrir();
+      if (!s.adicional && p.recomienda && plan('redes', p.recomienda)) pasoRecomendacion(s); else pasoResumen(s);
+    });
+  }
+
   window.EMBUDO_CONTINUAR = function () { var s = seleccion(); if (!s) return false; abrir(); pasoResumen(s); return true; };
 
   document.addEventListener('click', function (e) {

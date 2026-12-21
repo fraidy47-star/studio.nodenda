@@ -1,4 +1,5 @@
 import { responderNodo } from './nodo-ia.mjs';
+import { responderDiagnostico } from './diagnostico.mjs';
 import { esRutaEditor, manejarEditor } from './ediciones.mjs';
 
 // Guardado del editor en memoria, solo para desarrollo local (en Cloudflare usa el Durable Object).
@@ -80,6 +81,7 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
 
   // 3. Nodo con IA (Gemini). La clave es un secreto del Worker, nunca va al navegador.
   if (pathname === '/api/nodo') return responderNodo(request, env);
+  if (pathname === '/api/diagnostico') return responderDiagnostico(request, env);
 
   if (pathname.startsWith('/api/')) {
     return respuestaJson({ error: 'Endpoint no encontrado.' }, 404);
