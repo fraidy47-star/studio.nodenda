@@ -45,7 +45,8 @@ $(".l-frase").innerHTML=[["¿Y","si","tu","marca"],["se","viera","bien"],["en","
 /* medidas: la frase sube y debajo aparece el otro dispositivo entre paréntesis */
 var dev=$(".dev"),pant=$(".d-pant"),ia=$(".d-a"),ib=$(".d-b"),base=$(".d-base"),notch=$(".d-notch");
 var AW=movil?1440:390,AH=movil?900:844;          /* el otro dispositivo: compu si se ve en celu, celu si se ve en compu */
-var url=location.pathname.replace(/[^/]*$/,"")+"?vista&mini";
+var nuevoE=false;try{nuevoE=/[?&]nuevo(&|=|$)/.test(location.search)||sessionStorage.getItem("nuevo")==="1"}catch(e){}
+var url=location.pathname.replace(/[^/]*$/,"")+"?vista&mini"+(nuevoE?"&nuevo":"");
 ia.style.width=AW+"px";ia.style.height=AH+"px";ib.style.width=W+"px";ib.style.height=H+"px";
 function caja(sw,sh,tipo,cx,cy){var b=tipo==="celu"?Math.max(3,Math.round(sw*.045)):Math.max(3,Math.round(sw*.022));var w=sw+2*b,h=sh+2*b;return{x:cx-w/2,y:cy-h/2,w:w,h:h,b:b,r:tipo==="celu"?Math.round(w*.14):Math.round(b*1.6),sw:sw,sh:sh,tipo:tipo}}
 var tA=movil?"compu":"celu",tB=movil?"celu":"compu";
@@ -127,6 +128,8 @@ function pantallas(t){
  /* se acomoda al dispositivo de quien mira */
  var V=U+1250;momentos.V=V;
  A(dev,[kd(s1),kd(s2)],V,750,E2);A(pant,[kp(s1),kp(s2)],V,750,E2);
+ /* rediseño: el cambio de dispositivo es un giro 3D completo */
+ if(nuevoE){A(dev,[{transform:"perspective(1600px) rotateY(0deg) rotateX(0deg) scale(1)"},{transform:"perspective(1600px) rotateY(190deg) rotateX(8deg) scale(.78)",offset:.5},{transform:"perspective(1600px) rotateY(360deg) rotateX(0deg) scale(1)"}],V-80,980,"cubic-bezier(.65,0,.25,1)")}
  A(ia,[Object.assign(esc(s1,AW,AH),{opacity:1}),Object.assign(esc(s2,AW,AH,true),{opacity:0})],V,750,E2);
  A(ib,[Object.assign(esc(s1,W,H,true),{opacity:0}),Object.assign(esc(s2,W,H),{opacity:1})],V,750,E2);
  if(tA==="compu"){A(base,[Object.assign(kb(s1),{opacity:1}),Object.assign(kb(s2),{opacity:0})],V,500,E2);A(notch,[Object.assign(kn(s2),{opacity:0}),Object.assign(kn(s2),{opacity:1})],V+600,350,E1)}

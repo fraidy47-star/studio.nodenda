@@ -22,11 +22,15 @@
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reducido ? 0 : ms); }); }
   function claro(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 160; }
   var NODO = '<svg class="dg-nodo" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z"/><circle class="dg-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg>';
+  /* rediseño (?nuevo): la mascota Nodo en 3D acompaña el diagnóstico */
+  var NUEVO = document.documentElement.classList.contains('con-nuevo');
+  var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  function nodoVid(p) { return safari ? '<img src="img/nodo/nodo-' + p + '-anim.webp" alt="">' : '<video muted playsinline autoplay loop poster="img/nodo/nodo-' + p + '.webp"><source src="img/nodo/nodo-' + p + '.webm" type="video/webm"></video>'; }
 
   /* ---------- 1. Formulario en tres pasos ---------- */
   function pintarFormulario() {
     raiz.innerHTML =
-      '<div class="dg-cab"><p class="dg-rotulo">' + NODO + '<span>' + esc(G.rotulo || 'Gratis · 1 minuto') + '</span></p>' +
+      '<div class="dg-cab">' + (NUEVO ? '<div class="dg-mascota" aria-hidden="true">' + nodoVid('saluda') + '</div>' : '') + '<p class="dg-rotulo">' + NODO + '<span>' + esc(G.rotulo || 'Gratis · 1 minuto') + '</span></p>' +
       '<h1>' + esc(G.titulo || 'Diagnóstico gratis de tu marca') + '</h1>' +
       '<p class="dg-bajada">' + esc(G.texto || '') + '</p>' +
       '<ul class="dg-beneficios"><li>Puntaje de tu presencia digital</li><li>3 mejoras concretas</li><li>Un creativo de regalo</li><li>El plan que te conviene</li></ul></div>' +
@@ -128,7 +132,7 @@
   function pintarCarga() {
     var nombre = arroba() || datos.rubro;
     prepararMensajes();
-    raiz.innerHTML = '<div class="dg-carga" aria-live="polite">' +
+    raiz.innerHTML = '<div class="dg-carga' + (NUEVO ? ' con-lupa' : '') + '" aria-live="polite">' + (NUEVO ? '<div class="dg-lupa" aria-hidden="true">' + nodoVid('lupa') + '</div>' : '') +
       '<div class="dg-anillo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dg-pista" cx="60" cy="60" r="52"/><circle class="dg-progreso" cx="60" cy="60" r="52"/></svg><div class="dg-centro">' + NODO + '<b class="dg-pct">0%</b></div></div>' +
       '<p class="dg-estado">Conectando con tu marca</p><ul class="dg-lista"></ul>' +
       '</div>' +
@@ -214,7 +218,7 @@
     var msg = [((D.ofertas && D.ofertas.mensajeWa) || {}).saludo || 'Hola, Nodenda.', '', 'Hice el diagnóstico gratis en la web' + (arroba() ? ' (Instagram: ' + arroba() + ')' : '') + (d.web ? ' (web: ' + d.web + ')' : '') + '. Mi puntaje: ' + d.puntaje + '/100.',
       'Me recomendaron: ' + R.servicioNombre + ' · ' + R.planNombre + ' — ' + pesos(R.precio) + (R.adicional ? ' + ' + R.adicionalNombre + ' — ' + pesos(R.precioAdicional) : '') + '.', 'Total estimado: ' + pesos(R.total) + '.', '', 'Me gustaría recibir más información para comenzar.'].join('\n');
     raiz.innerHTML =
-      '<div class="dg-res-cab">' + anilloPuntaje(d.puntaje) + '<div><p class="dg-rotulo">' + NODO + '<span>Tu diagnóstico' + (nombre ? ' · ' + esc(nombre) : '') + '</span></p><h1>' + esc(d.resumen || 'Esto es lo que vemos para tu marca') + '</h1>' +
+      '<div class="dg-res-cab">' + (NUEVO ? '<img class="dg-festeja" src="img/nodo/nodo-festeja.webp" alt="" aria-hidden="true">' : '') + anilloPuntaje(d.puntaje) + '<div><p class="dg-rotulo">' + NODO + '<span>Tu diagnóstico' + (nombre ? ' · ' + esc(nombre) : '') + '</span></p><h1>' + esc(d.resumen || 'Esto es lo que vemos para tu marca') + '</h1>' +
         '<p class="dg-bajada">Tu presencia digital está en <b>' + d.puntaje + ' de 100</b>. Abajo tenés qué mejorar, tu creativo de regalo y el plan que te recomendamos.</p></div></div>' +
       '<div class="dg-res-grid">' +
       (I ? '<section class="dg-card"><h2>Tu Instagram</h2>' + (I.seguidores || I.publicaciones ? '<p class="dg-datos">' + (I.seguidores ? '<span><b>' + esc(I.seguidores) + '</b> seguidores</span>' : '') + (I.publicaciones ? '<span><b>' + esc(I.publicaciones) + '</b> publicaciones</span>' : '') + '</p>' : '') +

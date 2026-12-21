@@ -1,0 +1,81 @@
+/* STUDIO NODENDA · Rediseño en revisión (?nuevo). Mantiene la estructura y la impronta del sitio:
+   menos color plano, vidrio esmerilado como detalle, mascota Nodo en 3D y movimiento 3D con el scroll. */
+.con-nuevo{--vidrio:rgba(255,255,255,.14);--vidrio-borde:rgba(255,255,255,.28);--vidrio-claro:rgba(255,255,255,.62)}
+
+/* barra flotante de vidrio */
+.con-nuevo .barra{top:10px;left:max(10px,calc(var(--lado) - 14px));right:max(10px,calc(var(--lado) - 14px));height:58px;border-radius:20px;padding:0 10px 0 18px;
+  background:rgba(244,243,238,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 30px -12px rgba(10,18,15,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* portada: Nodo saluda al lado del foco */
+.con-nuevo .hero{position:relative}
+.hero-nodo{position:absolute;z-index:4;left:calc(76vw - clamp(70px,7vw,110px));right:auto;bottom:calc(22.5% - 4px);width:clamp(140px,14vw,220px);pointer-events:none;animation:nuAsoma 1s cubic-bezier(.34,1.45,.55,1) 1.1s backwards}
+.hero-nodo::before{content:"";position:absolute;inset:-25% -30% 5%;background:radial-gradient(closest-side,rgba(255,196,120,.42),rgba(255,196,120,.12) 55%,transparent);z-index:-1}
+.hero-globo{position:absolute;z-index:2;right:82%;top:4%;white-space:nowrap;padding:9px 14px;border-radius:16px 16px 4px 16px;font-size:14px;font-weight:600;color:var(--tinta);
+  background:var(--vidrio-claro);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px -10px rgba(0,0,0,.4);animation:nuGlobo .6s cubic-bezier(.34,1.45,.55,1) 1.9s backwards}
+.hero-nodo .nodo-video{filter:drop-shadow(0 18px 26px rgba(0,0,0,.45)) brightness(1.18) saturate(1.1)}
+@keyframes nuAsoma{from{transform:translateY(60%) scale(.6);opacity:0}}
+@keyframes nuGlobo{from{transform:scale(.4) translateY(10px);opacity:0}}
+@media(max-width:760px){.hero-nodo{left:5vw;right:auto;bottom:auto;top:calc(var(--barra) + 18px);width:104px}.hero-nodo::before{inset:-10% -20% 0}.hero-globo{font-size:12px;padding:7px 10px;right:auto;left:88%;top:6%;border-radius:16px 16px 16px 4px}}
+.mini .hero-nodo{display:none}
+
+/* videos de la mascota: webm con transparencia (Chrome, Android, Firefox) o webp animado (Safari) */
+.nodo-video{display:block;position:relative;aspect-ratio:440/460;filter:drop-shadow(0 18px 26px rgba(0,0,0,.28))}
+.nodo-video video,.nodo-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.nodo-video img{display:none}
+.nodo-video.sin-alfa video{display:none}.nodo-video.sin-alfa img{display:block}
+img.nodo3d{object-fit:contain;filter:drop-shadow(0 14px 22px rgba(15,35,28,.25))}
+
+/* confianza: cinta de vidrio */
+.con-nuevo .confianza{backdrop-filter:blur(10px)}
+
+/* servicios: siguen apilándose, pero como tarjetas con borde redondeado y tonos más sobrios */
+.con-nuevo .servicios{padding:30px clamp(8px,1.6vw,22px) 0;perspective:1600px}
+.con-nuevo .servicio{border-top:0;border-radius:34px;margin-bottom:18px;overflow:hidden;box-shadow:0 -20px 60px -30px rgba(10,18,15,.35)}
+.con-nuevo .servicio.n-web{background:linear-gradient(150deg,#22385a,#162740 70%);color:var(--papel)}
+.con-nuevo .servicio.n-redes{background:linear-gradient(150deg,#ece8fb,#ddd6f6);color:var(--tinta)}
+.con-nuevo .servicio.n-tienda{background:linear-gradient(150deg,#f8f0d2,#f1e4b4);color:var(--tinta)}
+.con-nuevo .servicio .foto{transform-style:preserve-3d;will-change:transform}
+.con-nuevo .servicio .foto img{border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.con-nuevo .servicio .sv-precio{display:inline-flex;align-items:baseline;gap:8px;padding:10px 18px;border-radius:18px;background:var(--vidrio);border:1px solid var(--vidrio-borde);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.con-nuevo .servicio.n-redes .sv-precio,.con-nuevo .servicio.n-tienda .sv-precio{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+
+/* diagnóstico: de fucsia plano a verde profundo con brillo fucsia y Nodo con la lupa */
+.con-nuevo .p-diag{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 85% 20%,rgba(255,46,126,.38),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(201,191,240,.25),transparent 70%),var(--verde);color:var(--papel);
+  margin:0 clamp(8px,1.6vw,22px) 18px;border-radius:34px;display:grid;grid-template-columns:1fr minmax(180px,320px);gap:30px;align-items:center}
+.con-nuevo .p-diag .p-diag-cab{grid-column:1;grid-row:1}
+.p-diag-nodo{grid-column:2;grid-row:1;width:100%;max-width:320px;justify-self:center}
+.con-nuevo .p-diag .p-diag-lista li{background:var(--vidrio);border:1px solid var(--vidrio-borde);color:var(--papel);backdrop-filter:blur(8px)}
+.con-nuevo .p-diag .micro{color:#ffb6d2}
+@media(max-width:760px){.con-nuevo .p-diag{grid-template-columns:1fr}.p-diag-nodo{grid-row:1;max-width:200px}.con-nuevo .p-diag .p-diag-cab{grid-row:2}}
+
+/* combos y Nodo: tarjetas de vidrio */
+.con-nuevo .p-combos{margin:0 clamp(8px,1.6vw,22px) 18px;border-radius:34px;background:radial-gradient(70% 60% at 0% 0%,rgba(110,147,181,.25),transparent 70%),var(--verde)}
+.con-nuevo .p-combos [class*="combo"]{backdrop-filter:blur(8px)}
+.con-nuevo .p-nodo{background:transparent;margin:0 clamp(8px,1.6vw,22px);border-radius:34px;position:relative;overflow:hidden}
+.con-nuevo .p-nodo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(60% 90% at 15% 50%,rgba(201,191,240,.75),transparent 70%),radial-gradient(40% 60% at 90% 10%,rgba(255,46,126,.14),transparent 70%),#f1eff8}
+.con-nuevo .p-nodo-arte img{width:100%;max-width:240px;animation:nuFlota 5s ease-in-out infinite}
+.con-nuevo .op-arte img{width:100%;max-width:220px;animation:nuFlota 6s ease-in-out infinite}
+.con-nuevo .node-asoma img{width:100%;height:auto}
+@keyframes nuFlota{50%{transform:translateY(-12px) rotate(-2deg)}}
+
+/* asistente Nodo con la cara 3D */
+.con-nuevo .asis-node img,.con-nuevo .boton-node img,.con-nuevo .caja-nodo-cara img{width:100%;height:100%;object-fit:contain}
+
+/* movimiento 3D con el scroll (lo maneja js/nuevo.js) */
+.con-nuevo [data-tres]{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0) scale(var(--sc,1));transition:transform .12s linear}
+@media (prefers-reduced-motion: reduce){.con-nuevo [data-tres]{transform:none!important}.hero-nodo,.hero-globo{animation:none}}
+.con-nuevo .hero .hero-nodo{translate:none}
+.con-nuevo .p-diag.p-diag-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,320px)}
+.con-nuevo .p-diag .p-diag-nodo{width:clamp(170px,24vw,320px)}
+@media(max-width:760px){.con-nuevo .p-diag.p-diag-cta{grid-template-columns:1fr}.con-nuevo .p-diag .p-diag-nodo{width:190px}}
+
+/* diagnóstico con Nodo */
+.dg-mascota{width:120px;aspect-ratio:440/460;margin:0 auto -6px;position:relative;filter:drop-shadow(0 14px 20px rgba(15,35,28,.25))}
+.dg-mascota video,.dg-mascota img,.dg-lupa video,.dg-lupa img{width:100%;height:100%;object-fit:contain;display:block}
+.dg-carga.con-lupa{display:grid;justify-items:center}
+.dg-carga.con-lupa .dg-lupa{width:min(230px,60vw);aspect-ratio:440/460;margin-bottom:-22px;position:relative;z-index:2;filter:drop-shadow(0 18px 24px rgba(15,35,28,.28))}
+.dg-carga.con-lupa .dg-anillo{width:150px;height:150px}
+.dg-carga.con-lupa .dg-centro .dg-nodo{display:none}
+.dg-festeja{width:110px;height:auto;align-self:end;filter:drop-shadow(0 14px 20px rgba(15,35,28,.25));animation:nuFlota 4s ease-in-out infinite}
+.con-nuevo .dg-res-cab{align-items:center}
