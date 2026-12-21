@@ -330,3 +330,23 @@ test('diagnóstico: encuentra WhatsApp dentro de los scripts de la web o en cont
   assert.equal((await revisarWeb('https://otro.com/', f)).whatsapp, true);
   assert.equal((await revisarWeb('https://nada.com/', f)).whatsapp, false);
 });
+
+test('el diagnóstico usa OpenRouter (modelos gratis) cuando Gemini no responde', async () => {
+  const { responderDiagnostico } = await import('../src/diagnostico.mjs');
+  const llamadas = [];
+  const fetchFalso = async (url, op) => {
+    llamadas.push(String(url));
+    const cuerpo = JSON.parse(op.body);
+    assert.match(cuerpo.model, /:free$|^openrouter\/free$/);
+    assert.equal(op.headers.Authorization, 'Bearer clave-de-prueba');
+    if (llamadas.length === 1) return new Response(JSON.stringify({ error: { message: 'rate limited' } }), { status: 429 });
+    const ia = { resumen: 'ok', puntaje: 50, mejoras: ['a', 'b', 'c'], creativo: { eslogan: 'e', colores: ['#d92323', '#f2f2f2', '#111111'], posts: [{ titulo: '1', texto: 't' }, { titulo: '2', texto: 't' }, { titulo: '3', texto: 't' }], publicacion: { titulo: 'Fade nuevo', bajada: 'b', etiqueta: 'ESTILO', cta: 'Pasá', copy: 'c', busqueda: 'barber', escena: 's' } } };
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(ia) } }] }), { status: 200 });
+  };
+  const req = new Request('https://nodenda.shop/api/diagnostico', { method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '9.9.9.9' }, body: JSON.stringify({ rubro: 'Barbería', dolor: 'vender' }) });
+  const d = await (await responderDiagnostico(req, { OPENROUTER_API_KEY: 'clave-de-prueba', __fetch: fetchFalso })).json();
+  assert.equal(d.conIA, true);
+  assert.equal(d.creativo.publicacion.titulo, 'Fade nuevo');
+  assert.ok(llamadas.every((u) => u === 'https://openrouter.ai/api/v1/chat/completions'));
+  assert.equal(llamadas.length, 2);
+});

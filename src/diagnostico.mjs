@@ -171,6 +171,34 @@ export async function imagenesParaIA(urls, fetchFn = fetch) {
   return out;
 }
 
+// OpenRouter con modelos gratis (sufijo :free). La clave OPENROUTER_API_KEY es un secreto del Worker.
+// OPENROUTER_MODELOS (opcional) cambia la lista sin tocar código: slugs separados por coma.
+// Modelos gratis que leen imágenes (lista de openrouter.ai/api/v1/models, 21-dic-2026); openrouter/free elige uno gratis disponible.
+const MODELOS_OR = ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-26b-a4b-it:free', 'openrouter/free'];
+export async function pedirOpenRouter(env, sistema, datos, imagenes = [], fetchFn = fetch) {
+  const clave = String(env.OPENROUTER_API_KEY || '').trim();
+  if (!clave) return null;
+  const lista = String(env.OPENROUTER_MODELOS || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const contenido = [{ type: 'text', text: datos },
+    ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
+  for (const modelo of lista.length ? lista : MODELOS_OR) {
+    try {
+      const r = await fetchFn('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://nodenda.shop', 'X-OpenRouter-Title': 'Studio Nodenda' },
+        body: JSON.stringify({ model: modelo, messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], temperature: 0.7, max_tokens: 4000, response_format: { type: 'json_object' } }),
+        signal: AbortSignal.timeout(40000)
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok) { console.warn('OpenRouter', modelo, 'respondió', r.status, j?.error?.message?.slice?.(0, 160)); continue; }
+      const t = String(j?.choices?.[0]?.message?.content || '').trim();
+      if (t && /"creativo"/.test(t)) return t;
+      console.warn('OpenRouter', modelo, 'respuesta vacía o incompleta');
+    } catch (e) { console.warn('OpenRouter', modelo, 'falló:', String(e?.message || e).slice(0, 160)); }
+  }
+  return null;
+}
+
 const MODELO_CF = '@cf/meta/llama-4-scout-17b-16e-instruct';
 export async function pedirIACloudflare(env, sistema, datos, imagenes = []) {
   const ai = env.__ai || env.AI;
@@ -398,9 +426,9 @@ export async function responderDiagnostico(request, env = {}) {
   ]);
   let reco = recomendarPorReglas({ dolor, web, chequeo });
   let ia = null;
-  const delPerfil = (env.GEMINI_API_KEY || env.AI || env.__ai) && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
+  const delPerfil = (env.GEMINI_API_KEY || env.OPENROUTER_API_KEY || env.AI || env.__ai) && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
 
-  if (env.GEMINI_API_KEY || env.AI || env.__ai) {
+  if (env.GEMINI_API_KEY || env.OPENROUTER_API_KEY || env.AI || env.__ai) {
     let datos = [
       `Rubro: ${rubro}`, `Qué le cuesta: ${DOLORES[dolor]}`, detalle ? `Lo que cuenta: ${detalle}` : '',
       cuenta ? textoInstagramParaIA(instagram, cuenta) + (capturas.length ? ` (además adjunta ${capturas.length} imagen(es))` : '') :
@@ -423,6 +451,7 @@ export async function responderDiagnostico(request, env = {}) {
     }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } });
     let salida = r.texto;
     // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
+    if (!salida) salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch);
     if (!salida && (env.__ai || env.AI)) salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]);
     if (salida) {
       try { ia = JSON.parse(String(salida).replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { ia = null; }
