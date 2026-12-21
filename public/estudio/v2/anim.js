@@ -34,7 +34,9 @@
     });
   }
 
-  /* 3 · barra de progreso */
+  /* 3 · barra de progreso y botón para volver arriba */
+  var subir = document.querySelector('.subir');
+  if (subir) subir.addEventListener('click', function () { if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); document.querySelector('.marca').focus({ preventScroll: true }); });
   var prog = document.querySelector('.progreso i');
 
   /* 4 · botones: el texto rueda y aparece la flecha */
@@ -139,6 +141,7 @@
       if (off <= -ancho) off += ancho;
       pista.style.transform = 'translate3d(' + off.toFixed(1) + 'px,0,0)';
     }
+    if (subir) subir.classList.toggle('ve', y > innerHeight * 1.5);
     if (prog) { var max = document.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0).toFixed(4) + ')'; }
     if (compu.matches && !quieto) {
       svs.forEach(function (s, i) {

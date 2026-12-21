@@ -404,3 +404,21 @@ html{overflow-x:clip}
   .carga-num{font-size:38vw}
 }
 @media (prefers-reduced-motion:reduce){.carga,.cursor{display:none!important}.tapa>*{clip-path:none!important}.tapa img{transform:none}}
+
+/* manifiesto en negro: las palabras se encienden como una declaración */
+.manifiesto{background:var(--tinta);color:var(--papel)}
+.manifiesto .rotulo{color:rgba(236,234,228,.6)}.manifiesto .rotulo span{color:var(--fucsia)}
+.manifiesto .m-texto span{opacity:.16}.manifiesto .m-texto span.on{opacity:1}
+.manifiesto .pilares li{border-top-color:rgba(236,234,228,.35)}
+.manifiesto .pilares b{color:var(--papel)}.manifiesto .pilares span{color:rgba(236,234,228,.6)}
+.manifiesto .pilares li:nth-child(1) b::before,.manifiesto .pilares li:nth-child(2) b::before,.manifiesto .pilares li:nth-child(3) b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:12px;vertical-align:middle;background:var(--fucsia)}
+.manifiesto .pilares li:nth-child(2) b::before{background:var(--azul);border-radius:50%}
+.manifiesto .pilares li:nth-child(3) b::before{background:none;border:1.5px solid var(--papel);border-radius:50%}
+
+/* volver arriba */
+.subir{position:fixed;z-index:55;right:var(--m);bottom:28px;width:54px;height:54px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .4s,transform .5s var(--suave),background .3s}
+.subir svg{width:22px;height:22px;transition:transform .4s var(--suave)}
+.subir.ve{opacity:1;transform:none;pointer-events:auto}
+.subir:hover{background:var(--fucsia);color:var(--tinta)}.subir:hover svg{transform:translateY(-3px)}
+.subir:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+@media (max-width:900px){.subir{width:46px;height:46px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom))}}
