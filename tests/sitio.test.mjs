@@ -265,4 +265,15 @@ test('imagen del post de regalo: tope diario, prompt sin texto y respuesta con l
   const r = await responderImagen(pedido({ escena: 'skincare bottles on travertine', colores: ['#c98ca3'] }), env);
   assert.equal(r.status, 200); assert.equal((await r.json()).imagen, 'data:image/jpeg;base64,QUJD');
   assert.equal((await responderImagen(pedido({ escena: 'x' }), env)).status, 400);
+  // Pexels primero cuando hay clave, con crédito; si Pexels falla, la IA de respaldo
+  const llamadas = [];
+  const fx = async (u, o) => { llamadas.push(u); if (/api\.pexels/.test(u)) { assert.equal(o.headers.Authorization, 'clave'); assert.match(u, /artisan%20bread/); return new Response(JSON.stringify({ photos: [{ photographer: 'Ana', url: 'https://www.pexels.com/photo/1', src: { portrait: 'https://images.pexels.com/1.jpg' } }] })); } return new Response(new Uint8Array([65, 66, 67])); };
+  const rp = await responderImagen(pedido({ escena: 'artisan bread on a table', busqueda: 'artisan bread' }), { ...env, PEXELS_API_KEY: 'clave', __fetch: fx });
+  const jp = await rp.json();
+  assert.equal(jp.fuente, 'pexels'); assert.equal(jp.imagen, 'data:image/jpeg;base64,QUJD'); assert.equal(jp.credito.autor, 'Ana'); assert.equal(llamadas.length, 2);
+  const rf = await responderImagen(pedido({ escena: 'skincare bottles on travertine', busqueda: 'skincare products' }), { ...env, PEXELS_API_KEY: 'clave', __fetch: async () => new Response('', { status: 500 }) });
+  assert.equal((await rf.json()).imagen, 'data:image/jpeg;base64,QUJD');
+  const { hastaCincoHashtags } = await import('../src/diagnostico.mjs');
+  const h = hastaCincoHashtags('Hola ✨\n\n#a #b #c #A #d #e #f');
+  assert.equal((h.match(/#/g) || []).length, 5); assert.doesNotMatch(h, /#f/);
 });

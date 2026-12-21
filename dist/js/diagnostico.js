@@ -218,30 +218,111 @@
     if (l) out.push(l);
     return out;
   }
-  function componerPost(lienzo, foto, P, colores, firma) {
-    var W = 1080, H = 1350, c = lienzo.getContext('2d');
+  /* ---------- Post de regalo: 3 diseños con la paleta de la marca ---------- */
+  function hexRgb(h) { var n = parseInt(String(h).slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function luz(h) { var c = hexRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function satur(h) { var c = hexRgb(h), mx = Math.max.apply(null, c), mn = Math.min.apply(null, c); return mx ? (mx - mn) / mx : 0; }
+  function rgba(h, a) { var c = hexRgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function roles(colores) {
+    var l = (colores || []).filter(function (c) { return /^#[0-9a-f]{6}$/i.test(c); });
+    if (l.length < 3) l = ['#0f3d2e', '#ff2e7e', '#f4f3ee'];
+    var porLuz = l.slice().sort(function (a, b) { return luz(a) - luz(b); });
+    var oscuro = porLuz[0], claro = porLuz[porLuz.length - 1];
+    if (luz(oscuro) > 0.18) oscuro = '#14201b';
+    if (luz(claro) < 0.6) claro = '#f6f4ee';
+    var resto = l.filter(function (c) { return c !== porLuz[0] && c !== porLuz[porLuz.length - 1]; });
+    var acento = (resto.length ? resto : l).slice().sort(function (a, b) { return satur(b) - satur(a); })[0];
+    if (satur(acento) < 0.25) acento = l.slice().sort(function (a, b) { return satur(b) - satur(a); })[0];
+    return { oscuro: oscuro, claro: claro, acento: acento, sobreAcento: luz(acento) > 0.45 ? oscuro : '#ffffff' };
+  }
+  function cubrir(c, foto, x, y, w, h) {
+    var r = Math.max(w / foto.width, h / foto.height), fw = foto.width * r, fh = foto.height * r;
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(foto, x + (w - fw) / 2, y + (h - fh) / 2, fw, fh); c.restore();
+  }
+  function sinFoto(c, R, x, y, w, h) {
+    var g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, R.acento); g.addColorStop(1, R.oscuro); c.fillStyle = g; c.fillRect(x, y, w, h);
+    c.fillStyle = rgba(R.claro, 0.18); for (var i = 0; i < 5; i++) { c.beginPath(); c.arc(x + w * (0.2 + i * 0.17), y + h * (0.3 + (i % 2) * 0.35), 60 + i * 30, 0, 7); c.fill(); }
+  }
+  /* escribe líneas achicando la letra hasta que entren */
+  function bloqueTexto(c, texto, peso, tam, min, ancho, maxL) {
+    var t = tam, l;
+    do { c.font = peso + ' ' + t + 'px "DM Sans", system-ui, sans-serif'; l = lineas(c, texto, ancho); t -= 4; } while (l.length > maxL && t >= min);
+    return { lineas: l.slice(0, maxL), tam: t + 4 };
+  }
+  function pastilla(c, txt, x, y, fondo, color, tam, alinearDer) {
+    c.font = '700 ' + tam + 'px "DM Sans", system-ui, sans-serif';
+    var w = c.measureText(txt).width + tam * 1.5, h = tam * 2;
+    if (alinearDer) x -= w;
+    c.fillStyle = fondo; redondo(c, x, y, w, h, h / 2); c.fill();
+    c.fillStyle = color; c.textBaseline = 'middle'; c.fillText(txt, x + tam * 0.75, y + h / 2 + 1); c.textBaseline = 'alphabetic';
+    return w;
+  }
+  function sticker(c, txt, cx, cy, r, R) {
+    c.save(); c.translate(cx, cy); c.rotate(-0.21);
+    c.fillStyle = R.acento; c.beginPath(); var n = 16;
+    for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n, rr = i % 2 ? r * 0.9 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    c.closePath(); c.fill();
+    c.strokeStyle = rgba(R.sobreAcento, 0.5); c.lineWidth = 3; c.setLineDash([8, 8]); c.beginPath(); c.arc(0, 0, r * 0.74, 0, 7); c.stroke(); c.setLineDash([]);
+    var b = bloqueTexto(c, txt, '800', 40, 22, r * 1.35, 2); c.fillStyle = R.sobreAcento; c.textAlign = 'center';
+    b.lineas.forEach(function (l, i) { c.fillText(l, 0, (i - (b.lineas.length - 1) / 2) * b.tam * 1.05 + b.tam * 0.35); });
+    c.textAlign = 'left'; c.restore();
+  }
+  function componerPost(lienzo, foto, P, colores, firma, diseno) {
+    var W = 1080, H = 1350, c = lienzo.getContext('2d'), R = roles(colores);
     lienzo.width = W; lienzo.height = H;
-    var c0 = colores[0] || '#0f3d2e', c1 = colores[1] || '#ff2e7e', c2 = colores[2] || '#f4f3ee';
-    if (foto) {
-      var r = Math.max(W / foto.width, H / foto.height), w = foto.width * r, h = foto.height * r;
-      c.drawImage(foto, (W - w) / 2, (H - h) / 2, w, h);
-    } else {
-      var g0 = c.createLinearGradient(0, 0, W, H); g0.addColorStop(0, c0); g0.addColorStop(1, c2); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+    var cta = (P.cta || 'Escribinos por DM') + '  →', etiqueta = P.etiqueta || 'NUEVO';
+    if (diseno === 1) {
+      /* Foto completa con degradé del color de la marca */
+      if (foto) cubrir(c, foto, 0, 0, W, H); else sinFoto(c, R, 0, 0, W, H);
+      var g = c.createLinearGradient(0, H * 0.35, 0, H); g.addColorStop(0, rgba(R.oscuro, 0)); g.addColorStop(0.5, rgba(R.oscuro, 0.72)); g.addColorStop(1, rgba(R.oscuro, 0.96));
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      pastilla(c, firma, 60, 60, 'rgba(255,255,255,.9)', R.oscuro, 32);
+      pastilla(c, etiqueta, W - 60, 60, R.acento, R.sobreAcento, 32, true);
+      var t = bloqueTexto(c, P.titulo, '800', 104, 64, W - 140, 3), b = P.bajada ? bloqueTexto(c, P.bajada, '400', 44, 32, W - 140, 2) : { lineas: [], tam: 0 };
+      var y = H - 170 - b.lineas.length * b.tam * 1.25 - 30 - (t.lineas.length - 1) * t.tam * 1.02;
+      c.fillStyle = R.acento; redondo(c, 70, y - t.tam - 34, 120, 14, 7); c.fill();
+      c.fillStyle = '#ffffff'; c.font = '800 ' + t.tam + 'px "DM Sans", system-ui, sans-serif';
+      t.lineas.forEach(function (l, i) { c.fillText(l, 70, y + i * t.tam * 1.02); });
+      y += (t.lineas.length - 1) * t.tam * 1.02 + 30 + b.tam;
+      c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '400 ' + b.tam + 'px "DM Sans", system-ui, sans-serif';
+      b.lineas.forEach(function (l, i) { c.fillText(l, 70, y + i * b.tam * 1.25); });
+      pastilla(c, cta, 70, H - 140, R.acento, R.sobreAcento, 36);
+      return;
     }
-    var g = c.createLinearGradient(0, H * 0.38, 0, H); g.addColorStop(0, 'rgba(10,14,12,0)'); g.addColorStop(0.55, 'rgba(10,14,12,.55)'); g.addColorStop(1, 'rgba(10,14,12,.85)');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    /* firma arriba */
-    c.font = '600 34px "DM Sans", system-ui, sans-serif';
-    var fw = c.measureText(firma).width + 56;
-    c.fillStyle = 'rgba(255,255,255,.82)'; redondo(c, 64, 64, fw, 64, 32); c.fill();
-    c.fillStyle = '#0f231c'; c.fillText(firma, 92, 108);
-    /* título y bajada abajo */
-    c.fillStyle = '#ffffff'; c.font = '700 96px "DM Sans", system-ui, sans-serif';
-    var tl = lineas(c, P.titulo, W - 160).slice(0, 3), y = H - 150 - (P.bajada ? 110 : 0) - (tl.length - 1) * 104;
-    c.fillStyle = c1; c.fillRect(80, y - 130, 110, 12);
-    c.fillStyle = '#ffffff';
-    tl.forEach(function (l, i) { c.fillText(l, 80, y + i * 104); });
-    if (P.bajada) { c.font = '400 46px "DM Sans", system-ui, sans-serif'; c.fillStyle = 'rgba(255,255,255,.9)'; lineas(c, P.bajada, W - 160).slice(0, 2).forEach(function (l, i) { c.fillText(l, 80, y + tl.length * 104 + 14 + i * 58); }); }
+    if (diseno === 2) {
+      /* Partido: foto arriba y bloque claro con el título */
+      var corte = 760;
+      c.fillStyle = R.claro; c.fillRect(0, 0, W, H);
+      if (foto) cubrir(c, foto, 0, 0, W, corte); else sinFoto(c, R, 0, 0, W, corte);
+      c.fillStyle = R.claro; c.beginPath(); c.moveTo(0, corte); for (var x = 0; x <= W; x += 20) c.lineTo(x, corte - 18 + Math.sin(x / 70) * 14); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+      pastilla(c, firma, 60, 60, 'rgba(255,255,255,.9)', R.oscuro, 32);
+      sticker(c, etiqueta, W - 170, corte - 40, 118, R);
+      var t2 = bloqueTexto(c, P.titulo, '800', 92, 60, W - 140, 2), y2 = corte + 70 + t2.tam * 0.8;
+      c.fillStyle = R.oscuro; c.font = '800 ' + t2.tam + 'px "DM Sans", system-ui, sans-serif';
+      t2.lineas.forEach(function (l, i) { c.fillText(l, 70, y2 + i * t2.tam * 1.04); });
+      var fin = y2 + (t2.lineas.length - 1) * t2.tam * 1.04;
+      var ul = c.measureText(t2.lineas[t2.lineas.length - 1] || '').width;
+      c.strokeStyle = R.acento; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); for (var u = 0; u <= ul; u += 10) c.lineTo(70 + u, fin + 26 + Math.sin(u / 22) * 5); c.stroke();
+      if (P.bajada) { var b2 = bloqueTexto(c, P.bajada, '400', 40, 30, W - 140, 2); c.fillStyle = rgba(R.oscuro, 0.78); b2.lineas.forEach(function (l, i) { c.fillText(l, 70, fin + 100 + i * b2.tam * 1.25); }); }
+      pastilla(c, cta, 70, H - 130, R.oscuro, '#ffffff', 34);
+      return;
+    }
+    /* 0 · Tarjeta: fondo de la marca, foto enmarcada, sticker y botón */
+    c.fillStyle = R.oscuro; c.fillRect(0, 0, W, H);
+    c.fillStyle = rgba(R.acento, 0.9); c.beginPath(); c.arc(W + 30, -40, 330, 0, 7); c.fill();
+    c.strokeStyle = rgba(R.claro, 0.25); c.lineWidth = 3; c.beginPath(); c.arc(-60, H - 120, 260, 0, 7); c.stroke();
+    c.fillStyle = rgba(R.claro, 0.22); for (var i = 0; i < 5; i++) for (var j = 0; j < 3; j++) { c.beginPath(); c.arc(W - 220 + i * 34, H - 110 + j * 30, 4, 0, 7); c.fill(); }
+    c.save(); redondo(c, 60, 60, W - 120, 740, 44); c.clip();
+    if (foto) cubrir(c, foto, 60, 60, W - 120, 740); else sinFoto(c, R, 60, 60, W - 120, 740);
+    c.restore();
+    pastilla(c, firma, 96, 96, 'rgba(255,255,255,.92)', R.oscuro, 30);
+    sticker(c, etiqueta, W - 175, 790, 112, R);
+    var t0 = bloqueTexto(c, P.titulo, '800', 88, 56, W - 300, 3), y0 = 870 + t0.tam * 0.8;
+    c.fillStyle = '#ffffff'; c.font = '800 ' + t0.tam + 'px "DM Sans", system-ui, sans-serif';
+    t0.lineas.forEach(function (l, i) { c.fillText(l, 70, y0 + i * t0.tam * 1.04); });
+    var f0 = y0 + (t0.lineas.length - 1) * t0.tam * 1.04;
+    if (P.bajada) { var b0 = bloqueTexto(c, P.bajada, '400', 38, 28, W - 140, 2); c.fillStyle = 'rgba(255,255,255,.8)'; b0.lineas.forEach(function (l, i) { if (f0 + 64 + i * b0.tam * 1.25 < H - 160) c.fillText(l, 70, f0 + 64 + i * b0.tam * 1.25); }); }
+    pastilla(c, cta, 70, H - 132, R.acento, R.sobreAcento, 34);
   }
   function redondo(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function armarPostRegalo(C, firma) {
@@ -249,22 +330,31 @@
     if (!lienzo) return;
     var P = C.publicacion || { titulo: C.posts[0].titulo, bajada: C.posts[0].texto, copy: '', escena: '' };
     var fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('700 96px "DM Sans"'), document.fonts.load('400 42px "DM Sans"')]).catch(function () {}) : Promise.resolve();
-    var listo = function (foto) {
+    var diseno = 0, fotoActual = null;
+    var dibujar = function () { componerPost(lienzo, fotoActual, P, C.colores, firma, diseno); };
+    var listo = function (foto, origen) {
+      fotoActual = foto;
       fuentes.then(function () {
-        componerPost(lienzo, foto, P, C.colores, firma);
+        dibujar();
         caja.classList.remove('creando'); caja.classList.add('lista');
-        medir('diagnostico_post', foto ? 'con_foto' : 'sin_foto');
+        medir('diagnostico_post', origen || (foto ? 'con_foto' : 'sin_foto'));
       });
     };
-    if (!P.escena) { listo(null); return; }
+    var otro = caja.querySelector('.dgr-otro');
+    if (otro) otro.addEventListener('click', function () { diseno = (diseno + 1) % 3; dibujar(); otro.textContent = 'Otro diseño (' + (diseno + 1) + ' de 3)'; });
+    var credito = caja.querySelector('.dgr-credito');
+    if (!P.escena) { listo(null); }
+    else {
     var ctl = window.AbortController ? new AbortController() : null, corte = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
-    fetch('/api/creativo-imagen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ escena: P.escena, colores: C.colores }), signal: ctl ? ctl.signal : undefined })
+    fetch('/api/creativo-imagen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ escena: P.escena, busqueda: P.busqueda || '', colores: C.colores }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         clearTimeout(corte);
         if (!j || !j.imagen) { listo(null); return; }
-        var im = new Image(); im.onload = function () { listo(im); }; im.onerror = function () { listo(null); }; im.src = j.imagen;
+        if (j.credito && j.credito.autor && credito) { credito.innerHTML = 'Foto de <a href="' + esc(j.credito.url) + '" target="_blank" rel="noopener">' + esc(j.credito.autor) + '</a> en <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> (uso libre).'; credito.hidden = false; }
+        var im = new Image(); im.onload = function () { listo(im, j.fuente || 'ia'); }; im.onerror = function () { listo(null); }; im.src = j.imagen;
       }, function () { clearTimeout(corte); listo(null); });
+    }
     caja.querySelector('.dgr-bajar').addEventListener('click', function () {
       lienzo.toBlob(function (b) {
         if (!b) return;
@@ -301,14 +391,15 @@
       '<section class="dgr-bloque dgr-regalo" id="dgr-2">' + paso('2', 'Tu post de regalo, listo para publicar', 'Lo creamos con los colores de tu marca. Descargalo y copiá el texto para la descripción.') +
         '<div class="dgr-post creando"><div class="dgr-lienzo"><canvas width="1080" height="1350" role="img" aria-label="Post para Instagram: ' + esc(P.titulo) + '"></canvas><div class="dgr-creando" aria-live="polite"><span></span>Nodo está creando tu imagen…</div></div>' +
         '<div class="dgr-texto"><p class="dgr-mono">Texto para la descripción</p><p class="dgr-copy">' + esc(P.copy).replace(/\n/g, '<br>') + '</p>' +
-        '<div class="dgr-acc"><button type="button" class="boton lleno dgr-bajar">Descargar imagen</button><button type="button" class="boton dgr-copiar">Copiar el texto</button></div>' +
+        '<div class="dgr-acc"><button type="button" class="boton lleno dgr-bajar">Descargar imagen</button><button type="button" class="boton dgr-copiar">Copiar el texto</button><button type="button" class="boton dgr-otro">Otro diseño (1 de 3)</button></div>' +
+        '<p class="dgr-credito" hidden></p>' +
         '<div class="dgr-paleta" aria-label="Tu paleta">' + C.colores.map(function (c) { return '<span style="background:' + c + '" title="' + c + '"></span>'; }).join('') + '<small>Tu paleta</small></div></div></div>' +
         '<details class="dgr-mas"><summary>2 ideas más para publicar</summary><ul>' + C.posts.slice(1).map(function (p) { return '<li><b>' + esc(p.titulo) + '</b> ' + esc(p.texto) + '</li>'; }).join('') + '</ul></details></section>' +
       (vistos.length || arroba() ? '<section class="dgr-bloque" id="dgr-3">' + paso('3', 'Qué vimos', (d.web ? 'Revisamos tu web' : '') + (d.web && arroba() ? ' y ' : '') + (arroba() ? (I ? 'leímos tu Instagram' : 'tomamos tu Instagram') : '') + '.') +
         '<ul class="dgr-vistos">' + vistos.join('') + '</ul>' + (!I && arroba() ? '<p class="dgr-nota">Para leer tu Instagram por dentro sumá una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Repetir con una captura</button></p>' : '') + '</section>' : '') +
       '<section class="dgr-bloque" id="dgr-4">' + paso(vistos.length || arroba() ? '4' : '3', '3 mejoras para empezar hoy', 'Las podés hacer vos, sin contratar nada.') + '<ol class="dgr-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="dgr-bloque dgr-plan" id="dgr-5">' + paso(vistos.length || arroba() ? '5' : '4', 'El plan que te recomendamos', R.porque ? esc(R.porque) : 'Es el que mejor resuelve lo que nos contaste.') +
-        '<div class="dgr-plan-caja"><div><p class="dgr-mono">' + esc(R.servicioNombre) + '</p><h3>' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3><p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado · pago único</small></p><p class="dgr-mono">50% para empezar y 50% al terminar, por transferencia</p></div>' +
+        '<div class="dgr-plan-caja"><div><p class="dgr-mono">' + esc(R.servicioNombre) + '</p><h3>' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3><p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado · pago único</small></p><p class="dgr-mono">' + (R.servicio === 'redes' ? 'Pago total por adelantado, por transferencia' : '50% para empezar y 50% al terminar, por transferencia') + '</p></div>' +
         '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan →</button>' +
         '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Consultar por WhatsApp</a></div></div>' +
         '<p class="dg-legal"><button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>' +
@@ -342,7 +433,7 @@
         (R.porque ? '<p>' + esc(R.porque) + '</p>' : '') + '<p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado</small></p>' +
         '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan →</button>' +
         '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Mandar mi diagnóstico por WhatsApp</a></div>' +
-        '<p class="dg-legal">50% para empezar y 50% al terminar, por transferencia. <button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>';
+        '<p class="dg-legal">' + (R.servicio === 'redes' ? 'Pago total por adelantado, por transferencia' : '50% para empezar y 50% al terminar, por transferencia') + '. <button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>';
     var re = raiz.querySelectorAll('.dg-rehacer');
     [].forEach.call(re, function (b) { b.addEventListener('click', function () { paso = 3; pintarFormulario(); window.scrollTo({ top: 0 }); }); });
     requestAnimationFrame(function () { var c = raiz.querySelector('.dg-puntaje'); if (c) c.classList.add('vivo'); });

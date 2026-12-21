@@ -38,3 +38,6 @@
 if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.play&&v.play().catch(function(){})});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else if(!v.paused)v.pause()})},{rootMargin:"200px 0px"});
 vs.forEach(function(v){io.observe(v)})})();
+/* cinta de confianza en movimiento: se duplica el contenido para que el bucle no tenga cortes */
+(function(){var c=document.querySelector(".confianza");if(!c||c.classList.contains("cinta-mueve"))return;
+var items=c.innerHTML;c.innerHTML='<div class="cinta-pista">'+items+'</div><div class="cinta-pista cinta-copia" aria-hidden="true">'+items+'</div>';c.classList.add("cinta-mueve")})();

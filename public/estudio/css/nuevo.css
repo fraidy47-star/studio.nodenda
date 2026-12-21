@@ -157,3 +157,42 @@ img.nodo3d{object-fit:contain;filter:drop-shadow(0 14px 22px rgba(15,35,28,.25))
 .hero-nodo:focus-visible{outline:3px solid #ff2d87;outline-offset:6px;border-radius:24px}
 .con-nuevo .hero .hero-globo{top:20%}
 @media(max-width:760px){.con-nuevo .hero .hero-globo{white-space:normal;width:118px;top:4%;left:86%;font-size:11.5px;line-height:1.25}}
+.dgr-credito{margin:10px 0 0;font-size:12.5px;color:rgba(15,35,28,.6)}.dgr-credito a{color:inherit}
+.dgr-acc .dgr-otro{flex-basis:100%}
+/* combos con precio (servicios.html en ?nuevo): en fila en compu, de a 2 en celular */
+.pg-cn-lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pg-cn{display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-radius:24px;background:#fff;border:1px solid rgba(15,35,28,.1);box-shadow:0 1px 2px rgba(15,35,28,.04),0 24px 50px -34px rgba(15,35,28,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pg-cn:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(15,35,28,.5)}
+.pg-cn h3{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.1;letter-spacing:-.02em}
+.pg-cn-txt{margin:0;font-size:14.5px;line-height:1.45;color:rgba(15,35,28,.72)}
+.pg-cn-partes{list-style:none;margin:6px 0 0;padding:12px 0 0;border-top:1px dashed rgba(15,35,28,.18);display:grid;gap:8px}
+.pg-cn-partes li{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;align-items:baseline}
+.pg-cn-partes span{display:grid}.pg-cn-partes small{font-size:11.5px;color:rgba(15,35,28,.55)}
+.pg-cn-partes b{white-space:nowrap;font-weight:600}
+.pg-cn-total{margin:auto 0 0;padding-top:12px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pg-cn-total b{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;white-space:nowrap}
+.pg-cn-total small{font-size:12px;color:rgba(15,35,28,.6)}
+.pg-cn .boton{justify-content:center;width:100%}
+@media(max-width:1000px){.pg-cn-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:600px){.pg-cn{padding:16px 13px;gap:7px;border-radius:18px}.pg-cn h3{font-size:17px}.pg-cn-txt{font-size:12.5px}
+  .pg-cn-partes li{flex-direction:column;gap:0;font-size:12px}.pg-cn-partes small{font-size:10.5px}
+  .pg-cn-total{flex-wrap:nowrap;gap:4px}.pg-cn-total small{font-size:10.5px}.pg-cn-total b{font-size:clamp(17px,5.2vw,21px)}.pg-cn .boton{font-size:13px;padding-inline:10px;min-height:44px}.pg-cn .boton svg{display:none}}
+/* planes con todo lo que incluye y no incluye */
+.con-nuevo .plan-sub{margin:14px 0 6px;font:500 11px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
+.con-nuevo .plan-card .cruces{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}
+.con-nuevo .plan-card .cruces li{position:relative;padding-left:24px;font-size:14px;line-height:1.4;opacity:.72}
+.con-nuevo .plan-card .cruces li::before{content:"×";position:absolute;left:3px;top:-1px;font-weight:700;font-size:16px;color:#d6336c}
+.con-nuevo .pg-ancla{display:block;position:relative;top:calc(-1 * var(--barra) - 20px)}
+/* cinta de confianza: se mueve sola (marquesina), se pausa al tocarla */
+.con-nuevo .confianza.cinta-mueve{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;padding-inline:0;gap:0}
+.con-nuevo .confianza.cinta-mueve .cinta-pista{display:flex;flex:none;gap:28px;padding-right:28px;animation:nuCinta 26s linear infinite}
+.con-nuevo .confianza.cinta-mueve:hover .cinta-pista,.con-nuevo .confianza.cinta-mueve:active .cinta-pista{animation-play-state:paused}
+@keyframes nuCinta{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion: reduce){.con-nuevo .confianza.cinta-mueve{overflow-x:auto}.con-nuevo .confianza.cinta-mueve .cinta-pista{animation:none}.con-nuevo .confianza .cinta-copia{display:none}}
+/* cinta + "Tu negocio, en todas las pantallas" en una sola pantalla del celular */
+@media (max-width:760px){
+  .con-nuevo .curva,.con-nuevo.lz .curva,html.con-nuevo .curva{margin-top:28px;padding-top:34px;padding-bottom:34px}
+  .con-nuevo .curva .equipos{--eq:min(42vw,30svh,600px);margin-bottom:14px}
+  .con-nuevo .curva h2{font-size:clamp(30px,8.6vw,40px);margin-bottom:12px}
+  .con-nuevo .curva p{font-size:15.5px}
+}

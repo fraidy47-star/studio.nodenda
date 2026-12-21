@@ -47,12 +47,12 @@ window.DATOS = {
       consulta: { id: "personalizado", nombre: "Pack Personalizado", para: "Armamos el pack a tu medida. También si ya tenés tus videos grabados y solo querés que los editemos.",
         incluye: ["Cantidad de piezas según lo que necesites", "Edición de tus videos, de hasta 20 segundos cada uno", "Combinación de historias, publicaciones, carruseles y videos"],
         whatsapp: "Hola, Nodenda. Quiero consultar por un Pack Personalizado de contenido." } },
-    tienda: { titulo: "Elegí cómo arrancamos tu tienda", plazo: "5 a 15 días", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, las funcionalidades especiales y los productos adicionales se cotizan aparte.",
+    tienda: { titulo: "Elegí cómo arrancamos tu tienda", plazo: "5 a 15 días", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, y las funcionalidades especiales se cotizan aparte. Si tenés más de 20 productos, cada 10 productos extra se suman $20.000.",
       planes: [
         { id: "diseno", nombre: "Diseño visual de tienda existente", precio: 150000, recomienda: "esencial", para: "Si ya tenés tu tienda creada y querés que se vea mejor.",
           incluye: ["Diseño visual con la identidad de tu marca", "Mejor experiencia de compra", "Adaptada a celular y computadora"], noIncluye: ["Configuración inicial de una tienda nueva"] },
         { id: "configurada", nombre: "Diseño + configuración inicial", precio: 340000, recomienda: "integral", destacado: "Más completo", para: "Te dejamos la tienda armada y lista para vender.",
-          incluye: ["Diseño visual de la tienda", "Configuración inicial de la plataforma", "Organización de categorías", "Carga inicial de hasta 10 productos", "Adaptada a celular y computadora", "Personalización visual de la tienda"], noIncluye: ["Capacitación básica de administración"] }
+          incluye: ["Diseño visual de la tienda", "Configuración inicial de la plataforma", "Organización de categorías", "Carga inicial de hasta 20 productos", "Adaptada a celular y computadora", "Personalización visual de la tienda", "Capacitación básica de administración, con un PDF con todas las explicaciones"], noIncluye: ["Productos extra: cada 10 productos más se suman $20.000"] }
       ] },
     branding: { titulo: "Tu identidad visual", plazo: "3 a 7 días", nota: "",
       planes: [
@@ -67,14 +67,14 @@ window.DATOS = {
   propuesta: {
     bajada: "Webs, tiendas, branding y contenido para redes con precio cerrado y entrega en días, no meses.",
     boton1: "Ver planes y precios", boton2: "Escribinos por WhatsApp",
-    confianza: ["Precio cerrado, sin sorpresas", "50% al empezar y 50% al terminar", "Rondas de revisión incluidas", "Entrega en 3 a 15 días", "Te respondemos en 48 horas"],
+    confianza: ["Precio cerrado, sin sorpresas", "Pago por transferencia", "Rondas de revisión incluidas", "Entrega en 3 a 15 días", "Te respondemos en 48 horas"],
     combos: { titulo: "Combiná y salí completo", bajada: "Sumá contenido para redes a tu proyecto y lanzalo con todo listo para publicar. El precio es la suma de los dos planes, sin letra chica.",
       lista: [["web", "landing", "esencial"], ["web", "institucional", "integral"], ["tienda", "diseno", "esencial"], ["tienda", "configurada", "integral"], ["branding", "identidad", "esencial"]] },
     pasos: { titulo: "Así de simple", lista: [
       ["Elegís tu plan", "Ves el precio y lo que incluye antes de escribirnos."],
-      ["Pagás el 50% por transferencia", "Con eso arrancamos y empieza a correr el plazo."],
+      ["Pagás por transferencia", "El 50% en webs y tiendas, o el total en los packs de contenido. Con eso arrancamos y empieza a correr el plazo."],
       ["Diseñamos y vos revisás", "El plan más simple trae 1 ronda de revisión y el más completo, 2."],
-      ["Aprobás y pagás el resto", "Con el otro 50% te entregamos todo listo para usar."]] },
+      ["Aprobás y te lo entregamos", "En webs y tiendas pagás el otro 50% y te entregamos todo listo para usar."]] },
     trabajos: { titulo: "Trabajos reales", texto: "Acá van los proyectos de tus clientes, con su permiso: captura, rubro y qué se resolvió." },
     diagnostico: { rotulo: "Gratis · 1 minuto", titulo: "Diagnóstico gratis de tu marca", texto: "Dejanos tu Instagram y tu web, si tenés. Revisamos tu web, te damos 3 mejoras concretas, un creativo de regalo y el plan que más te conviene.",
       aviso: "Tu web la revisamos de verdad. Tu Instagram no lo podemos ver por dentro, así que usamos lo que nos contás. No guardamos estos datos.",
@@ -82,7 +82,7 @@ window.DATOS = {
     nodo: { titulo: "Contale a Nodo tu emprendimiento", texto: "Nodo te dice qué podrías mejorar en tu marca, tu web o tus redes, y qué plan te conviene. Es gratis y sin compromiso.", boton: "Preguntarle a Nodo" },
     preguntas: [
       ["¿Qué pasa si no me gusta?", "Cada plan trae rondas de revisión: 1 en el plan más simple y 2 en el más completo. Ajustamos hasta que quede como lo aprobaste."],
-      ["¿Cómo se paga?", "Por transferencia: 50% para empezar y 50% cuando el trabajo está terminado."],
+      ["¿Cómo se paga?", "Por transferencia. En sitios web y tiendas: 50% para empezar y 50% cuando el trabajo está terminado. En los packs de contenido para redes se paga el total por adelantado."],
       ["¿Cuánto tarda?", "Contenido y branding, 3 a 7 días. Landing, sitios web y tiendas, 5 a 15 días."],
       ["¿Hacen otros proyectos?", "Sí: mini apps, piezas editoriales o proyectos puntuales. Escribinos y te pasamos un presupuesto personalizado."],
       ["¿Hay costos escondidos?", "No. Lo que no entra en el plan te lo cotizamos antes y por escrito. La renovación del dominio desde el segundo año se avisa antes."]]
@@ -163,19 +163,18 @@ window.DATOS = {
       incluye: [
         "Diseño o rediseño sobre tu tienda en Tienda Negocio, Tiendanube o Shopify: estructura, categorías y menú",
         "Diseño visual de portada, banners y fichas de producto alineadas a la identidad de tu marca",
-        "Según el plan: configuración inicial de la plataforma, organización de categorías y carga de hasta 10 productos",
+        "Según el plan: configuración inicial de la plataforma, organización de categorías, carga de hasta 20 productos y capacitación básica con un PDF de explicaciones",
         "Revisión del diseño en celular y computadora antes de publicar los cambios"
       ],
-      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Configuración inicial", "Hasta 10 productos cargados"],
+      resumen: ["Tienda Negocio, Tiendanube o Shopify", "Portada, banners y fichas", "Configuración inicial", "Hasta 20 productos cargados"],
       noIncluye: [
         "Suscripción mensual ni comisiones propias de Tienda Negocio, Tiendanube o Shopify",
         "Fotografía de producto",
         "Creación de la cuenta de la tienda (la cuenta y la suscripción son tuyas)",
-        "Productos adicionales por encima de los incluidos en el plan",
-        "Capacitación de administración de la tienda",
+        "Productos por encima de los 20 incluidos (cada 10 extra se suman $20.000)",
         "Aplicaciones pagas de la plataforma"
       ],
-      nota: "Studio Nodenda diseña sobre estas plataformas sin atribuirse estatus de partner oficial.",
+      nota: "Somos partners oficiales de Tiendanube y Shopify.",
       personaliza: "Adaptamos la cantidad de banners, fichas y secciones a lo que tu tienda necesite, ya sea un diseño nuevo o un rediseño. Podés combinarlo en un combo con Branding o Contenido para Redes y te cotizamos exactamente lo que vas a usar." },
 
     { id: "redes", numero: "04", nombre: "Contenido para redes", pagina: "contenido.html", img: "redes", color: "rosa",
@@ -210,7 +209,7 @@ window.DATOS = {
     tienda: { frase: ["Tu tienda abierta", "las 24 horas."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por los planes de tienda online.", cierre: ["Vender por mensaje privado", "ya no tiene que ser la única forma."],
       paraQuien: { titulo: ["Para dejar de vender", "solo por mensaje privado."], items: ["Emprendimientos que venden por Instagram y responden precios todo el día.", "Marcas que ya tienen su tienda creada y quieren que se vea profesional.", "Negocios con local que quieren sumar ventas online.", "Tiendas que ya existen pero no se ven confiables."] },
       escena: { titulo: ["Mirá una venta", "mientras dormís."], pasos: ["Elige", "Agrega", "Paga", "Vos dormís"] },
-      plataformas: { titulo: "¿En qué plataforma está tu tienda?", lista: ["Tienda Negocio", "Tiendanube", "Shopify"], nota: "La tienda y su suscripción son tuyas: nosotros la diseñamos o rediseñamos. Studio Nodenda no es partner oficial de estas plataformas." },
+      plataformas: { titulo: "Trabajamos con Tienda Negocio, Tiendanube y Shopify", lista: ["Tienda Negocio", "Tiendanube · Partner oficial", "Shopify · Partner oficial"], nota: "Si ya tenés tu tienda, la diseñamos o rediseñamos ahí. Si todavía no tenés, te ayudamos a elegir la que más te conviene. La cuenta y su suscripción quedan a tu nombre." },
       
       proceso: [["Charla", "Qué vendés, cómo se ve tu tienda hoy y qué querés lograr."], ["Tu tienda hoy", "Revisamos tu tienda en Tienda Negocio, Tiendanube o Shopify y qué cambiar."], ["Diseño", "Portada, banners y fichas de producto alineadas a tu marca."], ["Aplicación y configuración", "Llevamos el diseño a tu tienda, configuramos pagos y envíos y cargamos tus productos."], ["Revisión final", "Revisamos cada pantalla en celular y compu antes de publicar."]] },
     redes: { frase: ["Tus redes con contenido", "que se ve de marca."], boton: "Consultar por WhatsApp", wa: "Hola, Nodenda. Quiero consultar por los packs de contenido.", cierre: ["Tu marca activa", "sin que tengas que diseñar."],
@@ -247,7 +246,7 @@ window.DATOS = {
     pasos: [
       ["Elegís tu plan", "Cada servicio muestra sus planes con precio cerrado, qué incluyen, qué no y en cuánto tiempo se entregan."],
       ["Nos escribís", "Nos mandás tu pedido por WhatsApp o desde el formulario. Si no sabés cuál te conviene, te ayudamos a elegir."],
-      ["Confirmamos y arrancamos", "Validamos el alcance, pagás el 50% por transferencia y empezamos. Si necesitás algo fuera del plan, te lo cotizamos antes por escrito."]
+      ["Confirmamos y arrancamos", "Validamos el alcance, pagás por transferencia (el 50% en webs y tiendas, el total en los packs de contenido) y empezamos. Si necesitás algo fuera del plan, te lo cotizamos antes por escrito."]
     ]
   },
 
@@ -266,15 +265,15 @@ window.DATOS = {
   pasos: [
     { titulo: "Contar tu [idea]", texto: "Nos escribís y nos contás qué hacés, qué querés lograr y para cuándo. Miramos tu marca, tus redes y lo que ya tenés para entender por dónde empezar.", sale: ["Charla por WhatsApp o mail", "Revisión de lo que ya tenés"] },
     { titulo: "Elegir tu [plan]", texto: "Elegís el plan con precio cerrado o un combo. Si necesitás algo que no entra en ningún plan, te pasamos por escrito qué incluye, el plazo y el valor, válido 30 días corridos.", sale: ["Precio cerrado", "Extras cotizados antes, por escrito"] },
-    { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el 50% por transferencia y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad y las piezas acordadas.", sale: ["Diseño con tu identidad", "Desarrollo de lo acordado"] },
+    { titulo: "[Diseñar] y desarrollar tu proyecto", texto: "Con el pago por transferencia (50% en webs y tiendas, total en contenido) y tu material empiezan a correr los plazos. Armamos la estructura, el diseño con tu identidad y las piezas acordadas.", sale: ["Diseño con tu identidad", "Desarrollo de lo acordado"] },
     { titulo: "[Revisar] juntos cada detalle", texto: "Te mostramos el avance para que lo veas en tu celular y ajustamos lo que haga falta: el plan más simple trae 1 ronda de revisión y el más completo, 2.", sale: ["Vista previa en tu celular", "1 o 2 rondas de revisión"] },
-    { titulo: "Entregar tu [proyecto listo]", texto: "Con el 50% restante, te lo entregamos listo para usar: online o en archivos, con una explicación de cómo manejarlo.", sale: ["Proyecto entregado", "Archivos y cómo usarlo"] }
+    { titulo: "Entregar tu [proyecto listo]", texto: "Con el 50% restante (en webs y tiendas), te lo entregamos listo para usar: online o en archivos, con una explicación de cómo manejarlo.", sale: ["Proyecto entregado", "Archivos y cómo usarlo"] }
   ],
 
   preguntas: [
     ["¿Tienen precios fijos?", "Sí. Cada servicio tiene planes con precio cerrado en pesos argentinos: los ves en la página de cada servicio, con lo que incluye cada uno. Lo que quede fuera del plan, como funcionalidades especiales, se cotiza aparte."],
     ["¿Y si necesito algo que no está en los planes?", "Te pasamos un presupuesto por escrito, sin costo, con alcance cerrado y rondas de revisión claras. Vale 30 días corridos."],
-    ["¿Cómo se paga?", "Por transferencia: 50% para empezar y 50% cuando el trabajo está terminado."],
+    ["¿Cómo se paga?", "Por transferencia. En sitios web y tiendas: 50% para empezar y 50% cuando el trabajo está terminado. En los packs de contenido para redes se paga el total por adelantado."],
     ["¿Cuánto tarda?", "Los packs de contenido y el branding se entregan en 3 a 7 días. Las landing pages, los sitios web y las tiendas, en 5 a 15 días. El plazo corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. El plan más simple de cada servicio incluye 1 ronda de revisión y el más completo, 2. Los cambios que superen esas rondas, o que cambien lo acordado, se cotizan aparte."],
     ["¿Mi web sale con dominio?", "Sí. En los planes de sitio web, el dominio y el hosting del primer año están incluidos. A partir del segundo año, la renovación se informa y se cobra por separado."],
@@ -317,7 +316,7 @@ window.DATOS = {
         { t: "Sí, también contenido para redes", v: "redes" }
       ] }
     ],
-    pasos: ["Elegí tu plan en la página del servicio o escribinos por WhatsApp.", "Validamos el alcance y, si hace falta algo fuera del plan, te lo cotizamos antes.", "Con el 50% por transferencia y tu material, arrancamos."],
+    pasos: ["Elegí tu plan en la página del servicio o escribinos por WhatsApp.", "Validamos el alcance y, si hace falta algo fuera del plan, te lo cotizamos antes.", "Con el pago por transferencia y tu material, arrancamos."],
     glosario: [
       { id: "hosting", termino: "Hosting", buscar: ["hosting"], texto: "Es el lugar donde vive tu página para que esté online las 24 horas. Sin hosting, nadie la puede ver." },
       { id: "dominio", termino: "Dominio", buscar: ["dominio propio", "dominio"], texto: "Es la dirección propia de tu página, la que la gente escribe para entrar, como tunegocio.com.ar. Se paga una vez por año y va a nombre del cliente." },
@@ -351,7 +350,7 @@ window.DATOS = {
       { id: "pauta", termino: "Pauta publicitaria", buscar: ["pauta publicitaria", "pauta", "Meta Ads", "TikTok Ads"], texto: "Es pagar anuncios en Instagram, Facebook o TikTok para llegar a más gente. La gestión de anuncios no está incluida en nuestros packs de contenido." },
       { id: "cta", termino: "Llamado a la acción", buscar: ["llamado a la acción", "CTA"], texto: "Es el botón o la frase que invita a hacer algo, como escribir por WhatsApp o comprar." },
       { id: "responsive", termino: "Adaptado a celular", buscar: ["responsive", "adaptado a celular"], texto: "Quiere decir que tu página se acomoda sola a cualquier pantalla: celular, tablet o computadora." },
-      { id: "anticipo", termino: "Anticipo", buscar: ["anticipo"], texto: "Es el 50% que se paga por transferencia al confirmar tu plan, para reservar el lugar y empezar a trabajar. El otro 50% se paga cuando el trabajo está terminado." },
+      { id: "anticipo", termino: "Anticipo", buscar: ["anticipo"], texto: "Es el 50% que se paga por transferencia al confirmar tu plan, para reservar el lugar y empezar a trabajar. El otro 50% se paga cuando el trabajo está terminado. En los packs de contenido no hay anticipo: se paga el total por adelantado." },
       { id: "rondas", termino: "Rondas de revisión", buscar: ["rondas de revisión"], texto: "Son las veces que podés pedirnos cambios mientras trabajamos, antes de la entrega final. El plan más simple trae 1 y el más completo, 2." }
     ]
   },
@@ -388,7 +387,7 @@ window.DATOS = {
       ["Quiénes somos", "Studio Nodenda diseña branding, sitios web, tiendas online y contenido para redes. Contacto: {email} y WhatsApp {telefono}."],
       ["Planes y precios", "Cada servicio tiene planes con precio cerrado que se ven en su página. El plan incluye lo que figura ahí; lo que quede fuera, como funcionalidades especiales, integraciones adicionales o desarrollos a medida, se cotiza por separado. En los sitios web, el dominio y el hosting del primer año están incluidos y a partir del segundo año la renovación se informa y se cobra por separado."],
       ["Presupuesto", "Lo que no entra en un plan se cotiza a medida. Antes de empezar te pasamos por escrito qué incluye, qué no incluye, las rondas de revisión, el plazo y el valor. El presupuesto vale 30 días corridos. Los valores están en pesos argentinos."],
-      ["Pagos", "Se paga por transferencia: un anticipo del 50% para empezar y el 50% restante cuando el trabajo está terminado. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
+      ["Pagos", "Se paga por transferencia. En sitios web, tiendas y branding: un anticipo del 50% para empezar y el 50% restante cuando el trabajo está terminado. En los packs de contenido para redes se paga el total por adelantado. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "El plan más simple de cada servicio incluye 1 ronda de revisión y el más completo, 2. En lo que se cotiza a medida, las rondas quedan definidas en el presupuesto. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
       ["Hosting, dominio y plataformas", "En los planes de sitio web, el dominio y el hosting del primer año están incluidos; desde el segundo año la renovación se informa y se cobra aparte. El dominio queda a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],

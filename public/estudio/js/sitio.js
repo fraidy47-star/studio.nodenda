@@ -13,10 +13,18 @@ var propuesta=!/[?&]clasico(&|=|$)/.test(location.search);if(propuesta)document.
 var nuevo=false;try{var qn=location.search;if(/[?&]nuevo(&|=|$)/.test(qn))sessionStorage.setItem("nuevo","1");if(/[?&]viejo(&|=|$)/.test(qn))sessionStorage.removeItem("nuevo");nuevo=sessionStorage.getItem("nuevo")==="1"}catch(e){nuevo=/[?&]nuevo(&|=|$)/.test(location.search)}
 if(nuevo){document.documentElement.classList.add("con-nuevo");(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="css/nuevo.css";document.head.appendChild(l);var j=document.createElement("script");j.src="js/nuevo.js";j.defer=true;document.head.appendChild(j)})();
   D.servicios=D.servicios.filter(function(x){return x.id!=="branding"});
+  D.servicios.forEach(function(x,i){x.numero=(i<9?"0":"")+(i+1)});
   if(D.elegir)D.elegir.opciones=D.elegir.opciones.filter(function(o){return !/branding/i.test(o.servicio)});
   if(D.propuesta&&D.propuesta.combos)D.propuesta.combos.lista=D.propuesta.combos.lista.filter(function(c){return c[0]!=="branding"});
   if(D.otros&&D.otros.ejemplos.indexOf("Identidad visual y branding")<0)D.otros.ejemplos=["Identidad visual y branding"].concat(D.otros.ejemplos);
   if(D.propuesta)D.propuesta.bajada=D.propuesta.bajada.replace("Webs, tiendas, branding y contenido","Webs, tiendas y contenido");
+  /* combos con precio real (Ori: branding en combo vale $150.000); el precio es la suma de los planes de entrada */
+  if(D.combos){D.combos.bajada="Cuando tu proyecto necesita más de una cosa, la diseñamos en conjunto para que todo hable el mismo idioma. El precio es la suma de los planes de entrada y lo ajustamos si elegís planes más completos.";
+    D.combos.lista=[
+      {nombre:"Marca + Web",servicios:["branding","web"],texto:"Identidad visual y sitio web para salir con una presencia propia y unificada."},
+      {nombre:"Marca + Tienda",servicios:["branding","tienda"],texto:"Identidad visual y tienda online para que tus productos se vean igual de bien en todos lados."},
+      {nombre:"Web + Contenido",servicios:["web","redes"],texto:"Sitio web y pack de contenido para redes, para atraer tráfico y lanzar con fuerza."},
+      {nombre:"Lanzamiento completo",servicios:["branding","web","redes"],texto:"Identidad visual, sitio web y pack de contenido, todo diseñado en conjunto."}]}
 }
 function uno(s,c){return (c||document).querySelector(s)}
 function todos(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
