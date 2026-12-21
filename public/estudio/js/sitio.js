@@ -221,7 +221,7 @@ var CLAVES={
   otros:["catalogo","menu","carta","mini app","app","aplicacion","editorial","revista","folleto","algo distinto","a medida","puntual"]
 };
 function respServicio(sv){
-  return '<p><b>'+esc(sv.nombre)+'.</b> '+esc(sv.frase)+'</p><p>'+esc(sv.resuelve)+'</p>'+(precioDesde(sv.id)?'<p>'+esc(precioDesde(sv.id))+' ('+esc(planesDe(sv.id).map(function(p){return p.nombre+" "+pesos(p.precio)}).join(", "))+').</p>':'')+
+  return '<p><b>'+esc(sv.nombre)+'.</b> '+esc(sv.frase)+'</p><p>'+esc(sv.resuelve)+'</p>'+(precioDesde(sv.id)?'<p>'+esc(precioDesde(sv.id))+' ('+esc(planesDe(sv.id).map(function(p){return p.nombre+" "+pesos(p.precio)}).join(", "))+').</p>':'')+((D.ofertas||{})[sv.id]&&D.ofertas[sv.id].plazo?'<p>Entrega estimada: '+esc(D.ofertas[sv.id].plazo)+'.</p>':'')+
     '<div class="chat-botones"><a class="chip" href="'+sv.pagina+'#planes">Ver planes</a><a class="chip chip-wa" href="'+wa("Hola, quiero un presupuesto de "+sv.nombre+".")+'" target="_blank" rel="noopener">'+iconoWa+' Pedir presupuesto</a></div>';
 }
 function respOtros(texto){return '<p>'+esc(D.otros.titulo)+' '+esc(D.otros.texto)+'</p>'+botonesContacto(texto)}

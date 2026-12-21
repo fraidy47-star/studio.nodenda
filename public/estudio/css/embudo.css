@@ -21,6 +21,7 @@
 .plan-para{font-size:17px;max-width:36ch;opacity:.85}
 .plan-precio{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent)}
 .plan-precio b{font-size:clamp(44px,5vw,66px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.plan-plazo{margin:12px 0 0;font-size:15px;opacity:.85}.plan-plazo b{font-weight:600}
 .plan-precio small{font-family:"DM Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em}
 .plan-card .tildes{grid-template-columns:1fr;margin:0;font-size:16px}
 .plan-card.plan-top .tildes li::before{background-color:var(--lima)}

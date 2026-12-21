@@ -84,6 +84,7 @@ function planes(H,s){
         '<h3>'+H.esc(p.nombre)+'</h3><p class="plan-para">'+H.esc(p.para)+'</p>'+
         (p.piezas?'<ul class="plan-piezas" aria-label="Piezas incluidas">'+p.piezas.map(function(x){return '<li><b>'+x[0]+'</b><span>'+H.esc(x[1])+'</span></li>'}).join("")+'</ul>':'')+
         '<p class="plan-precio"><b>'+H.pesos(p.precio)+'</b><small>ARS</small></p>'+
+        (O.plazo?'<p class="plan-plazo">Entrega estimada: <b>'+H.esc(O.plazo)+'</b></p>':'')+
         (p.piezas?'':'<ul class="tildes">'+p.incluye.map(function(x){return '<li>'+H.explica(x)+'</li>'}).join("")+'</ul>')+
         (p.noIncluye&&p.noIncluye.length?'<p class="plan-no">No incluye: '+p.noIncluye.map(H.esc).join(", ")+'.</p>':'')+
         '<button type="button" class="boton lleno" data-elegir-plan="'+H.esc(s.id)+':'+H.esc(p.id)+'">Elegir este plan'+H.flecha()+'</button></article>'}).join("")+'</div>'+

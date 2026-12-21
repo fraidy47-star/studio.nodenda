@@ -28,30 +28,30 @@ window.DATOS = {
   },
 
   /* ---- PLANES Y PRECIOS (único lugar donde se cargan; la web, el resumen, WhatsApp y el servidor salen de acá) ----
-     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). */
+     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). "plazo" es el tiempo estimado de entrega del servicio (vacío = no se muestra). */
   ofertas: {
-    web: { titulo: "Elegí tu sitio web", nota: "Las funcionalidades especiales, integraciones adicionales y desarrollos fuera del alcance se cotizan por separado. A partir del segundo año, la renovación del dominio y el hosting se informa y se cobra por separado.",
+    web: { titulo: "Elegí tu sitio web", plazo: "5 a 15 días", nota: "Las funcionalidades especiales, integraciones adicionales y desarrollos fuera del alcance se cotizan por separado. A partir del segundo año, la renovación del dominio y el hosting se informa y se cobra por separado.",
       planes: [
         { id: "landing", nombre: "Landing page", precio: 210000, recomienda: "esencial", para: "Una sola página pensada para que te escriban o te compren.",
           incluye: ["Una página, hasta 6 secciones", "Diseño personalizado", "Adaptado a celular y computadora", "Integración con WhatsApp y redes", "Formulario de contacto", "SEO técnico básico", "Dominio y hosting el primer año"] },
         { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
           incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
       ] },
-    redes: { titulo: "Elegí tu pack de contenido", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
+    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
       planes: [
         { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video editado"]],
           incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video editado"] },
         { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "12 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [4, "publicaciones"], [2, "carruseles"], [2, "videos editados"]],
           incluye: ["4 historias", "4 publicaciones individuales", "2 carruseles", "2 videos editados"] }
       ] },
-    tienda: { titulo: "Elegí cómo arrancamos tu tienda", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, las funcionalidades especiales y los productos adicionales se cotizan aparte.",
+    tienda: { titulo: "Elegí cómo arrancamos tu tienda", plazo: "5 a 15 días", nota: "Las suscripciones de Shopify o Tiendanube, las aplicaciones pagas, la fotografía, las funcionalidades especiales y los productos adicionales se cotizan aparte.",
       planes: [
         { id: "diseno", nombre: "Diseño visual de tienda existente", precio: 150000, recomienda: "esencial", para: "Si ya tenés tu tienda creada y querés que se vea mejor.",
           incluye: ["Diseño visual con la identidad de tu marca", "Mejor experiencia de compra", "Adaptada a celular y computadora"], noIncluye: ["Configuración inicial de una tienda nueva"] },
         { id: "configurada", nombre: "Diseño + configuración inicial", precio: 340000, recomienda: "integral", destacado: "Más completo", para: "Te dejamos la tienda armada y lista para vender.",
           incluye: ["Diseño visual de la tienda", "Configuración inicial de la plataforma", "Organización de categorías", "Carga inicial de hasta 10 productos", "Adaptada a celular y computadora", "Personalización visual de la tienda"], noIncluye: ["Capacitación básica de administración"] }
       ] },
-    branding: { titulo: "Tu identidad visual", nota: "",
+    branding: { titulo: "Tu identidad visual", plazo: "3 a 7 días", nota: "",
       planes: [
         { id: "identidad", nombre: "Identidad visual", precio: 150000, recomienda: "esencial", para: "Una imagen de marca coherente, reconocible y profesional.",
           incluye: ["Logotipo principal y sus variantes", "Paleta cromática y tipografías", "Recursos gráficos y dirección de arte", "Aplicaciones iniciales de muestra", "Manual de uso y archivos listos para usar"] }
@@ -247,7 +247,7 @@ window.DATOS = {
     ["¿Tienen precios fijos?", "Sí. Cada servicio tiene planes con precio cerrado en pesos argentinos: los ves en la página de cada servicio, con lo que incluye cada uno. Lo que quede fuera del plan, como funcionalidades especiales, se cotiza aparte."],
     ["¿Cuánto vale el presupuesto?", "Te lo pasamos por escrito, con alcance cerrado y rondas de revisión claras, y vale 30 días corridos."],
     ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
-    ["¿Cuánto tarda?", "Depende del servicio y del alcance. El plazo queda escrito en tu presupuesto y corre desde que llegan el anticipo y tu material."],
+    ["¿Cuánto tarda?", "Los packs de contenido y el branding se entregan en 3 a 7 días. Las landing pages, los sitios web y las tiendas, en 5 a 15 días. El plazo corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
     ["¿Mi web sale con dominio?", "Sí. En los planes de sitio web, el dominio y el hosting del primer año están incluidos. A partir del segundo año, la renovación se informa y se cobra por separado."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
