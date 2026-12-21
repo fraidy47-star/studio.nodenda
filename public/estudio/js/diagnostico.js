@@ -1,6 +1,6 @@
 /* STUDIO NODENDA · Diagnóstico gratis (diagnostico.html).
-   1. Tres pasos cortos: tu marca (@ y web), tu negocio (rubro y qué te cuesta) y capturas de Instagram (opcional).
-   2. Carga de 0 a 100 mientras el servidor revisa la web y Gemini analiza: el creativo se arma en vivo en un celular.
+   1. Tres pasos cortos: tu marca (@ y web), tu negocio (rubro y qué te cuesta) y fotos de referencia (opcional).
+   2. Carga de 0 a 100 mientras el servidor revisa la web y la IA analiza: el creativo se arma en vivo en un celular.
    3. Resultado: puntaje, chequeo de la web, lectura del Instagram, 3 mejoras, creativo de regalo y plan recomendado.
    El servidor (/api/diagnostico) es el que decide el plan; acá solo se muestra. No se guarda nada. */
 (function () {
@@ -31,7 +31,7 @@
       '<p class="dg-bajada">' + esc(G.texto || '') + '</p>' +
       '<ul class="dg-beneficios"><li>Puntaje de tu presencia digital</li><li>3 mejoras concretas</li><li>Un creativo de regalo</li><li>El plan que te conviene</li></ul></div>' +
       '<form class="dg-card dg-form" novalidate>' +
-      '<ol class="dg-pasos" aria-label="Pasos"><li data-p="1">Tu marca</li><li data-p="2">Tu negocio</li><li data-p="3">Tu Instagram</li></ol>' +
+      '<ol class="dg-pasos" aria-label="Pasos"><li data-p="1">Tu marca</li><li data-p="2">Tu negocio</li><li data-p="3">Fotos</li></ol>' +
       '<fieldset class="dg-paso" data-paso="1"><legend>¿Dónde te encontramos?</legend>' +
         '<label>Tu Instagram<input name="instagram" maxlength="120" placeholder="@tunegocio" autocomplete="off" autocapitalize="none"></label>' +
         '<label>Tu web <small>(si tenés)</small><input name="web" maxlength="300" inputmode="url" placeholder="tunegocio.com.ar" autocomplete="off" autocapitalize="none"></label>' +
@@ -40,12 +40,12 @@
         '<label>¿A qué se dedica? *<input name="rubro" maxlength="80" placeholder="Ej: panadería, estética, ropa"></label>' +
         '<p class="dg-sub">¿Qué te cuesta más hoy? *</p><div class="dg-chips">' + DOLORES.map(function (d) { return '<label><input type="radio" name="dolor" value="' + esc(d[0]) + '"><span>' + esc(d[1]) + '</span></label>'; }).join('') + '</div>' +
         '<label>Algo más <small>(opcional)</small><input name="detalle" maxlength="300" placeholder="Ej: vendo por mensaje privado y me lleva mucho tiempo"></label></fieldset>' +
-      '<fieldset class="dg-paso" data-paso="3" hidden><legend>Mostranos tu Instagram</legend>' +
-        '<p class="dg-ayuda">Para analizar tu cuenta de verdad, subí 1 o 2 capturas de tu perfil: abrí tu Instagram, entrá a tu perfil y sacá una captura de pantalla. Si preferís, podés saltear este paso.</p>' +
-        '<label class="dg-subir"><input type="file" accept="image/*" multiple><span>+ Subir capturas</span></label><div class="dg-previas"></div></fieldset>' +
+      '<fieldset class="dg-paso" data-paso="3" hidden><legend>Sumá fotos <small>(opcional)</small></legend>' +
+        '<p class="dg-ayuda">Si querés, sumá hasta 3 fotos de referencia: una captura de tu perfil de Instagram, tus productos, tu logo, tu local o lo que quieras que veamos. Con una captura de tu perfil también analizamos tu cuenta. Si no, seguí sin fotos.</p>' +
+        '<label class="dg-subir"><input type="file" accept="image/*" multiple><span>+ Subir fotos</span></label><div class="dg-previas"></div></fieldset>' +
       '<p class="dg-aviso" role="status"></p>' +
       '<div class="dg-botones"><button type="button" class="boton dg-atras" hidden>← Atrás</button><button type="submit" class="boton lleno dg-seguir">Siguiente →</button></div>' +
-      '<p class="dg-legal">No guardamos estos datos. Se procesan con Gemini, de Google, solo para armar tu diagnóstico. <a href="privacidad.html">Privacidad</a></p>' +
+      '<p class="dg-legal">No guardamos estos datos: los usamos solo para armar tu diagnóstico. <a href="privacidad.html">Privacidad</a></p>' +
       '</form>';
     var f = raiz.querySelector('form');
     f.instagram.value = datos.instagram; f.web.value = datos.web; f.rubro.value = datos.rubro; f.detalle.value = datos.detalle;
@@ -77,7 +77,6 @@
     if (paso === 2) {
       if (!datos.rubro) { aviso.textContent = 'Contanos a qué se dedica tu negocio.'; f.rubro.focus(); return; }
       if (!datos.dolor) { aviso.textContent = 'Elegí qué te cuesta más hoy.'; return; }
-      if (!datos.instagram) { analizar(); return; }
       mostrarPaso(f, 3); return;
     }
     analizar();
@@ -86,7 +85,7 @@
   /* capturas: se achican a 1280 px en JPEG para que viajen livianas */
   function achicar(archivo) {
     return new Promise(function (listo, falla) {
-      if (!/^image\//.test(archivo.type)) { falla(new Error('Subí imágenes (capturas de pantalla).')); return; }
+      if (!/^image\//.test(archivo.type)) { falla(new Error('Subí imágenes (fotos o capturas).')); return; }
       var img = new Image(), url = URL.createObjectURL(archivo);
       img.onload = function () {
         var max = 1280, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
@@ -99,15 +98,15 @@
     });
   }
   function sumarCapturas(f, lista) {
-    var aviso = f.querySelector('.dg-aviso'), nuevos = [].slice.call(lista, 0, 2 - datos.capturas.length);
-    if (!nuevos.length) { aviso.textContent = 'Con 2 capturas alcanza.'; return; }
-    Promise.all(nuevos.map(achicar)).then(function (r) { datos.capturas = datos.capturas.concat(r).slice(0, 2); aviso.textContent = ''; pintarPrevias(f); })
+    var aviso = f.querySelector('.dg-aviso'), nuevos = [].slice.call(lista, 0, 3 - datos.capturas.length);
+    if (!nuevos.length) { aviso.textContent = 'Con 3 fotos alcanza.'; return; }
+    Promise.all(nuevos.map(achicar)).then(function (r) { datos.capturas = datos.capturas.concat(r).slice(0, 3); aviso.textContent = ''; pintarPrevias(f); })
       .catch(function (e) { aviso.textContent = e.message; });
   }
   function pintarPrevias(f) {
     var cont = f.querySelector('.dg-previas');
-    cont.innerHTML = datos.capturas.map(function (c, i) { return '<figure><img src="' + c + '" alt="Captura ' + (i + 1) + ' de tu perfil"><button type="button" data-quitar="' + i + '" aria-label="Quitar captura">×</button></figure>'; }).join('');
-    f.querySelector('.dg-subir').hidden = datos.capturas.length >= 2;
+    cont.innerHTML = datos.capturas.map(function (c, i) { return '<figure><img src="' + c + '" alt="Foto ' + (i + 1) + '"><button type="button" data-quitar="' + i + '" aria-label="Quitar foto">×</button></figure>'; }).join('');
+    f.querySelector('.dg-subir').hidden = datos.capturas.length >= 3;
   }
 
   /* ---------- 2. La carga: anillo de 0 a 100 y el creativo que se arma ---------- */
@@ -124,7 +123,7 @@
   var MSG = MENSAJES;
   function prepararMensajes() {
     MSG = MENSAJES.filter(function (m) { return (m[0] !== 10 || datos.instagram) && (m[0] !== 26 || datos.web); })
-      .map(function (m) { return m[0] === 10 && datos.capturas.length ? [10, 'Analizando las capturas de tu perfil'] : m; });
+      .map(function (m) { return m[0] === 10 && datos.capturas.length ? [10, 'Mirando tus fotos'] : m; });
   }
   function pintarCarga() {
     var nombre = arroba() || datos.rubro;
@@ -220,7 +219,7 @@
       '<div class="dg-res-grid">' +
       (I ? '<section class="dg-card"><h2>Tu Instagram</h2>' + (I.seguidores || I.publicaciones ? '<p class="dg-datos">' + (I.seguidores ? '<span><b>' + esc(I.seguidores) + '</b> seguidores</span>' : '') + (I.publicaciones ? '<span><b>' + esc(I.publicaciones) + '</b> publicaciones</span>' : '') + '</p>' : '') +
         (I.bio ? '<p><b>Bio:</b> ' + esc(I.bio) + '</p>' : '') + (I.estilo ? '<p><b>Estilo:</b> ' + esc(I.estilo) + '</p>' : '') + (I.puntos.length ? '<ul class="dg-puntos">' + I.puntos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</section>'
-        : (arroba() ? '<section class="dg-card"><h2>Tu Instagram</h2><p>Para leer tu cuenta por dentro necesitamos una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Sumar capturas y repetir</button></p></section>' : '')) +
+        : (arroba() ? '<section class="dg-card"><h2>Tu Instagram</h2><p>Para leer tu cuenta por dentro necesitamos una captura de tu perfil. <button type="button" class="enlace dg-rehacer">Sumar una captura y repetir</button></p></section>' : '')) +
       (d.chequeo.length ? '<section class="dg-card"><h2>Tu web</h2><ul class="dg-chequeo">' + d.chequeo.map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'mal') + '">' + esc(c.t) + '</li>'; }).join('') + '</ul></section>' : '') +
       '<section class="dg-card"><h2>3 mejoras para empezar hoy</h2><ol class="dg-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></section>' +
       (C ? '<section class="dg-card dg-regalo"><h2>Tu creativo de regalo</h2>' + (C.eslogan ? '<p class="dg-eslogan">“' + esc(C.eslogan) + '”</p>' : '') +
@@ -234,7 +233,7 @@
         '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Mandar mi diagnóstico por WhatsApp</a></div>' +
         '<p class="dg-legal">50% para empezar y 50% al terminar, por transferencia. <button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>';
     var re = raiz.querySelectorAll('.dg-rehacer');
-    [].forEach.call(re, function (b) { b.addEventListener('click', function () { paso = datos.instagram ? 3 : 1; pintarFormulario(); window.scrollTo({ top: 0 }); }); });
+    [].forEach.call(re, function (b) { b.addEventListener('click', function () { paso = 3; pintarFormulario(); window.scrollTo({ top: 0 }); }); });
     requestAnimationFrame(function () { var c = raiz.querySelector('.dg-puntaje'); if (c) c.classList.add('vivo'); });
     window.scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' });
   }
