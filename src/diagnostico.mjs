@@ -87,6 +87,11 @@ export async function revisarWeb(url, fetchFn = fetch) {
   c.instagram = /instagram\.com\//i.test(html);
   c.formulario = /<form[\s>]/i.test(html);
   c.imagenRedes = !!contenido(meta('og:image'));
+  { // colores de la web: theme-color y los hex que más se repiten en sus estilos
+    const cuenta = {}, tema = contenido(meta('theme-color'));
+    for (const m of html.matchAll(/#([0-9a-f]{6})\b/gi)) { const h = '#' + m[1].toLowerCase(); if (!/^#(ffffff|000000)$/.test(h)) cuenta[h] = (cuenta[h] || 0) + 1; }
+    c.colores = [...new Set([tema && /^#[0-9a-f]{6}$/i.test(tema) ? tema.toLowerCase() : '', ...Object.entries(cuenta).sort((a, b) => b[1] - a[1]).map((x) => x[0])].filter(Boolean))].slice(0, 5);
+  }
   c.plataforma = /cdn\.shopify\.com/i.test(html) ? 'Shopify' : /tiendanube|nuvemshop/i.test(html) ? 'Tiendanube' : /wp-content/i.test(html) ? 'WordPress' : /wix\.com|wixstatic/i.test(html) ? 'Wix' : '';
   const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   c.palabras = visible ? visible.split(' ').length : 0;
@@ -110,7 +115,7 @@ export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
   const token = String(env.IG_ACCESS_TOKEN || env.IG_ACCES_TOKEN || '').trim();
   const id = String(env.IG_USER_ID || '').trim();
   if (!usuario || !token || !/^\d+$/.test(id) || !/^[A-Za-z0-9._]{1,30}$/.test(usuario)) return null;
-  const campos = `business_discovery.username(${usuario}){username,name,biography,website,followers_count,follows_count,media_count,media.limit(12){media_type,like_count,comments_count,timestamp}}`;
+  const campos = `business_discovery.username(${usuario}){username,name,biography,website,followers_count,follows_count,media_count,profile_picture_url,media.limit(12){media_type,like_count,comments_count,timestamp,media_url,thumbnail_url}}`;
   let r, j;
   try {
     r = await fetchFn(`${GRAPH}/${id}?fields=${encodeURIComponent(campos)}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6000) });
@@ -141,8 +146,29 @@ export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
     seguidores: Number.isFinite(seguidores) ? seguidores : null,
     siguiendo: Number.isFinite(Number(bd.follows_count)) ? Number(bd.follows_count) : null,
     publicaciones: Number.isFinite(Number(bd.media_count)) ? Number(bd.media_count) : null,
-    revisadas: medios.length, megusta, comentarios, interaccion, diasDesdeUltima, porSemana, formatos
+    revisadas: medios.length, megusta, comentarios, interaccion, diasDesdeUltima, porSemana, formatos,
+    // imágenes reales del perfil (foto de perfil y últimas publicaciones) para leer la paleta de la marca; no se muestran ni se reutilizan
+    imagenes: [bd.profile_picture_url, ...medios.map((m) => m.thumbnail_url || m.media_url)].filter((u) => /^https:\/\//.test(String(u || ''))).slice(0, 5)
   };
+}
+
+// Baja hasta 4 imágenes del perfil (chicas) para que la IA lea los colores reales de la marca.
+export async function imagenesParaIA(urls, fetchFn = fetch) {
+  const out = [];
+  for (const u of (urls || []).slice(0, 5)) {
+    if (out.length >= 4) break;
+    try {
+      const r = await fetchFn(u, { signal: AbortSignal.timeout(5000) });
+      const tipo = (r.headers?.get?.('content-type') || 'image/jpeg').split(';')[0];
+      if (!r.ok || !/^image\/(jpeg|png|webp)$/.test(tipo)) { await r.arrayBuffer?.().catch(() => {}); continue; }
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength > 900000) continue;
+      let bin = ''; const b8 = new Uint8Array(buf);
+      for (let i = 0; i < b8.length; i += 0x8000) bin += String.fromCharCode.apply(null, b8.subarray(i, i + 0x8000));
+      out.push({ inline_data: { mime_type: tipo, data: btoa(bin) } });
+    } catch { /* si una imagen falla seguimos con las otras */ }
+  }
+  return out;
 }
 
 export function textoInstagramParaIA(u, d) {
@@ -207,7 +233,8 @@ export function creativoPorReglas(rubro, dolor) {
   const r = rubro.toLowerCase();
   const paletas = [
     [/pan|pasteler|caf|comida|resto|cocina|torta|dulce/, ['#7a4a2b', '#e8b872', '#f6efe2']],
-    [/est[eé]tica|belleza|u[ñn]as|spa|maquill|peluquer|barber/, ['#c98ca3', '#f3dde3', '#3d2b33']],
+    [/barber/, ['#1c1a19', '#c49a5a', '#efe8df']],
+    [/est[eé]tica|belleza|u[ñn]as|spa|maquill|peluquer/, ['#c98ca3', '#f3dde3', '#3d2b33']],
     [/ropa|indumentaria|moda|tienda|boutique|calzado/, ['#1f1f24', '#e9e4dc', '#d14d5b']],
     [/gim|fitness|deporte|entren|yoga/, ['#14342b', '#c8e64a', '#f4f3ee']],
     [/salud|odont|m[eé]dic|psico|nutri|kine|veterin/, ['#1f4e79', '#a9d6e5', '#f5fbff']]
@@ -323,6 +350,7 @@ export async function responderDiagnostico(request, env = {}) {
   ]);
   let reco = recomendarPorReglas({ dolor, web, chequeo });
   let ia = null;
+  const delPerfil = env.GEMINI_API_KEY && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
 
   if (env.GEMINI_API_KEY) {
     const datos = [
@@ -340,7 +368,7 @@ export async function responderDiagnostico(request, env = {}) {
         catalogo(),
         'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
       ].join('\n') }] },
-      contents: [{ role: 'user', parts: [{ text: datos }, ...capturas] }],
+      contents: [{ role: 'user', parts: [{ text: datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '') }, ...capturas, ...delPerfil] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' }
     });
     if (r.texto) {
