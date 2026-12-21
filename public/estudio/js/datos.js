@@ -37,7 +37,7 @@ window.DATOS = {
         { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
           incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
       ] },
-    redes: { titulo: "Elegí tu pack de contenido", nota: "También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
+    redes: { titulo: "Elegí tu pack de contenido", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. También editamos tus videos y reels: vos nos pasás el material grabado y nosotros lo editamos. La grabación presencial y la producción audiovisual desde cero se cotizan aparte.",
       planes: [
         { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video editado"]],
           incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video editado"] },
