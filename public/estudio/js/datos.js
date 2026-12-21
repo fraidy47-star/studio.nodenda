@@ -1,5 +1,6 @@
 /* STUDIO NODENDA · textos y contacto. Es el único archivo para editar el contenido.
-   No hay precios publicados: cada servicio muestra su alcance completo y se cotiza a medida. */
+   Precios publicados: solo los packs de lanzamiento (landing y web institucional).
+   Branding, tiendas y contenido para redes siguen cotizándose a medida. */
 window.DATOS = {
   /* ---- CONTACTO ---- */
   contacto: {
@@ -25,6 +26,37 @@ window.DATOS = {
     piezas: ["web", "branding", "tienda", "redes"],
     globo: "¡Hola! Soy Nodo. ¿Qué idea tenés?",
     sello: "Presupuesto a medida · válido 30 días corridos"
+  },
+
+  /* ---- PACKS DE LANZAMIENTO (precio cerrado, se piden desde packs.html) ----
+     Para cambiar un precio, cambiá solo el número. "plazo" y "cambios" son la propuesta inicial: confirmalos. */
+  packs: {
+    rotulo: "Packs de lanzamiento",
+    titulo: ["Tu web,", "con precio cerrado."],
+    bajada: "Elegí tu pack, completá el formulario y en 48 horas te escribimos para coordinar el pago y arrancar. Sin presupuestos ni vueltas.",
+    lista: [
+      { id: "landing", nombre: "Landing page", precio: 190000, color: "rosa",
+        para: "Una sola página pensada para que te escriban o te compren.",
+        incluye: ["Una página con tus secciones: quién sos, qué ofrecés y cómo contactarte", "Diseño con tu marca, adaptado a celular y computadora", "Botón directo a WhatsApp y a tus redes", "Dominio y hosting incluidos el primer año"],
+        plazo: "7 días hábiles", cambios: "1 ronda de cambios" },
+      { id: "web", nombre: "Web institucional", precio: 330000, color: "menta", destacado: "La más completa",
+        para: "Varias páginas para presentar tu negocio con todo el detalle.",
+        incluye: ["Hasta 5 páginas: inicio, nosotros, servicios, galería y contacto", "Diseño con tu marca, adaptado a celular y computadora", "Formulario de contacto, WhatsApp y redes", "Dominio y hosting incluidos el primer año"],
+        plazo: "15 días hábiles", cambios: "2 rondas de cambios" }
+    ],
+    pago: "Pago único. Lo coordinamos por WhatsApp cuando confirmás.",
+    renovacion: "Desde el segundo año, la renovación del dominio y el hosting se paga aparte. Te avisamos el valor antes de que venza.",
+    regla: "Armamos tu página solo con lo que pongas en el formulario. Lo que no esté ahí no se suma, así que si querés algo, anotalo.",
+    pasos: [
+      ["Completás el formulario", "Contanos tu negocio, qué querés y pasanos referencias, fotos y tu Instagram o tu web actual."],
+      ["Te escribimos en 48 horas", "Por WhatsApp, para confirmar que seguís con ganas y aclarar cualquier duda."],
+      ["Pagás y arrancamos", "Coordinamos el pago único y empezamos a diseñar con lo que nos mandaste."]
+    ],
+    extra: { id: "creativos", nombre: "5 creativos para Instagram", precio: 25000,
+      titulo: "¡Esperá! ¿Querés sumar creativos?",
+      texto: "Te diseñamos 5 piezas para Instagram con la misma estética de tu página, así el día que sale ya tenés con qué mostrarla.",
+      si: "Sí, sumalos", no: "No, enviar así" },
+    masServicios: { titulo: "¿Necesitás algo más?", bajada: "Seguimos haciendo todo lo demás, a medida.", ids: ["branding", "tienda", "redes"] }
   },
 
   flotantes: "Marca + web + tienda + redes",
@@ -193,12 +225,12 @@ window.DATOS = {
   ],
 
   preguntas: [
-    ["¿Por qué no hay precios publicados?", "Porque cada proyecto es distinto. En cada servicio ves el alcance completo de referencia, y con lo que nos contás te armamos un presupuesto personalizado: servicio suelto, con extras o en combo."],
+    ["¿Tienen precios fijos?", "Sí, para las webs: la landing page sale $190.000 y la web institucional $330.000, en un solo pago y con dominio y hosting el primer año. Las pedís desde la página Packs. Branding, tiendas online y contenido para redes se cotizan a medida con un presupuesto personalizado."],
     ["¿Cuánto vale el presupuesto?", "Te lo pasamos por escrito, con alcance cerrado y rondas de revisión claras, y vale 30 días corridos."],
-    ["¿Cómo se paga?", "50% de anticipo y 50% al entregar."],
+    ["¿Cómo se paga?", "Los packs de landing y web institucional se pagan en un solo pago, que coordinamos por WhatsApp. Los demás servicios, 50% de anticipo y 50% al entregar."],
     ["¿Cuánto tarda?", "Depende del servicio y del alcance. El plazo queda escrito en tu presupuesto y corre desde que llegan el anticipo y tu material."],
     ["¿Puedo pedir cambios?", "Sí. Las rondas de revisión quedan definidas en tu presupuesto. Los cambios que las superen, o que cambien lo acordado, se cotizan aparte."],
-    ["¿Mi web sale con dominio?", "Tu sitio puede salir con un subdominio como tunegocio.nodenda.shop, o con tu propio dominio. El hosting está incluido. El dominio propio se paga aparte y va a nombre del cliente."],
+    ["¿Mi web sale con dominio?", "En los packs de landing y web institucional, el dominio y el hosting del primer año están incluidos; desde el segundo año la renovación se paga aparte. En los sitios a medida, tu web puede salir con un subdominio como tunegocio.nodenda.shop o con tu propio dominio, que se paga aparte y va a nombre del cliente."],
     ["¿La suscripción de la tienda está incluida?", "No. La suscripción mensual de Tienda Negocio, Tiendanube o Shopify y sus comisiones las paga cada cliente."],
     ["¿Hacen otras cosas además de los 4 servicios?", "Contanos tu idea: mini apps, piezas editoriales u otro proyecto puntual. Evaluamos tu pedido y te confirmamos si podemos hacerlo junto con un presupuesto personalizado."]
   ],
@@ -295,7 +327,7 @@ window.DATOS = {
 
   /* Textos legales. Conviene que los revise un profesional. */
   legales: {
-    datos: { actualizado: "16 de diciembre de 2026" },
+    datos: { actualizado: "21 de diciembre de 2026" },
     privacidad: { titulo: "Política de privacidad", bajada: "Qué datos usamos cuando nos escribís y para qué.", secciones: [
       ["Quién es responsable", "Studio Nodenda es responsable de los datos que nos das. Nos podés escribir a {email} o por WhatsApp al {telefono}."],
       ["Qué datos usamos", "Solo los que vos nos mandás cuando nos escribís por el formulario, WhatsApp o correo: tu nombre, tu forma de contacto, el servicio que te interesa y lo que nos contás de tu negocio. Si contratás un servicio, también los datos que hagan falta para el presupuesto, la factura y el trabajo."],
@@ -303,12 +335,13 @@ window.DATOS = {
       ["Con quién se comparten", "Solo con los servicios que usamos para trabajar, como WhatsApp, el correo, el alojamiento de las páginas o la plataforma de tu tienda, y únicamente lo necesario. También si una autoridad lo pide por ley."],
       ["Cuánto tiempo los guardamos", "Mientras dure la consulta o el servicio, y después el tiempo que pidan las normas impositivas y contables."],
       ["Tus derechos", "Podés pedirnos ver, corregir, actualizar o borrar tus datos escribiendo a {email}. Según la Ley 25.326 de Protección de Datos Personales, podés pedir acceso gratis cada seis meses, salvo que tengas un interés legítimo para hacerlo antes. La Agencia de Acceso a la Información Pública es el órgano de control de la ley y recibe denuncias y reclamos."],
-      ["Este sitio", "El sitio no usa cookies de publicidad ni te pide registrarte. Los formularios abren WhatsApp o tu correo para que nos escribas vos."],
+      ["Este sitio", "El sitio no usa cookies de publicidad ni te pide registrarte. El formulario de Packs guarda en nuestro servidor lo que nos mandás (incluidas las fotos y los enlaces) para preparar tu página; el de Contacto abre WhatsApp o tu correo para que nos escribas vos."],
       ["Cambios", "Si cambiamos esta política, la actualizamos en esta página. Última actualización: {actualizado}."] ] },
     terminos: { titulo: "Términos y condiciones", bajada: "Las reglas claras de cómo trabajamos con vos.", secciones: [
       ["Quiénes somos", "Studio Nodenda diseña branding, sitios web, tiendas online y contenido para redes. Contacto: {email} y WhatsApp {telefono}."],
-      ["Presupuesto", "Cada proyecto se cotiza a medida. Antes de empezar te pasamos por escrito qué incluye, qué no incluye, las rondas de revisión, el plazo y el valor. El presupuesto vale 30 días corridos. Los valores están en pesos argentinos."],
-      ["Pagos", "Para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
+      ["Packs con precio", "La landing page y la web institucional tienen precio cerrado y se pagan en un solo pago. Incluyen lo que figura en la página Packs y se arman solo con lo que el cliente pone en el formulario; lo que no está ahí no se suma. El dominio y el hosting del primer año están incluidos y desde el segundo año la renovación se paga aparte. Los plazos corren desde que recibimos el pago y tu material."],
+      ["Presupuesto", "Fuera de los packs, cada proyecto se cotiza a medida. Antes de empezar te pasamos por escrito qué incluye, qué no incluye, las rondas de revisión, el plazo y el valor. El presupuesto vale 30 días corridos. Los valores están en pesos argentinos."],
+      ["Pagos", "En los servicios a medida, para empezar se paga un anticipo del 50% y el 50% restante al entregar. Los plazos empiezan a correr cuando recibimos el anticipo y el material que nos tenés que mandar."],
       ["Revisiones", "Las rondas de revisión quedan definidas en el presupuesto. Los cambios que superen esas rondas, o que cambien lo que se acordó, se presupuestan aparte."],
       ["Lo que nos mandás", "Sos responsable de los textos, fotos, logos y datos que nos das, y de tener permiso para usarlos."],
       ["Hosting, dominio y plataformas", "En los sitios web el hosting está incluido. El dominio propio, si lo querés, se paga aparte y va a nombre del cliente. Las tiendas en Tienda Negocio, Tiendanube o Shopify tienen su propia suscripción y comisiones, a cargo del cliente."],

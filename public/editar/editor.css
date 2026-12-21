@@ -18,3 +18,21 @@ iframe{width:100%;height:80vh;border:1px solid #0f231c55;border-radius:9px;backg
 .aviso{min-height:1.4em;color:#a3345f}
 .ayuda{font-size:13px;opacity:.75}
 @media (min-width:900px){.columnas{grid-template-columns:minmax(320px,.8fr) 1.2fr}textarea{height:58vh}iframe{height:calc(100vh - 100px)}}
+.pestanas{display:flex;gap:8px;padding:12px 16px 0}
+.pestanas button[aria-pressed=true]{background:#0f231c;color:#f4f3ee}
+#nuevos:not(:empty){display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:#ff2e7e;color:#0f231c;font-size:13px}
+.lista-pedidos{display:grid;gap:12px;padding:0 16px 40px;max-width:980px}
+.pedido{background:#fff;border:1px solid #0f231c33;border-radius:14px;padding:16px;display:grid;gap:10px}
+.pedido.nuevo{border-color:#ff2e7e;box-shadow:0 0 0 1px #ff2e7e}
+.pedido h2{margin:0;font-size:20px}
+.pedido .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;opacity:.8}
+.pedido .total{font-weight:600}
+.pedido dl{margin:0;display:grid;gap:8px}
+.pedido dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.6}
+.pedido dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pedido a{color:#a3345f}
+.pedido .fotos{display:flex;flex-wrap:wrap;gap:8px}
+.pedido .fotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid #0f231c22}
+.pedido .acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.pedido .wa{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;background:#25d366;color:#0f231c;text-decoration:none;font-weight:600}
+.vacio{opacity:.7}

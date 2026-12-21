@@ -6,6 +6,7 @@ Studio Nodenda es un estudio y agencia de diseño digital. Su sitio es https://n
 
 ## Servicios
 
+- [Packs con precio](https://nodenda.shop/packs): landing page $190.000 y web institucional $330.000, pago único, con dominio y hosting el primer año
 - [Servicios](https://nodenda.shop/servicios): los cuatro servicios, combos y consultas a medida
 - [Sitios web](https://nodenda.shop/sitios-web): sitios institucionales, landing pages y sitios multipágina, para celular y computadora
 - [Tiendas online](https://nodenda.shop/tiendas): tiendas en Tienda Negocio, Tiendanube o Shopify

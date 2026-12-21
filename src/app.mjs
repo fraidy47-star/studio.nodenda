@@ -6,7 +6,8 @@ const datosEditor = new Map();
 const memoriaEditor = {
   get: async (k) => datosEditor.get(k),
   put: async (k, v) => { datosEditor.set(k, v); },
-  delete: async (k) => datosEditor.delete(k)
+  delete: async (k) => datosEditor.delete(k),
+  list: async ({ prefix = '' } = {}) => new Map([...datosEditor].filter(([k]) => k.startsWith(prefix)))
 };
 
 function respuestaJson(data, status = 200) {
@@ -67,6 +68,7 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
   if (esRutaEditor(pathname)) {
     if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
     if (env?.ENTORNO === 'desarrollo') return manejarEditor(request, env, memoriaEditor);
+    if (pathname === '/api/pedido') return respuestaJson({ error: 'El formulario no está disponible en este momento. Escribinos por WhatsApp.' }, 503);
     return new Response('window.EDICIONES={};', { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
   }
 

@@ -9,16 +9,29 @@
 </head>
 <body>
 <form id="ingreso" hidden>
-  <h1>Editar el sitio</h1>
+  <h1>Panel del sitio</h1>
   <label>Tu contraseña<input type="password" name="password" autocomplete="current-password" required></label>
   <button>Entrar</button>
   <p class="aviso" role="status"></p>
 </form>
+<nav id="pestanas" class="pestanas" hidden aria-label="Secciones del panel">
+  <button type="button" data-pestana="pedidos" aria-pressed="true">Pedidos <span id="nuevos"></span></button>
+  <button type="button" data-pestana="editor" aria-pressed="false">Editar el sitio</button>
+</nav>
+<main id="pedidos" hidden>
+  <header>
+    <label>Mostrar<select id="filtro"><option value="">Todos</option><option value="nuevo">Nuevos</option><option value="contactado">Contactados</option><option value="pagado">Pagados</option><option value="descartado">Descartados</option></select></label>
+    <button type="button" id="recargar">Actualizar</button>
+    <button type="button" class="salir">Salir</button>
+  </header>
+  <p class="aviso pedidos-aviso" role="status"></p>
+  <div id="lista-pedidos" class="lista-pedidos"></div>
+</main>
 <main id="editor" hidden>
   <header>
     <label>Página<select id="pagina"></select></label>
     <label>Sección<select id="seccion"></select></label>
-    <button type="button" id="salir">Salir</button>
+    <button type="button" class="salir">Salir</button>
   </header>
   <div class="columnas">
     <div class="codigo">

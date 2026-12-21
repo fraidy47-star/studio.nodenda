@@ -74,6 +74,14 @@ export function contenidoPagina(D, pagina) {
     h += `<h1>Preguntas frecuentes</h1>` + D.preguntas.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
   } else if (pagina === 'privacidad' || pagina === 'terminos') {
     h += legal(D, D.legales[pagina]);
+  } else if (pagina === 'packs' && D.packs) {
+    const K = D.packs;
+    const pesos = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    h += `<h1>${esc(unir(K.titulo))}</h1><p>${esc(K.bajada)}</p>`;
+    h += K.lista.map((p) => `<section><h2>${esc(p.nombre)}: ${pesos(p.precio)}, pago único</h2><p>${esc(p.para)}</p>${lista(p.incluye)}<p>Entrega: ${esc(p.plazo)}. ${esc(p.cambios)}.</p></section>`).join('');
+    h += `<p>${esc(K.pago)} ${esc(K.renovacion)}</p><p>${esc(K.regla)}</p>`;
+    h += `<h2>Cómo funciona</h2><ol>` + K.pasos.map(([t, x]) => `<li><strong>${esc(t)}</strong>: ${esc(x)}</li>`).join('') + '</ol>';
+    h += `<p>Extra opcional: ${esc(K.extra.nombre)} por ${pesos(K.extra.precio)}.</p>`;
   } else if (pagina === 'contacto') {
     h += `<h1>Pedí tu presupuesto por WhatsApp</h1><p>${esc(D.ayuda)}</p>`;
   } else {
@@ -81,7 +89,7 @@ export function contenidoPagina(D, pagina) {
   }
   if (pagina !== 'privacidad' && pagina !== 'terminos') h += contacto(D);
   h += '<nav aria-label="Páginas de Studio Nodenda"><ul>' +
-    [['/', 'Inicio'], ['/servicios', 'Servicios'], ...S.map((s) => [url(s.pagina), s.nombre]), ['/como-trabajamos', 'Cómo trabajamos'], ['/preguntas', 'Preguntas'], ['/contacto', 'Contacto']]
+    [['/', 'Inicio'], ['/packs', 'Packs'], ['/servicios', 'Servicios'], ...S.map((s) => [url(s.pagina), s.nombre]), ['/como-trabajamos', 'Cómo trabajamos'], ['/preguntas', 'Preguntas'], ['/contacto', 'Contacto']]
       .map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('') + '</ul></nav>';
   return `<div class="pre" data-prerender>${h}</div>`;
 }

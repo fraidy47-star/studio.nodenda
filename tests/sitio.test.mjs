@@ -131,3 +131,57 @@ test('Las páginas traen su texto en el HTML para buscadores que no ejecutan Jav
     }
   });
 });
+
+test('El formulario de packs guarda el pedido y se ve en la bandeja del editor', async () => {
+  await conServidor({ EDITOR_PASSWORD: 'clave-de-prueba-123' }, async (base) => {
+    const foto = 'data:image/jpeg;base64,' + Buffer.from('foto de prueba').toString('base64');
+    const pedido = {
+      pack: 'landing', nombre: 'Ana Prueba', whatsapp: '+54 9 264 555-1234', quiere: 'Una landing para mi panadería con el menú.',
+      referencias: ['ejemplo.com', 'javascript:alert(1)'], instagram: '@panaderia.ana', webActual: '', acepta: true, creativos: true, fotos: [foto]
+    };
+    const mal = await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, acepta: false }) });
+    assert.equal(mal.status, 400);
+    await mal.arrayBuffer();
+    const robot = await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify({ ...pedido, sitio: 'spam' }) });
+    assert.equal(robot.status, 400);
+    await robot.arrayBuffer();
+    const r = await fetch(`${base}/api/pedido`, { method: 'POST', body: JSON.stringify(pedido) });
+    assert.equal(r.status, 200);
+    const ok = await r.json();
+    assert.equal(ok.total, 215000);
+
+    const sinSesion = await fetch(`${base}/api/editor/pedidos`);
+    assert.equal(sinSesion.status, 401);
+    await sinSesion.arrayBuffer();
+    const ingreso = await fetch(`${base}/api/editor/ingresar`, { method: 'POST', body: JSON.stringify({ password: 'clave-de-prueba-123' }) });
+    const cookie = ingreso.headers.get('set-cookie').split(';')[0];
+    await ingreso.arrayBuffer();
+    const { pedidos } = await (await fetch(`${base}/api/editor/pedidos`, { headers: { cookie } })).json();
+    const p = pedidos.find((x) => x.id === ok.id);
+    assert.ok(p);
+    assert.equal(p.whatsapp, '5492645551234');
+    assert.deepEqual(p.referencias, ['https://ejemplo.com/']);
+    assert.equal(p.instagram, 'https://www.instagram.com/panaderia.ana/');
+    assert.equal(p.estado, 'nuevo');
+    const img = await fetch(`${base}/api/editor/pedido-foto?id=${p.id}&n=0`, { headers: { cookie } });
+    assert.equal(img.headers.get('content-type'), 'image/jpeg');
+    assert.equal(Buffer.from(await img.arrayBuffer()).toString(), 'foto de prueba');
+    const est = await fetch(`${base}/api/editor/pedido-estado`, { method: 'POST', headers: { cookie }, body: JSON.stringify({ id: p.id, estado: 'contactado' }) });
+    assert.equal(est.status, 200);
+    await est.arrayBuffer();
+    const borrar = await fetch(`${base}/api/editor/pedido-borrar`, { method: 'POST', headers: { cookie }, body: JSON.stringify({ id: p.id }) });
+    assert.equal(borrar.status, 200);
+    await borrar.arrayBuffer();
+    const despues = await (await fetch(`${base}/api/editor/pedidos`, { headers: { cookie } })).json();
+    assert.ok(!despues.pedidos.some((x) => x.id === p.id));
+  });
+});
+
+test('La página de packs trae precios y formulario en el HTML', async () => {
+  await conServidor({}, async (base) => {
+    const html = await (await fetch(`${base}/packs.html`)).text();
+    assert.match(html, /Landing page: \$190\.000/);
+    assert.match(html, /Web institucional: \$330\.000/);
+    assert.match(html, /js\/packs\.js/);
+  });
+});

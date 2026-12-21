@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var PAGINAS = [
-    ['inicio', 'index.html', 'Inicio'], ['servicios', 'servicios.html', 'Servicios'], ['web', 'sitios-web.html', 'Sitios web'],
+    ['inicio', 'index.html', 'Inicio'], ['packs', 'packs.html', 'Packs'], ['servicios', 'servicios.html', 'Servicios'], ['web', 'sitios-web.html', 'Sitios web'],
     ['catalogo', 'catalogos.html', 'Catálogos'], ['tienda', 'tiendas.html', 'Tiendas'], ['redes', 'contenido.html', 'Contenido para redes'],
     ['branding', 'branding.html', 'Branding'], ['mantenimiento', 'mantenimiento.html', 'Mantenimiento'], ['proceso', 'como-trabajamos.html', 'Cómo trabajamos'], ['preguntas', 'preguntas.html', 'Preguntas'],
     ['contacto', 'contacto.html', 'Contacto'], ['privacidad', 'privacidad.html', 'Privacidad'], ['terminos', 'terminos.html', 'Términos']
@@ -22,7 +22,78 @@
       });
     });
   }
-  function mostrar(dentro) { ingreso.hidden = dentro; editor.hidden = !dentro; }
+  var pestanas = $('pestanas'), bandeja = $('pedidos'), pestanaActual = 'pedidos', editorCargado = false;
+  function mostrar(dentro) {
+    ingreso.hidden = dentro; pestanas.hidden = !dentro;
+    if (!dentro) { editor.hidden = true; bandeja.hidden = true; return; }
+    abrirPestana(pestanaActual);
+  }
+  function abrirPestana(nombre) {
+    pestanaActual = nombre;
+    pestanas.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pestana') === nombre)); });
+    bandeja.hidden = nombre !== 'pedidos'; editor.hidden = nombre !== 'editor';
+    if (nombre === 'pedidos') cargarPedidos();
+    else if (!editorCargado) { editorCargado = true; abrirPagina(); }
+  }
+
+  /* ---- Pedidos de los packs ---- */
+  var ESTADOS = [['nuevo', 'Nuevo'], ['contactado', 'Contactado'], ['pagado', 'Pagado'], ['descartado', 'Descartado']];
+  var pedidos = [];
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pesos(n) { return '$' + String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function enlace(u) { return /^https?:\/\//i.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>' : esc(u); }
+  function avisoPedidos(t) { bandeja.querySelector('.pedidos-aviso').textContent = t || ''; }
+  function fila(nombre, valor) { return valor ? '<div><dt>' + nombre + '</dt><dd>' + valor + '</dd></div>' : ''; }
+  function pintarPedidos() {
+    var f = $('filtro').value, caja = $('lista-pedidos');
+    var nuevos = pedidos.filter(function (p) { return p.estado === 'nuevo'; }).length;
+    $('nuevos').textContent = nuevos ? String(nuevos) : '';
+    var vistos = pedidos.filter(function (p) { return !f || p.estado === f; });
+    if (!vistos.length) { caja.innerHTML = '<p class="vacio">' + (pedidos.length ? 'No hay pedidos con ese estado.' : 'Todavía no llegó ningún pedido. Cuando alguien complete el formulario de Packs, aparece acá.') + '</p>'; return; }
+    caja.innerHTML = vistos.map(function (p) {
+      var fecha = new Date(p.fecha).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' });
+      var limite = new Date(new Date(p.fecha).getTime() + 48 * 3600 * 1000).toLocaleString('es-AR', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      var saludo = 'Hola ' + p.nombre.split(' ')[0] + ', te escribimos de Studio Nodenda por tu pedido de ' + p.packNombre + (p.creativos ? ' + 5 creativos' : '') + '. ¿Seguís con ganas de arrancar?';
+      var fotos = '';
+      for (var i = 0; i < (p.fotos || 0); i++) {
+        var u = '/api/editor/pedido-foto?id=' + encodeURIComponent(p.id) + '&n=' + i;
+        fotos += '<a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="Foto ' + (i + 1) + ' de ' + esc(p.nombre) + '" loading="lazy"></a>';
+      }
+      return '<article class="pedido ' + esc(p.estado) + '"><h2>' + esc(p.nombre) + ' · ' + esc(p.packNombre) + (p.creativos ? ' + 5 creativos' : '') + '</h2>' +
+        '<div class="meta"><span class="total">' + pesos(p.total) + '</span><span>' + esc(fecha) + '</span>' + (p.estado === 'nuevo' ? '<span>Escribirle antes del ' + esc(limite) + '</span>' : '') + '<span>N.º ' + esc(p.id) + '</span></div>' +
+        '<dl>' + fila('WhatsApp', esc(p.whatsapp)) + fila('Mail', p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' : '') +
+        fila('Qué quiere', esc(p.quiere)) + fila('Algo especial', esc(p.especial)) +
+        fila('Referencias', (p.referencias || []).map(enlace).join('<br>')) + fila('Instagram', p.instagram ? enlace(p.instagram) : '') +
+        fila('Web actual (rediseño)', p.webActual ? enlace(p.webActual) : '') + (fotos ? '<div><dt>Fotos</dt><dd class="fotos">' + fotos + '</dd></div>' : '') + '</dl>' +
+        '<div class="acciones"><a class="wa" href="https://wa.me/' + esc(p.whatsapp) + '?text=' + encodeURIComponent(saludo) + '" target="_blank" rel="noopener">Escribirle por WhatsApp</a>' +
+        '<label>Estado<select data-estado="' + esc(p.id) + '">' + ESTADOS.map(function (e) { return '<option value="' + e[0] + '"' + (e[0] === p.estado ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></label>' +
+        '<button type="button" data-borrar="' + esc(p.id) + '">Borrar</button></div></article>';
+    }).join('');
+  }
+  function cargarPedidos() {
+    avisoPedidos('Cargando pedidos…');
+    return pedir('pedidos').then(function (d) { pedidos = d.pedidos || []; pintarPedidos(); avisoPedidos(''); })
+      .catch(function (err) { avisoPedidos(err.message); });
+  }
+  $('filtro').addEventListener('change', pintarPedidos);
+  $('recargar').addEventListener('click', cargarPedidos);
+  $('lista-pedidos').addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-estado');
+    if (!id) return;
+    pedir('pedido-estado', { id: id, estado: e.target.value }).then(function () {
+      pedidos.forEach(function (p) { if (p.id === id) p.estado = e.target.value; });
+      pintarPedidos(); avisoPedidos('Estado guardado.');
+    }).catch(function (err) { avisoPedidos(err.message); });
+  });
+  $('lista-pedidos').addEventListener('click', function (e) {
+    var id = e.target.getAttribute('data-borrar');
+    if (!id || !confirm('¿Borrar este pedido y sus fotos? No se puede deshacer.')) return;
+    pedir('pedido-borrar', { id: id }).then(function () {
+      pedidos = pedidos.filter(function (p) { return p.id !== id; });
+      pintarPedidos(); avisoPedidos('Pedido borrado.');
+    }).catch(function (err) { avisoPedidos(err.message); });
+  });
+  pestanas.addEventListener('click', function (e) { var b = e.target.closest('[data-pestana]'); if (b) abrirPestana(b.getAttribute('data-pestana')); });
 
   /* Carga la página en el marco; con borrador muestra el cambio sin publicarlo. */
   function cargar(borrador) {
@@ -65,10 +136,10 @@
   ingreso.addEventListener('submit', function (e) {
     e.preventDefault();
     pedir('ingresar', { password: ingreso.password.value }).then(function () {
-      ingreso.reset(); aviso(''); mostrar(true); abrirPagina();
+      ingreso.reset(); aviso(''); mostrar(true);
     }).catch(function (err) { aviso(err.message); });
   });
-  $('salir').addEventListener('click', function () { pedir('salir', {}).then(function () { mostrar(false); }); });
+  document.querySelectorAll('.salir').forEach(function (b) { b.addEventListener('click', function () { pedir('salir', {}).then(function () { editorCargado = false; mostrar(false); }); }); });
   PAGINAS.forEach(function (p) { pagina.add(new Option(p[2], p[0])); });
   pagina.addEventListener('change', function () { abrirPagina(); });
   seccion.addEventListener('change', elegir);
@@ -95,7 +166,7 @@
     if (confirm('¿Borrar tus cambios de esta sección y volver al original?')) publicar(null, 'Volvió al original.');
   });
 
-  pedir('sesion').then(function () { mostrar(true); abrirPagina(); }).catch(function (err) {
+  pedir('sesion').then(function () { mostrar(true); }).catch(function (err) {
     mostrar(false);
     if (!/Iniciá sesión/.test(err.message)) aviso(err.message);
   });
