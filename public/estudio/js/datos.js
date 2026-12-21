@@ -63,6 +63,28 @@ window.DATOS = {
     mensajeWa: { saludo: "Hola, Nodenda. Quiero solicitar un proyecto.", cierre: "Me gustaría recibir más información para comenzar con el proyecto." }
   },
 
+  /* ---- PROPUESTA DE INICIO (se ve solo con ?propuesta en la dirección, para revisar antes de publicar) ---- */
+  propuesta: {
+    bajada: "Webs, tiendas, branding y contenido para redes con precio cerrado y entrega en días, no meses.",
+    boton1: "Ver planes y precios", boton2: "Escribinos por WhatsApp",
+    confianza: ["Precio cerrado, sin sorpresas", "50% al empezar y 50% al terminar", "Rondas de revisión incluidas", "Entrega en 3 a 15 días", "Te respondemos en 48 horas"],
+    combos: { titulo: "Combiná y salí completo", bajada: "Sumá contenido para redes a tu proyecto y lanzalo con todo listo para publicar. El precio es la suma de los dos planes, sin letra chica.",
+      lista: [["web", "landing", "esencial"], ["web", "institucional", "integral"], ["tienda", "diseno", "esencial"], ["tienda", "configurada", "integral"], ["branding", "identidad", "esencial"]] },
+    pasos: { titulo: "Así de simple", lista: [
+      ["Elegís tu plan", "Ves el precio y lo que incluye antes de escribirnos."],
+      ["Pagás el 50% por transferencia", "Con eso arrancamos y empieza a correr el plazo."],
+      ["Diseñamos y vos revisás", "El plan más simple trae 1 ronda de revisión y el más completo, 2."],
+      ["Aprobás y pagás el resto", "Con el otro 50% te entregamos todo listo para usar."]] },
+    trabajos: { titulo: "Trabajos reales", texto: "Acá van los proyectos de tus clientes, con su permiso: captura, rubro y qué se resolvió." },
+    nodo: { titulo: "Contale a Nodo tu emprendimiento", texto: "Nodo te dice qué podrías mejorar en tu marca, tu web o tus redes, y qué plan te conviene. Es gratis y sin compromiso.", boton: "Preguntarle a Nodo" },
+    preguntas: [
+      ["¿Qué pasa si no me gusta?", "Cada plan trae rondas de revisión: 1 en el plan más simple y 2 en el más completo. Ajustamos hasta que quede como lo aprobaste."],
+      ["¿Cómo se paga?", "Por transferencia: 50% para empezar y 50% cuando el trabajo está terminado."],
+      ["¿Cuánto tarda?", "Contenido y branding, 3 a 7 días. Landing, sitios web y tiendas, 5 a 15 días."],
+      ["¿Hacen otros proyectos?", "Sí: mini apps, piezas editoriales o proyectos puntuales. Escribinos y te pasamos un presupuesto personalizado."],
+      ["¿Hay costos escondidos?", "No. Lo que no entra en el plan te lo cotizamos antes y por escrito. La renovación del dominio desde el segundo año se avisa antes."]]
+  },
+
   /* ---- CARTEL DE SALIDA (una vez por visita) ---- */
   salida: {
     titulo: "¡Ey, todavía no te vayas!",

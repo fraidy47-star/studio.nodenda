@@ -132,3 +132,42 @@ body.con-extra{overflow:hidden}
 .pg-planes .plan-card.plan-top .tildes li::before{background-color:var(--pl-top-tilde,var(--lima))}
 .pg-planes .plan-card.plan-top .termino{color:inherit}
 .pg-planes .rotulo,.pg-planes .pg-h2{color:inherit}
+/* ---- propuesta de inicio (?propuesta) ---- */
+.h-desde{display:inline-block;margin-top:6px;color:var(--lima);font-weight:600}
+.confianza{list-style:none;margin:0;padding:16px var(--lado);display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--verde);color:var(--papel);font-size:15px}
+.confianza li{display:flex;align-items:center;gap:8px}.confianza li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--lima) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230f231c' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat;flex:none}
+.p-combos,.p-pasos,.p-trabajos,.p-nodo,.p-preguntas{padding:clamp(70px,10vw,130px) var(--lado)}
+.p-combos{background:var(--verde);color:var(--papel)}
+.p-combos h2,.p-pasos h2,.p-trabajos h2,.p-preguntas h2,.p-nodo h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.04em;line-height:1;margin:8px 0 16px}
+.p-combos .grande{max-width:60ch;opacity:.85}
+.p-combos-lista{display:grid;gap:14px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.p-combo{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:22px;background:var(--papel);color:var(--tinta)}
+.p-combo.n-web{background:var(--marino);color:var(--papel)}.p-combo.n-tienda{background:var(--manteca)}.p-combo.n-branding{background:var(--papel)}
+.p-combo small{font:500 12px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.p-combo h3{font-size:24px;line-height:1.1}.p-combo h3 i{font-style:normal;color:var(--fucsia)}
+.p-combo-suma{font-size:14px;opacity:.75;margin:0}
+.p-combo-total{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}.p-combo-total b{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}.p-combo-total small{opacity:.7}
+.p-combo .boton{margin-top:auto;justify-content:center}
+.p-pasos{background:var(--papel)}
+.p-pasos ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.p-pasos li{padding:22px;border:1.5px solid var(--tinta);border-radius:20px}.p-pasos li b{font:500 13px "DM Mono",monospace;color:var(--fucsia)}.p-pasos li h3{font-size:22px;margin:10px 0 6px}.p-pasos li p{margin:0;opacity:.8}
+.p-trabajos{background:#e9e6dc}
+.p-trabajos-lista{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.p-trabajos figure{margin:0;aspect-ratio:4/3;border-radius:20px;border:2px dashed rgba(15,35,28,.35);display:grid;place-items:center;font:500 13px "DM Mono",monospace;opacity:.7}
+.p-proto{margin-top:16px;font-size:14px;color:#a3154d}
+.p-nodo{background:var(--lila);display:grid;gap:24px;align-items:center;grid-template-columns:minmax(0,180px) 1fr}
+.p-nodo-arte svg{width:100%;height:auto}
+@media (max-width:700px){.p-nodo{grid-template-columns:1fr}.p-nodo-arte{max-width:120px}}
+.p-preguntas{background:var(--papel)}
+.p-preguntas details{border-top:1px solid rgba(15,35,28,.2);padding:18px 0;max-width:820px}.p-preguntas summary{font-size:20px;font-weight:500;cursor:pointer}.p-preguntas details p{margin:10px 0 0;opacity:.85}
+@media (max-width:700px){
+  .confianza{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-block:14px}
+  .confianza::-webkit-scrollbar,.p-combos-lista::-webkit-scrollbar,.p-trabajos-lista::-webkit-scrollbar{display:none}
+  .p-combos-lista,.p-trabajos-lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}
+  .p-combo{flex:0 0 78%;scroll-snap-align:start}
+  .p-trabajos figure{flex:0 0 70%;scroll-snap-align:start}
+  .p-pasos ol{grid-template-columns:1fr 1fr;gap:10px}.p-pasos li{padding:16px}.p-pasos li h3{font-size:18px}.p-pasos li p{font-size:14px}
+  .p-combos,.p-pasos,.p-trabajos,.p-nodo,.p-preguntas{padding-block:64px}
+  .con-propuesta .servicio .foto{aspect-ratio:16/10}
+}
+@media (min-width:1200px){.p-combos-lista{grid-template-columns:repeat(5,1fr)}}

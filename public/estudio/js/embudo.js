@@ -122,6 +122,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-elegir-plan]');
     if (b) { var v = b.getAttribute('data-elegir-plan').split(':'); elegirPlan(v[0], v[1]); return; }
+    var cb = e.target.closest('[data-elegir-combo]');
+    if (cb) { var c = cb.getAttribute('data-elegir-combo').split(':'), pc = plan(c[0], c[1]); if (!pc || !plan('redes', c[2])) return; var sc = { servicio: c[0], plan: c[1], precio: pc.precio, adicional: c[2] }; guardar(SEL, sc); medir('combo_elegido', c.join(':')); abrir(); pasoResumen(sc); return; }
     var ev = e.target.closest('[data-ev]');
     if (ev) medir(ev.getAttribute('data-ev'), ev.getAttribute('data-sv') || '-');
   });

@@ -189,7 +189,7 @@ export async function manejarPedidosAdmin(request, storage) {
 
 // ---- Medición del embudo: contadores anónimos, sin cookies ni datos personales ----
 export const EVENTOS = ['visita_servicio', 'ver_planes', 'plan_elegido', 'recomendacion_mostrada', 'adicional_aceptado', 'adicional_rechazado',
-  'resumen_mostrado', 'abandono', 'whatsapp', 'formulario_enviado', 'salida_mostrada', 'salida_aceptada'];
+  'resumen_mostrado', 'abandono', 'whatsapp', 'formulario_enviado', 'salida_mostrada', 'salida_aceptada', 'combo_elegido', 'consulta_whatsapp'];
 const LIMITE_EVENTOS_HORA = 150;
 
 async function sumarEvento(storage, evento, etiqueta) {
