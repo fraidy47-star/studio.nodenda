@@ -155,14 +155,15 @@
     }
     function claro(h) { var n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 160; }
     function M0() { return (O.mensajeWa || {}).saludo || 'Hola, Nodenda.'; }
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-diag-plan]'); if (!b) return;
-      var v = b.getAttribute('data-diag-plan').split(':'), p = plan(v[0], v[1]); if (!p) return;
-      var s = { servicio: v[0], plan: v[1], precio: p.precio, adicional: v[2] && plan('redes', v[2]) ? v[2] : '' };
-      guardar(SEL, s); medir('diagnostico_plan', v[0] + ':' + v[1]); abrir();
-      if (!s.adicional && p.recomienda && plan('redes', p.recomienda)) pasoRecomendacion(s); else pasoResumen(s);
-    });
   }
+  /* "Elegir este plan" desde el diagnóstico (inicio o diagnostico.html) */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-diag-plan]'); if (!b) return;
+    var v = b.getAttribute('data-diag-plan').split(':'), p = plan(v[0], v[1]); if (!p) return;
+    var s = { servicio: v[0], plan: v[1], precio: p.precio, adicional: v[2] && plan('redes', v[2]) ? v[2] : '' };
+    guardar(SEL, s); medir('diagnostico_plan', v[0] + ':' + v[1]); abrir();
+    if (!s.adicional && p.recomienda && plan('redes', p.recomienda)) pasoRecomendacion(s); else pasoResumen(s);
+  });
 
   window.EMBUDO_CONTINUAR = function () { var s = seleccion(); if (!s) return false; abrir(); pasoResumen(s); return true; };
 

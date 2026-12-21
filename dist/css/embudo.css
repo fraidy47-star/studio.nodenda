@@ -205,3 +205,5 @@ body.con-extra{overflow:hidden}
 .p-diag-reco .boton:not(.lleno){color:var(--papel);border-color:var(--papel)}
 @media (max-width:700px){.p-diag-posts{grid-template-columns:1fr 1fr}.p-diag-post:last-child{display:none}}
 .p-diag-post.claro{color:var(--tinta);text-shadow:none}
+.p-diag-lista{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px;padding:0}.p-diag-lista li{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.85);font-weight:500;font-size:15px}
+.p-diag-lista li::before{content:"✓ ";font-weight:700}

@@ -89,6 +89,8 @@ export function contenidoPagina(D, pagina) {
     h += `<h1>Preguntas frecuentes</h1>` + D.preguntas.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
   } else if (pagina === 'privacidad' || pagina === 'terminos') {
     h += legal(D, D.legales[pagina]);
+  } else if (pagina === 'diagnostico') {
+    h += `<h1>Diagnóstico gratis de tu marca</h1><p>Dejanos tu Instagram y tu web: revisamos tu presencia digital, te damos 3 mejoras concretas, un creativo de regalo y el plan que más te conviene.</p>`;
   } else if (pagina === 'contacto') {
     h += `<h1>Pedí tu presupuesto por WhatsApp</h1><p>${esc(D.ayuda)}</p>`;
   } else {

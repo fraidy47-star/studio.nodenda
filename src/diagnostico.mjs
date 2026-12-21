@@ -132,6 +132,13 @@ export function creativoPorReglas(rubro, dolor) {
   return { eslogan: nombre + ', hecho con identidad', colores, posts: ideas.map(([titulo, t]) => ({ titulo, texto: t })) };
 }
 
+export function puntajePorReglas(web, c, instagram) {
+  let n = 25;
+  if (instagram) n += 10;
+  if (web && c && c.abre) { n += 15; ['segura', 'celular', 'whatsapp', 'descripcion', 'imagenRedes'].forEach((k) => { if (c[k]) n += 8; }); }
+  return Math.min(n, 90);
+}
+
 function puntosDeLaWeb(c) {
   if (!c) return [];
   if (!c.abre) return [{ ok: false, t: 'Tu web no abrió cuando la revisamos' + (c.estado ? ' (error ' + c.estado + ')' : '') + '.' }];
@@ -161,6 +168,10 @@ export async function responderDiagnostico(request, env = {}) {
   const rubro = texto(b?.rubro, 80);
   const dolor = DOLORES[b?.dolor] ? b.dolor : '';
   const detalle = texto(b?.detalle, 300);
+  // Capturas del perfil de Instagram (opcionales): hasta 2 imágenes JPEG/PNG/WEBP en base64, ya achicadas en el navegador.
+  const capturas = (Array.isArray(b?.capturas) ? b.capturas : []).slice(0, 2)
+    .map((c) => String(c || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/))
+    .filter((m) => m && m[2].length < 1600000).map((m) => ({ inline_data: { mime_type: m[1], data: m[2] } }));
   if (!rubro) return json({ error: 'Contanos a qué se dedica tu negocio.' }, 400);
   if (!dolor) return json({ error: 'Elegí qué te cuesta más hoy.' }, 400);
   if (b?.web && !web) return json({ error: 'La dirección de tu web no parece válida. Probá con algo como tunegocio.com.ar.' }, 400);
@@ -172,18 +183,19 @@ export async function responderDiagnostico(request, env = {}) {
   if (env.GEMINI_API_KEY) {
     const datos = [
       `Rubro: ${rubro}`, `Qué le cuesta: ${DOLORES[dolor]}`, detalle ? `Lo que cuenta: ${detalle}` : '',
-      instagram ? `Instagram: @${instagram} (no lo podemos ver por dentro; no inventes seguidores ni datos de la cuenta)` : 'No pasó Instagram.',
+      instagram ? `Instagram: @${instagram}` + (capturas.length ? ` (adjunta ${capturas.length} captura(s) de su perfil: analizalas)` : ' (sin capturas: no lo podemos ver por dentro, no inventes seguidores ni datos de la cuenta)') : 'No pasó Instagram.',
       chequeo ? `Web ${web}: ${chequeo.abre ? 'abre' : 'no abre'}; segura ${!!chequeo.segura}; celular ${!!chequeo.celular}; WhatsApp ${!!chequeo.whatsapp}; descripción "${chequeo.descripcion || ''}"; título "${chequeo.titulo || ''}"; plataforma ${chequeo.plataforma || 'desconocida'}; texto: ${chequeo.extracto || ''}` : 'No tiene web.'
     ].filter(Boolean).join('\n');
     const r = await pedirGemini(env, {
       systemInstruction: { parts: [{ text: [
         'Sos el consultor de Studio Nodenda, un estudio argentino de branding, sitios web, tiendas online y contenido para redes. Escribís en español rioplatense (vos), cálido y concreto.',
-        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex que combinen con el rubro), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20)}.',
+        'Con los datos del negocio, devolvé SOLO un JSON con: resumen (1 oración), puntaje (0 a 100: qué tan lista está su presencia digital para vender, sé realista), mejoras (3 mejoras concretas y accionables, de 1 oración cada una), instagram (solo si hay capturas: {seguidores (texto tal cual se ve o ""), publicaciones (texto o ""), bio (1 oración sobre su bio), estilo (1 oración sobre su grilla y colores), puntos (2 o 3 observaciones concretas de lo que se ve)}; si no hay capturas, null), recomendacion {servicio, plan, adicional, porque}, creativo {eslogan (máx 8 palabras), colores (3 colores hex; si hay capturas, basados en los colores de su marca), posts (3 objetos {titulo, texto}: ideas de publicación para su Instagram, título máx 6 palabras, texto máx 20)}.',
+        'Si hay capturas, describí solo lo que se ve en ellas. Si no se ve algo, dejalo vacío.',
         'recomendacion.servicio y recomendacion.plan tienen que ser uno de estos (formato servicio:plan). adicional es "" o un plan de redes (esencial o integral) si suma valor y el servicio no es redes:',
         catalogo(),
         'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
       ].join('\n') }] },
-      contents: [{ role: 'user', parts: [{ text: datos }] }],
+      contents: [{ role: 'user', parts: [{ text: datos }, ...capturas] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' }
     });
     if (r.texto) {
@@ -202,6 +214,13 @@ export async function responderDiagnostico(request, env = {}) {
     ok: true,
     instagram, web,
     conIA: !!ia,
+    puntaje: (() => { const n = Math.round(Number(ia?.puntaje)); if (n >= 0 && n <= 100) return n; return puntajePorReglas(web, chequeo, instagram); })(),
+    instagramAnalisis: capturas.length && ia?.instagram && typeof ia.instagram === 'object' ? {
+      seguidores: texto(ia.instagram.seguidores, 30), publicaciones: texto(ia.instagram.publicaciones, 30),
+      bio: texto(ia.instagram.bio, 240), estilo: texto(ia.instagram.estilo, 240),
+      puntos: (Array.isArray(ia.instagram.puntos) ? ia.instagram.puntos : []).map((x) => texto(x, 200)).filter(Boolean).slice(0, 3)
+    } : null,
+    capturas: capturas.length,
     resumen: texto(ia?.resumen, 300),
     mejoras: (() => { const l = (Array.isArray(ia?.mejoras) ? ia.mejoras : []).map((m) => texto(m, 240)).filter(Boolean).slice(0, 3); return l.length ? l : mejorasPorReglas(dolor, chequeo); })(),
     chequeo: puntosDeLaWeb(chequeo),
