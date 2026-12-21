@@ -48,12 +48,27 @@ export function limpiarWeb(v) {
   return u.toString();
 }
 
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+const RE_WA = /wa\.me|api\.whatsapp|web\.whatsapp|whatsapp:\/\/|wa\.link|walink|whatsapp|getbutton\.io|joinchat|wa-chat|click-to-chat|clicktochat/i;
+
+// Busca WhatsApp fuera del HTML inicial: en los scripts propios (webs armadas con JavaScript) y en la página de contacto.
+export async function buscarWhatsApp(base, html, fetchFn = fetch) {
+  const origen = new URL(base).origin;
+  const leer = async (u, max) => { try { const r = await fetchFn(u, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(5000) }); if (!r.ok) { await r.arrayBuffer().catch(() => {}); return ''; } return (await r.text()).slice(0, max); } catch { return ''; } };
+  const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((m) => { try { return new URL(m[1], base); } catch { return null; } })
+    .filter((u) => u && u.origin === origen).slice(0, 4);
+  for (const u of scripts) if (RE_WA.test(await leer(u.toString(), 2000000))) return true;
+  const contacto = [...html.matchAll(/href=["']([^"'#]*contact[^"'#]*)["']/gi)].map((m) => { try { return new URL(m[1], base); } catch { return null; } }).find((u) => u && u.origin === origen);
+  if (contacto && RE_WA.test(await leer(contacto.toString(), 400000))) return true;
+  return false;
+}
+
 // Revisa la web: responde, es segura, se adapta al celular, tiene WhatsApp, título y descripción para Google.
 export async function revisarWeb(url, fetchFn = fetch) {
   const c = { url, abre: false };
   let r;
   try {
-    r = await fetchFn(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NodendaDiagnostico/1.0)', Accept: 'text/html' }, signal: AbortSignal.timeout(7000) });
+    r = await fetchFn(url, { redirect: 'follow', headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'es-AR,es;q=0.9' }, signal: AbortSignal.timeout(7000) });
   } catch { return c; }
   c.estado = r.status;
   c.abre = r.ok;
@@ -66,7 +81,8 @@ export async function revisarWeb(url, fetchFn = fetch) {
   c.descripcion = texto(contenido(meta('description')), 200);
   c.celular = /width=device-width/i.test(meta('viewport'));
   // WhatsApp: enlaces directos, widgets que se cargan con un script (Tiendanube, Wix, WordPress) o la palabra en botones
-  c.whatsapp = /wa\.me|api\.whatsapp|web\.whatsapp|whatsapp:\/\/|wa\.link|walink|whatsapp/i.test(html);
+  c.whatsapp = RE_WA.test(html);
+  if (!c.whatsapp) c.whatsapp = await buscarWhatsApp(r.url || url, html, fetchFn).catch(() => false);
   c.dinamica = false;
   c.instagram = /instagram\.com\//i.test(html);
   c.formulario = /<form[\s>]/i.test(html);
@@ -246,7 +262,7 @@ function puntosDeLaWeb(c) {
   return [
     { ok: c.segura, t: c.segura ? 'Es segura (https)' : 'No es segura: el navegador puede mostrar "No seguro"' },
     { ok: c.celular, t: c.celular ? 'Se adapta al celular' : 'No está preparada para celular' },
-    { ok: c.whatsapp, t: c.whatsapp ? 'Tiene WhatsApp para que te escriban' : 'No encontramos un botón de WhatsApp' + (c.dinamica ? ' (tu web se arma al cargar, puede que no lo hayamos visto)' : '') },
+    { ok: c.whatsapp, t: c.whatsapp ? 'Tiene WhatsApp para que te escriban' : 'No vimos un botón de WhatsApp a simple vista en tu web' },
     { ok: !!c.descripcion, t: c.descripcion ? 'Tiene descripción para Google' : 'No tiene descripción para Google' },
     { ok: c.imagenRedes, t: c.imagenRedes ? 'Se ve bien al compartirla en redes' : 'Al compartirla en redes no muestra imagen' }
   ];

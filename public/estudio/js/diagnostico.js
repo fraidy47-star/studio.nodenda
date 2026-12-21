@@ -23,7 +23,7 @@
   function claro(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 160; }
   var NODO = '<svg class="dg-nodo" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.941-8.059-18-18-18s-18 8.059-18 18v46z"/><circle class="dg-punto" cx="80" cy="80" r="13" fill="#ff2e7e"/></svg>';
   /* rediseño (?nuevo): la mascota Nodo en 3D acompaña el diagnóstico */
-  var NUEVO = document.documentElement.classList.contains('con-nuevo');
+  var NUEVO = true; // el resultado con el post listo para publicar es el de todos
   var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
   function nodoVid(p) { return safari ? '<img class="nodo-quieto n-' + p + '" src="img/nodo/nodo-' + p + '.webp" alt="">' : '<video muted playsinline autoplay loop preload="auto" poster="img/nodo/nodo-' + p + '-cuadro.webp"><source src="img/nodo/nodo-' + p + '.webm" type="video/webm"></video>'; }
 

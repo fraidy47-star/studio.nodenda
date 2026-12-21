@@ -315,3 +315,18 @@ test('diagnóstico: lee el Instagram por la API de Meta (Business Discovery)', a
   const r2 = await (await pedir({ instagram: 'personal.x', rubro: 'panadería', dolor: 'vender' })).json();
   assert.equal(r2.instagramEncontrado, false); assert.equal(r2.instagramAnalisis, null);
 });
+
+test('diagnóstico: encuentra WhatsApp dentro de los scripts de la web o en contacto', async () => {
+  const { revisarWeb } = await import('../src/diagnostico.mjs');
+  const paginas = {
+    'https://ejemplo.com/': '<html><head><meta name="viewport" content="width=device-width"><script src="/app.js"></script></head><body><div id="root"></div></body></html>',
+    'https://ejemplo.com/app.js': 'const link="https://wa.me/5491100000000";',
+    'https://otro.com/': '<html><body><a href="/contacto">Contacto</a></body></html>',
+    'https://otro.com/contacto': '<a href="https://api.whatsapp.com/send?phone=1">Escribinos</a>',
+    'https://nada.com/': '<html><body><p>Hola</p></body></html>'
+  };
+  const f = async (u) => { const t = paginas[String(u)]; return { ok: t != null, status: t != null ? 200 : 404, url: String(u), text: async () => t || '', arrayBuffer: async () => new ArrayBuffer(0) }; };
+  assert.equal((await revisarWeb('https://ejemplo.com/', f)).whatsapp, true);
+  assert.equal((await revisarWeb('https://otro.com/', f)).whatsapp, true);
+  assert.equal((await revisarWeb('https://nada.com/', f)).whatsapp, false);
+});
