@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ECEAE4">
 <link rel="icon" href="/favicon.ico">
-<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v2.css">
-<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<link rel="preload" href="/v2/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/v2/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v2/v2.css">
+<script type="importmap">{"imports":{"three":"/v2/js/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -20,12 +20,12 @@
 <button class="subir" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 
 <header class="barra">
-  <a class="marca" href="./" aria-label="Nodenda, inicio">
+  <a class="marca" href="/v2/" aria-label="Nodenda, inicio">
     <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 92V46C8 22.8 26.8 4 50 4s42 18.8 42 42v14H68V46c0-9.9-8.1-18-18-18s-18 8.1-18 18v46z"/><circle cx="80" cy="80" r="13"/></svg>
     <span>nodenda</span>
   </a>
   <nav class="barra-nav" aria-label="Secciones">
-    <a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Proceso</a>
+    <a href="/v2/servicios/">Servicios</a><a href="/v2/#proyectos">Proyectos</a><a href="/v2/servicios/#combos">Combos</a><a href="/v2/servicios/#preguntas">Preguntas</a>
   </nav>
   <a class="barra-cta" data-wa="Hola, Nodenda. Quiero consultar por un proyecto." href="#">Hablemos</a>
   <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-a">Menú</span><span class="mb-b" aria-hidden="true">Cerrar</span></button>
@@ -33,10 +33,10 @@
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Menú">
-    <a href="#servicios"><small>01</small>Servicios</a>
-    <a href="#combos"><small>02</small>Combos</a>
-    <a href="#proyectos"><small>03</small>Proyectos</a>
-    <a href="#proceso"><small>04</small>Proceso</a>
+    <a href="/v2/sitios-web/"><small>01</small>Sitios web</a>
+    <a href="/v2/tiendas/"><small>02</small>Tiendas online</a>
+    <a href="/v2/contenido/"><small>03</small>Contenido</a>
+    <a href="/v2/servicios/#combos"><small>04</small>Combos</a>
     <a href="/diagnostico"><small>05</small>Diagnóstico gratis</a>
   </nav>
   <div class="menu-pie"><a data-wa="Hola, Nodenda. Quiero consultar por un proyecto." href="#">WhatsApp</a><a href="mailto:studionodenda@gmail.com">studionodenda@gmail.com</a><a href="https://www.instagram.com/studio.nodenda/" target="_blank" rel="noopener">Instagram</a></div>
@@ -66,58 +66,34 @@
   <div class="cinta-pista" aria-hidden="true"><span>Precio cerrado</span><span>Entrega en 3 a 15 días</span><span>Partners oficiales de Tiendanube y Shopify</span><span>Pago por transferencia</span><span>Rondas de revisión incluidas</span><span>Precio cerrado</span><span>Entrega en 3 a 15 días</span><span>Partners oficiales de Tiendanube y Shopify</span><span>Pago por transferencia</span><span>Rondas de revisión incluidas</span></div>
 </div>
 
-<!-- 02 MANIFIESTO -->
-<section class="manifiesto" aria-labelledby="m-tit">
-  <p class="rotulo"><span>(02)</span> Manifiesto</p>
-  <h2 id="m-tit" class="m-texto" data-encender>Creamos y transformamos experiencias visuales y digitales para marcas y negocios. Desde su presencia online hasta la comunicación visual de sus productos y servicios.</h2>
-  <ul class="pilares">
-    <li><b>Elegancia</b><span>Composición, tipografía y sofisticación.</span></li>
-    <li><b>Creatividad</b><span>Originalidad, identidad y expresión.</span></li>
-    <li><b>Tecnología</b><span>Movimiento, profundidad e interacción.</span></li>
-  </ul>
-</section>
-
-<!-- 03 SERVICIOS -->
+<!-- 02 SERVICIOS -->
 <section class="servicios" id="servicios" aria-labelledby="s-tit">
-  <div class="s-cab"><p class="rotulo"><span>(03)</span> Servicios</p><h2 id="s-tit">Lo que hacemos,<br><em>con precio cerrado.</em></h2></div>
-  <div id="lista-servicios"></div>
+  <div class="s-cab"><p class="rotulo"><span>(01)</span> Servicios</p><h2 id="s-tit">Lo que hacemos,<br><em>con precio cerrado.</em></h2><a class="enlace" href="/v2/servicios/">Ver servicios y combos</a></div>
+  <ol class="sl" id="lista-servicios"></ol>
 </section>
 
-<!-- 04 COMBOS -->
-<section class="combos" id="combos" aria-labelledby="c-tit">
-  <div class="c-cab"><p class="rotulo"><span>(04)</span> Combos</p><h2 id="c-tit">Cuando todo tiene que<br>hablar el <em>mismo idioma.</em></h2><p class="c-nota">El precio es la suma de los planes de entrada. Si elegís planes más completos, lo ajustamos.</p></div>
-  <ol class="c-lista" id="lista-combos"></ol>
-</section>
-
-<!-- 05 PROYECTOS -->
+<!-- 03 PROYECTOS -->
 <section class="proyectos" id="proyectos" aria-labelledby="pr-tit">
-  <div class="pr-cab"><p class="rotulo"><span>(05)</span> Proyectos conceptuales</p><h2 id="pr-tit">Trabajo que <em>se siente.</em></h2><p>Conceptos que muestran cómo llevamos una idea desde la estrategia hasta el último detalle.</p></div>
-  <div id="lista-proyectos"></div>
+  <div class="pr-cab"><p class="rotulo"><span>(02)</span> Proyectos conceptuales</p><h2 id="pr-tit">Trabajo que <em>se siente.</em></h2><p>Conceptos que muestran cómo llevamos una idea desde la estrategia hasta el último detalle.</p></div>
+  <div class="pg" id="lista-proyectos"></div>
 </section>
 
-<!-- 06 PROCESO -->
+<!-- 04 PROCESO -->
 <section class="proceso" id="proceso" aria-labelledby="pc-tit">
-  <div class="pc-cab"><p class="rotulo"><span>(06)</span> Proceso</p><h2 id="pc-tit">Del por qué<br><em>al cómo.</em></h2></div>
+  <div class="pc-cab"><p class="rotulo"><span>(03)</span> Proceso</p><h2 id="pc-tit">Del por qué <em>al cómo.</em></h2></div>
   <ol class="pc-lista">
-    <li><b>01</b><h3>Entender</h3><p>Acordamos qué problema resolver, para quién y qué debería cambiar con el proyecto.</p></li>
-    <li><b>02</b><h3>Diseñar</h3><p>Probamos direcciones visuales y afinamos la que mejor responde al reto. Según el plan, tenés 1 o 2 rondas de revisión.</p></li>
-    <li><b>03</b><h3>Entregar</h3><p>Te llevás todo listo para usar, con los archivos y, según el servicio, las guías o la capacitación para manejarlo sin depender de nosotros.</p></li>
+    <li><b>01</b><h3>Entender</h3><p>Acordamos qué problema resolver, para quién y qué debería cambiar.</p></li>
+    <li><b>02</b><h3>Diseñar</h3><p>Probamos direcciones y afinamos la mejor. Tenés 1 o 2 rondas de revisión según el plan.</p></li>
+    <li><b>03</b><h3>Entregar</h3><p>Te llevás todo listo para usar, sin depender de nosotros.</p></li>
   </ol>
-  <p class="pc-pago">Pagás por transferencia: 50% para empezar y 50% al terminar en webs y tiendas. Los packs de contenido se pagan completos por adelantado.</p>
 </section>
 
-<!-- 07 DIAGNÓSTICO -->
+<!-- 05 DIAGNÓSTICO -->
 <section class="diag" aria-labelledby="d-tit">
-  <p class="rotulo"><span>(07)</span> Gratis · 1 minuto</p>
-  <h2 id="d-tit">¿No sabés por dónde<br><em>empezar?</em></h2>
-  <p>Dejanos tu Instagram y tu web. Te damos 3 mejoras concretas, un post de regalo y el plan que más te conviene.</p>
-  <a class="boton boton-claro" href="/diagnostico"><span>Hacer el diagnóstico gratis</span><i aria-hidden="true"></i></a>
-</section>
-
-<!-- 08 PREGUNTAS -->
-<section class="preguntas" aria-labelledby="q-tit">
-  <div class="q-cab"><p class="rotulo"><span>(08)</span> Preguntas</p><h2 id="q-tit">Antes de<br><em>decidir.</em></h2></div>
-  <div class="q-lista" id="lista-preguntas"></div>
+  <div><p class="rotulo"><span>(04)</span> Gratis · 1 minuto</p>
+  <h2 id="d-tit">¿No sabés por dónde <em>empezar?</em></h2></div>
+  <div><p>Dejanos tu Instagram y tu web. Te damos 3 mejoras concretas, un post de regalo y el plan que más te conviene.</p>
+  <a class="boton boton-claro" href="/diagnostico"><span>Hacer el diagnóstico gratis</span><i aria-hidden="true"></i></a></div>
 </section>
 
 </main>
@@ -129,7 +105,7 @@
   <div class="botones"><a class="boton boton-claro" data-wa="Hola, Nodenda. Quiero contarles mi proyecto." href="#"><span>Escribinos por WhatsApp</span><i aria-hidden="true"></i></a><a class="enlace" href="/contacto">Usar el formulario</a></div>
   <div class="pie-datos">
     <div><small>Contacto</small><a href="mailto:studionodenda@gmail.com">studionodenda@gmail.com</a><a href="https://www.instagram.com/studio.nodenda/" target="_blank" rel="noopener">@studio.nodenda</a></div>
-    <div><small>Servicios</small><a href="/sitios-web">Sitios web</a><a href="/tiendas">Tiendas online</a><a href="/contenido">Contenido para redes</a></div>
+    <div><small>Servicios</small><a href="/v2/sitios-web/">Sitios web</a><a href="/v2/tiendas/">Tiendas online</a><a href="/v2/contenido/">Contenido para redes</a></div>
     <div><small>Legal</small><a href="/terminos">Términos y condiciones</a><a href="/privacidad">Política de privacidad</a></div>
   </div>
   <p class="pie-marca" aria-hidden="true">nodenda<i>.</i></p>
@@ -139,9 +115,9 @@
 <div class="fijo" aria-label="Acciones rápidas"><a href="#servicios">Ver precios</a><a data-wa="Hola, Nodenda. Quiero consultar por un proyecto." href="#">WhatsApp</a></div>
 
 <script src="/js/datos.js"></script>
-<script src="v2.js"></script>
-<script src="js/lenis.min.js"></script>
-<script src="anim.js"></script>
-<script type="module" src="objeto.js"></script>
+<script src="/v2/v2.js"></script>
+<script src="/v2/js/lenis.min.js"></script>
+<script src="/v2/anim.js"></script>
+<script type="module" src="/v2/objeto.js"></script>
 </body>
 </html>

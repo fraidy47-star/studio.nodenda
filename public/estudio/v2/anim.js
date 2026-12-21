@@ -65,7 +65,7 @@
     var et = cur.querySelector('span'), mx = -100, my = -100, cx = -100, cy = -100;
     addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
     document.addEventListener('pointerover', function (e) {
-      var v = e.target.closest('.pj-foto, .pj-foto2, .sv-foto'), l = e.target.closest('a, button, summary');
+      var v = e.target.closest('.pjc-foto, .sp-foto'), l = e.target.closest('a, button, summary');
       cur.classList.toggle('ver', !!v); cur.classList.toggle('link', !v && !!l);
       et.textContent = v ? 'Ver' : '';
     });
@@ -90,7 +90,7 @@
     });
     return i;
   }
-  if (!quieto) {
+  if (!quieto && document.querySelector('.p-titulo')) {
     var n0 = 0;
     [].forEach.call(document.querySelectorAll('.p-titulo .pl > span'), function (s) {
       s.setAttribute('aria-hidden', 'true'); n0 = partirLetras(s, n0);
@@ -117,13 +117,13 @@
       });
     })(el);
   }
-  var h2s = [].slice.call(document.querySelectorAll('main h2:not([data-encender]), .cierre h2'));
+  var h2s = [].slice.call(document.querySelectorAll('main h2:not([data-encender]), .cierre h2, .sp-titulo'));
   if (!quieto && 'IntersectionObserver' in window) {
     h2s.forEach(function (h) { partirPalabras(h); h.classList.add('partido'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); } }); }, { threshold: 0.3 });
     h2s.forEach(function (h) { io.observe(h); });
     /* fotos que se destapan */
-    var fotos = [].slice.call(document.querySelectorAll('.pj-foto, .pj-foto2, .sv-foto'));
+    var fotos = [].slice.call(document.querySelectorAll('.pjc-foto, .sp-foto'));
     fotos.forEach(function (f) { f.classList.add('tapa'); });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('destapa'); io2.unobserve(x.target); } }); }, { threshold: 0.2 });
     fotos.forEach(function (f) { io2.observe(f); });
