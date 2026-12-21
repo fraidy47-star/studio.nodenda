@@ -560,4 +560,4 @@ html{overflow-x:clip}
   .pl-lista{grid-template-columns:1fr}
   .datos-pago{grid-template-columns:1fr;gap:22px}
 }
-.pie-marca{font-size:clamp(56px,9.8vw,250px)}
+.cierre .pie-marca{font-size:clamp(56px,18.4vw,420px)}
