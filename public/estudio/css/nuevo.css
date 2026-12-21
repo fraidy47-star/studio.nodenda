@@ -367,3 +367,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis
 @media(max-width:760px){.con-nuevo .p-pasos ol{grid-template-columns:1fr}}
 .h-tagline{display:block}
 .pc-lista{overflow-x:clip;overflow-y:visible}
+/* presentación del estudio en la curva */
+.curva-rotulo{position:relative;z-index:1;margin:0 auto 14px!important;font:500 12px/1.3 "DM Mono",ui-monospace,monospace!important;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.con-nuevo .curva h2{max-width:22ch;font-size:clamp(30px,4.2vw,60px);letter-spacing:-.04em;line-height:1.02}
+.con-nuevo .curva p:last-child{max-width:52ch;opacity:.8}
+@media(max-width:760px){.con-nuevo .curva h2{font-size:clamp(25px,7vw,32px)}.con-nuevo .curva p:last-child{font-size:15px}.curva-rotulo{font-size:10.5px!important}}
+html.con-nuevo .curva h2{font-size:clamp(30px,4.2vw,60px);max-width:22ch}
+html.con-nuevo .curva p:last-child{max-width:52ch}
+html.con-nuevo .curva .curva-rotulo{max-width:none}
+@media(max-width:760px){html.con-nuevo .curva h2{font-size:clamp(25px,7vw,32px);max-width:none}html.con-nuevo .curva p:last-child{font-size:15px;max-width:34ch}}
