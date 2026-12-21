@@ -119,3 +119,16 @@ body.con-extra{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.extra-fondo,.extra-dialogo{animation:none}.pack:hover{transform:none}}
 
 .plan-consulta{border-style:dashed}.plan-a-consultar b{font-size:clamp(34px,3.6vw,48px)}.plan-consulta .plan-form{margin-top:14px;align-self:flex-start}
+/* planes con el color de cada servicio en el inicio: web azul, contenido lila, tiendas manteca, branding papel con lima */
+.pg-planes{background:var(--pl-fondo,var(--papel));color:var(--pl-texto,var(--tinta))}
+.pg-planes.t-web{--pl-fondo:var(--marino);--pl-texto:var(--papel);--pl-top:var(--acero);--pl-top-texto:var(--tinta);--pl-tilde:var(--acero);--pl-top-tilde:var(--papel)}
+.pg-planes.t-redes{--pl-fondo:var(--lila);--pl-texto:var(--tinta);--pl-top:#3a2f55;--pl-top-texto:var(--papel);--pl-tilde:var(--fucsia);--pl-top-tilde:var(--lila)}
+.pg-planes.t-tienda{--pl-fondo:var(--manteca);--pl-texto:var(--tinta);--pl-top:#3d331a;--pl-top-texto:var(--papel);--pl-tilde:var(--manteca);--pl-top-tilde:var(--manteca)}
+.pg-planes.t-branding{--pl-fondo:var(--papel);--pl-texto:var(--tinta);--pl-tilde:var(--lima)}
+.pg-planes .plan-card{border-color:var(--pl-borde,var(--tinta))}
+.pg-planes.t-web .plan-card{--pl-borde:var(--papel)}
+.pg-planes .plan-card .tildes li::before{background-color:var(--pl-tilde,var(--verde))}
+.pg-planes .plan-card.plan-top{background:var(--pl-top,var(--verde));color:var(--pl-top-texto,var(--papel));border-color:var(--pl-top,var(--verde))}
+.pg-planes .plan-card.plan-top .tildes li::before{background-color:var(--pl-top-tilde,var(--lima))}
+.pg-planes .plan-card.plan-top .termino{color:inherit}
+.pg-planes .rotulo,.pg-planes .pg-h2{color:inherit}

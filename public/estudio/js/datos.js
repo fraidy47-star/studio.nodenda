@@ -41,8 +41,8 @@ window.DATOS = {
       planes: [
         { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video de hasta 20 s"]],
           incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video de hasta 20 segundos"] },
-        { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "12 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [4, "publicaciones"], [2, "carruseles"], [2, "videos de hasta 20 s"]],
-          incluye: ["4 historias", "4 publicaciones individuales", "2 carruseles", "2 videos de hasta 20 segundos"] }
+        { id: "integral", nombre: "Pack Integral", precio: 135000, destacado: "Más completo", para: "14 piezas para que tu marca se destaque.", piezas: [[4, "historias"], [5, "publicaciones"], [3, "carruseles"], [2, "videos de hasta 20 s"]],
+          incluye: ["4 historias", "5 publicaciones individuales", "3 carruseles", "2 videos de hasta 20 segundos"] }
       ],
       consulta: { id: "personalizado", nombre: "Pack Personalizado", para: "Armamos el pack a tu medida. También si ya tenés tus videos grabados y solo querés que los editemos.",
         incluye: ["Cantidad de piezas según lo que necesites", "Edición de tus videos, de hasta 20 segundos cada uno", "Combinación de historias, publicaciones, carruseles y videos"],
