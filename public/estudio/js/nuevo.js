@@ -33,3 +33,8 @@
   addEventListener('resize', pedir);
   pintar();
 })();
+/* videos de Nodo fuera de la portada: se cargan y reproducen recién al verse */
+(function(){var vs=document.querySelectorAll("video[data-perezoso]");if(!vs.length)return;
+if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.play&&v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else if(!v.paused)v.pause()})},{rootMargin:"200px 0px"});
+vs.forEach(function(v){io.observe(v)})})();
