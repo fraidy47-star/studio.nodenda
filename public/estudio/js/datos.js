@@ -28,7 +28,7 @@ window.DATOS = {
   },
 
   /* ---- PLANES Y PRECIOS (único lugar donde se cargan; la web, el resumen, WhatsApp y el servidor salen de acá) ----
-     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). "plazo" es el tiempo estimado de entrega del servicio (vacío = no se muestra). "consulta" es un plan sin precio que se consulta por WhatsApp o el formulario. */
+     Precios en pesos argentinos. "recomienda" es el adicional que se ofrece al elegir ese plan (id de un plan de "redes"). "plazo" es el tiempo estimado de entrega del servicio (vacío = no se muestra). "inicio" reemplaza los tildes de la tarjeta del inicio. "consulta" es un plan sin precio que se consulta por WhatsApp o el formulario. */
   ofertas: {
     web: { titulo: "Elegí tu sitio web", plazo: "5 a 15 días", nota: "Las funcionalidades especiales, integraciones adicionales y desarrollos fuera del alcance se cotizan por separado. A partir del segundo año, la renovación del dominio y el hosting se informa y se cobra por separado.",
       planes: [
@@ -37,7 +37,7 @@ window.DATOS = {
         { id: "institucional", nombre: "Sitio web institucional", precio: 350000, recomienda: "integral", destacado: "Más completo", para: "Varias páginas para presentar tu negocio con todo el detalle.",
           incluye: ["Hasta 5 páginas principales", "Diseño personalizado", "Adaptado a celular y computadora", "Presentación del negocio y sus servicios", "Galería o portfolio", "Formularios de contacto", "Integración con WhatsApp y redes", "SEO básico", "Dominio y hosting el primer año"] }
       ] },
-    redes: { titulo: "Elegí tu pack de contenido", plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. Los videos de los packs los hacemos nosotros y duran hasta 20 segundos. No hacemos grabaciones presenciales: trabajamos con los videos que hacemos nosotros o con el material que nos mandás.",
+    redes: { titulo: "Elegí tu pack de contenido", inicio: ["Historias", "Publicaciones", "Carruseles", "Videos de hasta 20 segundos"], plazo: "3 a 7 días", nota: "Cada pack se paga una sola vez, no es una suscripción: si querés más contenido, sumás otro pack cuando lo necesites. Los videos de los packs los hacemos nosotros y duran hasta 20 segundos. No hacemos grabaciones presenciales: trabajamos con los videos que hacemos nosotros o con el material que nos mandás.",
       planes: [
         { id: "esencial", nombre: "Pack Esencial", precio: 78000, para: "8 piezas para mantener tu marca activa.", piezas: [[3, "historias"], [3, "publicaciones"], [1, "carrusel"], [1, "video de hasta 20 s"]],
           incluye: ["3 historias", "3 publicaciones individuales", "1 carrusel", "1 video de hasta 20 segundos"] },
