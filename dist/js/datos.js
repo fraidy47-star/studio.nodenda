@@ -21,7 +21,7 @@ window.DATOS = {
     titulo: ["Ideas que", "toman"],      // la palabra final ("forma.") va aparte, en Fraunces y fucsia
     final: "forma.",
     bajada: "Branding, sitios web, tiendas online y contenido para redes, diseñados como un solo sistema para que tu marca se vea, se entienda y venda.",
-    boton1: "Pedí tu presupuesto",
+    boton1: "Ver packs con precio",
     boton2: "Ver servicios",
     piezas: ["web", "branding", "tienda", "redes"],
     globo: "¡Hola! Soy Nodo. ¿Qué idea tenés?",
