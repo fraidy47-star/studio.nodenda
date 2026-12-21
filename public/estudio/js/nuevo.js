@@ -94,12 +94,19 @@ var items=c.innerHTML;c.innerHTML='<div class="cinta-pista">'+items+'</div><div 
     titulos.forEach(function (h) { io.observe(h); });
   }
 
-  /* --- portada: tagline --- */
+  /* --- portada: frase que rota (Ori: sin repetir "diseño", que ya está en el título) --- */
   var hTexto = document.querySelector('.hero .hero-texto'), hAbajo = hTexto && hTexto.querySelector('.h-abajo');
   if (hAbajo) {
-    /* Ori (21-dic): el tagline fijo "El diseño no pide permiso." reemplaza la palabra que rotaba */
-    var tag = document.createElement('p'); tag.className = 'h-rota h-tagline'; tag.innerHTML = 'El diseño no pide <em>permiso</em>.';
-    hTexto.insertBefore(tag, hAbajo);
+    var pals = ['marca', 'tienda online', 'web', 'feed', 'negocio'];
+    var rota = document.createElement('p'); rota.className = 'h-rota';
+    rota.innerHTML = '<span class="sr">Hacemos crecer tu marca, tu tienda online, tu web, tu feed y tu negocio.</span><span aria-hidden="true">Hacemos crecer tu <span class="rota">' + pals.map(function (w, i) { return '<b' + (i ? '' : ' class="ya"') + '>' + w + '.</b>'; }).join('') + '</span></span>';
+    hTexto.insertBefore(rota, hAbajo);
+    if (!quieto) {
+      var bs = rota.querySelectorAll('.rota b'), ir = 0, caja = rota.querySelector('.rota');
+      var medir = function () { caja.style.width = bs[ir].offsetWidth + 'px'; };
+      setTimeout(medir, 60);
+      setInterval(function () { var a = bs[ir]; ir = (ir + 1) % bs.length; a.classList.remove('ya'); a.classList.add('va'); bs[ir].classList.remove('va'); bs[ir].classList.add('ya'); medir(); setTimeout(function () { a.classList.remove('va'); }, 700); }, 2200);
+    }
   }
   /* --- letras que se levantan al pasar el mouse (título de la portada) --- */
   if (fino && !quieto) {

@@ -366,3 +366,4 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis
 .con-nuevo .llamado-botones{order:2}
 @media(max-width:760px){.con-nuevo .p-pasos ol{grid-template-columns:1fr}}
 .h-tagline{display:block}
+.pc-lista{overflow-x:clip;overflow-y:visible}

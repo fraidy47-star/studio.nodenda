@@ -26,6 +26,7 @@ if(nuevo){document.documentElement.classList.add("con-nuevo");(function(){var l=
       {nombre:"Web + Contenido",servicios:["web","redes"],texto:"Sitio web y pack de contenido para redes, para atraer tráfico y lanzar con fuerza."},
       {nombre:"Lanzamiento completo",servicios:["branding","web","redes"],texto:"Identidad visual, sitio web y pack de contenido, todo diseñado en conjunto."}]}
   /* textos de Ori (21-dic): estudio de diseño digital, "El diseño no pide permiso", proyectos conceptuales, proceso en 3 pasos y cierre */
+  if(D.portada){D.portada.titulo=["El diseño","no pide"];D.portada.final="permiso."}
   if(D.propuesta){var PR=D.propuesta;
     PR.bajada="Creamos marcas, sitios web y tiendas online para negocios que ya no quieren parecerse a todos los demás.";
     PR.cinta=["Estrategia","Identidad visual","Diseño web","Tiendas online","Dirección de arte","Contenido para redes"];
