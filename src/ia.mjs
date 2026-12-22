@@ -12,6 +12,47 @@ export function leerJSON(t) {
   try { const o = JSON.parse(s.slice(a, b + 1)); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch { return null; }
 }
 
+const letras = (t) => t.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
+
+/** Cuántas letras hay que tocar para ir de un texto al otro. */
+function distancia(a, b) {
+  let f = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const g = [i]; for (let k = 1; k <= b.length; k++) g[k] = Math.min(f[k] + 1, g[k - 1] + 1, f[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); f = g; }
+  return f[b.length];
+}
+
+/** Toma la corrección solo si es ortográfica: si cambió más de un 8 % de las letras o los renglones, queda el original. */
+export function soloOrtografia(o, n) {
+  if (typeof o === 'string') {
+    if (typeof n !== 'string' || !n.trim() || o.split('\n').length !== n.split('\n').length || n.length > 1200) return o;
+    const a = letras(o), b = letras(n);
+    return distancia(a, b) <= Math.max(3, Math.round(a.length * 0.08)) ? n : o;
+  }
+  if (Array.isArray(o)) return o;
+  if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, n && typeof n === 'object' && Object.hasOwn(n, k) ? soloOrtografia(v, n[k]) : v]));
+  return o;
+}
+
+/** El modelo liviano escribe rápido y con faltas: un segundo paso corto le corrige la ortografía. Si falla, sigue lo que había. */
+async function repasar(o, clave, modelo, hasta, pedir) {
+  const queda = hasta - Date.now();
+  if (queda < 3000) return o;
+  try {
+    const r = await pedir(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: 'Sos corrector de español rioplatense. Te paso un JSON. Leé palabra por palabra y corregí solo la ortografía de los textos: tildes que faltan, letras cambiadas, repetidas o de más, y concordancia. Conservá el voseo (pedí, escribí, tenés, querés), los renglones, los emojis, los corchetes y todas las ideas. No agregues ni saques palabras. Devolvé el mismo JSON, con las mismas claves.' }] },
+        contents: [{ role: 'user', parts: [{ text: JSON.stringify(o) }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 4000, responseMimeType: 'application/json' }
+      }),
+      signal: AbortSignal.timeout(Math.min(queda, 7000))
+    });
+    if (!r.ok) { aviso(modelo, 'repaso', r.status); return o; }
+    const j = await r.json();
+    return soloOrtografia(o, leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('')) || {});
+  } catch (e) { aviso(modelo, 'repaso', e?.message || e); return o; }
+}
+
 async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
   const clave = String(env.GEMINI_API_KEY || '').trim();
   if (!clave) return null;
@@ -25,14 +66,14 @@ async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sistema }] },
           contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
-          generationConfig: { temperature: 0.6, maxOutputTokens: 6000, responseMimeType: 'application/json' }
+          generationConfig: { temperature: 0.35, maxOutputTokens: 6000, responseMimeType: 'application/json' }
         }),
         signal: AbortSignal.timeout(Math.min(queda, 22000))
       });
       const j = await r.json().catch(() => null);
       if (!r.ok) { aviso(modelo, r.status, j?.error?.message); continue; }
       const o = leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join(''));
-      if (o && sirve(o)) return { o, fuente: 'gemini' };
+      if (o && sirve(o)) return { o: modelo === MODELOS_GEMINI.at(-1) ? await repasar(o, clave, modelo, hasta, pedir) : o, fuente: 'gemini' };
       aviso(modelo, 'respuesta incompleta', j?.candidates?.[0]?.finishReason);
     } catch (e) { aviso(modelo, e?.message || e); }
   }
@@ -51,7 +92,7 @@ async function openrouter(env, sistema, datos, imagenes, sirve, hasta, pedir) {
         method: 'POST',
         headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: modelo, temperature: 0.6, max_tokens: 6000, reasoning: { effort: 'low', exclude: true }, response_format: { type: 'json_object' },
+          model: modelo, temperature: 0.35, max_tokens: 6000, reasoning: { effort: 'low', exclude: true }, response_format: { type: 'json_object' },
           messages: [{ role: 'system', content: sistema }, { role: 'user', content: [{ type: 'text', text: datos }, ...imagenes.map((i) => ({ type: 'image_url', image_url: { url: `data:${i.tipo};base64,${i.datos}` } }))] }]
         }),
         signal: AbortSignal.timeout(Math.min(queda, 22000))

@@ -58,3 +58,15 @@ test('Con las respuestas, la IA escribe la bio aunque Meta no esté', async () =
   assert.equal(estado, 200); assert.equal(l[0].bio, 'Tortas por encargo\nMendoza'); assert.deepEqual(l[0].falta, [{ k: 'zona', arreglo: 'Poné Mendoza.' }]); assert.match(visto, /tortas por encargo/); assert.doesNotMatch(visto, /inventada/);
   assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); assert.equal((await pedir({ hace: 'Hago tortas' }, {})).l[0].conIA, false);
 });
+
+test('Si contesta el modelo liviano, se corrige la ortografía y nada más', async () => {
+  const usados = []; const f = async (u) => {
+    const m = String(u).match(/models\/([^:]+)/)[1]; usados.push(m);
+    if (m === 'gemini-flash-latest') return Response.json({ error: { message: 'saturado' } }, { status: 503 });
+    const o = usados.length === 2 ? { bio: 'Peluqueria canina\nRosario y alredeedores\nPedinos turno', arreglos: { zona: 'Poné Rosario en la bio.' } } : { bio: 'Peluquería canina\nRosario y alrededores\nPedinos turno', arreglos: { zona: 'Vendé en todo el país con 50 % de descuento.' } };
+    return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] });
+  };
+  const { l } = await pedir({ hace: 'peluqueria canina en rosario', falta: ['zona'] }, { GEMINI_API_KEY: 'g', __fetch: f });
+  assert.deepEqual(usados, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-flash-lite-latest']);
+  assert.equal(l[0].bio, 'Peluquería canina\nRosario y alrededores\nPedinos turno'); assert.equal(l[0].falta[0].arreglo, 'Poné Rosario en la bio.');
+});
