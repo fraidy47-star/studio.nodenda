@@ -201,6 +201,17 @@ export async function pedirOpenRouter(env, sistema, datos, imagenes = [], fetchF
   return null;
 }
 
+// Las IAs a veces devuelven el JSON dentro de ```, dentro de una lista o con texto alrededor.
+export function leerJSONIA(t) {
+  const crudo = String(t || '');
+  const a = crudo.search(/[[{]/), b = Math.max(crudo.lastIndexOf('}'), crudo.lastIndexOf(']'));
+  if (a < 0 || b < a) return null;
+  let o; try { o = JSON.parse(crudo.slice(a, b + 1)); } catch { return null; }
+  if (Array.isArray(o)) o = o.find((x) => x && typeof x === 'object' && x.creativo) || o[0];
+  if (o && !o.creativo && o.diagnostico?.creativo) o = o.diagnostico;
+  return o && typeof o === 'object' ? o : null;
+}
+
 const MODELO_CF = '@cf/meta/llama-4-scout-17b-16e-instruct';
 export async function pedirIACloudflare(env, sistema, datos, imagenes = []) {
   const ai = env.__ai || env.AI;
@@ -462,13 +473,13 @@ export async function responderDiagnostico(request, env = {}) {
       systemInstruction: { parts: [{ text: sistema }] },
       contents: [{ role: 'user', parts: [{ text: (datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '')) }, ...capturas, ...delPerfil] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
-    }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } }, 35000);
+    }, (t) => !!leerJSONIA(t)?.creativo, 35000);
     let salida = r.texto; fuente = salida ? 'ia1' : '';
     // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
     if (!salida) { salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch); if (salida) fuente = 'ia2'; }
     if (!salida && (env.__ai || env.AI)) { salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]); if (salida) fuente = 'ia3'; }
     if (salida) {
-      try { ia = JSON.parse(String(salida).replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { ia = null; }
+      ia = leerJSONIA(salida);
     }
     const v = ia && validarRecomendacion(ia.recomendacion);
     if (v) reco = v;

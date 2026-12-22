@@ -96,12 +96,12 @@ export async function pedirGemini(env, cuerpo, valido = null, presupuestoMs = 0)
         body: JSON.stringify(cuerpo),
         ...(hasta ? { signal: AbortSignal.timeout(Math.max(3000, hasta - Date.now())) } : {})
       });
-    } catch { ultimo = 0; continue; }
+    } catch (e) { console.warn('Gemini', modelo, 'no contestó:', String(e?.name || e)); ultimo = 0; continue; }
     if (!r.ok) { ultimo = r.status; console.warn('Gemini', modelo, 'respondió', r.status); await r.arrayBuffer().catch(() => {}); if ([400, 404, 429, 500, 503].includes(r.status)) continue; break; }
     const datos = await r.json().catch(() => null);
     const texto = (datos?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
     if (texto && (!valido || valido(texto))) return { texto, modelo };
-    console.warn('Gemini: respuesta vacía o incompleta de', modelo, datos?.candidates?.[0]?.finishReason);
+    console.warn('Gemini: respuesta vacía o incompleta de', modelo, datos?.candidates?.[0]?.finishReason, texto.slice(0, 300));
     ultimo = 204;
   }
   return { error: 'La IA no respondió.', estado: ultimo };
