@@ -1234,6 +1234,8 @@ input:focus-visible+.dg-llave{outline:3px solid #0d2b21;outline-offset:3px}
 @media (hover:hover){.dg-r:hover{background:var(--lima)}
 }
 .dg-r:focus-visible{outline:3px solid #0d2b21;outline-offset:3px}
+.dg-hace{display:grid;gap:14px;justify-items:start}
+.dg-hace .campo{width:100%}
 .dg-q-pro{margin-top:26px!important;max-width:36em!important;margin-inline:0!important}
 .dg-que-l{list-style:none;padding:0;margin:32px auto 0!important;display:grid;gap:26px}
 .dg-que-l li{display:grid;gap:6px;padding-left:34px;position:relative}

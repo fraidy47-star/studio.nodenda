@@ -49,5 +49,12 @@ test('Cuenta personal, token vencido y pedidos de más se avisan con claridad', 
   assert.equal((await pedir({ usuario: 'loza' }, { ...claves, __fetch: meta({ error: { code: 190 } }, 400) })).l[0].paso, 'sin-meta');
   assert.equal((await pedir({ usuario: 'loza' }, {})).l[0].paso, 'sin-meta');
   assert.equal((await pedir({ usuario: '!!' }, claves)).estado, 400); assert.equal((await pedir({ usuario: 'loza' }, claves, { Origin: 'https://otro.com' })).estado, 403);
-  let e; for (let i = 0; i < 5; i++) e = (await pedir({ usuario: 'loza' }, {}, { 'CF-Connecting-IP': '9.9.9.9' })).estado; assert.equal(e, 429);
+  let e; for (let i = 0; i < 7; i++) e = (await pedir({ usuario: 'loza' }, {}, { 'CF-Connecting-IP': '9.9.9.9' })).estado; assert.equal(e, 429);
+});
+
+test('Con las respuestas, la IA escribe la bio aunque Meta no esté', async () => {
+  let visto = ''; const f = async (u, x) => { visto = x.body; return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ bio: 'Tortas por encargo\nMendoza', arreglos: { zona: 'Poné Mendoza.' } }) }] } }] }); };
+  const { estado, l } = await pedir({ hace: 'Hago tortas por encargo en Mendoza', falta: ['zona', 'inventada'] }, { GEMINI_API_KEY: 'g', __fetch: f });
+  assert.equal(estado, 200); assert.equal(l[0].bio, 'Tortas por encargo\nMendoza'); assert.deepEqual(l[0].falta, [{ k: 'zona', arreglo: 'Poné Mendoza.' }]); assert.match(visto, /tortas por encargo/); assert.doesNotMatch(visto, /inventada/);
+  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); assert.equal((await pedir({ hace: 'Hago tortas' }, {})).l[0].conIA, false);
 });

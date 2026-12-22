@@ -11,8 +11,8 @@
 
   /* ---------- Toques: solo cuenta el dedo apoyado y quieto, con la página detenida. Frenar o bajar no abre nada ---------- */
   (function () {
-    var T = null, us = -1e9, ut = -1e9; addEventListener('scroll', function () { us = performance.now(); }, { passive: true, capture: true });
-    addEventListener('touchstart', function (e) { var p = e.touches[0], n = performance.now(), v = e.timeStamp > n - 5000 && e.timeStamp <= n ? e.timeStamp - us : n - us; T = { x: p.clientX, y: p.clientY, sy: scrollY, m: e.touches.length > 1 ? 99 : 0, iba: v < 160 && v > -60 }; }, { passive: true, capture: true });
+    var T = null, us = -1e9, ua = -1e9, ut = -1e9; addEventListener('scroll', function () { ua = us; us = performance.now(); }, { passive: true, capture: true });
+    addEventListener('touchstart', function (e) { var p = e.touches[0], n = performance.now(), v = e.timeStamp > n - 5000 && e.timeStamp <= n ? e.timeStamp - us : n - us; T = { x: p.clientX, y: p.clientY, sy: scrollY, m: e.touches.length > 1 ? 99 : 0, iba: v < 160 && v > -60 && us - ua < 130 }; }, { passive: true, capture: true });
     addEventListener('touchmove', function (e) { if (!T) return; var p = e.touches[0]; T.m = Math.max(T.m, Math.hypot(p.clientX - T.x, p.clientY - T.y)); }, { passive: true, capture: true });
     function falso() { return T && (T.iba || T.m > 10 || Math.abs(scrollY - T.sy) > 3); }
     addEventListener('touchend', function () { ut = performance.now(); }, { passive: true, capture: true });
@@ -51,7 +51,7 @@
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey) return; var id = destino(a); if (ids.indexOf(id) < 0) return; e.preventDefault();
     var r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2; if (id !== actual) anotar(id); ir(id, false, x, y);
   });
-  addEventListener('popstate', function () { ir(aca(), true); }); if (!RUTAS) addEventListener('hashchange', function () { var h = location.hash.slice(1) || 'inicio'; if (h !== actual && ids.indexOf(h) >= 0 && !pasando) ir(h, true); });
+  addEventListener('popstate', function vuelve() { if (pasando) { setTimeout(vuelve, 60); return; } var id = aca(); if (id !== actual) ir(id, true); }); if (!RUTAS) addEventListener('hashchange', function () { var h = location.hash.slice(1) || 'inicio'; if (h !== actual && ids.indexOf(h) >= 0 && !pasando) ir(h, true); });
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
 
   /* ---------- Escena 3D: piezas en computadora, volumen macizo en celular ---------- */
