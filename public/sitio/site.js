@@ -98,8 +98,8 @@
     firma.ver(n, directo === true);
   }
   function cabecera() {
-    var y = scrollY, t = null; tonos.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height && r.top <= 44 && r.bottom > 44) t = e.dataset.tono; });
-    if (menuAbierto) t = 'noche'; if (t && t !== cab.dataset.t) { cab.dataset.t = t; cab.dataset.theme = t === 'noche' ? 'noche' : 'dia'; cab.style.setProperty('--fondo-tono', FONDO[t]); cab.style.setProperty('--punto', t === 'fucsia' ? '#fff' : 'var(--fucsia)'); d.body.style.setProperty('--nodo', t === 'fucsia' ? 'var(--lima)' : 'var(--fucsia)'); }
+    var y = scrollY, t = null, f = ''; tonos.forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height && r.top <= 44 && r.bottom > 44) { t = e.dataset.tono; f = e.dataset.color || ''; } });
+    if (menuAbierto) { t = 'noche'; f = ''; } if (t && t + f !== cab.dataset.t) { cab.dataset.t = t + f; cab.dataset.theme = t === 'noche' ? 'noche' : 'dia'; cab.style.setProperty('--fondo-tono', f && f.indexOf('gradient') < 0 ? f : f ? '#1c0508' : FONDO[t]); cab.style.setProperty('--punto', t === 'fucsia' ? '#fff' : 'var(--fucsia)'); d.body.style.setProperty('--nodo', t === 'fucsia' ? 'var(--lima)' : 'var(--fucsia)'); }
     if (Math.abs(y - ant) > 6 || y < 40) { cab.classList.toggle('cabeza-oculta', !menuAbierto && y > ant && y > 120 && !(actual === 'inicio' && y < innerHeight * 0.96)); cab.classList.toggle('cabeza-solida', !menuAbierto && y > 120 && !(actual === 'inicio' && y < innerHeight * 0.8)); ant = y; }
     vuela(); nombre();
   }
@@ -136,14 +136,36 @@
     new IntersectionObserver(function (x, io) { if (x[0].isIntersecting) { e.classList.add('sube-ya'); io.disconnect(); } }, { threshold: 0.35 }).observe(e);
   });
 
-  /* ---------- Branding: la misma pieza con cada marca ---------- */
-  (function () {
-    var s = $('.demo-marca'), b = $$('[data-m]', s), solo = !quieto(), k = 0, reloj;
-    function poner(n) { k = n; s.dataset.marca = n; b.forEach(function (x, i) { x.setAttribute('aria-pressed', i === n); }); ['loza', 'talud', 'sobremesa'].forEach(function (m, i) { $$('.ap-' + m, s).forEach(function (e) { e.classList.toggle('puesta', i + 1 === n); e.classList.toggle('sale', i + 1 !== n && e.dataset.fue === '1'); e.dataset.fue = i + 1 === n ? '1' : '0'; }); }); }
-    b.forEach(function (x, i) { x.addEventListener('click', function () { solo = false; clearInterval(reloj); poner(i); }); });
-    new IntersectionObserver(function (e) { clearInterval(reloj); if (e[0].isIntersecting && solo) { if (!k) setTimeout(function () { if (solo && !k) poner(1); }, 500); reloj = setInterval(function () { poner(k % 3 + 1); }, 2800); } }, { threshold: 0.25 }).observe($('.aplicas', s));
-    if (quieto()) poner(1);
-  })();
+  /* ---------- Páginas de servicio: el nombre en 3D, con las mismas letras de la portada ---------- */
+  var TITULO = { lila: { fondo: '--lila', tinta: '--verde', izq: '--fucsia', der: '#ffffff', arr: '--lima', sombra: '#6a4fc2' }, lima: { fondo: '--lima', tinta: '--verde', izq: '--fucsia', der: '#ffffff', arr: '--lila', sombra: '#5d7d12' }, fucsia: { fondo: '--fucsia', tinta: '--verde', izq: '--lima', der: '--lila', arr: '#ffffff', sombra: '#a01260' } }, titulos = $$('.letras-s').map(function (e) { return { e: e, l: null, id: e.closest('[data-pagina]').id }; });
+  /* cada página enciende sus letras al abrirse y las apaga al salir: un solo lienzo de títulos por vez */
+  function letrasS(id) {
+    titulos.forEach(function (t) {
+      if (t.id !== id && t.l) { t.l.destruir(); t.l = null; t.e.innerHTML = ''; }
+      if (t.id === id && !t.l && hay3d) try { var o = { texto: t.e.dataset.letras, ancho: 0.9, alto: 0.8, grosor: 0.36 }; if (TITULO[t.e.dataset.t3]) o.colores = TITULO[t.e.dataset.t3]; t.l = N.Letras(t.e, o); } catch (z) { t.l = null; }
+      if (t.id === id) t.e.parentNode.classList.toggle('con-titulo', !!t.l);
+    });
+  }
+  letrasS(actual); alMostrar.push(letrasS);
+
+  /* ---------- Guiones: la escena queda fija y el scroll cuenta la historia ---------- */
+  var gui = $$('.guion').map(function (g) { var e = $('.guion-esc', g), x = null; try { x = window.Escena3(e, g.dataset.guion); } catch (z) { x = null; } var a = $$('article', g); return { g: g, x: x, a: a, en: a.map(function (n) { return +n.dataset.en; }), k: 0, p: g.closest('[data-pagina]').id }; });
+  function guiones() {
+    var h = innerHeight; gui.forEach(function (c) {
+      if (c.p !== actual) return; var r = c.g.getBoundingClientRect(); if (r.bottom < -h || r.top > h * 2) return; if (quieto()) { if (c.x) c.x.ver(0.92); return; }
+      var p = lim01(-r.top / Math.max(1, r.height - h)), q = lim01(p / 0.94), k = 0; c.en.forEach(function (v, i) { if (q >= v) k = i; }); if (c.x) c.x.ver(q); if (c.g.dataset.guion === 'contenido') c.x.el.classList.toggle('lista', q > 0.7);
+      if (k !== c.k) { c.k = k; c.a.forEach(function (n, i) { n.classList.toggle('visto', i === k); }); }
+    });
+  }
+  addEventListener('scroll', guiones, { passive: true }); addEventListener('resize', guiones); guiones(); alMostrar.push(guiones);
+
+  /* sitios publicados: la pantalla corre mientras la tarjeta pasa */
+  var pil = $$('.ps').map(function (e) { return { e: e, u: e.parentNode, p: e.closest('[data-pagina]').id }; });
+  function sitiosP() { if (quieto()) return; var h = innerHeight; pil.forEach(function (c) { if (c.p !== actual) return; var i = +getComputedStyle(c.e).getPropertyValue('--i'), t = c.u.getBoundingClientRect().top, a = c.e.offsetHeight, y = t + i * a; if (y > h * 1.2 || y < -a * 2.2) return; c.e.style.setProperty('--av', lim01((h * 0.7 - y) / (h * 1.25)).toFixed(3)); }); }
+  addEventListener('scroll', sitiosP, { passive: true }); addEventListener('resize', sitiosP); alMostrar.push(sitiosP);
+
+  /* manual: las hojas se dan vuelta al pasarlas */
+  $$('.hojas').forEach(function (c) { var F = $$('figure', c), pe = false; function gira() { pe = false; var b = c.getBoundingClientRect(); F.forEach(function (f) { var r = f.getBoundingClientRect(), v = Math.max(-1, Math.min(1, (r.left - b.left - 20) / r.width)); f.style.setProperty('--g', v.toFixed(3)); }); } if (quieto()) return; c.addEventListener('scroll', function () { if (!pe) { pe = true; requestAnimationFrame(gira); } }, { passive: true }); addEventListener('resize', gira); alMostrar.push(gira); gira(); });
 
   /* ---------- Sitios web: el mismo sitio, de computadora a celular ---------- */
   (function () {
