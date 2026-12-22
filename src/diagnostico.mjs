@@ -109,17 +109,18 @@ async function leerTexto(r, tope) {
   return s.slice(0, tope);
 }
 
-export async function revisarEnlace(url, pedir = fetch) {
+export async function revisarEnlace(url, pedir = fetch, detalle = false) {
   const c = { url, tipo: tipoDeEnlace(url), abre: false, celular: false, whatsapp: false, plataforma: '' };
   if (c.tipo === 'whatsapp') return { ...c, abre: true, celular: true, whatsapp: true };
   if (c.tipo === 'red') return { ...c, abre: true, celular: true };
   const ver = (u) => pedir(u, { redirect: 'follow', headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'es-AR,es;q=0.9' }, signal: AbortSignal.timeout(7000) });
   try {
-    const r = await ver(url); c.estado = r.status;
+    const t0 = Date.now(), r = await ver(url); c.estado = r.status;
     // 401, 403 y 429 suelen ser un freno a los robots, no una web caída
     c.dudosa = [401, 403, 429, 503].includes(r.status); c.abre = r.ok || c.dudosa;
     if (!r.ok) { await r.body?.cancel(); return c; }
     const h = await leerTexto(r, 500000), final = r.url || url;
+    if (detalle) Object.assign(c, senalesWeb(h, final, Date.now() - t0));
     c.celular = /<meta[^>]+name=["']?viewport[^>]+width=device-width/i.test(h) || /<meta[^>]+width=device-width[^>]+viewport/i.test(h);
     c.titulo = texto(((h.match(/<title[^>]*>([^<]*)</i) || [])[1] || '').replace(/&amp;/g, '&'), 120);
     c.plataforma = /cdn\.shopify\.com/i.test(h) ? 'Shopify' : /tiendanube|nuvemshop|mitiendanube/i.test(h) ? 'Tiendanube' : /tiendanegocio/i.test(h) ? 'Tienda Negocio' : /woocommerce/i.test(h) ? 'WooCommerce' : '';
@@ -131,6 +132,48 @@ export async function revisarEnlace(url, pedir = fetch) {
     c.extracto = texto(h.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' '), 700);
   } catch { /* no abrió */ }
   return c;
+}
+
+/** Lo que se puede leer en el código de una página. Si el texto se arma recién en el navegador, "legible" queda en false. */
+function senalesWeb(h, final, ms) {
+  const limpio = (v) => texto(String(v || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'"), 200);
+  const meta = (n) => limpio((h.match(new RegExp(`<meta[^>]+(?:name|property)=["']${n}["'][^>]+content=["']([^"']*)`, 'i')) || h.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:name|property)=["']${n}["']`, 'i')) || [])[1]);
+  const todo = limpio0(h);
+  return {
+    https: /^https:/i.test(final), ms, desc: meta('description'), imagen: !!meta('og:image'), h1: limpio((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]),
+    legible: todo.length > 250, zona: ZONA.test(todo), precios: /\$\s?\d|precio|desde \$|cuotas/i.test(todo), opiniones: /opiniones|reseñas|testimonios|lo que dicen|nuestros clientes|clientes dicen/i.test(todo),
+    pide: PIDE.test(todo), red: /instagram\.com\/|facebook\.com\/|tiktok\.com\//i.test(h)
+  };
+}
+const limpio0 = (h) => h.replace(/<(script|style|noscript|head)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30000);
+
+/** La nota de una página web, con los mismos cuatro pasos. Lo que no se pudo leer no cuenta. */
+export function calificarWeb(e) {
+  const t = e.titulo || '', si = (k, ok, pts, bien, mal) => s(k, ok ? pts : 0, pts, ok ? bien : mal);
+  const ven = [
+    s('w_titulo', t.length >= 25 ? 8 : t ? 4 : 0, 8, t.length >= 25 ? 'El título dice algo más que tu nombre' : t ? 'El título es muy corto: en Google casi no dice nada' : 'La página no tiene título'),
+    si('w_desc', (e.desc || '').length >= 50, 7, 'Tiene la descripción que muestra Google', 'Falta la descripción que muestra Google'),
+    si('w_imagen', e.imagen, 5, 'Al compartir el link aparece una imagen', 'Al compartir el link no aparece ninguna imagen')
+  ];
+  const entienden = e.legible ? [
+    si('w_h1', (e.h1 || '').length >= 12, 8, 'Lo primero que se lee dice qué hacés', 'No hay un título principal que diga qué hacés'),
+    si('w_zona', e.zona, 6, 'Se entiende dónde estás o si hacés envíos', 'No dice dónde estás ni si hacés envíos'),
+    si('w_precios', e.precios, 6, 'Se ven precios', 'No se ve ningún precio')
+  ] : [si('w_h1', false, 8, '', 'El texto aparece recién al cargar: a Google le cuesta leerlo')];
+  const creen = [
+    si('w_https', e.https, 6, 'La conexión es segura', 'El navegador la marca como no segura'),
+    s('w_rapida', e.ms <= 1500 ? 6 : e.ms <= 3500 ? 3 : 0, 6, e.ms <= 1500 ? 'Responde rápido' : 'Tarda en responder'),
+    si('w_red', e.red, 4, 'Lleva a tus redes', 'No enlaza tus redes'),
+    ...(e.legible ? [si('w_opiniones', e.opiniones, 6, 'Muestra opiniones o clientes', 'No muestra opiniones ni clientes')] : [])
+  ];
+  const escriben = [
+    si('w_celular', e.celular, 8, 'Está preparada para el celular', 'No está preparada para el celular'),
+    si('whatsapp', e.whatsapp, 8, 'Te pueden escribir por WhatsApp', 'No encontramos un botón de WhatsApp'),
+    ...(e.legible ? [si('w_pide', e.pide, 4, 'Invita a comprar o consultar', 'No invita a comprar ni a consultar')] : [])
+  ];
+  const n = cerrar(ven, entienden, creen, escriben, { bio: '', textos: [] }, e);
+  n.servicio = e.plataforma ? 'tiendas-online' : n.total >= 75 ? 'contenido' : 'sitios-web';
+  return n;
 }
 
 // ---------- La nota: 13 señales, cuatro tramos ----------
@@ -231,8 +274,21 @@ const ARREGLOS = {
   enlace: 'Sumá un enlace: hoy quien te quiere comprar tiene que preguntarte todo.',
   destino: 'Llevá el enlace a un lugar propio, que abra rápido en el celular y muestre qué hacés y cuánto sale.',
   whatsapp: 'Poné tu WhatsApp a un toque, en la bio o en tu web.',
-  invitacion: 'Decí qué hacer al final de cada texto: "Escribinos y te pasamos precios".'
+  invitacion: 'Decí qué hacer al final de cada texto: "Escribinos y te pasamos precios".',
+  w_titulo: 'Poné en el título qué hacés y dónde. Es lo que se lee en Google.',
+  w_desc: 'Sumá dos líneas que expliquen qué ofrecés: Google las muestra debajo del título.',
+  w_imagen: 'Elegí una imagen para cuando compartan tu link por WhatsApp.',
+  w_h1: 'Arrancá con una frase grande que diga qué hacés y para quién.',
+  w_zona: 'Decí desde dónde trabajás o a dónde enviás.',
+  w_precios: 'Mostrá precios o desde cuánto arranca. Evita consultas que no llegan.',
+  w_https: 'Activá el candado de seguridad (https). Sin eso el navegador asusta a la gente.',
+  w_rapida: 'Achicá las imágenes y revisá el alojamiento: cada segundo de espera pierde visitas.',
+  w_red: 'Enlazá tu Instagram para que te sigan viendo.',
+  w_opiniones: 'Sumá lo que dicen tus clientes, con su permiso.',
+  w_celular: 'Rearmá la página pensando primero en el celular.',
+  w_pide: 'Poné un botón claro que diga qué hacer: comprar, reservar o consultar.'
 };
+const RESUMEN_WEB = { ven: 'Lo primero es que te encuentren: a tu página le falta lo que lee Google.', entienden: 'Entran, pero no queda claro enseguida qué ofrecés.', creen: 'Se entiende qué hacés. Falta que dé confianza.', escriben: 'El interés está, y se pierde en el último paso: escribirte o comprarte cuesta demasiado.' };
 const RESUMEN = { ven: 'Lo primero es que te vean: hoy tu perfil se mueve poco.', entienden: 'La gente llega, pero no termina de entender qué hacés.', creen: 'Se entiende qué hacés. Falta que se note que otros ya confían en vos.', escriben: 'El interés está, y se pierde en el último paso: escribirte o comprarte cuesta demasiado.' };
 
 /** Las tres señales que más pesan: primero las del tramo donde se corta. */
@@ -251,7 +307,7 @@ function instrucciones() {
     'Devolvé solo un JSON con esta forma:',
     '{"resumen": "dos oraciones, 220 letras como mucho: qué está bien y dónde se pierde la venta, nombrando algo concreto de este perfil",',
     ' "arreglos": {"<clave>": "la misma recomendación base de esa clave, bajada a este negocio con un ejemplo suyo, 160 letras como mucho. No cambies de qué trata"} (una entrada por cada clave de A RESOLVER),',
-    ' "bio": "la bio reescrita, 150 letras como mucho en total, en 3 o 4 renglones separados por \\n: qué hace, para quién o dónde, y cómo se compra. Solo con datos reales",',
+    ' "bio": "la bio en exactamente 4 renglones separados por \\n, cada uno de 34 letras como mucho, sin oraciones largas: 1) qué hace, en pocas palabras; 2) para quién es o qué lo distingue; 3) 📍 dónde está o a dónde envía; 4) 👇 cómo comprar o consultar. Solo datos reales; lo que falte va entre corchetes",',
     ' "publicacion": {"gancho": "la frase que va sobre la foto, 45 letras como mucho, sin emojis", "texto": "el texto de la publicación para copiar y pegar, 380 letras como mucho, en 3 párrafos cortos separados por \\n\\n, con sus emojis: el primero engancha sin repetir el gancho, el segundo cuenta qué ofrece, el último invita a escribir"},',
     ' "mirada": {"texto": "qué transmiten las fotos juntas y qué emparejarías, 200 letras como mucho. Vacío si no hay fotos", "colores": ["#rrggbb", "#rrggbb", "#rrggbb"] (los tres que más se repiten en las fotos, o lista vacía)}}'
   ].join('\n');
@@ -304,7 +360,8 @@ function redactar(o, falta) {
 const rubroDe = (p) => p.bio.split('\n').map((x) => x.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim()).find((x) => x.length > 8) || (nombreDiceAlgo(p.nombre, p.usuario) ? p.nombre : '[Qué hacés y para quién]');
 export function deBase(hace) {
   const f = hace.replace(/[\s.!]+$/, ''), F = f.charAt(0).toUpperCase() + f.slice(1);
-  return { bio: ajustarBio(F.slice(0, 90) + '\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'), publicacion: { gancho: '[Tu producto o servicio más pedido]', texto: '✨ ' + F + '.\n\n👉 [Contá en una línea qué es, cuánto tarda y desde cuánto sale].\n\n📩 Escribinos por mensaje y te pasamos precio.' } };
+  const corta = F.length <= 40 ? F : F.slice(0, 40).replace(/\s+\S*$/, '');
+  return { bio: ajustarBio(corta + '\n[Para quién o qué te distingue]\n📍 [Tu ciudad o envíos]\n👇 Escribinos y pedí precio'), publicacion: { gancho: '[Tu producto o servicio más pedido]', texto: '✨ ' + F + '.\n\n👉 [Contá en una línea qué es, cuánto tarda y desde cuánto sale].\n\n📩 Escribinos por mensaje y te pasamos precio.' } };
 }
 
 /** Sin acceso al perfil: con lo que la persona contó, la IA escribe la bio, la publicación y los arreglos. */
@@ -380,19 +437,30 @@ export async function responderDiagnostico(request, env = {}) {
   if (b?.hace !== undefined) return porRespuestas(b, env, pedir);
   if (b?.captura !== undefined) return leerCaptura(b, env, pedir);
   const captura = b?.perfil && typeof b.perfil === 'object' ? ordenarCaptura(b.perfil) : null;
-  if (!usuario && !captura) return json({ error: 'Escribí tu usuario de Instagram, por ejemplo @tunegocio.' }, 400);
+  const sola = !usuario && !captura && b?.web !== undefined ? limpiarWeb(b.web) : '';
+  if (!usuario && !captura && !sola) return json({ error: b?.web !== undefined ? 'Ese link no parece una página. Escribilo como tunegocio.com' : 'Poné el link de tu página o subí una captura de tu Instagram.' }, 400);
   const enc = new TextEncoder();
   const cuerpo = new ReadableStream({
     async start(c) {
       let abierto = true; const manda = (o) => { if (abierto) try { c.enqueue(enc.encode(JSON.stringify(o) + '\n')); } catch { abierto = false; } };
       const cierra = async (p, e, nota, fotos) => {
-        const falta = prioridades(nota), mirada = captura ? captura.mirada : null;
-        manda({ paso: 'nota', ...nota, enlace: e ? { url: e.url, tipo: e.tipo } : null, resumen: nota.corta ? RESUMEN[nota.corte] : falta.length ? 'Tu perfil está bien armado. Quedan detalles para afinar.' : 'Tu perfil está muy bien armado. No encontramos nada urgente para arreglar.', falta });
+        const falta = prioridades(nota), mirada = captura ? captura.mirada : null, resumenes = sola ? RESUMEN_WEB : RESUMEN;
+        manda({ paso: 'nota', ...nota, enlace: e ? { url: e.url, tipo: e.tipo } : null, fuente: sola ? 'web' : 'instagram', resumen: nota.corta ? resumenes[nota.corte] : falta.length ? (sola ? 'Tu página está bien armada. Quedan detalles para afinar.' : 'Tu perfil está bien armado. Quedan detalles para afinar.') : sola ? 'Tu página está muy bien armada.' : 'Tu perfil está muy bien armado. No encontramos nada urgente para arreglar.', falta });
         const f = await fotos, r = env.GEMINI_API_KEY || env.OPENROUTER_API_KEY ? await pedirIA(env, { sistema: instrucciones(), datos: datosParaIA(p, e, nota, falta, f.length), imagenes: f, sirve: (o) => !!(o.resumen && o.bio) }, pedir) : null;
         const t = r ? redactar(sinEnvios(r.o, [p.bio, e?.extracto, ...p.textos].join(' ')), falta) : null;
         manda({ paso: 'texto', conIA: !!r, ...(t ? { ...t, mirada: t.mirada || mirada } : { falta, mirada, ...deBase(rubroDe(p)) }) });
       };
       try {
+        if (sola) {
+          const e = await revisarEnlace(sola, pedir, true), host = new URL(sola).hostname.replace(/^www\./, '');
+          if (!e.abre || e.titulo === undefined) manda({ paso: 'no-abre', web: host });
+          else {
+            const p = { usuario: '', nombre: host, bio: e.desc || ((e.h1 || '').length > 12 ? e.h1 : e.titulo) || '', web: sola, textos: [] };
+            manda({ paso: 'perfil', usuario: '', nombre: host, bio: '', web: host });
+            await cierra(p, e, calificarWeb(e), []);
+          }
+          manda({ paso: 'fin' }); c.close(); return;
+        }
         if (captura) {
           const e = captura.web ? await revisarEnlace(captura.web, pedir) : null;
           await cierra(captura, e, calificarCaptura(captura, e, b.respuestas), []);

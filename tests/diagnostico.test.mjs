@@ -56,7 +56,7 @@ test('Con las respuestas, la IA escribe la bio aunque Meta no esté', async () =
   let visto = ''; const f = async (u, x) => { visto = x.body; return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ bio: 'Tortas por encargo\nMendoza', arreglos: { zona: 'Poné Mendoza.' } }) }] } }] }); };
   const { estado, l } = await pedir({ hace: 'Hago tortas por encargo en Mendoza', falta: ['zona', 'inventada'] }, { GEMINI_API_KEY: 'g', __fetch: f });
   assert.equal(estado, 200); assert.equal(l[0].bio, 'Tortas por encargo\nMendoza'); assert.deepEqual(l[0].falta, [{ k: 'zona', arreglo: 'Poné Mendoza.' }]); assert.match(visto, /tortas por encargo/); assert.doesNotMatch(visto, /inventada/);
-  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); const base = (await pedir({ hace: 'hago tortas en Salta.' }, {})).l[0]; assert.equal(base.conIA, false); assert.equal(base.bio, 'Hago tortas en Salta\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'); assert.match(base.publicacion.texto, /^✨ Hago tortas en Salta\.\n\n/);
+  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); const base = (await pedir({ hace: 'hago tortas en Salta.' }, {})).l[0]; assert.equal(base.conIA, false); assert.equal(base.bio, 'Hago tortas en Salta\n[Para quién o qué te distingue]\n📍 [Tu ciudad o envíos]\n👇 Escribinos y pedí precio'); assert.match(base.publicacion.texto, /^✨ Hago tortas en Salta\.\n\n/);
 });
 
 test('Si contesta el modelo liviano, se corrige la ortografía y nada más', async () => {
@@ -119,4 +119,13 @@ test('Con la captura leída, si después ninguna IA contesta sale una base propi
   const { l } = await pedir({ perfil: v, respuestas: {} }, { GEMINI_API_KEY: 'g', IA_CUBRE_MS: '10', __fetch: f });
   assert.equal(l[1].conIA, false); assert.match(l[1].bio, /^Cerámica hecha a mano\n\[/); assert.match(l[1].publicacion.texto, /📩/); assert.equal(l[1].mirada.texto, 'Se ven cálidas.');
   assert.match((await pedir({ perfil: { ...v, bio: '', nombre: 'Loza' }, respuestas: {} }, { GEMINI_API_KEY: 'g', IA_CUBRE_MS: '10', __fetch: f })).l[1].bio, /^\[Qué hacés/);
+});
+
+test('Con solo el link de la página, la lee y la puntúa en los cuatro pasos', async () => {
+  const html = '<html><head><title>Loza · Cerámica artesanal en Córdoba</title><meta name="viewport" content="width=device-width"><meta name="description" content="Piezas de cerámica hechas a mano en Córdoba, con envíos a todo el país."></head><body><h1>Cerámica hecha a mano</h1><p>' + 'Tazas y platos con envíos desde Córdoba. Desde $12.000. Escribinos para pedir. '.repeat(5) + '</p><a href="https://wa.me/549351">WhatsApp</a></body></html>';
+  const { estado, l } = await pedir({ web: 'loza.com' }, { __fetch: async () => new Response(html, { headers: { 'Content-Type': 'text/html' } }) });
+  assert.equal(estado, 200); const nota = l.find((x) => x.paso === 'nota'), t = l.find((x) => x.paso === 'texto');
+  assert.equal(nota.fuente, 'web'); assert.equal(nota.tramos.length, 4); assert.ok(nota.total >= 60, String(nota.total)); assert.equal(t.bio.split('\n').length, 4);
+  assert.equal((await pedir({ web: 'no es un link' }, {})).estado, 400);
+  const caida = await pedir({ web: 'caida.com' }, { __fetch: async () => new Response('', { status: 500 }) }); assert.equal(caida.l[0].paso, 'no-abre');
 });

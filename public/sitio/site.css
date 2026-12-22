@@ -97,7 +97,7 @@ html:not(.con-js) :is(.nombre,.metodo,.mundo-paso){height:auto}html:not(.con-js)
 .hoja{padding:72px 20px}.hoja>*{max-width:var(--m-ancho);margin-inline:auto}.hoja .titulo,.cierre .titulo{font-size:clamp(42px,12.4vw,88px)}.hoja-cab{display:grid;justify-items:start;gap:14px;margin-bottom:28px!important}.hoja .bajada{max-width:32em;font-size:19px}.dos{display:grid;gap:28px}.que-texto{display:grid;gap:18px;align-content:start;justify-items:start}
 .hoja[data-tono=dia]+.hoja[data-tono=dia]{padding-top:20px}.mas,.ecuacion i{font:500 .72em/1 var(--font-texto)!important;letter-spacing:0}
 .pagina>.hoja[data-tono=lila],.pagina>.hoja[data-tono=lima],.pagina>.cierre{color:var(--sobre-color)}.pagina>[data-theme=noche]{color:var(--tinta)}
-.hoja>.bajada{max-width:var(--m-ancho);padding-right:max(0px,100% - 32em)}.primera{padding-top:104px}.primera>.bajada{margin-top:18px}
+.hoja>.bajada{max-width:var(--m-ancho);padding-right:max(0px,min(100%,var(--m-ancho)) - 32em)}.primera{padding-top:104px}.primera>.bajada{margin-top:18px}
 
 /* Portada */
 .portada .titulo{font-size:clamp(38px,10.6vw,78px)}.portada .bajada{font-size:clamp(17px,1.6vw,23px)}
