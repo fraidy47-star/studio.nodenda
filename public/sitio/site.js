@@ -16,9 +16,9 @@
     addEventListener('touchmove', function (e) { if (!T) return; var p = e.touches[0]; T.m = Math.max(T.m, Math.hypot(p.clientX - T.x, p.clientY - T.y)); }, { passive: true, capture: true });
     function falso() { return T && (T.iba || T.m > 10 || Math.abs(scrollY - T.sy) > 3); }
     addEventListener('touchend', function () { ut = performance.now(); }, { passive: true, capture: true });
-    addEventListener('mousedown', function (e) { if (T && performance.now() - ut < 700 && falso() && !(e.target.closest && e.target.closest('input[type=range]'))) e.preventDefault(); }, true);
+    addEventListener('mousedown', function (e) { if (T && performance.now() - ut < 700 && falso() && !(e.target.closest && e.target.closest('.mando-h')) && !(e.target.closest && e.target.closest('input[type=range]'))) e.preventDefault(); }, true);
     addEventListener('click', function (e) {
-      if (!T || performance.now() - ut > 700) return; var q = e.target.closest ? e.target : null, tarjeta = q && q.closest('.ficha') && !q.closest('.ficha-pie .enlace');
+      if (!T || performance.now() - ut > 700 || (e.target.closest && e.target.closest('.mando-h'))) return; var q = e.target.closest ? e.target : null, tarjeta = q && q.closest('.ficha') && !q.closest('.ficha-pie .enlace');
       if (falso() || tarjeta) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   })();
@@ -192,8 +192,38 @@
   function sitiosP() { if (quieto()) return; var h = MR.alto; pil.forEach(function (c) { if (c.p !== actual) return; var y = c.g.y - MR.y; if (y > h * 1.2 || y < -c.g.h * 2.2) return; var v = lim01((h * 0.7 - y) / (h * 1.25)).toFixed(3); if (v !== c.v) { c.v = v; c.e.style.setProperty('--av', v); } }); }
   PASOS.push(sitiosP);
 
-  /* manual: las hojas se dan vuelta al pasarlas */
-  $$('.hojas').forEach(function (c) { var F = $$('figure', c), pe = false; function gira() { pe = false; var b = c.getBoundingClientRect(); F.forEach(function (f) { var r = f.getBoundingClientRect(), v = Math.max(-1, Math.min(1, (r.left - b.left - 20) / r.width)); f.style.setProperty('--g', v.toFixed(3)); }); } if (quieto()) return; c.addEventListener('scroll', function () { if (!pe) { pe = true; requestAnimationFrame(gira); } }, { passive: true }); MR.alCambiar(gira); alMostrar.push(gira); gira(); });
+  /* manual: carrusel que avanza solo, se puede pausar y tiene flechas */
+  $$('.hojas').forEach(function (c) {
+    var F = $$('figure', c), n = F.length, i = 0, reloj = 0, fin = 0, pausa = quieto(), encima = false, visible = false;
+    var m = d.createElement('div'); m.className = 'mando-h';
+    m.innerHTML = '<button type="button" data-d="-1" aria-label="Hoja anterior">&#8592;</button><button type="button" class="mando-p"></button><button type="button" data-d="1" aria-label="Hoja siguiente">&#8594;</button><span></span>';
+    c.classList.add('carru'); c.parentNode.insertBefore(m, c.nextSibling);
+    var bp = m.querySelector('.mando-p'), cuenta = m.querySelector('span');
+    function pinta() { cuenta.textContent = (i + 1) + ' de ' + n; bp.textContent = pausa ? 'Reproducir' : 'Pausar'; }
+    function arranca() { clearInterval(reloj); reloj = 0; if (!pausa && !encima && visible) reloj = setInterval(function () { if (!d.hidden) ir(i + 1); }, 4500); }
+    function donde(k) { return F[k].offsetLeft - F[0].offsetLeft; }
+    var ultimo = 0; function ir(k) { var t = Date.now(), seguido = t - ultimo < 700; ultimo = t; i = (k + n) % n; c.scrollTo({ left: donde(i), behavior: quieto() || seguido ? 'auto' : 'smooth' }); pinta(); }
+    m.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; if (x === bp) { pausa = !pausa; pinta(); } else ir(i + +x.dataset.d); arranca(); });
+    c.addEventListener('scroll', function () { clearTimeout(fin); fin = setTimeout(function () { if (Date.now() - ultimo < 900) return; var x = c.scrollLeft, mejor = 0; F.forEach(function (f, k) { if (Math.abs(donde(k) - x) < Math.abs(donde(mejor) - x)) mejor = k; }); if (mejor !== i) { i = mejor; pinta(); } }, 140); }, { passive: true });
+    function frena(v) { encima = v; arranca(); }
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') frena(true); }); c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') frena(false); });
+    c.addEventListener('touchstart', function () { ultimo = 0; frena(true); }, { passive: true }); c.addEventListener('touchend', function () { frena(false); }, { passive: true }); c.addEventListener('touchcancel', function () { frena(false); }, { passive: true });
+    c.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(i + (e.key === 'ArrowRight' ? 1 : -1)); arranca(); } });
+    new IntersectionObserver(function (l) { visible = l[l.length - 1].isIntersecting; arranca(); }, { threshold: 0.35 }).observe(c);
+    MR.alCambiar(function () { c.scrollLeft = donde(i); }); pinta();
+  });
+  /* trabajos: cada tarjeta va cambiando de foto, de a una */
+  (function () {
+    var V = $$('.vista[data-fotos]'); if (!V.length || quieto()) return;
+    var cajas = V.map(function (a) { var img = a.querySelector('img'), s = d.createElement('span'); s.className = 'vista-fotos'; a.insertBefore(s, img); s.appendChild(img); img.classList.add('ve'); return { a: a, s: s, k: 0 }; });
+    var visible = false, turno = 0, cargadas = false;
+    function carga() { cargadas = true; cajas.forEach(function (c) { c.a.dataset.fotos.split(',').forEach(function (u) { var x = new Image(); x.alt = ''; if (u.slice(-1) === '*') { x.dataset.sin = '1'; u = u.slice(0, -1); } x.src = u; c.s.appendChild(x); }); }); }
+    new IntersectionObserver(function (l) { visible = l[l.length - 1].isIntersecting; if (visible && !cargadas) carga(); }, { rootMargin: '200px' }).observe(V[0].parentNode);
+    setInterval(function () {
+      if (!visible || d.hidden) return; var c = cajas[turno++ % cajas.length], L = c.s.children, sig = L[(c.k + 1) % L.length];
+      if (!sig.complete || !sig.naturalWidth) return; L[c.k].classList.remove('ve'); c.k = (c.k + 1) % L.length; sig.classList.add('ve'); c.a.classList.toggle('sin-marca', sig.dataset.sin === '1');
+    }, 1500);
+  })();
 
   /* ---------- Sitios web: el mismo sitio, de computadora a celular ---------- */
   (function () {
