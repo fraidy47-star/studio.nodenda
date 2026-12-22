@@ -281,7 +281,7 @@ export function ajustarBio(v) {
 const ENVIO = /\benv[ií](o|os|ás|amos|ar|e|es)\b|todo el país/i;
 function sinEnvios(o, dicho) {
   if (ENVIO.test(dicho)) return o;
-  const bio = String(o?.bio || '').replace(/\\n/g, '\n').split('\n').map((x) => (ENVIO.test(x) ? '[tu ciudad]' : x)).filter((x, i, l) => x !== '[tu ciudad]' || l.indexOf(x) === i).join('\n');
+  const bio = String(o?.bio || '').replace(/\\n/g, '\n').split('\n').map((x) => (ENVIO.test(x) ? '[tu ciudad]' : x)).filter((x, i, l) => x !== '[tu ciudad]' || (l.indexOf(x) === i && !l.some((y) => y !== x && y.includes(x)))).join('\n');
   const pub = o?.publicacion ? { gancho: ENVIO.test(o.publicacion.gancho) ? '' : o.publicacion.gancho, texto: String(o.publicacion.texto || '').split('\n').map((q) => q.split(/(?<=[.!?])\s+/).filter((x) => !ENVIO.test(x)).join(' ')).join('\n') } : null;
   return { ...o, bio, publicacion: pub };
 }
@@ -301,6 +301,7 @@ function redactar(o, falta) {
 }
 
 /** Si ninguna IA contesta: la misma frase de la persona, puesta en el orden que recomendamos. Los corchetes los completa ella. */
+const rubroDe = (p) => p.bio.split('\n').map((x) => x.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim()).find((x) => x.length > 8) || (nombreDiceAlgo(p.nombre, p.usuario) ? p.nombre : '[Qué hacés y para quién]');
 export function deBase(hace) {
   const f = hace.replace(/[\s.!]+$/, ''), F = f.charAt(0).toUpperCase() + f.slice(1);
   return { bio: ajustarBio(F.slice(0, 90) + '\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'), publicacion: { gancho: '[Tu producto o servicio más pedido]', texto: '✨ ' + F + '.\n\n👉 [Contá en una línea qué es, cuánto tarda y desde cuánto sale].\n\n📩 Escribinos por mensaje y te pasamos precio.' } };
@@ -387,7 +388,7 @@ export async function responderDiagnostico(request, env = {}) {
         manda({ paso: 'nota', ...nota, enlace: e ? { url: e.url, tipo: e.tipo } : null, resumen: nota.corta ? RESUMEN[nota.corte] : falta.length ? 'Tu perfil está bien armado. Quedan detalles para afinar.' : 'Tu perfil está muy bien armado. No encontramos nada urgente para arreglar.', falta });
         const f = await fotos, r = env.GEMINI_API_KEY || env.OPENROUTER_API_KEY ? await pedirIA(env, { sistema: instrucciones(), datos: datosParaIA(p, e, nota, falta, f.length), imagenes: f, sirve: (o) => !!(o.resumen && o.bio) }, pedir) : null;
         const t = r ? redactar(sinEnvios(r.o, [p.bio, e?.extracto, ...p.textos].join(' ')), falta) : null;
-        manda({ paso: 'texto', conIA: !!r, ...(t ? { ...t, mirada: t.mirada || mirada } : {}) });
+        manda({ paso: 'texto', conIA: !!r, ...(t ? { ...t, mirada: t.mirada || mirada } : { falta, mirada, ...deBase(rubroDe(p)) }) });
       };
       try {
         if (captura) {

@@ -121,7 +121,7 @@
   var DATO = $('.dg-firma').textContent;
   function sinIA() { $('.dg-b-escrito').hidden = $('[data-va=escrito]').hidden = true; W.avisar(); }
   function muestraTexto(o) {
-    if (!o.conIA && !o.bio) { sinIA(); return; } $('.dg-firma').textContent = o.conIA ? DATO : 'Ahora la inteligencia artificial no contesta, así que te dejamos una base nuestra con tu frase. Completá lo que está entre corchetes antes de publicar.'; if (o.resumen) $('.dg-resumen').textContent = R.resumen = o.resumen;
+    if (!o.conIA && !o.bio) { sinIA(); return; } $('.dg-firma').textContent = o.conIA ? DATO : 'Ahora la inteligencia artificial no contesta, así que te dejamos una base nuestra con tus datos. Completá lo que está entre corchetes antes de publicar.'; if (o.resumen) $('.dg-resumen').textContent = R.resumen = o.resumen;
     (o.falta || []).forEach(function (f) { var q = $('.dg-lista input[data-k="' + f.k + '"]'); if (q && f.arreglo) $('.dg-arreglo', q.parentNode).textContent = f.arreglo; });
     var p = $('.dg-publi'), m = $('.dg-mirada'), u = R.usuario || 'tunegocio'; $('.dg-bios').hidden = !o.bio; $('.dg-hoy').hidden = !P; $('.dg-hoy p').textContent = P && P.bio || 'Sin bio'; $('.dg-nueva p').textContent = o.bio || ''; p.hidden = !o.publicacion;
     if (o.publicacion) { $('.dg-post-c b').textContent = u; if (!R.usuario && !P) $('.dg-post-c .dg-foto').dataset.l = 'T'; $('.dg-placa').textContent = o.publicacion.gancho; $('.dg-texto').textContent = o.publicacion.texto; }
