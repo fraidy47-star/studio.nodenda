@@ -126,7 +126,7 @@ export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
     const e = j?.error || {};
     // 110 / 2207013: la cuenta no existe o no es de empresa ni creador. Otros errores (190 = token vencido) son nuestros.
     if (e.code === 110 || e.error_subcode === 2207013 || /cannot find user|not.*business/i.test(e.message || '')) return { encontrado: false };
-    console.warn('Instagram (Meta) no respondió bien:', r.status, e.code, e.error_subcode);
+    console.warn('Instagram (Meta) no respondió bien:', r.status, e.code, e.error_subcode, String(e.message || '').slice(0, 160));
     return null;
   }
   const medios = (bd.media?.data || []).filter((m) => m && m.timestamp);
