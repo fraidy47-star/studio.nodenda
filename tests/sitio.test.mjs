@@ -9,7 +9,7 @@ async function conServidor(env, fn) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   try { await fn(`http://127.0.0.1:${server.address().port}`); } finally { server.closeAllConnections?.(); await new Promise((r) => server.close(r)); }
 }
-const PAGINAS = { '/': 'inicio', '/servicios.html': 'servicios', '/branding.html': 'branding', '/sitios-web.html': 'sitios-web', '/tiendas.html': 'tiendas-online', '/contenido.html': 'contenido', '/trabajos.html': 'trabajos', '/nosotros.html': 'nosotros', '/diagnostico.html': 'diagnostico', '/contacto.html': 'contacto', '/privacidad.html': 'privacidad', '/terminos.html': 'terminos' };
+const PAGINAS = { '/': 'inicio', '/servicios.html': 'servicios', '/branding.html': 'branding', '/sitios-web.html': 'sitios-web', '/tiendas.html': 'tiendas-online', '/como-trabajamos.html': 'como-trabajamos', '/contenido.html': 'contenido', '/trabajos.html': 'trabajos', '/nosotros.html': 'nosotros', '/diagnostico.html': 'diagnostico', '/contacto.html': 'contacto', '/privacidad.html': 'privacidad', '/terminos.html': 'terminos' };
 
 test('Cada dirección trae su página, su título y su dirección canónica', async () => {
   await conServidor({}, async (base) => {
@@ -45,7 +45,7 @@ test('El sitio anterior ya no está: sus rutas y archivos responden 404', async 
 
 test('Las direcciones que Google tiene guardadas llevan a la página vigente', async () => {
   await conServidor({}, async (base) => {
-    for (const [ruta, destino] of Object.entries({ '/catalogos/': '/servicios', '/Catalogo': '/servicios', '/web': '/sitios-web', '/tiendas-online': '/tiendas', '/redes': '/contenido', '/como-trabajamos': '/nosotros', '/preguntas.html': '/contacto', '/auditoria': '/diagnostico' })) {
+    for (const [ruta, destino] of Object.entries({ '/catalogos/': '/servicios', '/Catalogo': '/servicios', '/web': '/sitios-web', '/tiendas-online': '/tiendas', '/redes': '/contenido', '/preguntas.html': '/contacto', '/auditoria': '/diagnostico' })) {
       const r = await fetch(base + ruta, { redirect: 'manual' }); assert.equal(r.status, 301, ruta); assert.equal(r.headers.get('location'), destino, ruta);
     }
   });

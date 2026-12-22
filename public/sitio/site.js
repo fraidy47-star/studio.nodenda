@@ -230,7 +230,8 @@
     var s = $('.demo-web'), a = $('.adapta', s), m = $('.adapta-marco', s), st = $('.adapta-sitio', s), r = $('input', s), toco = false;
     function medir() { var v = r.value / 100, e = v * v * (3 - 2 * v), W = 1180 + (356 - 1180) * e, H = 740 + (720 - 740) * e, k = Math.min(a.clientWidth / W, a.clientHeight / H); if (!a.clientWidth) return; m.style.width = W * k + 'px'; m.style.height = H * k + 'px'; m.style.borderRadius = 6 + 20 * e + 'px'; st.style.width = W + 'px'; st.style.height = H + 'px'; st.style.transform = 'scale(' + k + ')'; s.style.setProperty('--v', r.value); }
     r.addEventListener('input', function () { toco = true; medir(); }); MR.alCambiar(medir); medir();
-    new IntersectionObserver(function (e, io) { if (!e[0].isIntersecting || quieto()) return; io.disconnect(); var t0 = performance.now() + 500; (function va(t) { if (toco) return; var u = lim01((t - t0) / 2200); r.value = u * 100; medir(); if (u < 1) requestAnimationFrame(va); })(t0); }, { threshold: 0.6 }).observe(a);
+    var g = MR.geo(s), antes = -1;
+    PASOS.push(function () { if (actual !== 'sitios-web' || quieto() || g.h <= MR.alto * 1.5) return; var p = lim01((MR.y - g.y) / (g.h - MR.alto)), u = Math.round(lim01((p - 0.08) / 0.54) * 1000) / 10; if (u !== antes) { antes = u; r.value = u; medir(); } });
   })();
 
   /* ---------- Tiendas: una compra completa ---------- */

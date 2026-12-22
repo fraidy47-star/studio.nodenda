@@ -267,3 +267,21 @@ html:not(.con-js) .barra-menu{display:none!important}
   .hojas.carru figcaption{font-size:22px}.hojas.carru figcaption b{display:block;margin-bottom:10px;font:400 40px/1.05 var(--font-titulo)}
 }
 @media (prefers-reduced-motion:no-preference){.con-js .pila::after{content:"";display:block;height:90svh}}
+@media (prefers-reduced-motion:no-preference) and (min-height:501px){
+.con-js .demo-web{height:290svh;padding:0}
+.con-js .demo-fijo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:72px 20px 92px;box-sizing:border-box}
+.con-js .demo-fijo>*{width:100%;max-width:var(--m-ancho);margin:0 auto!important;box-sizing:border-box}
+.con-js .demo-fijo .titulo{font-size:clamp(34px,8.4vw,60px)}
+.con-js .demo-fijo .bajada{font-size:17px;line-height:1.35}
+.con-js .demo-fijo .hoja-cab{gap:10px}
+.con-js .demo-fijo .adapta{flex:1;height:auto;min-height:0;max-height:640px}
+.con-js .demo-fijo .mando{max-width:560px}
+}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference) and (min-height:501px){.con-js .demo-fijo{padding:64px var(--e-6) 32px}.con-js .demo-fijo .titulo{font-size:clamp(40px,4.4vw,72px)}}
+.como-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.como-uno{border-top:1px solid #0d2b2126;padding-top:24px;display:grid;gap:18px;align-content:start;justify-items:start}
+.como-uno ol{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:como}
+.como-uno li{counter-increment:como;display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:12px}
+.como-uno li::before{content:"0" counter(como);font:400 22px/1.1 var(--font-titulo);color:#0d2b2199;grid-row:span 2}
+.como-uno h3{font-size:20px}
+@media (min-width:861px){.como-lista{grid-template-columns:1fr 1fr;gap:64px 72px}}

@@ -29,7 +29,7 @@ const RUTAS_VIEJAS = {
   '/web': '/sitios-web', '/sitio-web': '/sitios-web', '/servicios/sitios-web': '/sitios-web',
   '/tienda': '/tiendas', '/tienda-online': '/tiendas', '/tiendas-online': '/tiendas', '/servicios/tiendas': '/tiendas',
   '/redes': '/contenido', '/contenido-redes': '/contenido', '/servicios/contenido': '/contenido', '/servicios/branding': '/branding',
-  '/como-trabajamos': '/nosotros', '/preguntas': '/contacto', '/auditoria': '/diagnostico', '/analisis': '/diagnostico'
+  '/preguntas': '/contacto', '/auditoria': '/diagnostico', '/analisis': '/diagnostico'
 };
 
 // Webs prototipo del estudio, cada una en su subdominio (en desarrollo: loza.localhost:8787).
