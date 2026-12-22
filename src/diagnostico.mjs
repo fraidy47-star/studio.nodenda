@@ -337,7 +337,7 @@ export function ajustarBio(v) {
 const ENVIO = /\benv[ií](o|os|ás|amos|ar|e|es)\b|todo el país/i;
 function sinEnvios(o, dicho) {
   if (ENVIO.test(dicho)) return o;
-  const bio = String(o?.bio || '').replace(/\\n/g, '\n').split('\n').map((x) => (ENVIO.test(x) ? '[tu ciudad]' : x)).filter((x, i, l) => x !== '[tu ciudad]' || (l.indexOf(x) === i && !l.some((y) => y !== x && y.includes(x)))).join('\n');
+  const bio = String(o?.bio || '').replace(/\\n/g, '\n').split('\n').map((x) => (ENVIO.test(x) ? '📍 [tu ciudad]' : x)).filter((x, i, l) => x !== '📍 [tu ciudad]' || (l.indexOf(x) === i && !l.some((y) => y !== x && y.includes('[tu ciudad]')))).join('\n');
   const pub = o?.publicacion ? { gancho: ENVIO.test(o.publicacion.gancho) ? '' : o.publicacion.gancho, texto: String(o.publicacion.texto || '').split('\n').map((q) => q.split(/(?<=[.!?])\s+/).filter((x) => !ENVIO.test(x)).join(' ')).join('\n') } : null;
   return { ...o, bio, publicacion: pub };
 }

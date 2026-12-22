@@ -81,7 +81,7 @@ test('Si nadie habló de envíos, la IA no los promete', async () => {
   const o = { bio: 'Ropa de bebé\nEnvíos a todo el país\nEscribinos', publicacion: { gancho: 'Ropa nueva', texto: 'Tenemos ropa de bebé. Hacemos envíos a todo el país. Escribinos.' } };
   const f = async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] });
   const sin = (await pedir({ hace: 'Vendo ropa de bebé', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0], con = (await pedir({ hace: 'Vendo ropa y hago envíos', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0];
-  assert.equal(sin.bio, 'Ropa de bebé\n[tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos. 📩'); assert.match(con.bio, /Envíos/); o.bio = 'Velas en [tu ciudad]\nEnvíos'; assert.equal((await pedir({ hace: 'Vendo velas', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0].bio, 'Velas en [tu ciudad]'); assert.match(con.publicacion.texto, /envíos/);
+  assert.equal(sin.bio, 'Ropa de bebé\n📍 [tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos. 📩'); assert.match(con.bio, /Envíos/); o.bio = 'Velas en [tu ciudad]\nEnvíos'; assert.equal((await pedir({ hace: 'Vendo velas', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0].bio, 'Velas en [tu ciudad]'); assert.match(con.publicacion.texto, /envíos/);
 });
 
 test('Si Gemini está saturado, contesta el respaldo o el reintento', async () => {
