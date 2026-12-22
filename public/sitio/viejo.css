@@ -1104,6 +1104,8 @@ html:not(.con-js) .barra-menu{display:none!important}
 .hojas.carru figcaption{font-size:22px}
 .hojas.carru figcaption b{display:block;margin-bottom:10px;font:400 40px/1.05 var(--font-titulo)}
 }
+@media (prefers-reduced-motion:no-preference){.con-js .pila::after{content:"";display:block;height:calc(var(--vh,1vh)*90)}
+}
 .dg{--ds:#f6f4fb;--dl:#e3deef;--dg:#50645b;--dv:#0d2b21;--df:#ff3d9e;--dr:18px;color:var(--dv)}
 .dg [hidden]{display:none!important}
 .dg .titulo{font-size:28px;font-size:clamp(28px,7.4vw,38px);line-height:1.1;letter-spacing:-.018em;outline:0}

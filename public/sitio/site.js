@@ -145,7 +145,7 @@
   function fichas() {
     if (actual !== 'inicio') return; var h = MR.alto; fic.forEach(function (c, i) {
       if (!c.x) return; if (quieto()) { c.x.ver(0.6); return; } var a = c.g.y - MR.y, s = fic[i + 1] ? fic[i + 1].g.y - MR.y : gPila.y + gPila.h - MR.y, cerca = a < h * 1.25 && s > h * 0.1; if (c.x.foco) c.x.foco(a < h * 0.7 && s > h * 0.42); if (!cerca) return;
-      c.x.ver(0.45 * lim01((h - a) / (h * 0.86)) + 0.55 * lim01((h * 1.05 - s) / (h * 0.82)));
+      c.x.ver(0.45 * lim01((h - a) / (h * 0.86)) + 0.55 * lim01((h * 1.05 - (fic[i + 1] ? s : s - h * 0.8)) / (h * 0.82)));
     });
   }
   PASOS.push(fichas); fichas();

@@ -266,3 +266,4 @@ html:not(.con-js) .barra-menu{display:none!important}
   .hojas.carru img{width:100%;height:auto}
   .hojas.carru figcaption{font-size:22px}.hojas.carru figcaption b{display:block;margin-bottom:10px;font:400 40px/1.05 var(--font-titulo)}
 }
+@media (prefers-reduced-motion:no-preference){.con-js .pila::after{content:"";display:block;height:90svh}}
