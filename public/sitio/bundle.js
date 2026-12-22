@@ -305,7 +305,7 @@
   function Recorrido(el, fn, o) {
     o = o || {}; var p = -1, vis = false, raf = 0, ult = 0, g = Marco.geo(el), caja = { top: 0, height: 0 };
     function cuadro(t) {
-      raf = 0; if (!vis) { ult = 0; return; } caja.top = g.y - Marco.y; caja.height = g.h; var d = clamp(-caja.top / Math.max(1, g.h - Marco.alto), 0, 1), k = 1 - Math.exp(-Math.min(64, ult ? t - ult : 16) / (tactil ? 130 : 130)), tope = Math.min(64, ult ? t - ult : 16) / 1500; ult = t;
+      raf = 0; if (!vis) { ult = 0; return; } caja.top = g.y - Marco.y; caja.height = g.h; var d = clamp(-caja.top / Math.max(1, g.h - Marco.alto), 0, 1), k = 1 - Math.exp(-Math.min(64, ult ? t - ult : 16) / (tactil ? 80 : 95)), tope = Math.min(64, ult ? t - ult : 16) / 950; ult = t;
       if (p < 0 || quieto() || o.directo || caja.top > Marco.alto || caja.top + caja.height < 0) p = d; else { p += clamp((d - p) * k, -tope, tope); if (Math.abs(d - p) < 0.0006) p = d; } fn(p, caja); if (p !== d) pedir(); else ult = 0;
     }
     function pedir() { if (!raf && vis) raf = requestAnimationFrame(cuadro); }

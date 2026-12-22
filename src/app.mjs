@@ -1,4 +1,5 @@
 import { esRutaEditor, manejarEditor } from './ediciones.mjs';
+import { responderDiagnostico } from './diagnostico.mjs';
 
 // Guardado en memoria, solo para desarrollo local (en Cloudflare usa el Durable Object).
 const datosEditor = new Map();
@@ -28,7 +29,7 @@ const RUTAS_VIEJAS = {
   '/web': '/sitios-web', '/sitio-web': '/sitios-web', '/servicios/sitios-web': '/sitios-web',
   '/tienda': '/tiendas', '/tienda-online': '/tiendas', '/tiendas-online': '/tiendas', '/servicios/tiendas': '/tiendas',
   '/redes': '/contenido', '/contenido-redes': '/contenido', '/servicios/contenido': '/contenido', '/servicios/branding': '/branding',
-  '/como-trabajamos': '/nosotros', '/preguntas': '/contacto', '/diagnostico': '/contacto'
+  '/como-trabajamos': '/nosotros', '/preguntas': '/contacto', '/auditoria': '/diagnostico', '/analisis': '/diagnostico'
 };
 
 // Webs prototipo del estudio, cada una en su subdominio (en desarrollo: loza.localhost:8787).
@@ -73,6 +74,7 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
     return respuestaJson({ error: 'No disponible.' }, 503);
   }
   if (pathname === '/api/salud' && method === 'GET') return respuestaJson({ ok: true, servicio: 'studio-nodenda' });
+  if (pathname === '/api/diagnostico') return responderDiagnostico(request, env);
   if (pathname.startsWith('/api/')) return respuestaJson({ error: 'No encontrado.' }, 404);
 
   // 2. Direcciones anteriores

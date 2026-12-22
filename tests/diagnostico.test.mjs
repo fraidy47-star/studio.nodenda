@@ -1,0 +1,53 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { responderDiagnostico, limpiarUsuario, limpiarWeb, tipoDeEnlace, nombreDiceAlgo, ajustarBio, resumir, calificar, prioridades } from '../src/diagnostico.mjs';
+
+const hace = (d) => new Date(Date.now() - d * 86400000).toISOString();
+const cuenta = (o = {}) => ({ username: 'loza', name: 'Loza', biography: 'Cerámica', website: 'https://linktr.ee/loza', followers_count: 1000, media_count: 40, media: { data: Array.from({ length: 12 }, (_, i) => ({ media_type: i % 4 ? 'IMAGE' : 'VIDEO', like_count: 12, comments_count: i % 3 ? 0 : 1, timestamp: hace(3 + i * 4), caption: 'Taza nueva', media_url: `https://cdn/${i}.jpg` })) }, ...o });
+let ip = 0;
+async function pedir(cuerpo, env, cabeza = {}) {
+  const r = await responderDiagnostico(new Request('https://nodenda.shop/api/diagnostico', { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'CF-Connecting-IP': `10.0.0.${++ip}`, ...cabeza } }), env);
+  const t = await r.text(); return { estado: r.status, l: t.trim().split('\n').map((x) => JSON.parse(x)) };
+}
+const meta = (b, estado = 200) => async (u) => (String(u).includes('graph.facebook.com') ? Response.json(b, { status: estado }) : new Response('<meta name="viewport" content="width=device-width">', { headers: { 'content-type': 'text/html' } }));
+const claves = { IG_ACCES_TOKEN: 't', IG_USER_ID: '123' };
+
+test('El usuario se entiende como lo peguen y las direcciones internas no se visitan', () => {
+  for (const x of ['@Loza.ok', 'https://www.instagram.com/loza.ok/?hl=es', 'instagram.com/loza.ok', ' loza.ok ']) assert.equal(limpiarUsuario(x), 'loza.ok', x);
+  for (const x of ['', 'a b)', 'x){id}', 'ñandú', 'a'.repeat(31)]) assert.equal(limpiarUsuario(x) === '' || limpiarUsuario(x) === 'a', true, x);
+  for (const x of ['http://127.0.0.1/', 'http://localhost', 'http://10.0.0.1:8080', 'http://a.internal', 'http://u:p@a.com', 'https://a.com:8443', 'file:///etc']) assert.equal(limpiarWeb(x), '', x);
+  assert.equal(limpiarWeb('nodenda.shop'), 'https://nodenda.shop/');
+  assert.deepEqual(['https://wa.me/54', 'https://linktr.ee/a', 'https://www.facebook.com/a', 'https://a.com.ar'].map(tipoDeEnlace), ['whatsapp', 'lista', 'red', 'web']);
+});
+
+test('La nota sale siempre de las mismas reglas y queda entre 0 y 100', () => {
+  const vacio = calificar(resumir({ username: 'x', media_count: 0, followers_count: 3 }), null); assert.equal(vacio.total, 0);
+  const lleno = resumir(cuenta({ name: 'Loza · Cerámica en Mendoza', biography: 'Cerámica de gres hecha a mano en Mendoza. Envíos a todo el país. Pedí por WhatsApp', website: 'https://loza.com.ar', media: { data: cuenta().media.data.map((m, i) => ({ ...m, timestamp: hace(i * 2), comments_count: 3, caption: 'Escribinos para reservar la tuya' })) } }));
+  const n = calificar(lleno, { tipo: 'web', abre: true, celular: true, whatsapp: true }); assert.equal(n.total, 100); assert.equal(prioridades(n).length, 0); assert.equal(n.corta, false);
+  const medio = calificar(resumir(cuenta()), { tipo: 'lista', abre: true, celular: true, whatsapp: false }); assert.ok(medio.total > 20 && medio.total < 80, String(medio.total));
+  for (const t of medio.tramos) { assert.ok(t.nota >= 0 && t.nota <= 100); for (const s of t.senales) assert.ok(s.pts <= s.de && s.t); }
+  assert.equal(prioridades(medio).length, 3); assert.equal(prioridades(medio)[0].tramo, medio.corte); assert.ok(['branding', 'sitios-web', 'tiendas-online', 'contenido'].includes(medio.servicio));
+  assert.equal(nombreDiceAlgo('Loza', 'loza.ok'), false); assert.equal(nombreDiceAlgo('Loza | Cerámica', 'loza.ok'), true);
+});
+
+test('Responde perfil, nota y texto, y sin IA el resultado sale igual', async () => {
+  const { estado, l } = await pedir({ usuario: '@loza' }, { ...claves, __fetch: meta({ business_discovery: cuenta() }) });
+  assert.equal(estado, 200); assert.deepEqual(l.map((x) => x.paso), ['perfil', 'nota', 'texto', 'fin']); assert.equal(l[0].seguidores, 1000); assert.equal(l[0].grilla.length, 9); assert.equal(l[2].conIA, false); assert.equal(l[1].falta.length, 3); assert.ok(l[1].falta.every((f) => f.arreglo));
+});
+
+test('Con IA usa lo que escribe, y si Gemini falla sigue con OpenRouter', async () => {
+  const o = { resumen: 'Bien.', bio: `${'Cerámica de gres hecha a mano '.repeat(3)}\nEnvíos a todo el país\nPedí por WhatsApp`, arreglos: {}, publicacion: { gancho: 'Hola', texto: 'Texto' }, mirada: { texto: 'Cálidas', colores: ['#aabbcc', 'javascript:1', '#112233'] } };
+  const base = meta({ business_discovery: cuenta() }), vistos = [];
+  const f = async (u, x) => { u = String(u); if (u.includes('generativelanguage')) { vistos.push('g'); assert.equal(x.headers['x-goog-api-key'], 'g'); return new Response('{}', { status: 503 }); } if (u.includes('openrouter')) { vistos.push('o'); return Response.json({ choices: [{ message: { content: '```json\n' + JSON.stringify(o) + '\n```' } }] }); } return base(u, x); };
+  const { l } = await pedir({ usuario: 'loza' }, { ...claves, GEMINI_API_KEY: 'g', OPENROUTER_API_KEY: 'o', __fetch: f });
+  assert.ok(vistos.includes('g') && vistos.includes('o')); const t = l.find((x) => x.paso === 'texto'); assert.equal(t.conIA, true); assert.ok([...t.bio].length <= 150 && t.bio.length > 20); assert.deepEqual(t.mirada.colores, []); assert.equal(t.falta.length, 3);
+  assert.equal([...ajustarBio('a'.repeat(400))].length, 150);
+});
+
+test('Cuenta personal, token vencido y pedidos de más se avisan con claridad', async () => {
+  assert.equal((await pedir({ usuario: 'persona' }, { ...claves, __fetch: meta({ error: { code: 110, error_subcode: 2207013 } }, 400) })).l[0].paso, 'no-encontrado');
+  assert.equal((await pedir({ usuario: 'loza' }, { ...claves, __fetch: meta({ error: { code: 190 } }, 400) })).l[0].paso, 'sin-meta');
+  assert.equal((await pedir({ usuario: 'loza' }, {})).l[0].paso, 'sin-meta');
+  assert.equal((await pedir({ usuario: '!!' }, claves)).estado, 400); assert.equal((await pedir({ usuario: 'loza' }, claves, { Origin: 'https://otro.com' })).estado, 403);
+  let e; for (let i = 0; i < 5; i++) e = (await pedir({ usuario: 'loza' }, {}, { 'CF-Connecting-IP': '9.9.9.9' })).estado; assert.equal(e, 429);
+});

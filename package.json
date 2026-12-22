@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/server.mjs",
-    "test": "npm run build && node --test tests/sitio.test.mjs",
+    "test": "npm run build && node --test tests/sitio.test.mjs tests/diagnostico.test.mjs",
     "cf:deploy": "npm run build && npx wrangler deploy",
     "cf:preview": "npm run build && npx wrangler preview"
   }

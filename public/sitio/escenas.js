@@ -72,7 +72,7 @@
       x.clearRect(0, 0, D.w, D.h); x.drawImage(F[f].m, 0, 0, D.w, D.h); if (!puesto) { puesto = true; el.innerHTML = ''; el.appendChild(c); }
     }
     function cuadro(t) {
-      raf = 0; if (!vis) { tt = 0; return; } if (pos === null) pos = meta; var q = quieto(), dt0 = Math.min(64, tt ? t - tt : 16), k = q ? 1 : 1 - Math.exp(-dt0 / 130), I = N.Inclinar(), s; tt = t; s = q ? 1 : dt0 / 1500; pos += Math.max(-s, Math.min(s, (meta - pos) * k)); if (Math.abs(meta - pos) < 0.002) pos = meta; ventana(); pinta(pos);
+      raf = 0; if (!vis) { tt = 0; return; } if (pos === null) pos = meta; var q = quieto(), dt0 = Math.min(64, tt ? t - tt : 16), k = q ? 1 : 1 - Math.exp(-dt0 / 85), I = N.Inclinar(), s; tt = t; s = q ? 1 : dt0 / 950; pos += Math.max(-s, Math.min(s, (meta - pos) * k)); if (Math.abs(meta - pos) < 0.002) pos = meta; ventana(); pinta(pos);
       if (!q) { s = 'perspective(900px) rotateY(' + (I.x * 9).toFixed(1) + 'deg) rotateX(' + (-I.y * 6).toFixed(1) + 'deg)'; if (s !== ti) { ti = s; c.style.transform = s; } }
       if (pos !== meta || (!q && I.sensor && foco)) raf = requestAnimationFrame(cuadro); else tt = 0;
     }
@@ -95,7 +95,7 @@
       if (D.avance) { var a = D.avance(p); corren.forEach(function (c) { var s = 'translate3d(0,' + (a * c.re).toFixed(2) + '%,0)'; if (s !== c.s) { c.s = s; c.e.style.transform = s; } }); }
     }
     function cuadro(t) {
-      raf = 0; if (!vis) { tt = 0; return; } Nivel.cuadro(t); var q = quieto(), dt = Math.min(64, tt ? t - tt : 16), f = dt / 16.7; tt = t; if (pos === null) pos = meta; var tp = q ? 1 : dt / 1500; pos += Math.max(-tp, Math.min(tp, (meta - pos) * (q ? 1 : 1 - Math.exp(-dt / (tactil ? 75 : 110))))); if (Math.abs(meta - pos) < 0.0004) pos = meta;
+      raf = 0; if (!vis) { tt = 0; return; } Nivel.cuadro(t); var q = quieto(), dt = Math.min(64, tt ? t - tt : 16), f = dt / 16.7; tt = t; if (pos === null) pos = meta; var tp = q ? 1 : dt / 950; pos += Math.max(-tp, Math.min(tp, (meta - pos) * (q ? 1 : 1 - Math.exp(-dt / (tactil ? 75 : 110))))); if (Math.abs(meta - pos) < 0.0004) pos = meta;
       if (!arr) { gx += vg * f; vg *= Math.pow(0.94, f); gx *= Math.pow(0.975, f); } pinta(t); if (pos !== meta || arr || Math.abs(vg) > 0.02 || Math.abs(gx) > 0.2 || (!q && foco && Nivel.n > 0)) raf = requestAnimationFrame(cuadro); else tt = 0;
     }
     function pedir() { if (!raf && vis) raf = requestAnimationFrame(cuadro); }
