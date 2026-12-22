@@ -1,7 +1,8 @@
 // Pedidos a la IA: primero Gemini; si tarda o falla, OpenRouter. Las claves viven solo como secretos del Worker
 // (GEMINI_API_KEY y OPENROUTER_API_KEY). Sin claves devuelve null y el diagnóstico sale igual, con las reglas del estudio.
 const MODELOS_GEMINI = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
-const MODELOS_OPENROUTER = ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-super-vl:free', 'openrouter/free'];
+const CON_FOTOS = ['google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free', 'nvidia/nemotron-3.5-super-vl:free', 'openrouter/free'];
+const SOLO_TEXTO = ['z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free', 'openrouter/free'];
 
 const aviso = (...a) => console.warn('IA:', ...a.map((x) => String(x ?? '').slice(0, 160)));
 
@@ -62,7 +63,8 @@ async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
   const cubre = Number(env.IA_CUBRE_MS) || (imagenes.length ? 6500 : 4000);
   const a = (async () => { for (const m of buenos) { const r = await uno(m); if (r) return r; } return null; })();
   let reloj;
-  const b = Promise.race([a, new Promise((r) => { reloj = setTimeout(() => r(null), cubre); })]).then((x) => { clearTimeout(reloj); return x || uno(liviano); });
+  const b = Promise.race([a, new Promise((r) => { reloj = setTimeout(() => r(null), cubre); })]).then((x) => { clearTimeout(reloj); return x || uno(liviano); })
+    .then(async (x) => { if (x || hasta - Date.now() < 6000) return x; await new Promise((r) => setTimeout(r, Number(env.IA_CUBRE_MS) || 1500)); return uno(liviano); }); // la saturación suele durar segundos
   return Promise.any([a, b].map((q) => q.then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);
 }
 
@@ -93,31 +95,37 @@ async function openrouter(env, sistema, datos, imagenes, sirve, hasta, pedir) {
   const clave = String(env.OPENROUTER_API_KEY || '').trim();
   if (!clave) return null;
   const propios = String(env.OPENROUTER_MODELOS || '').split(',').map((x) => x.trim()).filter(Boolean);
-  for (const modelo of propios.length ? propios : MODELOS_OPENROUTER) {
-    const queda = hasta - Date.now();
-    if (queda < 2500) break;
-    try {
-      const r = await pedir('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: modelo, temperature: 0.35, max_tokens: 6000, reasoning: { effort: 'low', exclude: true }, response_format: { type: 'json_object' },
-          messages: [{ role: 'system', content: sistema }, { role: 'user', content: [{ type: 'text', text: datos }, ...imagenes.map((i) => ({ type: 'image_url', image_url: { url: `data:${i.tipo};base64,${i.datos}` } }))] }]
-        }),
-        signal: AbortSignal.timeout(Math.min(queda, 22000))
-      });
-      const j = await r.json().catch(() => null);
-      if (!r.ok) { aviso(modelo, r.status, j?.error?.message); continue; }
-      const o = leerJSON(j?.choices?.[0]?.message?.content);
-      if (o && sirve(o)) return { o, fuente: 'openrouter' };
-      aviso(modelo, 'respuesta incompleta', j?.choices?.[0]?.finish_reason);
-    } catch (e) { aviso(modelo, e?.message || e); }
+  const lista = propios.length ? propios : imagenes.length ? CON_FOTOS : SOLO_TEXTO;
+  // De a dos a la vez: los gratuitos se saturan seguido y así no se suman las esperas.
+  for (let i = 0; i < lista.length && hasta - Date.now() > 2500; i += 2) {
+    const r = await Promise.any(lista.slice(i, i + 2).map((m) => openrouterUno(m, clave, sistema, datos, imagenes, sirve, hasta, pedir).then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);
+    if (r) return r;
   }
   return null;
 }
 
-/** Devuelve { o, fuente } o null. OpenRouter arranca solo si Gemini falla o pasa de `espera` ms: así no se gastan dos cupos por consulta. */
-export async function pedirIA(env, { sistema, datos, imagenes = [], sirve = () => true, tope = 38000, espera = 9000 }, pedir = fetch) {
+async function openrouterUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, pedir) {
+  try {
+    const r = await pedir('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: modelo, temperature: 0.35, max_tokens: 6000, reasoning: { effort: 'low', exclude: true }, response_format: { type: 'json_object' },
+        messages: [{ role: 'system', content: sistema }, { role: 'user', content: imagenes.length ? [{ type: 'text', text: datos }, ...imagenes.map((i) => ({ type: 'image_url', image_url: { url: `data:${i.tipo};base64,${i.datos}` } }))] : datos }]
+      }),
+      signal: AbortSignal.timeout(Math.max(1, hasta - Date.now()))
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || j?.error) { aviso(modelo, r.status, j?.error?.message); return null; }
+    const o = leerJSON(j?.choices?.[0]?.message?.content);
+    if (o && sirve(o)) return { o, fuente: 'openrouter' };
+    aviso(modelo, 'respuesta incompleta', j?.choices?.[0]?.finish_reason, j?.choices?.[0]?.message?.content);
+  } catch (e) { aviso(modelo, e?.message || e); }
+  return null;
+}
+
+/** Devuelve { o, fuente } o null. OpenRouter arranca solo si Gemini pasa de `espera` ms o falla: así no se gastan dos cupos por consulta. */
+export async function pedirIA(env, { sistema, datos, imagenes = [], sirve = () => true, tope = 24000, espera = 6000 }, pedir = fetch) {
   const hasta = Date.now() + tope;
   let reloj;
   const g = gemini(env, sistema, datos, imagenes, sirve, hasta, pedir);

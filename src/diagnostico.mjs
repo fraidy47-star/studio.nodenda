@@ -260,13 +260,19 @@ function redactar(o, falta) {
   };
 }
 
+/** Si ninguna IA contesta: la misma frase de la persona, puesta en el orden que recomendamos. Los corchetes los completa ella. */
+export function deBase(hace) {
+  const f = hace.replace(/[\s.!]+$/, ''), F = f.charAt(0).toUpperCase() + f.slice(1);
+  return { bio: ajustarBio(F.slice(0, 90) + '\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'), publicacion: { gancho: '[Tu producto o servicio más pedido]', texto: F + '. Este es uno de los trabajos que más nos piden: [contá en una línea qué es, cuánto tarda y desde cuánto sale]. Si querés uno, escribinos por mensaje y te pasamos precio.' } };
+}
+
 /** Sin acceso al perfil: con lo que la persona contó, la IA escribe la bio, la publicación y los arreglos. */
 async function porRespuestas(b, env, pedir) {
   const hace = texto(b.hace, 160), falta = (Array.isArray(b.falta) ? b.falta : []).filter((k) => Object.hasOwn(ARREGLOS, k)).slice(0, 3).map((k) => ({ k, arreglo: ARREGLOS[k] }));
   if (hace.length < 4) return json({ error: 'Contanos en una frase qué hacés.' }, 400);
   const datos = ['<perfil>', `lo que hace, contado por la persona dueña: ${hace}`, '</perfil>', '', aResolver(falta), 'Fotos adjuntas: ninguna. No viste el perfil: no digas que lo viste.'].join('\n');
   const r = await pedirIA(env, { sistema: instrucciones(), datos, sirve: (o) => !!o.bio }, pedir);
-  return json(r ? { paso: 'texto', conIA: true, ...redactar(sinEnvios(r.o, hace), falta), resumen: '', mirada: null } : { paso: 'texto', conIA: false });
+  return json(r ? { paso: 'texto', conIA: true, ...redactar(sinEnvios(r.o, hace), falta), resumen: '', mirada: null } : { paso: 'texto', conIA: false, falta, ...deBase(hace) });
 }
 
 /** Responde de a renglones (un JSON por renglón): el perfil aparece apenas llega de Meta y el resto se va sumando. */

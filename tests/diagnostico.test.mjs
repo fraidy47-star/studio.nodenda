@@ -56,7 +56,7 @@ test('Con las respuestas, la IA escribe la bio aunque Meta no esté', async () =
   let visto = ''; const f = async (u, x) => { visto = x.body; return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ bio: 'Tortas por encargo\nMendoza', arreglos: { zona: 'Poné Mendoza.' } }) }] } }] }); };
   const { estado, l } = await pedir({ hace: 'Hago tortas por encargo en Mendoza', falta: ['zona', 'inventada'] }, { GEMINI_API_KEY: 'g', __fetch: f });
   assert.equal(estado, 200); assert.equal(l[0].bio, 'Tortas por encargo\nMendoza'); assert.deepEqual(l[0].falta, [{ k: 'zona', arreglo: 'Poné Mendoza.' }]); assert.match(visto, /tortas por encargo/); assert.doesNotMatch(visto, /inventada/);
-  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); assert.equal((await pedir({ hace: 'Hago tortas' }, {})).l[0].conIA, false);
+  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); const base = (await pedir({ hace: 'hago tortas en Salta.' }, {})).l[0]; assert.equal(base.conIA, false); assert.equal(base.bio, 'Hago tortas en Salta\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'); assert.match(base.publicacion.texto, /^Hago tortas en Salta\. /);
 });
 
 test('Si contesta el modelo liviano, se corrige la ortografía y nada más', async () => {
@@ -82,4 +82,10 @@ test('Si nadie habló de envíos, la IA no los promete', async () => {
   const f = async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] });
   const sin = (await pedir({ hace: 'Vendo ropa de bebé', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0], con = (await pedir({ hace: 'Vendo ropa y hago envíos', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0];
   assert.equal(sin.bio, 'Ropa de bebé\n[tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos.'); assert.match(con.bio, /Envíos/); assert.match(con.publicacion.texto, /envíos/);
+});
+
+test('Si Gemini está saturado, contesta el respaldo o el reintento', async () => {
+  let g = 0; const f = async (u, x) => String(u).includes('googleapis') ? (g++, Response.json({}, { status: 503 })) : JSON.parse(x.body).model.startsWith('z-ai') ? Response.json({ error: { message: 'lleno' } }, { status: 429 }) : Response.json({ choices: [{ message: { content: '{"bio":"Tortas de respaldo"}' } }] });
+  const env = { GEMINI_API_KEY: 'g', OPENROUTER_API_KEY: 'o', IA_CUBRE_MS: '20', __fetch: f }, { l } = await pedir({ hace: 'Hago tortas', falta: [] }, env);
+  assert.equal(l[0].bio, 'Tortas de respaldo'); assert.equal(l[0].conIA, true); assert.equal(g, 3);
 });
