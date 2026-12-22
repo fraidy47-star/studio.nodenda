@@ -425,7 +425,7 @@ export async function responderDiagnostico(request, env = {}) {
     instagram ? leerInstagram(instagram, env, env.__fetch || fetch) : null
   ]);
   let reco = recomendarPorReglas({ dolor, web, chequeo });
-  let ia = null;
+  let ia = null, fuente = '';
   const delPerfil = (env.GEMINI_API_KEY || env.OPENROUTER_API_KEY || env.AI || env.__ai) && cuenta?.imagenes?.length ? await imagenesParaIA(cuenta.imagenes, env.__fetch || fetch) : [];
 
   if (env.GEMINI_API_KEY || env.OPENROUTER_API_KEY || env.AI || env.__ai) {
@@ -449,10 +449,10 @@ export async function responderDiagnostico(request, env = {}) {
       contents: [{ role: 'user', parts: [{ text: (datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '')) }, ...capturas, ...delPerfil] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
     }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } });
-    let salida = r.texto;
+    let salida = r.texto; fuente = salida ? 'ia1' : '';
     // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
-    if (!salida) salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch);
-    if (!salida && (env.__ai || env.AI)) salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]);
+    if (!salida) { salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch); if (salida) fuente = 'ia2'; }
+    if (!salida && (env.__ai || env.AI)) { salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]); if (salida) fuente = 'ia3'; }
     if (salida) {
       try { ia = JSON.parse(String(salida).replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch { ia = null; }
     }
@@ -469,7 +469,9 @@ export async function responderDiagnostico(request, env = {}) {
   const publicacion = {
     titulo: texto(pi.titulo, 60) || reglas.publicacion.titulo,
     bajada: texto(pi.bajada, 110) || reglas.publicacion.bajada,
-    copy: String(pi.copy || '').trim().slice(0, 900) || reglas.publicacion.copy,
+    // si la IA armó el post pero no el texto, el texto sale de lo que ella escribió (no de las reglas), para que no se contradigan
+    copy: String(pi.copy || pi.descripcion || pi.caption || pi.texto || '').trim().slice(0, 900) ||
+      (texto(pi.titulo, 60) ? '✨ ' + texto(pi.titulo, 60) + '\n\n' + (texto(pi.bajada, 110) || '') + '\n\n📩 ' + (texto(pi.cta, 32) || 'Escribinos') + ' por DM o WhatsApp.\n\n' + (reglas.publicacion.copy.match(/#\S+/g) || []).join(' ') : reglas.publicacion.copy),
     escena: texto(pi.escena, 300) || reglas.publicacion.escena,
     etiqueta: texto(pi.etiqueta, 20).toUpperCase() || reglas.publicacion.etiqueta,
     cta: texto(pi.cta, 32) || reglas.publicacion.cta,
@@ -480,7 +482,7 @@ export async function responderDiagnostico(request, env = {}) {
   return json({
     ok: true,
     instagram, web,
-    conIA: !!ia,
+    conIA: !!ia, fuente: ia ? fuente : 'reglas',
     puntaje: (() => { const n = Math.round(Number(ia?.puntaje)); if (n >= 0 && n <= 100) return n; return puntajePorReglas(web, chequeo, instagram, cuenta); })(),
     instagramAnalisis: analisisInstagram(cuenta, capturas.length, ia?.instagram),
     instagramEncontrado: cuenta ? cuenta.encontrado : null,
