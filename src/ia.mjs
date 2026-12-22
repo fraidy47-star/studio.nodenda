@@ -56,27 +56,36 @@ async function repasar(o, clave, modelo, hasta, pedir) {
 async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
   const clave = String(env.GEMINI_API_KEY || '').trim();
   if (!clave) return null;
-  for (const modelo of env.GEMINI_MODELO ? [env.GEMINI_MODELO, ...MODELOS_GEMINI] : MODELOS_GEMINI) {
-    const queda = hasta - Date.now();
-    if (queda < 2500) break;
-    try {
-      const r = await pedir(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sistema }] },
-          contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
-          generationConfig: { temperature: 0.35, maxOutputTokens: 6000, responseMimeType: 'application/json' }
-        }),
-        signal: AbortSignal.timeout(Math.min(queda, 22000))
-      });
-      const j = await r.json().catch(() => null);
-      if (!r.ok) { aviso(modelo, r.status, j?.error?.message); continue; }
-      const o = leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join(''));
-      if (o && sirve(o)) return { o: modelo === MODELOS_GEMINI.at(-1) ? await repasar(o, clave, modelo, hasta, pedir) : o, fuente: 'gemini' };
-      aviso(modelo, 'respuesta incompleta', j?.candidates?.[0]?.finishReason);
-    } catch (e) { aviso(modelo, e?.message || e); }
-  }
+  const [liviano, ...resto] = [...MODELOS_GEMINI].reverse(), buenos = [env.GEMINI_MODELO, ...resto.reverse()].filter(Boolean);
+  const uno = (m) => geminiUno(m, clave, sistema, datos, imagenes, sirve, hasta, pedir);
+  // El principal a veces queda colgado o saturado: el liviano arranca cuando falla o a los `cubre` ms, y gana el primero que conteste bien.
+  const cubre = Number(env.IA_CUBRE_MS) || (imagenes.length ? 6500 : 4000);
+  const a = (async () => { for (const m of buenos) { const r = await uno(m); if (r) return r; } return null; })();
+  let reloj;
+  const b = Promise.race([a, new Promise((r) => { reloj = setTimeout(() => r(null), cubre); })]).then((x) => { clearTimeout(reloj); return x || uno(liviano); });
+  return Promise.any([a, b].map((q) => q.then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);
+}
+
+async function geminiUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, pedir) {
+  const queda = hasta - Date.now();
+  if (queda < 2500) return null;
+  try {
+    const r = await pedir(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sistema }] },
+        contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
+        generationConfig: { temperature: 0.35, maxOutputTokens: 6000, responseMimeType: 'application/json' }
+      }),
+      signal: AbortSignal.timeout(Math.min(queda, 22000))
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) { aviso(modelo, r.status, j?.error?.message); return null; }
+    const o = leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join(''));
+    if (o && sirve(o)) return { o: modelo === MODELOS_GEMINI.at(-1) ? await repasar(o, clave, modelo, hasta, pedir) : o, fuente: 'gemini' };
+    aviso(modelo, 'respuesta incompleta', j?.candidates?.[0]?.finishReason);
+  } catch (e) { aviso(modelo, e?.message || e); }
   return null;
 }
 

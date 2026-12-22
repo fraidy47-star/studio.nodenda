@@ -70,3 +70,9 @@ test('Si contesta el modelo liviano, se corrige la ortografía y nada más', asy
   assert.deepEqual(usados, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-flash-lite-latest']);
   assert.equal(l[0].bio, 'Peluquería canina\nRosario y alrededores\nPedinos turno'); assert.equal(l[0].falta[0].arreglo, 'Poné Rosario en la bio.');
 });
+
+test('Si el modelo principal queda colgado, el liviano contesta sin esperarlo', async () => {
+  const f = (u, x) => String(u).includes('flash-latest') ? new Promise((_, no) => x.signal.addEventListener('abort', () => no(new Error('corte')))) : Promise.resolve(Response.json({ candidates: [{ content: { parts: [{ text: '{"bio":"Tortas"}' }] } }] }));
+  const t = Date.now(), { l } = await pedir({ hace: 'Hago tortas', falta: [] }, { GEMINI_API_KEY: 'g', IA_CUBRE_MS: '60', __fetch: f });
+  assert.equal(l[0].bio, 'Tortas'); assert.ok(Date.now() - t < 2000);
+});
