@@ -2,7 +2,8 @@
 // Sin clave, responde 503 y el sitio sigue con el Nodo de siempre (respuestas armadas en js/sitio.js).
 
 // Si un modelo está saturado (503), con límite (429) o no existe (404), se prueba el siguiente.
-const MODELOS = ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+// Solo alias vigentes: los modelos 2.0 y 2.5 dan 404 desde dic-2026.
+const MODELOS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 const MAX_PREGUNTA = 300;
 const MAX_CONTEXTO = 14000;
 const MAX_HISTORIAL = 6;

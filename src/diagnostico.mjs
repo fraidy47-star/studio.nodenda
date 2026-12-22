@@ -181,21 +181,21 @@ export async function pedirOpenRouter(env, sistema, datos, imagenes = [], fetchF
   const lista = String(env.OPENROUTER_MODELOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   const contenido = [{ type: 'text', text: datos },
     ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
-  const hasta = Date.now() + 30000;
+  const hasta = Date.now() + 42000;
   for (const modelo of lista.length ? lista : MODELOS_OR) {
     if (Date.now() > hasta - 3000) break;
     try {
       const r = await fetchFn('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://nodenda.shop', 'X-OpenRouter-Title': 'Studio Nodenda' },
-        body: JSON.stringify({ model: modelo, messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], temperature: 0.7, max_tokens: 4000, response_format: { type: 'json_object' } }),
+        body: JSON.stringify({ model: modelo, messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], temperature: 0.7, max_tokens: 8000, reasoning: { effort: 'low', exclude: true }, response_format: { type: 'json_object' } }),
         signal: AbortSignal.timeout(Math.max(3000, hasta - Date.now()))
       });
       const j = await r.json().catch(() => null);
       if (!r.ok) { console.warn('OpenRouter', modelo, 'respondió', r.status, j?.error?.message?.slice?.(0, 160)); continue; }
       const t = String(j?.choices?.[0]?.message?.content || '').trim();
-      if (t && /"creativo"/.test(t)) return t;
-      console.warn('OpenRouter', modelo, 'respuesta vacía o incompleta');
+      if (t && leerJSONIA(t)?.creativo) return t;
+      console.warn('OpenRouter', modelo, 'respuesta vacía o incompleta', j?.choices?.[0]?.finish_reason, t.slice(0, 200));
     } catch (e) { console.warn('OpenRouter', modelo, 'falló:', String(e?.message || e).slice(0, 160)); }
   }
   return null;
@@ -218,7 +218,7 @@ export async function pedirIACloudflare(env, sistema, datos, imagenes = []) {
   const contenido = [{ type: 'text', text: datos + '\nRespondé solo con el JSON, sin texto antes ni después.' },
     ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
   try {
-    const r = await Promise.race([new Promise((_, no) => setTimeout(() => no(new Error('tardó demasiado')), 25000)), ai.run(MODELO_CF, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], max_tokens: 3000, temperature: 0.6 })]);
+    const r = await Promise.race([new Promise((_, no) => setTimeout(() => no(new Error('tardó demasiado')), 40000)), ai.run(MODELO_CF, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], max_tokens: 3000, temperature: 0.6 })]);
     const t = typeof r?.response === 'string' ? r.response : (r?.response ? JSON.stringify(r.response) : '');
     if (!t) console.warn('IA de Cloudflare: respuesta vacía');
     return t || null;
@@ -469,15 +469,20 @@ export async function responderDiagnostico(request, env = {}) {
         'El post le habla al cliente final del negocio, no al dueño. Adaptalo al tipo de negocio: una barbería, peluquería o centro de estética ofrece servicios (corte, estilo, turnos o atención), no pedidos ni envíos; un profesional ofrece consultas; una tienda vende productos. Nunca uses una idea que no corresponda al rubro.',
         'No inventes datos de su cuenta de Instagram ni resultados. No prometas ventas.'
       ].join('\n');
-    const r = !env.GEMINI_API_KEY ? {} : await pedirGemini(env, {
+    datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '');
+    const imagenes = [...capturas, ...delPerfil];
+    const sirve = (t) => !!leerJSONIA(t)?.creativo;
+    // Las tres IAs gratis corren a la vez y gana la primera respuesta completa: así un cupo agotado o un modelo lento no frena el diagnóstico.
+    const intentos = [];
+    if (env.GEMINI_API_KEY) intentos.push(pedirGemini(env, {
       systemInstruction: { parts: [{ text: sistema }] },
-      contents: [{ role: 'user', parts: [{ text: (datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '')) }, ...capturas, ...delPerfil] }],
+      contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
-    }, (t) => !!leerJSONIA(t)?.creativo, 35000);
-    let salida = r.texto; fuente = salida ? 'ia1' : '';
-    // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
-    if (!salida) { salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch); if (salida) fuente = 'ia2'; }
-    if (!salida && (env.__ai || env.AI)) { salida = await pedirIACloudflare(env, sistema, datos, [...capturas, ...delPerfil]); if (salida) fuente = 'ia3'; }
+    }, sirve, 40000).then((r) => (r.texto ? { t: r.texto, f: 'ia1' } : null)));
+    if (env.OPENROUTER_API_KEY) intentos.push(pedirOpenRouter(env, sistema, datos, imagenes, env.__fetch || fetch).then((t) => (t ? { t, f: 'ia2' } : null)));
+    if (env.__ai || env.AI) intentos.push(pedirIACloudflare(env, sistema, datos, imagenes).then((t) => (t && sirve(t) ? { t, f: 'ia3' } : null)));
+    const gana = await Promise.any(intentos.map((p) => p.then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);
+    let salida = gana?.t || null; fuente = gana?.f || '';
     if (salida) {
       ia = leerJSONIA(salida);
     }
