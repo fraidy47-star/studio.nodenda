@@ -48,7 +48,7 @@
         '<p class="dg-ayuda">Si querés, sumá hasta 3 fotos de referencia: una captura de tu perfil de Instagram, tus productos, tu logo, tu local o lo que quieras que veamos. Con una captura de tu perfil también analizamos tu cuenta. Si no, seguí sin fotos.</p>' +
         '<label class="dg-subir"><input type="file" accept="image/*" multiple><span>+ Subir fotos</span></label><div class="dg-previas"></div></fieldset>' +
       '<p class="dg-aviso" role="status"></p>' +
-      '<div class="dg-botones"><button type="button" class="boton dg-atras" hidden>← Atrás</button><button type="submit" class="boton lleno dg-seguir">Siguiente →</button></div>' +
+      '<div class="dg-botones"><button type="button" class="boton dg-atras" hidden>← Atrás</button><button type="submit" class="boton lleno dg-seguir">Siguiente</button></div>' +
       '<p class="dg-legal">No guardamos estos datos: los usamos solo para armar tu diagnóstico. <a href="privacidad.html">Privacidad</a></p>' +
       '</form>';
     var f = raiz.querySelector('form');
@@ -70,7 +70,7 @@
     [].forEach.call(f.querySelectorAll('.dg-paso'), function (x) { x.hidden = +x.getAttribute('data-paso') !== n; });
     [].forEach.call(f.querySelectorAll('.dg-pasos li'), function (x) { var p = +x.getAttribute('data-p'); x.className = p < n ? 'hecho' : p === n ? 'activo' : ''; });
     f.querySelector('.dg-atras').hidden = n === 1;
-    f.querySelector('.dg-seguir').innerHTML = n === 3 ? 'Analizar mi marca →' : 'Siguiente →';
+    f.querySelector('.dg-seguir').innerHTML = n === 3 ? 'Analizar mi marca' : 'Siguiente';
     f.querySelector('.dg-aviso').textContent = '';
     var primero = f.querySelector('.dg-paso[data-paso="' + n + '"] input'); if (primero && n !== 3) primero.focus({ preventScroll: true });
   }
@@ -401,7 +401,7 @@
       '<section class="dgr-bloque" id="dgr-4">' + paso(vistos.length || arroba() ? '4' : '3', '3 mejoras para empezar hoy', 'Las podés hacer vos, sin contratar nada.') + '<ol class="dgr-mejoras">' + d.mejoras.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="dgr-bloque dgr-plan" id="dgr-5">' + paso(vistos.length || arroba() ? '5' : '4', 'El plan que te recomendamos', R.porque ? esc(R.porque) : 'Es el que mejor resuelve lo que nos contaste.') +
         '<div class="dgr-plan-caja"><div><p class="dgr-mono">' + esc(R.servicioNombre) + '</p><h3>' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h3><p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado · pago único</small></p><p class="dgr-mono">' + (R.servicio === 'redes' ? 'Pago total por adelantado, por transferencia' : '50% para empezar y 50% al terminar, por transferencia') + '</p></div>' +
-        '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan →</button>' +
+        '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan</button>' +
         '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Consultar por WhatsApp</a></div></div>' +
         '<p class="dg-legal"><button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>' +
       '</div>' +
@@ -432,7 +432,7 @@
       '</div>' +
       '<section class="dg-card dg-reco"><p class="dg-rotulo"><span>Lo que te recomendamos</span></p><h2>' + esc(R.servicioNombre) + ' · ' + esc(R.planNombre) + (R.adicional ? ' <i>+</i> ' + esc(R.adicionalNombre) : '') + '</h2>' +
         (R.porque ? '<p>' + esc(R.porque) + '</p>' : '') + '<p class="dg-total"><b>' + pesos(R.total) + '</b><small>ARS · precio cerrado</small></p>' +
-        '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan →</button>' +
+        '<div class="dg-botones"><button type="button" class="boton lleno" data-diag-plan="' + esc(R.servicio + ':' + R.plan + ':' + (R.adicional || '')) + '">Elegir este plan</button>' +
         '<a class="boton" href="' + esc(wa(msg)) + '" target="_blank" rel="noopener" data-ev="diagnostico_whatsapp" data-sv="' + esc(R.servicio) + '">Mandar mi diagnóstico por WhatsApp</a></div>' +
         '<p class="dg-legal">' + (R.servicio === 'redes' ? 'Pago total por adelantado, por transferencia' : '50% para empezar y 50% al terminar, por transferencia') + '. <button type="button" class="enlace dg-rehacer">Hacer otro diagnóstico</button></p></section>';
     var re = raiz.querySelectorAll('.dg-rehacer');
@@ -443,3 +443,5 @@
 
   pintarFormulario();
 })();
+/* la cinta de v2 va justo antes del pie (el pie lo agrega sitio.js al final) */
+(function () { var c = document.querySelector('.dgv-cinta'), pie = document.querySelector('footer.pie'); if (c && pie) pie.parentNode.insertBefore(c, pie); })();
