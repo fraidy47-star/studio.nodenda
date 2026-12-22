@@ -1095,7 +1095,7 @@ html:not(.con-js) .barra-menu{display:none!important}
 .dg-r:focus-visible{outline:3px solid var(--df);outline-offset:3px}
 .dg-indice button:focus-visible{outline:3px solid var(--df);outline-offset:3px}
 .dg-portada,.dg-inicio{padding:104px 20px 56px;background:#fff}
-.dg-inicio{padding-top:72px;padding-bottom:72px;background:#f6f4fb}
+.dg.dg-inicio{padding-top:72px;padding-bottom:72px;background:var(--ds)}
 .dg-cols{max-width:var(--m-ancho);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .dg-izq{display:grid;gap:16px;justify-items:start;align-content:center}
 .dg .dg-izq>.titulo{font-size:36px;font-size:clamp(36px,10vw,64px);line-height:1.04}
@@ -1252,7 +1252,7 @@ html:not(.con-js) .barra-menu{display:none!important}
 .dg .dudas{padding-block:56px 80px}
 .dg .pregunta .subtitulo{font:600 18px/1.35 var(--font-texto)}
 @media (min-width:861px){.dg-portada,.dg-inicio{padding:150px var(--e-6) 88px}
-.dg-inicio{padding-block:112px}
+.dg.dg-inicio{padding-block:112px}
 .dg-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;gap:clamp(48px,7vw,112px)}
 .dg-izq{gap:20px}
 .dg .bajada{font-size:20px}

@@ -259,10 +259,12 @@ function instrucciones() {
 
 const aResolver = (falta) => 'A RESOLVER: ' + (falta.map((f) => f.k).join(', ') || 'nada urgente') + falta.map((f) => `\n- ${f.k}: recomendación base: ${ARREGLOS[f.k]}`).join('');
 
+const SIN_TEXTOS = 'No tenemos los textos de sus publicaciones. Lo único que sabés del negocio es lo de arriba: si en la publicación hace falta nombrar un producto, un servicio, un precio o un plazo que no está ahí, va entre corchetes, por ejemplo [tu producto más pedido].';
+
 function datosParaIA(p, e, nota, falta, fotos) {
   return ['<perfil>', `usuario: @${p.usuario}`, `nombre: ${p.nombre || '(vacío)'}`, `bio: ${p.bio || '(vacía)'}`, `enlace: ${p.web || '(no tiene)'}`,
     e?.titulo ? `título de su web: ${e.titulo}` : '', e?.extracto ? `texto de su web: ${e.extracto}` : '',
-    'textos de sus últimas publicaciones:', ...p.textos.filter(Boolean).slice(0, 6).map((t) => '- ' + texto(t, 260)), '</perfil>', '',
+    ...(p.textos.some(Boolean) ? ['textos de sus últimas publicaciones:', ...p.textos.filter(Boolean).slice(0, 6).map((t) => '- ' + texto(t, 260)), '</perfil>'] : ['</perfil>', SIN_TEXTOS]), '',
     'LO QUE MEDIMOS:', ...nota.tramos.flatMap((t) => t.senales.map((s) => `- ${s.k}: ${s.t} (${['falta', 'a medias', 'bien'][s.n]})`)), '',
     aResolver(falta), `Fotos adjuntas: ${fotos ? `${fotos}, la primera es la de perfil` : 'ninguna'}`].filter((x) => x !== '').join('\n');
 }
@@ -308,7 +310,7 @@ export function deBase(hace) {
 async function porRespuestas(b, env, pedir) {
   const hace = texto(b.hace, 160), falta = (Array.isArray(b.falta) ? b.falta : []).filter((k) => Object.hasOwn(ARREGLOS, k)).slice(0, 3).map((k) => ({ k, arreglo: ARREGLOS[k] }));
   if (hace.length < 4) return json({ error: 'Contanos en una frase qué hacés.' }, 400);
-  const datos = ['<perfil>', `lo que hace, contado por la persona dueña: ${hace}`, '</perfil>', '', aResolver(falta), 'Fotos adjuntas: ninguna. No viste el perfil: no digas que lo viste.'].join('\n');
+  const datos = ['<perfil>', `lo que hace, contado por la persona dueña: ${hace}`, '</perfil>', '', aResolver(falta), SIN_TEXTOS, 'Fotos adjuntas: ninguna. No viste el perfil: no digas que lo viste.'].join('\n');
   const r = await pedirIA(env, { sistema: instrucciones(), datos, sirve: (o) => !!o.bio }, pedir);
   return json(r ? { paso: 'texto', conIA: true, ...redactar(sinEnvios(r.o, hace), falta), resumen: '', mirada: null } : { paso: 'texto', conIA: false, falta, ...deBase(hace) });
 }
