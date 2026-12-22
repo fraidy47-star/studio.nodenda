@@ -5,6 +5,34 @@
   var LOGO = {"palabra": {"w": 4162.0, "h": 826, "t": ["M0 788V778H1Q37 778 59 756Q81 734 81 698V370Q81 332 65.5 311Q50 290 0 290V280H99Q150 280 177 269Q202 258 212 242H222L223 382Q249 330 302 298Q355 266 414 266Q481 266 521.5 310Q562 354 562 426V698Q562 734 584 756Q606 778 642 778H643V788H338V778H339Q375 778 397 756Q419 734 419 698V416Q419 366 399.5 336Q380 306 348 306Q317 306 283.5 332.5Q250 359 225 404V698Q225 734 247 756Q269 778 305 778H306V788Z", "M902 802Q820 802 758.5 769Q697 736 663 676Q629 616 629 534Q629 452 663 392Q697 332 758.5 299Q820 266 902 266Q984 266 1045 299Q1106 332 1140 392Q1174 452 1174 534Q1174 616 1140 676Q1106 736 1045 769Q984 802 902 802ZM901 789Q936 789 961 754Q986 719 1000 660.5Q1014 602 1014 533Q1014 458 999.5 400.5Q985 343 959.5 310.5Q934 278 902 278Q868 278 842.5 313Q817 348 803 406Q789 464 789 533Q789 609 804 667Q819 725 844.5 757Q870 789 901 789Z", "M1573 826 1572 684Q1548 736 1500 769.5Q1452 803 1397 803Q1343 803 1300 769Q1257 735 1232 675.5Q1207 616 1207 541Q1207 457 1238.5 395Q1270 333 1326 299.5Q1382 266 1455 266Q1496 266 1522 278.5Q1548 291 1569 321V128Q1569 92 1546.5 70Q1524 48 1488 48V38H1590Q1640 38 1666 28Q1692 18 1703 0H1713V698Q1713 734 1735 756Q1757 778 1794 778V788H1692Q1648 788 1622.5 797Q1597 806 1583 826ZM1452 763Q1475 763 1498.5 748.5Q1522 734 1541 710Q1560 686 1569 659V415Q1564 355 1539.5 319Q1515 283 1476 283Q1424 283 1395 349Q1367 415 1367 544Q1367 763 1452 763Z", "M2011 800Q1942 800 1888.5 766Q1835 732 1805 671.5Q1775 611 1775 533Q1775 453 1808 393Q1841 333 1898.5 299.5Q1956 266 2029 266Q2090 266 2137.5 290Q2185 314 2213.5 357.5Q2242 401 2246 458L2247 473H1911V478Q1911 584 1958 647.5Q2005 711 2084 711Q2132 711 2175.5 687.5Q2219 664 2246 624L2255 627Q2238 678 2202 717Q2166 756 2117 778Q2068 800 2011 800ZM1912 458H2115Q2115 379 2089.5 330Q2064 281 2018 281Q1974 281 1945 329Q1916 377 1912 458Z", "M2250 788V778H2251Q2287 778 2309 756Q2331 734 2331 698V370Q2331 332 2315.5 311Q2300 290 2250 290V280H2349Q2400 280 2427 269Q2452 258 2462 242H2472L2473 382Q2499 330 2552 298Q2605 266 2664 266Q2731 266 2771.5 310Q2812 354 2812 426V698Q2812 734 2834 756Q2856 778 2892 778H2893V788H2588V778H2589Q2625 778 2647 756Q2669 734 2669 698V416Q2669 366 2649.5 336Q2630 306 2598 306Q2567 306 2533.5 332.5Q2500 359 2475 404V698Q2475 734 2497 756Q2519 778 2555 778H2556V788Z", "M3246 826 3245 684Q3221 736 3173 769.5Q3125 803 3070 803Q3016 803 2973 769Q2930 735 2905 675.5Q2880 616 2880 541Q2880 457 2911.5 395Q2943 333 2999 299.5Q3055 266 3128 266Q3169 266 3195 278.5Q3221 291 3242 321V128Q3242 92 3219.5 70Q3197 48 3161 48V38H3263Q3313 38 3339 28Q3365 18 3376 0H3386V698Q3386 734 3408 756Q3430 778 3467 778V788H3365Q3321 788 3295.5 797Q3270 806 3256 826ZM3125 763Q3148 763 3171.5 748.5Q3195 734 3214 710Q3233 686 3242 659V415Q3237 355 3212.5 319Q3188 283 3149 283Q3097 283 3068 349Q3040 415 3040 544Q3040 763 3125 763Z", "M3581 802Q3520 802 3483 769Q3446 736 3446 682Q3446 659 3454 638.5Q3462 618 3484 598Q3507 578 3547 556.5Q3587 535 3653 511L3746 477V402Q3746 345 3728 311.5Q3710 278 3678 278Q3640 279 3613.5 328Q3587 377 3578 464L3470 402Q3487 361 3522 330Q3557 299 3602.5 282Q3648 265 3698 265Q3783 265 3836.5 312.5Q3890 360 3890 442V683Q3890 741 3929 741Q3952 741 3974 716L3982 723Q3956 758 3919 780Q3882 802 3847 802Q3809 802 3781.5 776Q3754 750 3747 707Q3698 757 3661.5 779.5Q3625 802 3581 802ZM3656 740Q3678 740 3698.5 729Q3719 718 3745 693L3746 490L3706 505Q3655 524 3628 543.5Q3601 563 3590.5 587Q3580 611 3580 642Q3580 685 3601.5 712.5Q3623 740 3656 740Z"], "a": ["M4012.00 713.00a75.0 75.0 0 1 1 150.0 0a75.0 75.0 0 1 1 -150.0 0Z"], "corte": 1775}, "simbolo": {"w": 833.0, "h": 546, "t": ["M0 546V536H1Q37 536 59 514Q81 492 81 456V128Q81 90 65.5 69Q50 48 0 48V38H99Q150 38 177 27Q202 16 212 0H222L223 140Q249 88 302 56Q355 24 414 24Q481 24 521.5 68Q562 112 562 184V456Q562 492 584 514Q606 536 642 536H643V546H338V536H339Q375 536 397 514Q419 492 419 456V174Q419 124 399.5 94Q380 64 348 64Q317 64 283.5 90.5Q250 117 225 162V456Q225 492 247 514Q269 536 305 536H306V546Z"], "a": ["M673.00 466.00a80.0 80.0 0 1 1 160.0 0a80.0 80.0 0 1 1 -160.0 0Z"]}};
   var mq = matchMedia('(prefers-reduced-motion: reduce)');
   var quieto = function () { return mq.matches; };
+
+  /* ---------- Marco: alto de pantalla estable, posiciones guardadas y calidad según el equipo ---------- */
+  var tactil = matchMedia('(hover: none) and (pointer: coarse)').matches, Marco = (function () {
+    var alto = 0, ancho = 0, y = 0, G = [], cambios = [], sonda = document.createElement('div'), pend = 0, prev = 0, doc = document.documentElement;
+    sonda.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    function fijarAlto() { if (!sonda.parentNode && document.body) document.body.appendChild(sonda); alto = tactil && sonda.offsetHeight || innerHeight; ancho = innerWidth; if (doc.classList.contains('viejo')) { alto = innerHeight; doc.style.setProperty('--vh', alto / 100 + 'px'); } }
+    /* mide todo junto, una sola vez, con lo pegajoso en su lugar natural */
+    function medir() {
+      pend = 0; y = scrollY; doc.classList.add('midiendo'); G.forEach(function (g) { var b = g.e.getBoundingClientRect(); g.y = b.top + y; g.x = b.left; g.w = b.width; g.h = b.height; if (g.fijo) { var q = g.e.parentNode.getBoundingClientRect(); g.fin = q.bottom + y; } }); doc.classList.remove('midiendo');
+      G.forEach(function (g) { if (g.fijo) g.tope = parseFloat(getComputedStyle(g.e).top) || 0; });
+    }
+    function geo(e, fijo) { for (var i = 0; i < G.length; i++) if (G[i].e === e) return G[i]; var g = { e: e, fijo: !!fijo, y: 0, x: 0, w: 0, h: 0, fin: 1e9, tope: 0 }; g.arriba = function () { var t = g.y - y; return g.fijo ? Math.min(Math.max(t, g.tope), g.fin - y - g.h) : t; }; g.abajo = function () { return g.arriba() + g.h; }; G.push(g); if (!pend) { pend = 1; Promise.resolve().then(function () { if (pend) medir(); }); } return g; }
+    function avisar() { fijarAlto(); medir(); cambios.forEach(function (f) { f(); }); }
+    function remedir() { if (prev) return; prev = requestAnimationFrame(function () { prev = 0; medir(); cambios.forEach(function (f) { f(); }); }); }
+    /* en el teléfono la barra del navegador cambia el alto a cada rato: eso no es un cambio de pantalla */
+    addEventListener('resize', function () { if (innerWidth !== ancho || !tactil) avisar(); }); addEventListener('orientationchange', function () { setTimeout(avisar, 260); }); addEventListener('scroll', function () { y = scrollY; }, { passive: true, capture: true });
+    if (document.readyState !== 'complete') addEventListener('load', remedir); if (document.fonts) document.fonts.ready.then(remedir);
+    if (document.body) { fijarAlto(); var hd = 0; new ResizeObserver(function () { var n = document.body.offsetHeight; if (Math.abs(n - hd) > 1) { hd = n; remedir(); } }).observe(document.body); }
+    return { geo: geo, medir: medir, avisar: avisar, alCambiar: function (f) { cambios.push(f); }, leer: function () { y = scrollY; }, get alto() { return alto || (fijarAlto(), alto); }, get ancho() { return ancho; }, get y() { return y; } };
+  })();
+  /* nivel: 2 completo, 1 medio, 0 liviano. Arranca según el equipo, baja si los cuadros llegan tarde y se acuerda para la próxima página */
+  var Nivel = (function () {
+    var m = navigator.deviceMemory || 0, c = navigator.hardwareConcurrency || 8, n = tactil ? (m && m <= 3 || c <= 4 ? 0 : m && m <= 4 ? 1 : 2) : (c <= 2 ? 1 : 2), s = 0, k = 0, u = 0, g = null; try { g = sessionStorage.getItem('nodenda-nivel'); } catch (e) { /* sin almacenamiento */ } if (g !== null && g !== undefined && +g < n) n = +g; var fijo = /[?&]nivel=([012])/.exec(location.search); if (fijo) n = +fijo[1];
+    var api = { get n() { return n; }, dpr: function (a) { return Math.min(devicePixelRatio || 1, a[n]); },
+      /* lo llama cada pieza pesada al dibujar: si 40 cuadros seguidos promedian lento, baja un escalón */
+      cuadro: function (t) { if (t === u) return; var d = t - u; u = t; if (d > 180 || d <= 0) { s = k = 0; return; } s += d; if (++k < 40) return; var p = s / k; s = k = 0; if (p > 23 && n > 0 && !fijo) { n--; try { sessionStorage.setItem('nodenda-nivel', n); } catch (e) { /* sin almacenamiento */ } } } };
+    return api;
+  })();
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   
   /* ---------- Formas del muro: cada una se dibuja en grises (negro = plano, blanco = altura máxima) ---------- */
@@ -118,7 +146,7 @@
 
     var W = 1, Hh = 1, C = 1, R = 1, VC = 1, VR = 1, paso = 10, D = 100, tan = Math.tan(13 * Math.PI / 180);
     var X, V, T, T2, Dl, Kc, Kt, I0, I1, A0, A1, dat, t0 = -1e9, forma = o.forma || 'plano', texto = o.texto || '', region = o.region || null, max = o.altura || 7;
-    var lista = null, previo = 0, alivio = 1, cont = 0, suma = 0, yaw = 0, pit = 0, tyaw = 0, tpit = 0, gx = 0, gy = 0, mx = -1e4, my = -1e4, vis = true, raf = 0, listo = false, ultimo = 0, cc = document.createElement('canvas'), cx = cc.getContext('2d', { willReadFrequently: true });
+    var lista = null, niv = -1, yaw = 0, pit = 0, tyaw = 0, tpit = 0, gx = 0, gy = 0, mx = -1e4, my = -1e4, vis = true, raf = 0, listo = false, ultimo = 0, cc = document.createElement('canvas'), cx = cc.getContext('2d', { willReadFrequently: true });
 
     function mapa(dest) {
       /* se dibuja al triple y se toma la muestra del centro: bordes limpios, sin medias alturas */
@@ -129,7 +157,7 @@
     }
     function medir() {
       var r = el.getBoundingClientRect(); W = Math.max(1, el.clientWidth || r.width); Hh = Math.max(1, el.clientHeight || r.height);
-      paso = o.paso || (W < 700 ? 4.6 : clamp(W / 236, 5.6, 9)) * alivio; var dpr = Math.min(devicePixelRatio || 1, alivio > 1 ? 1.25 : W < 700 ? 1.75 : 2);
+      paso = o.paso || (W < 700 ? 4.6 : clamp(W / [120, 170, 220][niv = Nivel.n], 6, 14)); var dpr = Nivel.dpr([1, 1.25, 2]);
       cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); gl.viewport(0, 0, cv.width, cv.height);
       VC = W / paso; VR = Hh / paso; D = VR / 2 / tan; C = Math.ceil(VC * 1.24) + 6; R = Math.ceil(VR * 1.2) + 6;
       var n = C * R; X = new Float32Array(n); V = new Float32Array(n); T = new Float32Array(n); T2 = new Float32Array(n); Dl = new Float32Array(n); Kc = new Float32Array(n); Kt = new Float32Array(n); I0 = new Float32Array(n); I1 = new Float32Array(n); A0 = new Float32Array(n); A1 = new Float32Array(n); dat = new Float32Array(n * 4);
@@ -160,9 +188,8 @@
       m[12] = 0; m[13] = 0; m[14] = -e * a + b; m[15] = e; gl.uniformMatrix4fv(U.M, false, m);
     }
     function cuadro(t) {
-      raf = 0; if (!vis || document.hidden) return; var q = quieto(), dt = clamp((t - ultimo) / 16.7 || 1, 0.1, 8); ultimo = t; /* en equipos lentos se calcula en varios pasos, para que tarde lo mismo */
+      raf = 0; if (!vis || document.hidden || o.activo && !o.activo()) return; Nivel.cuadro(t); if (niv !== Nivel.n) { medir(); cancelAnimationFrame(raf); raf = 0; } var q = quieto(), dt = clamp((t - ultimo) / 16.7 || 1, 0.1, 8); ultimo = t; /* en equipos lentos se calcula en varios pasos, para que tarde lo mismo */
       var np = Math.ceil(dt / 2.2), h = dt / np, u, ac = function (k) { return 1 - Math.pow(1 - k, dt); }, k12 = ac(0.12), k14 = ac(0.14), k05 = ac(0.055);
-      if (o.activo && !o.activo()) { previo = 0; raf = requestAnimationFrame(cuadro); return; }
       if (o.calma) calma();
       tyaw = q ? gx : gx + (mx > -9e3 ? (mx / W - 0.5) * 0.42 : Math.sin(t * 0.00035) * 0.12); tpit = q ? gy : gy + (my > -9e3 ? (my / Hh - 0.5) * 0.26 : Math.sin(t * 0.00027) * 0.05);
       yaw += (tyaw - yaw) * (q ? 1 : k05); pit += (tpit - pit) * (q ? 1 : k05);
@@ -176,8 +203,6 @@
         k4 = k * 4; dat[k4] = X[k] < 0.004 ? 0 : X[k]; dat[k4 + 1] = kk; dat[k4 + 2] = I0[k] * (1 - kk); dat[k4 + 3] = A0[k] * (1 - kk); } }
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, C, R, gl.RGBA, gl.FLOAT, dat); matriz(); tinte(q ? 1 : ac(0.085));
       var f = COL[0]; gl.clearColor(f[0], f[1], f[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, C * R);
-      /* si el equipo no llega a 40 cuadros por segundo, el muro usa piezas más grandes */
-      if (listo && !q && alivio < 1.9 && previo) { suma += t - previo; if (++cont === 50) { if (suma / cont > 25) { alivio *= 1.38; medir(); } cont = suma = 0; } } previo = t;
       if (!listo) { listo = true; el.classList.add('muro-listo'); } if (!q) pedir();
     }
     function pedir() { if (!raf) raf = requestAnimationFrame(cuadro); }
@@ -193,16 +218,16 @@
     var tocar = function (e) { var r = cv.getBoundingClientRect(), p = e.touches[0]; mx = p.clientX - r.left; my = p.clientY - r.top; };
     addEventListener('pointermove', mover, { passive: true }); document.documentElement.addEventListener('pointerleave', salir);
     addEventListener('touchmove', tocar, { passive: true }); addEventListener('touchend', salir, { passive: true });
-    var io = new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; previo = 0; if (vis) pedir(); }); io.observe(el);
+    var io = new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (vis) pedir(); }); io.observe(el);
     var ro = new ResizeObserver(function () { if (Math.abs(el.clientWidth - W) > 1 || Math.abs(el.clientHeight - Hh) > 90) medir(); }); ro.observe(el);
-    var alVer = function () { previo = 0; if (!document.hidden) pedir(); }; document.addEventListener('visibilitychange', alVer); mq.addEventListener('change', function () { salir(); cambiar(); });
+    var alVer = function () { if (!document.hidden) pedir(); }; document.addEventListener('visibilitychange', alVer); mq.addEventListener('change', function () { salir(); cambiar(); });
     if (quieto()) addEventListener('scroll', pedir, { passive: true });
     color(); medir();
     if (document.fonts && document.fonts.load) document.fonts.load(PESO + ' 40px ' + LETRA).then(function () { cambiar(); }).catch(nada);
     return {
       con3d: true, forma: function (f, reg) { if (reg !== undefined) region = reg; if (f === forma && reg === undefined) return; forma = f; cambiar(); },
       texto: function (t) { texto = t; if (forma === 'nombre') cambiar(); }, girar: function (a, b) { gx = a || 0; gy = b || 0; }, color: color,
-      destruir: function () { cancelAnimationFrame(raf); vis = false; io.disconnect(); ro.disconnect(); removeEventListener('pointermove', mover); cv.remove(); }
+      pedir: pedir, destruir: function () { cancelAnimationFrame(raf); vis = false; io.disconnect(); ro.disconnect(); removeEventListener('pointermove', mover); cv.remove(); }
     };
   }
 
@@ -211,26 +236,26 @@
   var INC = { x: 0, y: 0, hay: false }, incB = null, incG = null, arr = { x: 0, y: 0, tx: 0, ty: 0, on: false, x0: 0, y0: 0 };
   function alOrientar(e) {
     if (e.gamma == null || e.beta == null) return; var g = e.gamma, b = e.beta, a = screen.orientation ? screen.orientation.angle : 0, k; if (a === 90) { k = g; g = b; b = -k; } else if (a === 270) { k = g; g = -b; b = k; }
-    if (incB === null || Math.abs(b - incB) > 70) { incB = b; incG = g; } incB += (b - incB) * 0.01; incG += (g - incG) * 0.01; INC.hay = true; INC.x = clamp((g - incG) / 20, -1, 1); INC.y = clamp((b - incB) / 20, -1, 1);
+    if (incB === null || Math.abs(b - incB) > 70) { incB = b; incG = g; } incB += (b - incB) * 0.01; incG += (g - incG) * 0.01; INC.hay = true; var nx = clamp((g - incG) / 20, -1, 1), ny = clamp((b - incB) / 20, -1, 1); /* el temblor de la mano no cuenta */ if (Math.abs(nx - INC.x) > 0.03) INC.x += (nx - INC.x) * 0.5; if (Math.abs(ny - INC.y) > 0.03) INC.y += (ny - INC.y) * 0.5;
   }
   addEventListener('deviceorientation', alOrientar);
-  addEventListener('touchstart', function (e) { var p = e.touches[0]; arr.on = true; arr.x0 = p.clientX; arr.y0 = p.clientY; }, { passive: true });
-  addEventListener('touchmove', function (e) { var p = e.touches[0]; arr.tx = clamp((p.clientX - arr.x0) / 130, -1, 1); arr.ty = clamp((p.clientY - arr.y0) / 260, -1, 1); }, { passive: true });
+  addEventListener('touchstart', function (e) { var p = e.touches[0]; arr.on = !!(e.target.closest && e.target.closest('.muro,.sobre-escena,[data-muro]')); arr.x0 = p.clientX; arr.y0 = p.clientY; }, { passive: true });
+  addEventListener('touchmove', function (e) { if (!arr.on) return; var p = e.touches[0], dx = p.clientX - arr.x0, dy = p.clientY - arr.y0; if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { arr.on = false; arr.tx = 0; return; } arr.tx = clamp(dx / 130, -1, 1); }, { passive: true });
   ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function () { arr.on = false; arr.tx = arr.ty = 0; }, { passive: true }); });
   /* Inclinar() -> {x, y} de −1 a 1 · Inclinar.pedir() pide permiso en iPhone (tiene que salir de un toque) */
-  function Inclinar() { return { x: clamp(INC.x + arr.x, -1.2, 1.2), y: clamp(INC.y + arr.y, -1.2, 1.2), sensor: INC.hay }; }
+  function Inclinar() { return { x: clamp(INC.x + arr.x, -1.2, 1.2), y: clamp(INC.y, -1.2, 1.2), sensor: INC.hay }; }
   Inclinar.pide = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
   Inclinar.pedir = function () { return Inclinar.pide ? DeviceOrientationEvent.requestPermission().then(function (r) { return r === 'granted'; }) : Promise.resolve(true); };
 
   /* ---------- Relieve: las mismas figuras del muro en volumen macizo, con borde nítido a cualquier tamaño. Es el 3D del celular ---------- */
   var RV = '#version 300 es\nin vec2 q;void main(){gl_Position=vec4(q,0.,1.);}';
-  var RF = '#version 300 es\nprecision highp float;precision highp int;uniform sampler2D A,B;uniform vec2 R,V,toque;uniform vec4 caja;uniform float H,t,celda,fz,brillo,linea;uniform vec3 cCara,cAlto,cTinta,cAcento,cIzq,cDer,cArr,cSombra;out vec4 O;' +
+  var RF = '#version 300 es\nprecision highp float;precision highp int;uniform sampler2D A,B;uniform vec2 R,V,toque;uniform vec4 caja;uniform float H,t,celda,fz,brillo,linea;uniform int pasos;uniform vec3 cCara,cAlto,cTinta,cAcento,cIzq,cDer,cArr,cSombra;out vec4 O;' +
     'float az(vec2 c){return fract(sin(dot(c,vec2(12.98,78.23)))*43758.5);}' +
     'vec3 mapa(vec2 p,float l){vec2 u=p/R;vec3 b=textureLod(B,u,l).rgb;if(t<1.){vec2 c=floor(p/celda),n=R/celda;float d=(c.x/n.x*.55+(1.-c.y/n.y)*.45)*.62+az(c)*.16,k=clamp((t-d)/.22,0.,1.),e=k-1.;float w=1.+2.2*e*e*e+1.2*e*e;vec3 a=textureLod(A,u,l).rgb;b=vec3(max(0.,mix(a.r,b.r,w)),mix(a.gb,b.gb,step(.35,k)));}' +
     'if(fz>.001){vec2 d=(p-toque)/(celda*4.6);b.r*=1.+fz*.75*exp(-dot(d,d));}return b*smoothstep(linea-celda*2.,linea+celda*3.,p.y);}' +
     'void main(){vec2 s=gl_FragCoord.xy;if(s.x<caja.x||s.y<caja.y||s.x>caja.z||s.y>caja.w){O=vec4(cCara,1.);return;}' +
-    'vec2 v=V+(s-(caja.xy+caja.zw)*.5)/R.x*-.12;float T=H*1.75,z=T,pz=T,dz=T/36.;bool f=false;vec3 m=vec3(0.);vec2 p=s;' +
-    'for(int i=0;i<36;i++){pz=z;z-=dz;p=s+v*z;m=mapa(p,0.);if(m.r*H>=z&&z>0.){f=true;break;}}' +
+    'vec2 v=V+(s-(caja.xy+caja.zw)*.5)/R.x*-.12;float T=H*1.75,z=T,pz=T,dz=T/float(pasos);bool f=false;vec3 m=vec3(0.);vec2 p=s;' +
+    'for(int i=0;i<pasos;i++){pz=z;z-=dz;p=s+v*z;m=mapa(p,0.);if(m.r*H>=z&&z>0.){f=true;break;}}' +
     'if(f){float a=z,b=pz;for(int i=0;i<6;i++){float c=(a+b)*.5;m=mapa(s+v*c,0.);if(m.r*H>=c)a=c;else b=c;}z=a;}else z=0.;p=s+v*z;' +
     /* de qué pared se trata: se mira un poco más adentro de la pieza y se toma el perfil suavizado, así el canto sale limpio */
     'float px=max(1.,R.x/420.);vec2 dir=normalize(v+vec2(1e-5));vec3 dn=mapa(p-dir*px*1.6,0.);float hT=dn.r*H;bool lado=f&&hT-z>px*1.5;vec3 K;' +
@@ -244,26 +269,27 @@
     o = o || {}; if (o.logo) LOGO = o.logo; var cv = document.createElement('canvas'), nada = function () {}, api = { forma: nada, texto: nada, girar: nada, color: nada, linea: nada, destruir: nada, con3d: false }; cv.className = 'muro-lienzo'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); el.classList.add('muro');
     var gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) { cv.remove(); el.classList.add('muro-sin3d'); return api; }
     var comp = function (k, s) { var h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); return h; }, pr = gl.createProgram(); gl.attachShader(pr, comp(gl.VERTEX_SHADER, RV)); gl.attachShader(pr, comp(gl.FRAGMENT_SHADER, RF)); gl.linkProgram(pr); gl.useProgram(pr);
-    var U = {}; ['A', 'B', 'R', 'V', 'toque', 'caja', 'H', 't', 'celda', 'fz', 'brillo', 'linea'].concat(CLAVES.map(function (k) { return 'c' + k; })).forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['A', 'B', 'R', 'V', 'toque', 'caja', 'H', 't', 'celda', 'fz', 'brillo', 'linea', 'pasos'].concat(CLAVES.map(function (k) { return 'c' + k; })).forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var lq = gl.getAttribLocation(pr, 'q'); gl.enableVertexAttribArray(lq); gl.vertexAttribPointer(lq, 2, gl.FLOAT, false, 0, 0);
     var tx = [0, 1].map(function (i) { var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return x; }); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     var W = 1, Hh = 1, dpr = 1, cal = 1, forma = o.forma || 'plano', texto = o.texto || '', region = o.region || null, act = 1, prog = 1, dur = 1050, raf = 0, vis = true, yaw = 0, pit = 0, gx = 0, gy = 0, mx = 0, my = 0, fz = 0, fzm = 0, ult = 0, cuenta = 0, suma = 0, cajaA = null, cajaB = null, COL, DES, pal = o.colores || {}, L = [document.createElement('canvas'), document.createElement('canvas')], alto = 58, lin = 1e4, linM = 1e4;
     function dibujar(i) {
       alto = { nodenda: 30, nombre: Math.max(26, 48 - texto.length * 1.2), simbolo: 62 }[forma] || (forma === 'plano' ? alto : 52);
-      var c = L[i], x, f = typeof region === 'function' ? region(W, Hh) : region || { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }; c.width = cv.width; c.height = cv.height; x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+      var c = L[i], x, f = typeof region === 'function' ? region(W, Hh) : region || { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }; c.width = Math.round(W * TD); c.height = Math.round(Hh * TD); x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
       var r = { x: f.x * c.width, y: f.y * c.height, w: f.w * c.width, h: f.h * c.height }; (FORMAS[forma] || FORMAS.plano)(x, r, texto); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
-      var m = alto * dpr * 1.5; return forma === 'plano' ? null : [r.x - m, c.height - r.y - r.h - m, r.x + r.w + m, c.height - r.y + m];
+      var m = alto * TD * 1.5; return forma === 'plano' ? null : [r.x - m, c.height - r.y - r.h - m, r.x + r.w + m, c.height - r.y + m];
     }
-    function medir() { W = Math.max(1, el.clientWidth); Hh = Math.max(1, el.clientHeight); dpr = Math.min(devicePixelRatio || 1, 2.25) * cal; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); gl.viewport(0, 0, cv.width, cv.height); cajaB = dibujar(act); cajaA = cajaB; prog = 1; pedir(); }
+    var TD = Math.min(devicePixelRatio || 1, tactil ? 1.5 : 1.75), niv = -1;
+    function lienzo() { niv = Nivel.n; dpr = Nivel.dpr(tactil ? [1, 1.25, 1.6] : [1, 1.25, 1.75]); var a = Math.round(W * dpr), b = Math.round(Hh * dpr); if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; gl.viewport(0, 0, a, b); } }
+    function medir() { W = Math.max(1, el.clientWidth); Hh = Math.max(1, el.clientHeight); lienzo(); cajaB = dibujar(act); cajaA = cajaB; prog = 1; pedir(); }
     function cambiar() { act = 1 - act; cajaA = cajaB; cajaB = dibujar(act); prog = quieto() ? 1 : 0; pedir(); }
     function cuadro(t) {
-      raf = 0; if (!vis || document.hidden) { ult = 0; return; } if (o.activo && !o.activo()) { ult = 0; raf = requestAnimationFrame(cuadro); return; } var q = quieto(), dt = ult ? Math.min(100, t - ult) : 16, i, j, n = Inclinar(), k = q ? 1 : 1 - Math.pow(0.9, dt / 16.7); ult = t;
+      raf = 0; if (!vis || document.hidden) { ult = 0; return; } if (o.activo && !o.activo()) { ult = 0; return; } Nivel.cuadro(t); if (niv !== Nivel.n) lienzo(); var q = quieto(), dt = ult ? Math.min(100, t - ult) : 16, i, j, n = Inclinar(), k = q ? 1 : 1 - Math.pow(0.9, dt / 16.7); ult = t;
       arr.x += (arr.tx - arr.x) * k; arr.y += (arr.ty - arr.y) * k; if (prog < 1) prog = Math.min(1, prog + dt / dur);
-      yaw += (gx + (q ? 0 : n.x * 0.62 + Math.sin(t * 0.0006) * 0.1) - yaw) * k; pit += (gy + (q ? 0 : n.y * 0.42 + Math.sin(t * 0.00047) * 0.05) - pit) * k; fz += (fzm - fz) * k; for (i = 0; i < 8; i++) { for (j = 0; j < 3; j++) COL[i][j] += (DES[i][j] - COL[i][j]) * (q ? 1 : k * 0.9); gl.uniform3fv(U['c' + CLAVES[i]], COL[i]); }
+      yaw += (gx + (q ? 0 : n.x * 0.62 + Math.sin(t * 0.0006) * 0.1) - yaw) * k; pit += (gy + (q ? 0 : n.y * 0.3 + Math.sin(t * 0.00047) * 0.05) - pit) * k; fz += (fzm - fz) * k; for (i = 0; i < 8; i++) { for (j = 0; j < 3; j++) COL[i][j] += (DES[i][j] - COL[i][j]) * (q ? 1 : k * 0.9); gl.uniform3fv(U['c' + CLAVES[i]], COL[i]); }
       gl.uniform1i(U.A, 1 - act); gl.uniform1i(U.B, act); gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.V, Math.sin(yaw), Math.sin(pit)); gl.uniform2f(U.toque, mx * dpr, cv.height - my * dpr); lin += (linM - lin) * (q || lin > 9e3 ? 1 : 1 - Math.pow(0.6, dt / 16.7)); gl.uniform1f(U.linea, cv.height - lin * dpr); gl.uniform1f(U.fz, fz); gl.uniform1f(U.H, alto * dpr); gl.uniform1f(U.t, prog); gl.uniform1f(U.celda, 11 * dpr); gl.uniform1f(U.brillo, yaw * 1.1 + pit * 0.6);
-      var a = prog < 1 ? cajaA : null, b = cajaB, u = a && b ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : a || b || [0, 0, 0, 0]; gl.uniform4f(U.caja, u[0], u[1], u[2], u[3]); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      /* si el equipo no llega, baja la resolución antes que la fluidez */
-      if (!q && dt < 100) { suma += dt; if (++cuenta === 45) { if (suma / cuenta > 27 && cal > 0.5) { cal *= 0.8; medir(); } cuenta = suma = 0; } } if (!q) pedir();
+      var a = prog < 1 ? cajaA : null, b = cajaB, u = a && b ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : a || b || [0, 0, 0, 0]; j = dpr / TD; gl.uniform1i(U.pasos, [18, 24, 34][niv]); gl.uniform4f(U.caja, u[0] * j, u[1] * j, u[2] * j, u[3] * j); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!q) pedir();
     }
     function pedir() { if (!raf) raf = requestAnimationFrame(cuadro); }
     function color(c) { if (c) pal = c; var cs = getComputedStyle(el); LETRA = cs.getPropertyValue('--font-titulo').trim() || cs.fontFamily; DES = CLAVES.map(function (k, i) { var v = pal[k.toLowerCase()]; return v || i < 7 ? rgb(el, v || VARS[i]) : null; }); if (!DES[7]) DES[7] = DES[0][1] > 0.4 ? DES[5].map(function (v) { return v * 0.5; }) : [0.01, 0.06, 0.045]; if (!COL || quieto()) COL = DES.map(function (v) { return v.slice(); }); pedir(); }
@@ -271,20 +297,20 @@
     addEventListener('touchstart', tocar, { passive: true }); addEventListener('touchmove', tocar, { passive: true }); addEventListener('touchend', soltar, { passive: true }); addEventListener('touchcancel', soltar, { passive: true });
     var io = new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; ult = 0; if (vis) pedir(); }); io.observe(el); var ro = new ResizeObserver(function () { if (Math.abs(el.clientWidth - W) > 1 || Math.abs(el.clientHeight - Hh) > 90) medir(); }); ro.observe(el); document.addEventListener('visibilitychange', function () { if (!document.hidden) pedir(); }); if (quieto()) addEventListener('scroll', pedir, { passive: true });
     color(); medir(); if (document.fonts && document.fonts.load) document.fonts.load(PESO + ' 40px ' + LETRA).then(function () { if (forma !== 'plano') { cajaB = dibujar(act); pedir(); } }).catch(nada);
-    return { con3d: true, linea: function (y) { linM = y; if (quieto()) pedir(); }, forma: function (f, reg) { if (reg !== undefined) region = reg; if (f === forma && reg === undefined) return; forma = f; cambiar(); }, texto: function (x) { texto = x; if (forma === 'nombre') cambiar(); }, girar: function (a, b) { gx = a || 0; gy = b || 0; if (quieto()) pedir(); }, color: color, destruir: function () { cancelAnimationFrame(raf); vis = false; io.disconnect(); ro.disconnect(); cv.remove(); } };
+    return { con3d: true, pedir: pedir, linea: function (y) { linM = y; if (quieto()) pedir(); }, forma: function (f, reg) { if (reg !== undefined) region = reg; if (f === forma && reg === undefined) return; forma = f; cambiar(); }, texto: function (x) { texto = x; if (forma === 'nombre') cambiar(); }, girar: function (a, b) { gx = a || 0; gy = b || 0; if (quieto()) pedir(); }, color: color, destruir: function () { cancelAnimationFrame(raf); vis = false; io.disconnect(); ro.disconnect(); cv.remove(); } };
   }
 /*<RELIEVE*/
 
   /* Recorrido(el, fn) : avisa cuánto se recorrió de un bloque alto con hijo fijo, de 0 a 1, suavizado */
   function Recorrido(el, fn, o) {
-    o = o || {}; var p = -1, vis = false, raf = 0;
-    function cuadro() {
-      raf = 0; if (!vis) return; var r = el.getBoundingClientRect(), d = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
-      if (p < 0 || quieto() || o.directo) p = d; else { p += (d - p) * 0.16; if (Math.abs(d - p) < 0.0004) p = d; } fn(p, r); if (p !== d) pedir();
+    o = o || {}; var p = -1, vis = false, raf = 0, ult = 0, g = Marco.geo(el), caja = { top: 0, height: 0 };
+    function cuadro(t) {
+      raf = 0; if (!vis) { ult = 0; return; } caja.top = g.y - Marco.y; caja.height = g.h; var d = clamp(-caja.top / Math.max(1, g.h - Marco.alto), 0, 1), k = 1 - Math.exp(-Math.min(64, ult ? t - ult : 16) / (tactil ? 60 : 85)); ult = t;
+      if (p < 0 || quieto() || o.directo) p = d; else { p += (d - p) * k; if (Math.abs(d - p) < 0.0006) p = d; } fn(p, caja); if (p !== d) pedir(); else ult = 0;
     }
-    function pedir() { if (!raf) raf = requestAnimationFrame(cuadro); }
+    function pedir() { if (!raf && vis) raf = requestAnimationFrame(cuadro); }
     new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; pedir(); }, { rootMargin: '30%' }).observe(el);
-    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', function () { p = -1; pedir(); }); vis = true; pedir(); return { pedir: pedir };
+    addEventListener('scroll', pedir, { passive: true }); Marco.alCambiar(function () { p = -1; pedir(); }); vis = true; pedir(); return { pedir: pedir };
   }
 
   /* Union(el) : "nodo + tienda" se juntan hasta formar "nodenda". Devuelve {ver(p)} con p de 0 a 1 */
@@ -398,23 +424,23 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, Cc, gl.STATIC_DRAW); gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(5, div);
     }
     var va = gl.createVertexArray(), vl = gl.createVertexArray(); atar(va); atar(vl, lin);
-    var D = 6, alto = 2.7, W = 1, Hh = 1, vis = false, raf = 0, P = o.p || 0, mx = 0, my = 0, tx = 0, ty = 0, rx = 0, ry = 0, rf = 0, trf = 0;
+    var D = 6, alto = 2.7, W = 1, Hh = 1, vis = false, raf = 0, P = o.p || 0, mx = 0, my = 0, tx = 0, ty = 0, rx = 0, ry = 0, rf = 0, trf = 0, niv = -1;
     function medir() {
-      W = el.clientWidth || 1; Hh = el.clientHeight || 1; var dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); gl.viewport(0, 0, cv.width, cv.height);
+      W = el.clientWidth || 1; Hh = el.clientHeight || 1; niv = Nivel.n; var dpr = Nivel.dpr(tactil ? [1.1, 1.4, 1.75] : [1, 1.4, 2]); cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); gl.viewport(0, 0, cv.width, cv.height);
       var f = 2 * D / alto, an = alto * W / Hh, fit = function (w, h) { return Math.min(an * 0.92 / w, alto * 0.94 / h); }, n = 2, z = 14; gl.uniform2f(U.V, f * Hh / W, f); gl.uniform4f(U.Z, D, (z + n) / (n - z), 2 * z * n / (n - z), 0); gl.uniform3f(U.E, fino ? fit(2.9, 2.6) : fit(2.42, 2.62), fino ? fit(3.3, 2.25) : fit(2.72, 2.2), fino ? fit(3.5, 1.3) : fit(2.35, 1.9)); gl.uniform3f(U.F, -1.27, -0.94, fino ? -0.47 : -0.8);
       var pal = []; ['--verde', '--fucsia', '--lila', '--lima'].forEach(function (v) { pal = pal.concat(rgb(el, v)); }); gl.uniform3fv(U.pal, new Float32Array(pal.concat([1, 1, 1]))); gl.uniform3fv(U.fondo, rgb(el, o.fondo || '--fondo')); pedir();
     }
     var rot = function (y, p) { var a = Math.cos(y), b = Math.sin(y), c = Math.cos(p), d = Math.sin(p); return new Float32Array([a, d * b, -c * b, 0, c, d, b, -d * a, c * a]); };
     function cuadro(t) {
-      raf = 0; if (!vis || document.hidden) return; var q = quieto(), s = q ? 4 : t * 0.001; mx += (tx - mx) * (q ? 1 : 0.06); my += (ty - my) * (q ? 1 : 0.06); rf += (trf - rf) * 0.1; if (q) { mx = my = rf = 0; }
+      raf = 0; if (!vis || document.hidden) return; Nivel.cuadro(t); if (niv !== Nivel.n) { medir(); cancelAnimationFrame(raf); raf = 0; } var q = quieto(), s = q ? 4 : t * 0.001; mx += (tx - mx) * (q ? 1 : 0.06); my += (ty - my) * (q ? 1 : 0.06); rf += (trf - rf) * 0.1; if (q) { mx = my = rf = 0; }
       gl.uniform1f(U.P, P); gl.uniform1f(U.T, s); gl.uniform3f(U.raton, rx, ry, rf); gl.uniformMatrix3fv(U.RA, false, rot(s * 0.16 + mx * 0.5 + P * 0.9, 0.28 + my * 0.25)); gl.uniformMatrix3fv(U.RB, false, rot(-0.52 + mx * 0.45 + (P - 1) * 0.55, 0.14 + my * 0.14)); gl.uniformMatrix3fv(U.RC, false, rot(-0.16 + mx * 0.4 + (P - 2) * 0.5, 0.05 + my * 0.16));
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.disable(gl.DEPTH_TEST); gl.uniform1i(U.modo, 1); gl.bindVertexArray(va); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, N); gl.enable(gl.DEPTH_TEST);
       gl.uniform1i(U.modo, 0); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, N); if (P < 0.9) { gl.uniform1i(U.modo, 2); gl.bindVertexArray(vl); gl.drawArrays(gl.LINES, 0, lin.length); } if (!q) pedir();
     }
     function pedir() { if (!raf) raf = requestAnimationFrame(cuadro); }
-    addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; trf = x >= 0 && x <= 1 && y >= 0 && y <= 1 ? 1 : 0; tx = clamp(x, 0, 1) * 2 - 1; ty = clamp(y, 0, 1) * 2 - 1; rx = tx * alto / 2 * W / Hh; ry = -ty * alto / 2; }, { passive: true }); addEventListener('touchend', function () { trf = 0; }, { passive: true });
-    new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (vis) pedir(); }, { rootMargin: '10%' }).observe(el); new ResizeObserver(function () { if (el.clientWidth !== W || Math.abs(el.clientHeight - Hh) > 2) medir(); }).observe(el); document.addEventListener('visibilitychange', pedir); medir();
+    addEventListener('pointermove', function (e) { if (!vis) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; trf = x >= 0 && x <= 1 && y >= 0 && y <= 1 ? 1 : 0; tx = clamp(x, 0, 1) * 2 - 1; ty = clamp(y, 0, 1) * 2 - 1; rx = tx * alto / 2 * W / Hh; ry = -ty * alto / 2; }, { passive: true }); addEventListener('touchend', function () { trf = 0; }, { passive: true });
+    new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; if (vis) pedir(); }).observe(el); new ResizeObserver(function () { if (el.clientWidth !== W || Math.abs(el.clientHeight - Hh) > (tactil ? 90 : 2)) medir(); }).observe(el); document.addEventListener('visibilitychange', pedir); medir();
     /* ver(p): 0 = red de nodos, 1 = tienda, 2 = nodenda */
     return { con3d: true, puntos: N, ver: function (p) { P = clamp(p, 0, 2); pedir(); } };
   }
@@ -424,14 +450,14 @@
   function Despiece(el) {
     var mesa = el.querySelector('.despiece-mesa'), K = [].slice.call(mesa.querySelectorAll('[data-capa]')).map(function (e, i) { return { e: e, c: +e.dataset.capa, s: (e.dataset.suelto || '0,0,0,0,0,0').split(',').map(Number), fin: e.hasAttribute('data-final'), d: (i % 5) * 0.05 }; }), p = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0, vis = false, su = function (x) { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); }, mz = function (a, b, t) { return a + (b - a) * t; };
     function pintar(t) {
-      raf = 0; var q = quieto(), s = q ? 0 : t * 0.001; mx += (tx - mx) * 0.07; my += (ty - my) * 0.07; var a = su(p), b = su(p - 1), RX = mz(mz(4, 52, a), 5, b), RY = mz(mz(-10, 0, a), -17, b), RZ = mz(mz(0, -36, a), 0, b), sc = mz(mz(innerWidth > 860 ? 0.74 : 0.9, innerWidth > 860 ? 0.8 : 0.86, a), 1, b);
+      raf = 0; if (!vis) return; Nivel.cuadro(t); var q = quieto(), s = q ? 0 : t * 0.001; mx += (tx - mx) * 0.07; my += (ty - my) * 0.07; var a = su(p), b = su(p - 1), RX = mz(mz(4, 52, a), 5, b), RY = mz(mz(-10, 0, a), -17, b), RZ = mz(mz(0, -36, a), 0, b), sc = mz(mz(innerWidth > 860 ? 0.74 : 0.9, innerWidth > 860 ? 0.8 : 0.86, a), 1, b);
       mesa.style.transform = 'scale(' + sc.toFixed(3) + ') rotateX(' + (RX - my * 7).toFixed(2) + 'deg) rotateY(' + (RY + mx * 10).toFixed(2) + 'deg) rotateZ(' + RZ.toFixed(2) + 'deg)'; el.style.setProperty('--guia', (a * (1 - b)).toFixed(3)); el.style.setProperty('--hoja', a.toFixed(3));
       K.forEach(function (k, i) { var u = 1 - su((p - k.d) / 0.78), f = Math.sin(s * 0.9 + i * 1.7) * u, z = k.s[2] * u + k.c * mz(11.5, 1.1, b) * (1 - u), g = k.fin ? su((p - 1.35) / 0.6) : 1; if (k.fin) z += (1 - g) * 60;
         k.e.style.transform = 'translate3d(calc(var(--u)*' + (k.s[0] * u).toFixed(2) + '),calc(var(--u)*' + (k.s[1] * u + f * 1.6).toFixed(2) + '),calc(var(--u)*' + z.toFixed(2) + ')) rotateX(' + (k.s[3] * u + f * 3).toFixed(1) + 'deg) rotateY(' + (k.s[4] * u).toFixed(1) + 'deg) rotateZ(' + (k.s[5] * u + f * 2).toFixed(1) + 'deg)'; if (k.fin) k.e.style.opacity = g.toFixed(3); });
       if (vis && !q) pedir();
     }
     function pedir() { if (!raf) raf = requestAnimationFrame(pintar); }
-    addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true }); new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; pedir(); }, { rootMargin: '20%' }).observe(el); pedir();
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true }); new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; pedir(); }, { rootMargin: '6%' }).observe(el); pedir();
     /* ver(p): 0 = suelto, 1 = por capas, 2 = terminado */
     return { ver: function (v) { p = clamp(v, 0, 2); pedir(); } };
   }
@@ -482,11 +508,12 @@
     }
     function subir() { var R = new Float32Array(128), P = new Float32Array(128); L.forEach(function (g, i) { R.set([g.c[0] / AW, 1 - (g.c[1] + g.c[3]) / AH, g.c[2] / AW, g.c[3] / AH], i * 4); }); gl.uniform4fv(U.uR, R); }
     function color(c) { if (c) pal = c; fam = getComputedStyle(el).getPropertyValue('--font-titulo').trim() || 'serif'; [['cT', 'tinta', '--tinta'], ['cA', 'acento', '--fucsia'], ['cI', 'izq', '--fucsia'], ['cD', 'der', '--lila'], ['cU', 'arr', '--lima'], ['cS', 'sombra', '#0a2219'], ['cF', 'fondo', '--fondo']].forEach(function (k) { gl.uniform3fv(U[k[0]], rgb(el, pal[k[1]] || k[2])); }); var f = rgb(el, pal.fondo || '--fondo'); gl.clearColor(f[0], f[1], f[2], 1); pedir(); }
-    function medir() { var w = el.clientWidth || 1, h = el.clientHeight || 1; dpr = Math.min(devicePixelRatio || 1, 2.2) * cal; W = w; H = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); gl.viewport(0, 0, cv.width, cv.height); componer(); }
+    var niv = -1; function lienzo() { niv = Nivel.n; dpr = Nivel.dpr(tactil ? [1.15, 1.5, 2] : [1, 1.4, 2]); var a = Math.round(W * dpr), b = Math.round(H * dpr); if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; gl.viewport(0, 0, a, b); } }
+    function medir() { W = el.clientWidth || 1; H = el.clientHeight || 1; lienzo(); componer(); }
     var uP = new Float32Array(128), uS = new Float32Array(128), uT = new Float32Array(128);
     function res(g, k, v, meta, r, a, dt) { g[v] = (g[v] + (meta - g[k]) * r * dt) * Math.pow(a, dt); g[k] += g[v] * dt; }
     function cuadro(t) {
-      raf = 0; if (!vis || document.hidden) { ult = 0; return; } var q = quieto(), dt = ult ? Math.min(3.2, (t - ult) / 16.7) : 1, n = Inclinar(), mx = 0; ult = t; if (!cien) cien = t;
+      raf = 0; if (!vis || document.hidden) { ult = 0; return; } Nivel.cuadro(t); if (niv !== Nivel.n) lienzo(); var q = quieto(), dt = ult ? Math.min(3.2, (t - ult) / 16.7) : 1, n = Inclinar(), mx = 0; ult = t; if (!cien) cien = t;
       var sl = null; if (o.logo === true && !q && L.length > 7) { /* el nodo recorre el nombre: pisa cada letra y la hace girar */
         var en = vuelo && vuelo(0, L[0]).k > 0; if (!salt) salt = t + 2100; if (arr || en) salt = Math.max(salt, t + 1400);
         var u = (t - salt) / 330; if (u >= 0) { var j = Math.floor(u); if (j > 7) { salt = t + 4600; paso = -1; } else { var f = u - j, A = L[j - 1], B = L[j], Z = L[7], x0 = j ? A.x : Z.x, y0 = j ? A.y + A.h * 0.94 : Z.y, x1 = j < 7 ? B.x : Z.x, y1 = j < 7 ? B.y + B.h * 0.94 : Z.y; sl = { x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f + Math.sin(f * 3.1416) * Math.min(H * 0.16, 90) }; if (j !== paso) { if (j) { A.meta += 6.28318; A.vy -= 5; A.vq += 0.09; A.vs -= 0.05; } paso = j; } } } }
@@ -498,17 +525,17 @@
         var v = vuelo ? vuelo(i, g) : null, k = v ? v.k : 0, fx = 0, fy = 0, fs = 1, fr = 0; if (k) { var e = k * k * (3 - 2 * k); fx = (v.x - W / 2 - g.px) * e; fy = (H / 2 + 0 - v.y - g.py) * e + Math.sin(k * 3.1416) * 26; fs = 1 + (v.h / (g.h * 2) - 1) * e; fr = k * 6.28318; if (k >= 1) fs = 0; }
         uP.set([g.px, g.py, g.w, g.h], i * 4); uS.set([g.ry + fr + (q ? 0 : n.x * (i % 2 ? 0.5 : 0.12)), g.rx, Math.max(0, g.s * fs), g.col], i * 4); uT.set([fx, fy, k ? Math.sin(k * 3.1416) * 60 : 0, k], i * 4); mx = Math.max(mx, Math.abs(Math.sin(g.ry + fr + yaw)) + Math.abs(Math.sin(g.rx + pit)));
       });
-      var gr = (o.grosor || 0.3) * Math.min(alto * esc, H * 0.34, 150), N = Math.round(clamp(gr * dpr * Math.min(1, mx) / 1.15 + 3, 8, 54)); gl.uniform4fv(U.uP, uP); gl.uniform4fv(U.uS, uS); gl.uniform4fv(U.uT, uT); gl.uniform4f(U.V, W, H, Math.max(W, H) * 1.7, o.sube || 0); gl.uniform2f(U.G, k0(yaw), k0(pit)); gl.uniform1f(U.D, gr); gl.uniform1i(U.N, N); gl.uniform1f(U.brillo, brillo); gl.uniform1f(U.piso, -alto * esc / 2 - H * 0.03);
+      var gr = (o.grosor || 0.3) * Math.min(alto * esc, H * 0.34, 150), N = Math.round(clamp(gr * dpr * Math.min(1, mx) / [2.1, 1.6, 1.15][niv] + 3, 8, [22, 34, 54][niv])); gl.uniform4fv(U.uP, uP); gl.uniform4fv(U.uS, uS); gl.uniform4fv(U.uT, uT); gl.uniform4f(U.V, W, H, Math.max(W, H) * 1.7, o.sube || 0); gl.uniform2f(U.G, k0(yaw), k0(pit)); gl.uniform1f(U.D, gr); gl.uniform1i(U.N, N); gl.uniform1f(U.brillo, brillo); gl.uniform1f(U.piso, -alto * esc / 2 - H * 0.03);
       gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(U.modo, 1); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, L.length);
       gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.uniform1i(U.modo, 0); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, L.length * N);
-      if (!q) { suma += dt; if (++cont === 50) { if (suma / cont > 1.7 && cal > 0.55) { cal *= 0.82; medir(); } cont = suma = 0; } pedir(); }
+      if (!q) pedir();
     }
     function k0(v) { return v; } function pedir() { if (!raf) raf = requestAnimationFrame(cuadro); }
     /* con el dedo o el mouse: arrastrar gira todo, tocar una letra la hace girar sola */
     cv.style.touchAction = 'pan-y'; cv.addEventListener('pointerdown', function (e) { arr = { x: e.clientX, t: performance.now(), m: 0, y0: tyaw }; }); addEventListener('pointermove', mover, { passive: true }); addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
     function mover(e) { if (!arr) return; var dx = e.clientX - arr.x; arr.m = Math.max(arr.m, Math.abs(dx)); tyaw = arr.y0 + dx * 0.013; }
     function soltar(e) { if (!arr) return; if (arr.m < 7 && e.type === 'pointerup' && !quieto()) { /* onda desde el dedo: cada letra crece, salta y gira */ var r = cv.getBoundingClientRect(), x = e.clientX - r.left - W / 2, y = H / 2 - (e.clientY - r.top); L.forEach(function (g) { g.esp = 1 + Math.hypot(g.px - x, g.py - y) * 0.9; g.gira = 2; }); if (o.alTocar) o.alTocar(); } tyaw = clamp(tyaw, -2.4, 2.4); arr = null; ola = performance.now() + 5200; }
-    var io = new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; ult = 0; if (vis) pedir(); }, { rootMargin: '12%' }), ro = new ResizeObserver(function () { if (Math.abs(el.clientWidth - W) > 1 || Math.abs(el.clientHeight - H) > 90) medir(); }), alVer = function () { if (!document.hidden) pedir(); }; io.observe(el); ro.observe(el); document.addEventListener('visibilitychange', alVer); color(); medir();
+    var io = new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; ult = 0; if (vis) pedir(); }, { rootMargin: '4%' }), ro = new ResizeObserver(function () { if (Math.abs(el.clientWidth - W) > 1 || Math.abs(el.clientHeight - H) > 90) medir(); }), alVer = function () { if (!document.hidden) pedir(); }; io.observe(el); ro.observe(el); document.addEventListener('visibilitychange', alVer); color(); medir();
     if (!o.logo && document.fonts && document.fonts.load) document.fonts.load('400 40px ' + fam).then(componer).catch(nada);
     return { con3d: true, cajas: BL, lienzo: cv, texto: function (s) { frase = s; componer(); }, color: color, volar: function (f) { vuelo = f; if (quieto()) pedir(); }, ola: function () { ola = 1; }, letras: function () { return L; }, caja: function () { var r = el.getBoundingClientRect(); return { top: r.top + H / 2 - alto * esc / 2, bottom: r.top + H / 2 + alto * esc / 2, left: r.left + W / 2 - ancho * esc / 2, esc: esc }; },
       destruir: function () { cancelAnimationFrame(raf); vis = false; io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', alVer); removeEventListener('pointermove', mover); removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar); cv.remove(); el.classList.remove('letras'); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } };
@@ -529,5 +556,5 @@
     /* ver(letras, directo): 1 = "n." · 7 = "nodenda." */
     return { ver: function (v, directo) { v = Math.round(clamp(v, 1, 7)); if (quieto()) { v = v < 4 ? 1 : 7; directo = true; } if (v === meta && !directo) return; meta = v; if (directo) { clearTimeout(reloj); reloj = 0; if (n !== v) { n = v; pintar(); } } else if (!reloj) { ult = performance.now(); tecla(); } } };
   }
-  window.Nodenda = { Escribir: Escribir, Letras: Letras, Muro: Muro, Relieve: Relieve, Inclinar: Inclinar, Nube: Nube, Despiece: Despiece, Union: Union, Boton: Boton, Rodar: Rodar, Capas: Capas, Recorrido: Recorrido, Cursor: Cursor, formas: Object.keys(FORMAS), logo: LOGO };
+  window.Nodenda = { Marco: Marco, Nivel: Nivel, tactil: tactil, Escribir: Escribir, Letras: Letras, Muro: Muro, Relieve: Relieve, Inclinar: Inclinar, Nube: Nube, Despiece: Despiece, Union: Union, Boton: Boton, Rodar: Rodar, Capas: Capas, Recorrido: Recorrido, Cursor: Cursor, formas: Object.keys(FORMAS), logo: LOGO };
 })();
