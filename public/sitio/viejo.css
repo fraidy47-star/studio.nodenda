@@ -1345,3 +1345,5 @@ html:not(.con-js) .barra-menu{display:none!important}
 .dg-ficha .dg-resumen{font-size:14px;line-height:1.35}
 .dg-ficha .dg-aclara{font-size:12px;line-height:1.3}
 }
+.dg-que ul{counter-reset:que}
+.dg-que li::before{counter-increment:que;content:"0" counter(que);font:400 22px/1 var(--font-titulo);color:var(--dg);margin-bottom:8px}

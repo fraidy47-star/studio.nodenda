@@ -97,6 +97,7 @@ test('La captura se lee, se ordena y no inventa lo que no se ve', async () => {
   const { estado, l } = await pedir({ captura: FOTO }, { GEMINI_API_KEY: 'g', __fetch: conIA(VISTO) }), p = l[0].perfil;
   assert.equal(estado, 200); assert.equal(p.usuario, 'loza.taller'); assert.equal(p.bio, 'Cerámica hecha a mano\nPiezas únicas'); assert.equal(p.web, 'https://linktr.ee/'); assert.equal(p.destacadas, 0);
   assert.equal((await pedir({ captura: FOTO }, { GEMINI_API_KEY: 'g', __fetch: conIA({ es_perfil: false }) })).estado, 422);
+  const pr = await pedir({ captura: FOTO }, { GEMINI_API_KEY: 'g', __fetch: conIA({ ...VISTO, privada: true }) }); assert.equal(pr.estado, 422); assert.match(pr.l[0].error, /privada/); assert.equal(pr.l[0].perfil, undefined);
   assert.equal((await pedir({ captura: 'data:text/html;base64,AAAA' }, { GEMINI_API_KEY: 'g', __fetch: conIA(VISTO) })).estado, 400);
   const sin = await pedir({ captura: FOTO }, {}); assert.equal(sin.estado, 503); assert.equal(sin.l[0].saturada, true);
 });
