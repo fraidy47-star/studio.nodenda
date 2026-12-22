@@ -7,9 +7,10 @@
   var pide = $('.dg-portada'), res = $('.dg-resultado'), luego = $('.dg-luego'), preg = $('.dg-preguntas'), que = $('.dg-que'), dudas = $('#diagnostico .dudas'), inp = $('#dg-usuario'), arch = $('#dg-archivo'), ficha = $('.dg-ficha');
   var lectura = null, turno = 0, corta = null, R = null, P = null, cola = [], cap = null;
   function txt(tag, cl, t) { var e = d.createElement(tag); if (cl) e.className = cl; if (t != null) e.textContent = t; return e; }
-  function aro(a, n) { $$('circle', a)[1].style.strokeDasharray = (n * 3.267) + ' 327'; }
+  function aro(a, n) { a.style.setProperty('--v', Math.max(0, Math.min(0.92, n / 100))); }
+  function frase(n) { return n < 35 ? 'Casi todo tu negocio está bajo el agua.' : n < 55 ? 'Se ve la punta. Lo mejor todavía está abajo.' : n < 75 ? 'Tu negocio ya asoma, y queda mucho por mostrar.' : 'Lo que hacés ya se ve en grande.'; }
   function al_ver(e, f) { new IntersectionObserver(function (x, io) { if (x[x.length - 1].isIntersecting) { io.disconnect(); f(); } }, { threshold: 0.25 }).observe(e); }
-  $$('.dg-ej').forEach(function (e) { al_ver(e, function () { e.classList.add('dg-ya'); aro($('.dg-aro', e), +$('.dg-aro', e).dataset.n); }); });
+  $$('.dg-ej').forEach(function (e) { al_ver(e, function () { e.classList.add('dg-ya'); aro($('.dg-hielo', e), +$('.dg-hielo', e).dataset.n); }); });
 
   /* ---------- Entrada ---------- */
   function limpio(v) { v = String(v || '').trim().replace(/^https?:\/\//i, '').replace(/^(www\.|m\.)?instagram\.com\//i, '').replace(/^@+/, '').split(/[/?#\s]/)[0].toLowerCase(); return /^[a-z0-9._]{1,30}$/.test(v) ? v : ''; }
@@ -83,7 +84,7 @@
   function num(n) { return n.toLocaleString('es-AR'); }
   function letra(u) { $$('.dg-foto').forEach(function (f) { f.dataset.l = (u || '·')[0].toUpperCase(); var i = $('img', f); i.removeAttribute('src'); i.hidden = true; }); }
   function limpiaRes(u) {
-    R = P = null; ficha.classList.add('dg-cargando'); luego.hidden = true; letra(u); $('.dg-quien').hidden = !u; $('.dg-usuario').textContent = u ? '@' + u : ''; $('.dg-datos').textContent = ''; $('.dg-estado').textContent = 'Leyendo tu perfil'; $('.dg-num').textContent = ''; aro($('.dg-aro', ficha), 0); $$('circle', ficha)[1].removeAttribute('style');
+    R = P = null; ficha.classList.add('dg-cargando'); luego.hidden = true; letra(u); $('.dg-quien').hidden = !u; $('.dg-usuario').textContent = u ? '@' + u : ''; $('.dg-datos').textContent = ''; $('.dg-estado').textContent = 'Leyendo tu perfil'; $('.dg-num').textContent = ''; aro($('.dg-hielo', ficha), 0); $('.dg-frase', ficha).textContent = '';
     $('.dg-resumen').textContent = 'Revisamos la bio, las publicaciones y el enlace.'; $('.dg-aclara').hidden = $('.dg-indice').hidden = true; $('.dg-b-escrito').hidden = $('.dg-b-escrito .dg-espera').hidden = false; $('.dg-ia').hidden = true; $('.dg-tramos').classList.remove('dg-ya');
   }
   function muestraPerfil(o) {
@@ -92,7 +93,7 @@
   }
   function cuenta() {
     var b = $('.dg-num'), e = $('.dg-estado'), n = R.total; ficha.classList.remove('dg-cargando'); $('.dg-aclara').hidden = false; e.textContent = 'preparado para vender'; e.setAttribute('aria-label', 'Tu perfil está ' + n + ' por ciento preparado para vender'); $('.dg-resumen').textContent = R.resumen;
-    if (quieto()) { b.textContent = n + ' %'; aro($('.dg-aro', ficha), n); return; } void ficha.offsetWidth; aro($('.dg-aro', ficha), n); var t0 = 0, yo = turno; requestAnimationFrame(function va(t) { if (yo !== turno) return; t0 = t0 || t; var u = Math.min(1, (t - t0) / 1000); b.textContent = Math.round(n * (1 - Math.pow(1 - u, 3))) + ' %'; if (u < 1) requestAnimationFrame(va); });
+    if (quieto()) { b.textContent = n + ' %'; aro($('.dg-hielo', ficha), n); return; } void ficha.offsetWidth; aro($('.dg-hielo', ficha), n); var t0 = 0, yo = turno; requestAnimationFrame(function va(t) { if (yo !== turno) return; t0 = t0 || t; var u = Math.min(1, (t - t0) / 1000); b.textContent = Math.round(n * (1 - Math.pow(1 - u, 3))) + ' %'; if (u < 1) requestAnimationFrame(va); });
   }
   var DIBUJO = ['M6 6l8 8M14 6l-8 8', 'M5 10h10', 'M5 10.5l3.4 3.4L15 6.8'], SIGNO = ['Falta', 'A medias', 'Bien'];
   function signo(n) { return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + DIBUJO[n] + '" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
@@ -111,6 +112,7 @@
   function simula() {
     var a = {}, n = 0; $$('.dg-lista input').forEach(function (q) { if (q.checked) { a[q.dataset.k] = 1; n++; } }); var t = total(notas(a)), s = $('.dg-sube'); $('i', s).style.setProperty('--a', R.total + '%'); $('i', s).style.setProperty('--b', (n ? t : R.total) + '%');
     $('p', s).textContent = n ? 'De ' + R.total + ' % a ' + t + ' %' + (n === R.falta.length && n > 1 ? ' con los ' + n + ' arreglos.' : n > 1 ? ' con esos ' + n + ' arreglos.' : ' con ese arreglo.') : 'Hoy estás en ' + R.total + ' %.';
+    aro($('.dg-hielo', ficha), n ? t : R.total); $('.dg-frase', ficha).textContent = n ? 'Con esos arreglos: ' + frase(t).toLowerCase() : frase(R.total);
   }
   function oferta() {
     var o = OFERTAS[R.servicio], c = $('.dg-oferta'), ul = $('ul', c); $('.titulo', c).textContent = o.titulo; $('.cuerpo', c).textContent = o.baja; $('.dg-desde').textContent = o.desde; $('.dg-plazo').textContent = o.plazo; ul.innerHTML = ''; o.incluye.forEach(function (x) { ul.appendChild(txt('li', '', x)); });
