@@ -31,6 +31,27 @@ const RUTAS_VIEJAS = {
   '/como-trabajamos': '/nosotros', '/preguntas': '/contacto', '/diagnostico': '/contacto'
 };
 
+// Webs prototipo del estudio, cada una en su subdominio (en desarrollo: loza.localhost:8787).
+const PROTOTIPO = /^(loza|talud|sobremesa)\.(?:nodenda\.shop|localhost)$/;
+
+async function servirPrototipo(marca, request, url, serveAsset) {
+  const method = request.method.toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') return new Response('Método no permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  const { pathname } = url;
+  if (pathname === '/favicon.ico') return new Response(null, { status: 302, headers: { Location: `/marcas/${marca}/icono.svg` } });
+  const propio = pathname.startsWith(`/marcas/${marca}/`);
+  if (pathname !== '/' && !propio) return new Response(null, { status: 302, headers: { Location: '/' } });
+  const ruta = propio ? pathname : `/_sitios/${marca}`;
+  const destino = new URL(ruta, url);
+  const r = serveAsset && await serveAsset(new Request(destino, { method, headers: request.headers }), destino);
+  if (!r) return new Response('No encontrado', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const headers = new Headers(r.headers);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('X-Robots-Tag', 'noindex'); // son muestras del estudio, no negocios: no tienen que salir en Google
+  return new Response(r.body, { status: r.status, headers });
+}
+
 function destinoRutaVieja(pathname) {
   const limpia = pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
   return Object.hasOwn(RUTAS_VIEJAS, limpia) ? RUTAS_VIEJAS[limpia] : null;
@@ -40,6 +61,10 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
   const url = new URL(request.url);
   const { pathname } = url;
   const method = request.method.toUpperCase();
+
+  // 0. Subdominios de las webs prototipo
+  const prototipo = PROTOTIPO.exec(url.hostname);
+  if (prototipo) return servirPrototipo(prototipo[1], request, url, serveAsset);
 
   // 1. Bandeja de pedidos (/editar), con contraseña. Los datos viven en un Durable Object.
   if (esRutaEditor(pathname)) {
@@ -56,7 +81,7 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
 
   // 3. La web
   if (serveAsset) {
-    const r = await serveAsset(request, url);
+    const r = pathname.startsWith('/_sitios') ? null : await serveAsset(request, url);
     if (r) {
       const headers = new Headers(r.headers);
       headers.set('X-Content-Type-Options', 'nosniff');

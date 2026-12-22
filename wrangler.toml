@@ -16,7 +16,8 @@ command = "node scripts/build.mjs"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/api/*"]
+# El Worker decide qué web corresponde a cada subdominio; imágenes, videos y letras se sirven directo.
+run_worker_first = ["/*", "!/img/*", "!/video/*", "!/fonts/*", "!/marcas/*"]
 not_found_handling = "none"
 
 # Bandeja de pedidos (/editar). Cloudflare crea este almacenamiento solo al desplegar.

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { crearServidorLocal } from '../scripts/server.mjs';
 import { recibirPedido, manejarPedidosAdmin } from '../src/pedidos.mjs';
 
@@ -46,6 +47,19 @@ test('Las direcciones que Google tiene guardadas llevan a la página vigente', a
   await conServidor({}, async (base) => {
     for (const [ruta, destino] of Object.entries({ '/catalogos/': '/servicios', '/Catalogo': '/servicios', '/web': '/sitios-web', '/tiendas-online': '/tiendas', '/redes': '/contenido', '/como-trabajamos': '/nosotros', '/preguntas.html': '/contacto', '/diagnostico': '/contacto' })) {
       const r = await fetch(base + ruta, { redirect: 'manual' }); assert.equal(r.status, 301, ruta); assert.equal(r.headers.get('location'), destino, ruta);
+    }
+  });
+});
+
+test('Cada subdominio muestra su web prototipo y nodenda.shop no la duplica', async () => {
+  await conServidor({}, async (base) => {
+    const puerto = new URL(base).port, pedir = (host, ruta) => new Promise((ok, mal) => http.get({ host: '127.0.0.1', port: puerto, path: ruta, headers: { host } }, (r) => { const c = []; r.on('data', (d) => c.push(d)); r.on('end', () => ok({ status: r.statusCode, headers: r.headers, texto: Buffer.concat(c).toString() })); }).on('error', mal));
+    for (const [marca, titulo] of [['loza', 'Loza, cerámica'], ['talud', 'Talud, casas'], ['sobremesa', 'Sobremesa, reservá']]) {
+      const host = `${marca}.nodenda.shop`, r = await pedir(host, '/'); assert.equal(r.status, 200, marca); assert.ok(r.texto.includes(`<title>${titulo}`), marca); assert.equal(r.headers['x-robots-tag'], 'noindex');
+      assert.match(r.texto, /<footer[\s\S]*Prototipo de <a href="https:\/\/nodenda\.shop\/">Studio Nodenda<\/a>[\s\S]*<\/footer>/, marca); assert.equal((r.texto.match(/Prototipo de <a/g) || []).length, 1, marca);
+      const archivos = new Set(r.texto.match(/\/marcas\/[\w/.-]+\.\w+/g)); assert.ok(archivos.size > 4); for (const f of archivos) assert.equal((await pedir(host, f)).status, 200, f);
+      const otra = await pedir(host, '/branding'); assert.equal(otra.status, 302); assert.equal(otra.headers.location, '/');
+      assert.equal((await fetch(`${base}/_sitios/${marca}.html`)).status, 404); assert.equal((await fetch(`${base}/_sitios/${marca}`)).status, 404);
     }
   });
 });
