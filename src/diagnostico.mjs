@@ -115,7 +115,7 @@ export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
   const token = String(env.IG_ACCESS_TOKEN || env.IG_ACCES_TOKEN || '').trim();
   const id = String(env.IG_USER_ID || '').trim();
   if (!usuario || !token || !/^\d+$/.test(id) || !/^[A-Za-z0-9._]{1,30}$/.test(usuario)) return null;
-  const campos = `business_discovery.username(${usuario}){username,name,biography,website,followers_count,follows_count,media_count,profile_picture_url,media.limit(12){media_type,like_count,comments_count,timestamp,media_url,thumbnail_url}}`;
+  const campos = `business_discovery.username(${usuario}){username,name,biography,website,followers_count,follows_count,media_count,media.limit(12){media_type,like_count,comments_count,timestamp}}`;
   let r, j;
   try {
     r = await fetchFn(`${GRAPH}/${id}?fields=${encodeURIComponent(campos)}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6000) });
@@ -148,7 +148,7 @@ export async function leerInstagram(usuario, env = {}, fetchFn = fetch) {
     publicaciones: Number.isFinite(Number(bd.media_count)) ? Number(bd.media_count) : null,
     revisadas: medios.length, megusta, comentarios, interaccion, diasDesdeUltima, porSemana, formatos,
     // imágenes reales del perfil (foto de perfil y últimas publicaciones) para leer la paleta de la marca; no se muestran ni se reutilizan
-    imagenes: [bd.profile_picture_url, ...medios.map((m) => m.thumbnail_url || m.media_url)].filter((u) => /^https:\/\//.test(String(u || ''))).slice(0, 5)
+    imagenes: await fotosDelPerfil(usuario, id, token, fetchFn)
   };
 }
 
@@ -181,13 +181,15 @@ export async function pedirOpenRouter(env, sistema, datos, imagenes = [], fetchF
   const lista = String(env.OPENROUTER_MODELOS || '').split(',').map((x) => x.trim()).filter(Boolean);
   const contenido = [{ type: 'text', text: datos },
     ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
+  const hasta = Date.now() + 30000;
   for (const modelo of lista.length ? lista : MODELOS_OR) {
+    if (Date.now() > hasta - 3000) break;
     try {
       const r = await fetchFn('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://nodenda.shop', 'X-OpenRouter-Title': 'Studio Nodenda' },
         body: JSON.stringify({ model: modelo, messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], temperature: 0.7, max_tokens: 4000, response_format: { type: 'json_object' } }),
-        signal: AbortSignal.timeout(40000)
+        signal: AbortSignal.timeout(Math.max(3000, hasta - Date.now()))
       });
       const j = await r.json().catch(() => null);
       if (!r.ok) { console.warn('OpenRouter', modelo, 'respondió', r.status, j?.error?.message?.slice?.(0, 160)); continue; }
@@ -205,11 +207,23 @@ export async function pedirIACloudflare(env, sistema, datos, imagenes = []) {
   const contenido = [{ type: 'text', text: datos + '\nRespondé solo con el JSON, sin texto antes ni después.' },
     ...imagenes.slice(0, 4).map((i) => ({ type: 'image_url', image_url: { url: `data:${i.inline_data.mime_type};base64,${i.inline_data.data}` } }))];
   try {
-    const r = await ai.run(MODELO_CF, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], max_tokens: 3000, temperature: 0.6 });
+    const r = await Promise.race([new Promise((_, no) => setTimeout(() => no(new Error('tardó demasiado')), 25000)), ai.run(MODELO_CF, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: contenido }], max_tokens: 3000, temperature: 0.6 })]);
     const t = typeof r?.response === 'string' ? r.response : (r?.response ? JSON.stringify(r.response) : '');
     if (!t) console.warn('IA de Cloudflare: respuesta vacía');
     return t || null;
   } catch (e) { console.warn('IA de Cloudflare falló:', String(e?.message || e).slice(0, 200)); return null; }
+}
+
+// Pedido aparte y opcional: si Meta no da las fotos, el resto del análisis sigue igual.
+async function fotosDelPerfil(usuario, id, token, fetchFn) {
+  const campos = `business_discovery.username(${usuario}){profile_picture_url,media.limit(8){media_type,media_url,thumbnail_url}}`;
+  try {
+    const r = await fetchFn(`${GRAPH}/${id}?fields=${encodeURIComponent(campos)}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(5000) });
+    const j = await r.json().catch(() => null);
+    const bd = j?.business_discovery;
+    if (!r.ok || !bd) { console.warn('Instagram: Meta no dio las fotos', r.status, j?.error?.code); return []; }
+    return [bd.profile_picture_url, ...(bd.media?.data || []).map((m) => m.thumbnail_url || m.media_url)].filter((u) => /^https:\/\//.test(String(u || ''))).slice(0, 5);
+  } catch { return []; }
 }
 
 export function textoInstagramParaIA(u, d) {
@@ -448,7 +462,7 @@ export async function responderDiagnostico(request, env = {}) {
       systemInstruction: { parts: [{ text: sistema }] },
       contents: [{ role: 'user', parts: [{ text: (datos = datos + (delPerfil.length ? `\nTambién van ${delPerfil.length} imagen(es) reales de su Instagram (foto de perfil y últimas publicaciones): sacá de ahí los 3 colores de su marca (el que más identifica su logo o su estética, uno claro y uno oscuro), tal como se ven, sin inventar.` : '') + (chequeo?.colores?.length ? `\nColores que usa su web: ${chequeo.colores.join(', ')}.` : '')) }, ...capturas, ...delPerfil] }],
       generationConfig: { temperature: 0.7, maxOutputTokens: 8192, responseMimeType: 'application/json' }
-    }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } });
+    }, (t) => { try { return !!JSON.parse(t.replace(/^```json|```$/g, '').trim())?.creativo; } catch { return false; } }, 35000);
     let salida = r.texto; fuente = salida ? 'ia1' : '';
     // Si Gemini no respondió (cupo gratis agotado o respuesta cortada), responde la IA de Cloudflare con las mismas fotos.
     if (!salida) { salida = await pedirOpenRouter(env, sistema, datos, [...capturas, ...delPerfil], env.__fetch || fetch); if (salida) fuente = 'ia2'; }

@@ -82,16 +82,19 @@ export async function responderNodo(request, env = {}) {
 }
 
 // Llama a Gemini probando los modelos en orden. Devuelve { texto } o { error, estado }.
-export async function pedirGemini(env, cuerpo, valido = null) {
+export async function pedirGemini(env, cuerpo, valido = null, presupuestoMs = 0) {
   const lista = env.GEMINI_MODELO ? [env.GEMINI_MODELO, ...MODELOS] : MODELOS;
   let ultimo = 0;
+  const hasta = presupuestoMs ? Date.now() + presupuestoMs : 0;
   for (const modelo of lista) {
+    if (hasta && Date.now() > hasta - 3000) break;
     let r;
     try {
       r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        body: JSON.stringify(cuerpo)
+        body: JSON.stringify(cuerpo),
+        ...(hasta ? { signal: AbortSignal.timeout(Math.max(3000, hasta - Date.now())) } : {})
       });
     } catch { ultimo = 0; continue; }
     if (!r.ok) { ultimo = r.status; console.warn('Gemini', modelo, 'respondió', r.status); await r.arrayBuffer().catch(() => {}); if ([400, 404, 429, 500, 503].includes(r.status)) continue; break; }
