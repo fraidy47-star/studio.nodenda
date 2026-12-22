@@ -482,7 +482,7 @@ export async function responderDiagnostico(request, env = {}) {
   return json({
     ok: true,
     instagram, web,
-    conIA: !!ia, fuente: ia ? fuente : 'reglas',
+    conIA: !!ia, fuente: ia ? fuente : 'reglas', fotosLeidas: delPerfil.length, fotosPerfil: cuenta?.imagenes?.length || 0,
     puntaje: (() => { const n = Math.round(Number(ia?.puntaje)); if (n >= 0 && n <= 100) return n; return puntajePorReglas(web, chequeo, instagram, cuenta); })(),
     instagramAnalisis: analisisInstagram(cuenta, capturas.length, ia?.instagram),
     instagramEncontrado: cuenta ? cuenta.encontrado : null,
