@@ -30,7 +30,17 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100vh;height
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 html:not(.js) .reserva{display:none}
 </style>
-</head>
+<script>(function () {
+    var T = null, us = -1e9, ut = -1e9; addEventListener('scroll', function () { us = performance.now(); }, { passive: true, capture: true });
+    addEventListener('touchstart', function (e) { var p = e.touches[0], n = performance.now(); T = { x: p.clientX, y: p.clientY, sy: scrollY, m: e.touches.length > 1 ? 99 : 0, iba: n - us < 160 }; }, { passive: true, capture: true });
+    addEventListener('touchmove', function (e) { if (!T) return; var p = e.touches[0]; T.m = Math.max(T.m, Math.hypot(p.clientX - T.x, p.clientY - T.y)); }, { passive: true, capture: true });
+    function falso() { return T && (T.iba || T.m > 10 || Math.abs(scrollY - T.sy) > 3); }
+    addEventListener('touchend', function (e) { ut = performance.now(); if (falso() && e.cancelable && !(e.target.closest && e.target.closest('input[type=range]'))) e.preventDefault(); }, { passive: false, capture: true });
+    addEventListener('click', function (e) {
+      if (!T || performance.now() - ut > 700) return;
+      if (falso() ) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  })();</script></head>
 <body>
 <main>
 <section class="noche"><picture><img src="/marcas/sobremesa/img/velas.webp" alt="Tres velas encendidas sobre una mesa servida, a oscuras" width="1500" height="1500" fetchpriority="high"></picture>
