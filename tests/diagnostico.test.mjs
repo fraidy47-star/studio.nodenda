@@ -76,3 +76,10 @@ test('Si el modelo principal queda colgado, el liviano contesta sin esperarlo', 
   const t = Date.now(), { l } = await pedir({ hace: 'Hago tortas', falta: [] }, { GEMINI_API_KEY: 'g', IA_CUBRE_MS: '60', __fetch: f });
   assert.equal(l[0].bio, 'Tortas'); assert.ok(Date.now() - t < 2000);
 });
+
+test('Si nadie habló de envíos, la IA no los promete', async () => {
+  const o = { bio: 'Ropa de bebé\nEnvíos a todo el país\nEscribinos', publicacion: { gancho: 'Ropa nueva', texto: 'Tenemos ropa de bebé. Hacemos envíos a todo el país. Escribinos.' } };
+  const f = async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] });
+  const sin = (await pedir({ hace: 'Vendo ropa de bebé', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0], con = (await pedir({ hace: 'Vendo ropa y hago envíos', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0];
+  assert.equal(sin.bio, 'Ropa de bebé\n[tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos.'); assert.match(con.bio, /Envíos/); assert.match(con.publicacion.texto, /envíos/);
+});

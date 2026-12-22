@@ -34,7 +34,7 @@ export function soloOrtografia(o, n) {
 }
 
 /** El modelo liviano escribe rápido y con faltas: un segundo paso corto le corrige la ortografía. Si falla, sigue lo que había. */
-async function repasar(o, clave, modelo, hasta, pedir) {
+async function repasar(o, clave, modelo, hasta, pedir, otra = true) {
   const queda = hasta - Date.now();
   if (queda < 3000) return o;
   try {
@@ -45,9 +45,9 @@ async function repasar(o, clave, modelo, hasta, pedir) {
         contents: [{ role: 'user', parts: [{ text: JSON.stringify(o) }] }],
         generationConfig: { temperature: 0, maxOutputTokens: 4000, responseMimeType: 'application/json' }
       }),
-      signal: AbortSignal.timeout(Math.min(queda, 7000))
+      signal: AbortSignal.timeout(Math.min(queda, 4500))
     });
-    if (!r.ok) { aviso(modelo, 'repaso', r.status); return o; }
+    if (!r.ok) { aviso(modelo, 'repaso', r.status); return otra && r.status >= 500 ? repasar(o, clave, modelo, hasta, pedir, false) : o; }
     const j = await r.json();
     return soloOrtografia(o, leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('')) || {});
   } catch (e) { aviso(modelo, 'repaso', e?.message || e); return o; }
@@ -78,7 +78,7 @@ async function geminiUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, 
         contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
         generationConfig: { temperature: 0.35, maxOutputTokens: 6000, responseMimeType: 'application/json' }
       }),
-      signal: AbortSignal.timeout(Math.min(queda, 22000))
+      signal: AbortSignal.timeout(Math.min(queda, 14000))
     });
     const j = await r.json().catch(() => null);
     if (!r.ok) { aviso(modelo, r.status, j?.error?.message); return null; }

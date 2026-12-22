@@ -242,6 +242,15 @@ export function ajustarBio(v) {
   return [...t].length <= 150 ? t : '';
 }
 
+/** Los envíos son una promesa: si la persona no los nombró, no se los inventamos. */
+const ENVIO = /\benv[ií](o|os|ás|amos|ar|e|es)\b|todo el país/i;
+function sinEnvios(o, dicho) {
+  if (ENVIO.test(dicho)) return o;
+  const bio = String(o?.bio || '').replace(/\\n/g, '\n').split('\n').map((x) => (ENVIO.test(x) ? '[tu ciudad]' : x)).filter((x, i, l) => x !== '[tu ciudad]' || l.indexOf(x) === i).join('\n');
+  const pub = o?.publicacion ? { gancho: ENVIO.test(o.publicacion.gancho) ? '' : o.publicacion.gancho, texto: String(o.publicacion.texto || '').split(/(?<=[.!?])\s+/).filter((x) => !ENVIO.test(x)).join(' ') } : null;
+  return { ...o, bio, publicacion: pub };
+}
+
 function redactar(o, falta) {
   const col = (Array.isArray(o?.mirada?.colores) ? o.mirada.colores : []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)).slice(0, 3);
   return {
@@ -257,7 +266,7 @@ async function porRespuestas(b, env, pedir) {
   if (hace.length < 4) return json({ error: 'Contanos en una frase qué hacés.' }, 400);
   const datos = ['<perfil>', `lo que hace, contado por la persona dueña: ${hace}`, '</perfil>', '', aResolver(falta), 'Fotos adjuntas: ninguna. No viste el perfil: no digas que lo viste.'].join('\n');
   const r = await pedirIA(env, { sistema: instrucciones(), datos, sirve: (o) => !!o.bio }, pedir);
-  return json(r ? { paso: 'texto', conIA: true, ...redactar(r.o, falta), resumen: '', mirada: null } : { paso: 'texto', conIA: false });
+  return json(r ? { paso: 'texto', conIA: true, ...redactar(sinEnvios(r.o, hace), falta), resumen: '', mirada: null } : { paso: 'texto', conIA: false });
 }
 
 /** Responde de a renglones (un JSON por renglón): el perfil aparece apenas llega de Meta y el resto se va sumando. */
@@ -287,7 +296,7 @@ export async function responderDiagnostico(request, env = {}) {
           if (env.GEMINI_API_KEY || env.OPENROUTER_API_KEY) {
             const fotos = [f, ...(await Promise.all(p.fotos.slice(1).filter(Boolean).slice(0, 4).map((u) => bajarFoto(u, pedir, 450000))))].filter(Boolean).slice(0, 4);
             const r = await pedirIA(env, { sistema: instrucciones(), datos: datosParaIA(p, e, nota, falta, fotos.length), imagenes: fotos, sirve: (o) => !!(o.resumen && o.bio) }, pedir);
-            manda({ paso: 'texto', conIA: !!r, ...(r ? redactar(r.o, falta) : {}) });
+            manda({ paso: 'texto', conIA: !!r, ...(r ? redactar(sinEnvios(r.o, [p.bio, e?.extracto, ...p.textos].join(' ')), falta) : {}) });
           } else manda({ paso: 'texto', conIA: false });
         }
       } catch (e) { console.warn('Diagnóstico:', String(e?.message || e).slice(0, 200)); manda({ paso: 'error' }); }
