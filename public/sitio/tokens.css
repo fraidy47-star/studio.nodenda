@@ -1,0 +1,13 @@
+/* Studio Nodenda. Valores tomados de tokens.json del sistema de diseño. */
+@font-face{font-family:"Gloock";src:url(fonts/Gloock-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(fonts/HostGrotesk-Variable.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root,[data-theme="dia"]{--fondo:#ffffff;--suave:#f5f2fb;--tinta:#0d2b21;--gris:#4c6159;--fucsia:#ff3d9e;--fucsia-texto:#c80f72;--lila:#c6b2ff;--lima:#c8f23f;--sobre-color:#0d2b21;--verde:#0d2b21;--linea:#0d2b2133}
+[data-theme="noche"]{--fondo:#0d2b21;--suave:#143a2d;--tinta:#ffffff;--gris:#b3c7be;--fucsia:#ff3d9e;--fucsia-texto:#ff7dbd;--lila:#c6b2ff;--lima:#c8f23f;--sobre-color:#0d2b21;--verde:#0d2b21;--linea:#ffffff33}
+:root{--e-1:4px;--e-2:8px;--e-3:16px;--e-4:24px;--e-5:40px;--e-6:64px;--e-7:104px;--e-8:176px;--r-pieza:4px;--r-nodo:999px;--m-control:56px;--m-tacto:44px;--m-ancho:1360px;--font-titulo:"Gloock", "Didot", "Times New Roman", serif;--font-texto:"Host Grotesk", system-ui, sans-serif}
+.cartel{font-family:var(--font-titulo);font-size:128px;line-height:0.94;font-weight:400;letter-spacing:-0.035em}
+.titulo{font-family:var(--font-titulo);font-size:80px;line-height:0.98;font-weight:400;letter-spacing:-0.03em}
+.subtitulo{font-family:var(--font-titulo);font-size:34px;line-height:1.12;font-weight:400;letter-spacing:-0.02em}
+.bajada{font-family:var(--font-texto);font-size:23px;line-height:1.4;font-weight:400;letter-spacing:-0.012em}
+.cuerpo{font-family:var(--font-texto);font-size:18px;line-height:1.55;font-weight:400;letter-spacing:0}
+.accion{font-family:var(--font-texto);font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-0.01em}
+.dato{font-family:var(--font-texto);font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0}

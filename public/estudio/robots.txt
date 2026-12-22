@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /editar
-Disallow: /api/
-
-Sitemap: https://nodenda.shop/sitemap.xml

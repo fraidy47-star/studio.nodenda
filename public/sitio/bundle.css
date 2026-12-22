@@ -1,0 +1,79 @@
+/* Studio Nodenda: estilos de las piezas. Todos los valores salen de los tokens. */
+.boton,.enlace,.campo,.opcion,.barra,.servicio,.pregunta,.proyecto{box-sizing:border-box}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Botón: un prisma. De frente es sobrio; al pasar o enfocar gira y muestra el canto fucsia */
+.boton{--c-cara:var(--tinta);--c-texto:var(--fondo);display:inline-grid;position:relative;height:var(--m-control);min-width:200px;padding:0;border:0;background:none;color:var(--c-texto);font-family:var(--font-texto);font-size:17px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transform-style:preserve-3d;transform:perspective(800px) translateZ(-28px);transition:transform .5s cubic-bezier(.3,.9,.3,1);-webkit-tap-highlight-color:transparent}
+.boton:not(:has(.boton-cara)){place-items:center;padding:0 28px;background:var(--c-cara);border-radius:var(--r-pieza)}
+.boton-cara,.boton-canto{grid-area:1/1;display:grid;place-items:center;height:var(--m-control);padding:0 28px;border-radius:var(--r-pieza);backface-visibility:hidden;-webkit-backface-visibility:hidden;white-space:nowrap}
+.boton-cara{background:var(--c-cara);color:var(--c-texto);transform:translateZ(28px)}
+.boton-canto{background:var(--fucsia);color:var(--sobre-color);transform:rotateX(-90deg) translateZ(28px)}
+.boton:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:var(--r-pieza)}
+.boton-sobre-color{--c-cara:var(--sobre-color);--c-texto:#fff}.boton-sobre-color .boton-canto{background:#fff}
+@media (hover:hover){.boton:hover{transform:perspective(800px) translateZ(-28px) rotateX(90deg)}}
+.boton:focus-visible{transform:perspective(800px) translateZ(-28px) rotateX(90deg)}
+.boton:active{transform:perspective(800px) translateZ(-40px) rotateX(90deg)}
+
+/* Enlace: la línea corre de derecha a izquierda y vuelve */
+.enlace{color:inherit;font-family:var(--font-texto);font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;min-height:var(--m-tacto);background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 2px no-repeat;transition:background-size .45s cubic-bezier(.6,0,.2,1)}
+@media (hover:hover){.enlace:hover{background-size:0 2px;background-position:100% calc(50% + .72em)}}
+.enlace:focus-visible,.opcion input:focus-visible+span,.pregunta summary:focus-visible,.barra a:focus-visible,.barra button:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:var(--r-pieza)}
+
+/* Letras que ruedan */
+.rodar-palabra{display:inline-block;white-space:nowrap}.rodar-letra{display:inline-block;position:relative;overflow:hidden;vertical-align:top;line-height:1.24;margin-block:-.12em;color:transparent}
+.rodar-letra::before,.rodar-letra::after{content:attr(data-l);position:absolute;inset:0;color:var(--rodar-a,var(--c-rodar,currentColor));transition:transform .5s cubic-bezier(.6,0,.15,1);transition-delay:calc(var(--i)*16ms)}
+.rodar{--c-rodar:var(--tinta)}.rodar-letra::after{transform:translateY(105%);color:var(--rodar-b,var(--c-rodar))}
+@media (hover:hover){:is(a,button,.rodar-zona):hover .rodar-letra::before{transform:translateY(-105%)}:is(a,button,.rodar-zona):hover .rodar-letra::after{transform:none}}
+:is(a,button):focus-visible .rodar-letra::before{transform:translateY(-105%)}:is(a,button):focus-visible .rodar-letra::after{transform:none}
+
+/* Campo y opciones */
+.campo{display:grid;gap:var(--e-2);font-family:var(--font-texto)}.campo label{font-size:15px;font-weight:500}
+.campo input,.campo textarea{width:100%;box-sizing:border-box;min-height:64px;padding:0 20px;border:1.5px solid var(--tinta);border-radius:var(--r-pieza);background:var(--fondo);color:var(--tinta);font:400 22px/1.3 var(--font-texto);letter-spacing:-.01em}
+.campo textarea{padding-block:16px;min-height:112px;resize:vertical;font-size:18px}.campo input::placeholder,.campo textarea::placeholder{color:var(--gris);opacity:1}
+.campo input:focus-visible,.campo textarea:focus-visible{outline:3px solid var(--fucsia);outline-offset:0}
+.campo-error{color:var(--fucsia-texto);font-size:15px;font-weight:500;min-height:1.4em}
+.opciones{display:flex;flex-wrap:wrap;gap:var(--e-2);border:0;margin:0;padding:0}.opciones legend{font:500 15px/1.4 var(--font-texto);margin-bottom:var(--e-2);padding:0}
+.opcion{position:relative;display:inline-flex}.opcion input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opcion span{display:inline-flex;align-items:center;min-height:var(--m-tacto);padding:0 18px;border:1.5px solid var(--tinta);border-radius:var(--r-nodo);font:500 16px/1 var(--font-texto);transition:background .2s,color .2s}
+.opcion input:checked+span{background:var(--lima);border-color:var(--lima);color:var(--sobre-color)}@media (hover:hover){.opcion:hover input:not(:checked)+span{background:var(--suave)}}
+
+/* Barra de navegación */
+.barra{display:flex;align-items:center;gap:36px;padding:18px var(--e-6);font-family:var(--font-texto);color:var(--tinta)}
+.barra-logo{margin-right:auto;color:inherit;display:flex;min-height:var(--m-tacto);align-items:center}.barra-logo svg,.barra-logo img{height:32px;width:auto;display:block}
+.escribir{overflow:visible}.escribir .l-t.fuera{visibility:hidden}.escribir .l-t:not(.fuera){animation:tecla .13s ease-out}.escribir .l-cursor{transition:transform .06s linear}.esperando .l-cursor{animation:cursor 1s steps(1) infinite}@keyframes tecla{from{transform:translateY(-90px)}}@keyframes cursor{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.escribir .l-t.l-t,.escribir .l-cursor.l-cursor{animation:none;transition:none}}
+.barra-nav{display:flex;gap:32px}.barra-nav a{color:inherit;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;min-height:var(--m-tacto);display:inline-flex;align-items:center}
+.barra .boton{height:48px;min-width:0}.barra .boton-cara,.barra .boton-canto{height:48px;padding:0 22px}.barra .boton-cara{transform:translateZ(24px)}.barra .boton-canto{transform:rotateX(-90deg) translateZ(24px)}
+.barra-menu{display:none;border:0;background:none;color:inherit;font:600 17px/1 var(--font-texto);min-height:var(--m-tacto);padding:0 4px;cursor:pointer}
+@media (max-width:860px){.barra{padding:12px var(--e-4)}.barra-nav,.barra .boton{display:none}.barra-menu{display:inline-flex;align-items:center}}
+
+/* Servicio: nombre, qué es, precio y plazo a la vista */
+.servicio{display:grid;gap:var(--e-4);max-width:520px;color:inherit}.servicio h3{margin:0}.servicio p{margin:0}
+.servicio-datos{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding-top:18px;border-top:1.5px solid currentColor}.servicio-datos div{display:grid}.servicio-datos dt{font:500 15px/1.4 var(--font-texto)}.servicio-datos dd{margin:0;font:400 30px/1.15 var(--font-titulo);letter-spacing:-.02em}
+
+/* Pregunta */
+.pregunta{border-top:1px solid var(--linea)}.pregunta:last-child{border-bottom:1px solid var(--linea)}
+.pregunta summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;min-height:var(--m-tacto)}.pregunta summary::-webkit-details-marker{display:none}
+.pregunta summary::after{content:"";flex:none;width:14px;height:14px;border-radius:var(--r-nodo);background:var(--fucsia);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.pregunta[open] summary::after{transform:scale(1.9)}
+.pregunta p{margin:0;padding:0 56px 26px 0;max-width:62ch}
+
+/* Unión: nodo + tienda */
+.union{position:relative;width:100%;color:var(--tinta);font-family:var(--font-titulo);font-size:var(--t,200px);line-height:1;letter-spacing:-.03em;white-space:pre}.union>span{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.union-base{display:inline-block;width:0;height:0}.union-punto{border-radius:var(--r-nodo);background:var(--fucsia)}
+
+/* Muro */
+.muro{position:relative;overflow:hidden;background:var(--fondo)}.muro-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}.muro-sin3d .muro-alternativa{display:block}.muro-alternativa{display:none;position:absolute;inset:14% 8% auto;margin:auto;width:84%}
+
+/* Nube: el lienzo ocupa todo el lugar que le da su contenedor */
+.nube-lienzo{display:block;width:100%;height:100%}
+
+/* Despiece: el centro de la escena y la profundidad. La página de adentro la arma cada proyecto */
+.despiece{display:grid;place-items:center;perspective:1300px}.despiece-mesa,.despiece-mesa>*{transform-style:preserve-3d}.despiece-mesa{position:relative}.despiece-mesa>*{position:absolute;will-change:transform}
+
+/* Celu: un teléfono a cualquier tamaño. El ancho se pide con --c */
+.celu{--a:var(--c,240px);position:relative;box-sizing:border-box;flex:none;width:var(--a);aspect-ratio:9/18.6;padding:calc(var(--a)*.028);border-radius:calc(var(--a)*.115);background:#0b1713;box-shadow:0 0 0 1px #ffffff2e,0 calc(var(--a)*.14) calc(var(--a)*.3) calc(var(--a)*-.06) #0008}.celu-vista{position:relative;height:100%;overflow:hidden;border-radius:calc(var(--a)*.092);background:#fff;container-type:inline-size}.celu-vista>:is(video,img){width:100%;height:100%;object-fit:cover;display:block}
+
+/* Nodo que sigue al puntero */
+.nodo-cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}.nodo-cursor-vive{opacity:1}
+.nodo-cursor span{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px;border-radius:var(--r-nodo);display:grid;place-items:center;background:var(--fucsia);color:transparent;font:600 15px/1 var(--font-texto);transform:translate(14px,16px) scale(.14);transition:transform .4s cubic-bezier(.3,1.3,.4,1),color .15s}
+.nodo-cursor-chico span{transform:translate(14px,16px) scale(.26)}.nodo-cursor-grande span{transform:none;color:var(--sobre-color)}
+
+@media (prefers-reduced-motion:reduce){.boton,.enlace,.rodar-letra::before,.rodar-letra::after,.nodo-cursor span,.pregunta summary::after{transition:none}.boton:hover,.boton:focus-visible,.boton:active{transform:perspective(800px) translateZ(-28px)}.boton:hover .boton-cara,.boton:focus-visible .boton-cara{background:var(--fucsia);color:var(--sobre-color)}.boton-sobre-color:hover .boton-cara{background:#fff}}

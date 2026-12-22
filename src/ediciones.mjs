@@ -1,21 +1,13 @@
-import { sumarCupo } from './creativo.mjs';
-// Editor del sitio institucional: guarda el HTML editado de cada sección.
+// Bandeja privada (/editar): pedidos guardados y contadores del sitio anterior.
 // Acceso con la contraseña del secreto EDITOR_PASSWORD (mínimo 10 caracteres).
-// También guarda los pedidos de los packs (ver pedidos.mjs).
-import { recibirPedido, recibirEvento, manejarPedidosAdmin } from './pedidos.mjs';
+import { manejarPedidosAdmin } from './pedidos.mjs';
 
-export const PAGINAS_EDITABLES = [
-  'inicio', 'servicios', 'web', 'catalogo', 'tienda', 'redes', 'branding', 'mantenimiento',
-  'proceso', 'preguntas', 'contacto', 'privacidad', 'terminos', '404'
-];
-
-const MAX_HTML = 100000;
 const DURACION_MS = 8 * 60 * 60 * 1000;
 const COOKIE = 'nodenda_editor';
 const enc = new TextEncoder();
 
 export function esRutaEditor(pathname) {
-  return pathname === '/js/ediciones.js' || pathname === '/api/pedido' || pathname === '/api/evento' || pathname.startsWith('/api/editor/');
+  return pathname.startsWith('/api/editor/');
 }
 
 function json(datos, status = 200, extra = {}) {
@@ -47,21 +39,6 @@ async function haySesion(request, secreto) {
 export async function manejarEditor(request, env, storage) {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
-
-  if (url.pathname === '/js/ediciones.js') {
-    const todas = {};
-    for (const pagina of PAGINAS_EDITABLES) {
-      const v = await storage.get(`pagina:${pagina}`);
-      if (v) todas[pagina] = v;
-    }
-    return new Response(`window.EDICIONES=${JSON.stringify(todas).replace(/</g, '\\u003c')};`, {
-      headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' }
-    });
-  }
-
-  // El formulario público de los packs funciona aunque el editor esté apagado.
-  if (url.pathname === '/api/pedido') return recibirPedido(request, storage);
-  if (url.pathname === '/api/evento') return recibirEvento(request, storage);
 
   const secreto = String(env?.EDITOR_PASSWORD || '');
   if (secreto.length < 10) {
@@ -96,22 +73,6 @@ export async function manejarEditor(request, env, storage) {
     if (r) return r;
   }
 
-  if (url.pathname === '/api/editor/guardar' && method === 'POST') {
-    const body = await request.json().catch(() => null);
-    const { pagina, clave, html } = body || {};
-    if (!PAGINAS_EDITABLES.includes(pagina) || !/^\d{1,3}:[\w-]{1,60}$/.test(String(clave))) {
-      return json({ error: 'Página o sección inválida.' }, 400);
-    }
-    if (html !== null && (typeof html !== 'string' || html.length > MAX_HTML)) {
-      return json({ error: 'El HTML es demasiado largo.' }, 400);
-    }
-    const actuales = (await storage.get(`pagina:${pagina}`)) || {};
-    if (html === null) delete actuales[clave];
-    else actuales[clave] = html;
-    await storage.put(`pagina:${pagina}`, actuales);
-    return json({ ok: true });
-  }
-
   return json({ error: 'No encontrado.' }, 404);
 }
 
@@ -123,7 +84,6 @@ export class Ediciones {
   }
 
   async fetch(request) {
-    if (new URL(request.url).pathname === '/interno/cupo-imagen') return new Response(JSON.stringify({ ok: await sumarCupo(this.state.storage) }), { headers: { 'Content-Type': 'application/json' } });
     return manejarEditor(request, this.env, this.state.storage);
   }
 }

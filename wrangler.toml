@@ -2,8 +2,9 @@ name = "studio-nodenda"
 main = "src/worker.mjs"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
-workers_dev = true
-preview_urls = true
+# Solo nodenda.shop: sin copias en *.workers.dev ni acceso a versiones anteriores por su dirección.
+workers_dev = false
+preview_urls = false
 
 [observability]
 enabled = true
@@ -15,11 +16,10 @@ command = "node scripts/build.mjs"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-# El Worker atiende primero estas rutas: la API, el editor y los enlaces viejos
-# (/estudio y el panel de clientes dado de baja, que redirigen a la portada).
-run_worker_first = ["/api/*", "/js/ediciones.js", "/estudio", "/estudio/*", "/panel", "/panel/*", "/demo", "/demo/*", "/panel-productos.js", "/panel.js", "/panel.css"]
+run_worker_first = ["/api/*"]
+not_found_handling = "none"
 
-# Editor del sitio (/editar). Cloudflare crea este almacenamiento solo al desplegar.
+# Bandeja de pedidos (/editar). Cloudflare crea este almacenamiento solo al desplegar.
 # Falta un paso, una sola vez:  npx wrangler secret put EDITOR_PASSWORD
 [[durable_objects.bindings]]
 name = "EDICIONES"
@@ -28,10 +28,6 @@ class_name = "Ediciones"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Ediciones"]
-
-# Workers AI: la imagen del post de regalo del diagnóstico (cupo gratis diario, con tope propio en src/creativo.mjs)
-[ai]
-binding = "AI"
 
 [vars]
 ENTORNO = "produccion"

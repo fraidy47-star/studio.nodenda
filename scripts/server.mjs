@@ -44,6 +44,7 @@ export function crearServidorLocal({
     if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
       target = path.join(target, 'index.html');
     }
+    if (!fs.existsSync(target) && fs.existsSync(`${target}.html`)) target += '.html'; // igual que Cloudflare: /branding abre branding.html
     if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
       return null;
     }
