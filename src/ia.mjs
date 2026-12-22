@@ -54,11 +54,11 @@ async function repasar(o, clave, modelo, hasta, pedir, otra = true) {
   } catch (e) { aviso(modelo, 'repaso', e?.message || e); return o; }
 }
 
-async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
+async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir, repaso) {
   const clave = String(env.GEMINI_API_KEY || '').trim();
   if (!clave) return null;
   const [liviano, ...resto] = [...MODELOS_GEMINI].reverse(), buenos = [env.GEMINI_MODELO, ...resto.reverse()].filter(Boolean);
-  const uno = (m) => geminiUno(m, clave, sistema, datos, imagenes, sirve, hasta, pedir);
+  const uno = (m) => geminiUno(m, clave, sistema, datos, imagenes, sirve, hasta, pedir, repaso);
   // El principal a veces queda colgado o saturado: el liviano arranca cuando falla o a los `cubre` ms, y gana el primero que conteste bien.
   const cubre = Number(env.IA_CUBRE_MS) || (imagenes.length ? 6500 : 4000);
   const a = (async () => { for (const m of buenos) { const r = await uno(m); if (r) return r; } return null; })();
@@ -68,7 +68,7 @@ async function gemini(env, sistema, datos, imagenes, sirve, hasta, pedir) {
   return Promise.any([a, b].map((q) => q.then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);
 }
 
-async function geminiUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, pedir) {
+async function geminiUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, pedir, repaso) {
   const queda = hasta - Date.now();
   if (queda < 2500) return null;
   try {
@@ -78,14 +78,14 @@ async function geminiUno(modelo, clave, sistema, datos, imagenes, sirve, hasta, 
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: sistema }] },
         contents: [{ role: 'user', parts: [{ text: datos }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
-        generationConfig: { temperature: 0.35, maxOutputTokens: 6000, responseMimeType: 'application/json' }
+        generationConfig: { temperature: repaso ? 0.35 : 0, maxOutputTokens: 6000, responseMimeType: 'application/json' }
       }),
       signal: AbortSignal.timeout(Math.min(queda, 14000))
     });
     const j = await r.json().catch(() => null);
     if (!r.ok) { aviso(modelo, r.status, j?.error?.message); return null; }
     const o = leerJSON((j?.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join(''));
-    if (o && sirve(o)) return { o: modelo === MODELOS_GEMINI.at(-1) ? await repasar(o, clave, modelo, hasta, pedir) : o, fuente: 'gemini' };
+    if (o && sirve(o)) return { o: repaso && modelo === MODELOS_GEMINI.at(-1) ? await repasar(o, clave, modelo, hasta, pedir) : o, fuente: 'gemini' };
     aviso(modelo, 'respuesta incompleta', j?.candidates?.[0]?.finishReason);
   } catch (e) { aviso(modelo, e?.message || e); }
   return null;
@@ -125,10 +125,10 @@ async function openrouterUno(modelo, clave, sistema, datos, imagenes, sirve, has
 }
 
 /** Devuelve { o, fuente } o null. OpenRouter arranca solo si Gemini pasa de `espera` ms o falla: así no se gastan dos cupos por consulta. */
-export async function pedirIA(env, { sistema, datos, imagenes = [], sirve = () => true, tope = 24000, espera = 6000 }, pedir = fetch) {
+export async function pedirIA(env, { sistema, datos, imagenes = [], sirve = () => true, tope = 24000, espera = 6000, repaso = true }, pedir = fetch) {
   const hasta = Date.now() + tope;
   let reloj;
-  const g = gemini(env, sistema, datos, imagenes, sirve, hasta, pedir);
+  const g = gemini(env, sistema, datos, imagenes, sirve, hasta, pedir, repaso);
   const turno = Promise.race([g, new Promise((r) => { reloj = setTimeout(() => r(null), env.GEMINI_API_KEY ? espera : 0); })]);
   const o = turno.then((x) => { clearTimeout(reloj); return x || openrouter(env, sistema, datos, imagenes, sirve, hasta, pedir); });
   const gana = await Promise.any([g, o].map((p) => p.then((x) => x || Promise.reject(new Error('sin respuesta'))))).catch(() => null);

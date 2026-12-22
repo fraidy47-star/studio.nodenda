@@ -56,7 +56,7 @@ test('Con las respuestas, la IA escribe la bio aunque Meta no esté', async () =
   let visto = ''; const f = async (u, x) => { visto = x.body; return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ bio: 'Tortas por encargo\nMendoza', arreglos: { zona: 'Poné Mendoza.' } }) }] } }] }); };
   const { estado, l } = await pedir({ hace: 'Hago tortas por encargo en Mendoza', falta: ['zona', 'inventada'] }, { GEMINI_API_KEY: 'g', __fetch: f });
   assert.equal(estado, 200); assert.equal(l[0].bio, 'Tortas por encargo\nMendoza'); assert.deepEqual(l[0].falta, [{ k: 'zona', arreglo: 'Poné Mendoza.' }]); assert.match(visto, /tortas por encargo/); assert.doesNotMatch(visto, /inventada/);
-  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); const base = (await pedir({ hace: 'hago tortas en Salta.' }, {})).l[0]; assert.equal(base.conIA, false); assert.equal(base.bio, 'Hago tortas en Salta\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'); assert.match(base.publicacion.texto, /^Hago tortas en Salta\. /);
+  assert.equal((await pedir({ hace: 'a' }, {})).estado, 400); const base = (await pedir({ hace: 'hago tortas en Salta.' }, {})).l[0]; assert.equal(base.conIA, false); assert.equal(base.bio, 'Hago tortas en Salta\n[tu ciudad o a dónde enviás]\nEscribinos y te pasamos precio'); assert.match(base.publicacion.texto, /^✨ Hago tortas en Salta\.\n\n/);
 });
 
 test('Si contesta el modelo liviano, se corrige la ortografía y nada más', async () => {
@@ -81,11 +81,34 @@ test('Si nadie habló de envíos, la IA no los promete', async () => {
   const o = { bio: 'Ropa de bebé\nEnvíos a todo el país\nEscribinos', publicacion: { gancho: 'Ropa nueva', texto: 'Tenemos ropa de bebé. Hacemos envíos a todo el país. Escribinos.' } };
   const f = async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] });
   const sin = (await pedir({ hace: 'Vendo ropa de bebé', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0], con = (await pedir({ hace: 'Vendo ropa y hago envíos', falta: [] }, { GEMINI_API_KEY: 'g', __fetch: f })).l[0];
-  assert.equal(sin.bio, 'Ropa de bebé\n[tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos.'); assert.match(con.bio, /Envíos/); assert.match(con.publicacion.texto, /envíos/);
+  assert.equal(sin.bio, 'Ropa de bebé\n[tu ciudad]\nEscribinos'); assert.equal(sin.publicacion.texto, 'Tenemos ropa de bebé. Escribinos. 📩'); assert.match(con.bio, /Envíos/); assert.match(con.publicacion.texto, /envíos/);
 });
 
 test('Si Gemini está saturado, contesta el respaldo o el reintento', async () => {
   let g = 0; const f = async (u, x) => String(u).includes('googleapis') ? (g++, Response.json({}, { status: 503 })) : JSON.parse(x.body).model.startsWith('z-ai') ? Response.json({ error: { message: 'lleno' } }, { status: 429 }) : Response.json({ choices: [{ message: { content: '{"bio":"Tortas de respaldo"}' } }] });
   const env = { GEMINI_API_KEY: 'g', OPENROUTER_API_KEY: 'o', IA_CUBRE_MS: '20', __fetch: f }, { l } = await pedir({ hace: 'Hago tortas', falta: [] }, env);
   assert.equal(l[0].bio, 'Tortas de respaldo'); assert.equal(l[0].conIA, true); assert.equal(g, 3);
+});
+
+const FOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==', VISTO = { es_perfil: true, usuario: '@Loza.Taller', nombre: 'Loza Taller', bio: 'Cerámica hecha a mano\\nPiezas únicas', enlace: 'linktr.ee/lozata… y 1 más', publicaciones: 96, seguidores: 1840, destacadas: 0, whatsapp: false, vistas: 9, videos: 1, mirada: { texto: 'Se ven cálidas.', colores: ['#c9ad8c', '#6b4a35', '#efe6da'] } };
+const conIA = (o) => async (u) => String(u).includes('googleapis') ? Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(o) }] } }] }) : new Response('<title>x</title>', { status: 200 });
+
+test('La captura se lee, se ordena y no inventa lo que no se ve', async () => {
+  const { estado, l } = await pedir({ captura: FOTO }, { GEMINI_API_KEY: 'g', __fetch: conIA(VISTO) }), p = l[0].perfil;
+  assert.equal(estado, 200); assert.equal(p.usuario, 'loza.taller'); assert.equal(p.bio, 'Cerámica hecha a mano\nPiezas únicas'); assert.equal(p.web, 'https://linktr.ee/'); assert.equal(p.destacadas, 0);
+  assert.equal((await pedir({ captura: FOTO }, { GEMINI_API_KEY: 'g', __fetch: conIA({ es_perfil: false }) })).estado, 422);
+  assert.equal((await pedir({ captura: 'data:text/html;base64,AAAA' }, { GEMINI_API_KEY: 'g', __fetch: conIA(VISTO) })).estado, 400);
+  const sin = await pedir({ captura: FOTO }, {}); assert.equal(sin.estado, 503); assert.equal(sin.l[0].saturada, true);
+});
+
+test('Con la captura y tres respuestas sale el diagnóstico completo', async () => {
+  const f = conIA({ resumen: 'Bien.', bio: 'Cerámica', publicacion: { gancho: 'Hola', texto: 'Uno.\n\nHacemos envíos. Dos.\n\nEscribinos.' } });
+  const { l } = await pedir({ perfil: { ...VISTO, web: 'http://127.0.0.1/x', enlace: undefined }, respuestas: { ultima: 2, comentarios: 1, invitacion: 0 } }, { GEMINI_API_KEY: 'g', __fetch: f });
+  assert.deepEqual(l.map((x) => x.paso), ['nota', 'texto', 'fin']); assert.equal(l[0].enlace, null); assert.equal(l[0].tramos[0].senales[0].t, 'Hace más de un mes que no publicás');
+  assert.ok(l[0].tramos[2].senales.some((x) => x.k === 'destacadas' && x.n === 0)); assert.equal(l[1].publicacion.texto, 'Uno.\n\nDos.\n\nEscribinos. 📩'); assert.equal(l[1].mirada.colores.length, 3);
+});
+
+test('La página sabe si Meta contesta', async () => {
+  const get = (ok) => responderDiagnostico(new Request('https://nodenda.shop/api/diagnostico'), { IG_ACCESS_TOKEN: 'x', IG_USER_ID: '1', __fetch: async () => new Response('{}', { status: ok ? 200 : 400 }) }).then((r) => r.json());
+  assert.deepEqual(await get(true), { lectura: true }); assert.deepEqual(await get(false), { lectura: false });
 });
