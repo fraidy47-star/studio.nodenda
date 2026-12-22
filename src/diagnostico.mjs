@@ -174,7 +174,7 @@ export async function imagenesParaIA(urls, fetchFn = fetch) {
 // OpenRouter con modelos gratis (sufijo :free). La clave OPENROUTER_API_KEY es un secreto del Worker.
 // OPENROUTER_MODELOS (opcional) cambia la lista sin tocar código: slugs separados por coma.
 // Modelos gratis que leen imágenes (lista de openrouter.ai/api/v1/models, 21-dic-2026); openrouter/free elige uno gratis disponible.
-const MODELOS_OR = ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-26b-a4b-it:free', 'openrouter/free'];
+const MODELOS_OR = ['nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-31b-it:free', 'openrouter/free'];
 export async function pedirOpenRouter(env, sistema, datos, imagenes = [], fetchFn = fetch) {
   const clave = String(env.OPENROUTER_API_KEY || '').trim();
   if (!clave) return null;
