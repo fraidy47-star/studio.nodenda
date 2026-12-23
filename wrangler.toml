@@ -23,6 +23,7 @@ not_found_handling = "none"
 
 # Bandeja de pedidos (/editar). Cloudflare crea este almacenamiento solo al desplegar.
 # Falta un paso, una sola vez:  npx wrangler secret put EDITOR_PASSWORD
+# Cobros con Stripe: STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY y STRIPE_WEBHOOK_SECRET, también como secretos.
 [[durable_objects.bindings]]
 name = "EDICIONES"
 class_name = "Ediciones"

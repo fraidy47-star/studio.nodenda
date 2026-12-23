@@ -1,4 +1,5 @@
 import { esRutaEditor, manejarEditor } from './ediciones.mjs';
+import { esRutaCobros, manejarCobrosPublico } from './cobros.mjs';
 import { responderDiagnostico } from './diagnostico.mjs';
 
 // Guardado en memoria, solo para desarrollo local (en Cloudflare usa el Durable Object).
@@ -71,6 +72,12 @@ export async function manejarPeticion(request, { env = {}, serveAsset = null } =
   if (esRutaEditor(pathname)) {
     if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
     if (env?.ENTORNO === 'desarrollo') return manejarEditor(request, env, memoriaEditor);
+    return respuestaJson({ error: 'No disponible.' }, 503);
+  }
+  // 1b. Links de pago (/pagar/<id>) y avisos de Stripe. Mismo almacenamiento que la bandeja.
+  if (esRutaCobros(pathname)) {
+    if (env?.EDICIONES) return env.EDICIONES.get(env.EDICIONES.idFromName('sitio')).fetch(request);
+    if (env?.ENTORNO === 'desarrollo') return manejarCobrosPublico(request, env, memoriaEditor);
     return respuestaJson({ error: 'No disponible.' }, 503);
   }
   if (pathname === '/api/salud' && method === 'GET') return respuestaJson({ ok: true, servicio: 'studio-nodenda' });

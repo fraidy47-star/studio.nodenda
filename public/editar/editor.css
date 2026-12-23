@@ -45,3 +45,12 @@ iframe{width:100%;height:80vh;border:1px solid #0f231c55;border-radius:9px;backg
 .tablero th,.tablero td{padding:8px 10px;border-bottom:1px solid #0f231c1a;text-align:left}
 .tablero td:last-child,.tablero th:last-child{text-align:right}
 .tablero h2{font-size:17px;margin:14px 0 4px}
+.cobros-aviso{margin:12px 16px}
+.nuevo-cobro{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end;margin:0 16px 20px;padding:16px;max-width:948px;background:#fff;border:1px solid #0f231c33;border-radius:14px}
+.nuevo-cobro h2{grid-column:1/-1;margin:0;font-size:20px}
+.nuevo-cobro .tilde{display:flex;align-items:center;gap:8px}
+.nuevo-cobro .tilde input{min-height:0;width:20px;height:20px}
+.nuevo-cobro button{background:#ff2e7e;border-color:#ff2e7e}
+.de-prueba{padding:0 8px;border-radius:99px;background:#c8f23f;color:#0f231c;opacity:1}
+.cobro-pagado,.cobro-activa{border-color:#1f8a5b}
+.cobro-con_deuda,.cobro-disputa,.cobro-disputa_perdida,.cobro-revisar,.cobro-fallido{border-color:#a3345f}

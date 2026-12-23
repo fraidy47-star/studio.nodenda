@@ -16,6 +16,7 @@
 </form>
 <nav id="pestanas" class="pestanas" hidden aria-label="Secciones del panel">
   <button type="button" data-pestana="pedidos" aria-pressed="true">Pedidos <span id="nuevos"></span></button>
+  <button type="button" data-pestana="cobros" aria-pressed="false">Cobros</button>
   <button type="button" data-pestana="embudo" aria-pressed="false">Embudo</button>
 </nav>
 <main id="pedidos" hidden>
@@ -26,6 +27,23 @@
   </header>
   <p class="aviso pedidos-aviso" role="status"></p>
   <div id="lista-pedidos" class="lista-pedidos"></div>
+</main>
+<main id="cobros" hidden>
+  <header><p class="ayuda">Cobros en dólares con Stripe, para clientes del exterior. <span id="cobros-modo"></span></p><button type="button" id="recargar-cobros">Actualizar</button><button type="button" class="salir">Salir</button></header>
+  <p class="aviso cobros-aviso" role="status"></p>
+  <form id="nuevo-cobro" class="nuevo-cobro">
+    <h2>Nuevo cobro</h2>
+    <label>Tipo<select name="tipo"><option value="pago">Pago único con link</option><option value="factura">Factura por mail</option><option value="suscripcion">Suscripción mensual</option></select></label>
+    <label>Cliente<input name="cliente" maxlength="100" required></label>
+    <label>Mail del cliente<input name="email" type="email" maxlength="200" required></label>
+    <label>Qué le cobrás<input name="concepto" maxlength="200" placeholder="Landing page" required></label>
+    <label>Monto en USD<input name="monto" type="number" min="1" max="50000" step="0.01" inputmode="decimal" required></label>
+    <label>Idioma del cliente<select name="idioma"><option value="es">Español</option><option value="en">Inglés</option></select></label>
+    <label data-solo="factura" hidden>Días para pagar<input name="dias" type="number" min="1" max="90" value="7"></label>
+    <label data-solo="pago" class="tilde"><input name="dividir" type="checkbox"> Cobrar 50% ahora y 50% al terminar</label>
+    <button>Crear cobro</button>
+  </form>
+  <div id="lista-cobros" class="lista-pedidos"></div>
 </main>
 <main id="embudo" hidden>
   <header><p class="ayuda">Cuenta pasos del pedido de forma anónima, sin cookies. <span id="embudo-desde"></span></p><button type="button" id="recargar-embudo">Actualizar</button><button type="button" class="salir">Salir</button></header>
