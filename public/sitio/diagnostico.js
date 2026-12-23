@@ -103,7 +103,7 @@
     letra(u || o.nombre); if (o.foto) $$('.dg-foto img').forEach(function (i) { i.hidden = false; i.src = o.foto; });
   }
   function cuenta() {
-    var b = $('.dg-num'), e = $('.dg-estado'), n = R.total; ficha.classList.remove('dg-cargando'); $('.dg-aclara').hidden = false; e.textContent = 'preparado para vender'; e.setAttribute('aria-label', (R.fuente === 'web' ? 'Tu página está ' : 'Tu perfil está ') + n + ' por ciento preparado para vender'); $('.dg-resumen').textContent = R.resumen;
+    var b = $('.dg-num'), e = $('.dg-estado'), n = R.total; ficha.classList.remove('dg-cargando'); $('.dg-aclara').hidden = false; $('.dg-aclara').textContent = 'No es tu tasa de conversión: esa la ves solo vos, en tus estadísticas. Mide cuánto de lo que ayuda a vender ya tiene tu ' + (R.fuente === 'web' ? 'página.' : 'perfil.'); e.textContent = 'preparado para vender'; e.setAttribute('aria-label', (R.fuente === 'web' ? 'Tu página está ' : 'Tu perfil está ') + n + ' por ciento preparado para vender'); $('.dg-resumen').textContent = R.resumen;
     if (quieto()) { b.textContent = n + ' %'; aro($('.dg-hielo', ficha), n); return; } void ficha.offsetWidth; aro($('.dg-hielo', ficha), n); var t0 = 0, yo = turno; requestAnimationFrame(function va(t) { if (yo !== turno) return; t0 = t0 || t; var u = Math.min(1, (t - t0) / 1000); b.textContent = Math.round(n * (1 - Math.pow(1 - u, 3))) + ' %'; if (u < 1) requestAnimationFrame(va); });
   }
   var DIBUJO = ['M6 6l8 8M14 6l-8 8', 'M5 10h10', 'M5 10.5l3.4 3.4L15 6.8'], SIGNO = ['Falta', 'A medias', 'Bien'];
