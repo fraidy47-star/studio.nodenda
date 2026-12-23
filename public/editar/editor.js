@@ -22,17 +22,18 @@
       });
     });
   }
-  var pestanas = $('pestanas'), bandeja = $('pedidos'), tablero = $('embudo'), pestanaActual = 'pedidos', editorCargado = false;
+  var pestanas = $('pestanas'), bandeja = $('pedidos'), tablero = $('embudo'), cobrosCaja = $('cobros'), pestanaActual = 'pedidos', editorCargado = false;
   function mostrar(dentro) {
     ingreso.hidden = dentro; pestanas.hidden = !dentro;
-    if (!dentro) { editor.hidden = true; bandeja.hidden = true; tablero.hidden = true; return; }
+    if (!dentro) { editor.hidden = true; bandeja.hidden = true; tablero.hidden = true; cobrosCaja.hidden = true; return; }
     abrirPestana(pestanaActual);
   }
   function abrirPestana(nombre) {
     pestanaActual = nombre;
     pestanas.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-pestana') === nombre)); });
-    bandeja.hidden = nombre !== 'pedidos'; editor.hidden = nombre !== 'editor'; tablero.hidden = nombre !== 'embudo';
+    bandeja.hidden = nombre !== 'pedidos'; editor.hidden = nombre !== 'editor'; tablero.hidden = nombre !== 'embudo'; cobrosCaja.hidden = nombre !== 'cobros';
     if (nombre === 'pedidos') cargarPedidos();
+    else if (nombre === 'cobros') cargarCobros();
     else if (nombre === 'embudo') cargarEmbudo();
     else if (!editorCargado) { editorCargado = true; abrirPagina(); }
   }
@@ -95,6 +96,71 @@
       pintarPedidos(); avisoPedidos('Pedido borrado.');
     }).catch(function (err) { avisoPedidos(err.message); });
   });
+  /* ---- Cobros con Stripe ---- */
+  var ESTADOS_COBRO = { preparando: 'Sin enviar', pendiente: 'Pendiente', procesando: 'En proceso', pagado: 'Pagado', activa: 'Activa', con_deuda: 'Con deuda', fallido: 'Pago fallido', cancelado: 'Cancelado', terminada: 'Terminada', incobrable: 'Incobrable', devuelto: 'Devuelto', devuelto_parte: 'Devuelto en parte', disputa: 'Contracargo abierto', disputa_perdida: 'Contracargo perdido', revisar: 'No coincide con Stripe: revisar' };
+  var TIPOS_COBRO = { pago: 'Pago único', factura: 'Factura', suscripcion: 'Suscripción mensual' };
+  var cobros = [], nuevo = $('nuevo-cobro'), pedidoCobro = '';
+  function avisoCobros(t) { cobrosCaja.querySelector('.cobros-aviso').textContent = t || ''; }
+  function usd(c) { return 'USD ' + (c / 100).toLocaleString('es-AR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function dia(f) { return f ? new Date(f).toLocaleDateString('es-AR', { dateStyle: 'medium' }) : ''; }
+  function boton(accion, id, texto) { return '<button type="button" data-cobro="' + accion + '" data-id="' + esc(id) + '">' + texto + '</button>'; }
+  function pintarCobros() {
+    $('lista-cobros').innerHTML = cobros.map(function (c) {
+      var abierto = c.estado === 'pendiente' || c.estado === 'fallido', b = '';
+      var vencida = c.tipo === 'factura' && c.estado === 'pendiente' && c.vence && new Date(c.vence) < new Date();
+      if (abierto && (c.tipo !== 'factura' || c.linkFactura)) b += boton('copiar', c.id, 'Copiar link');
+      if (c.estado === 'preparando') b += boton('reintentar', c.id, 'Terminar y enviar');
+      if (c.parte === 'anticipo' && c.estado === 'pagado' && !c.saldo) b += boton('saldo', c.id, 'Cobrar el 50% final');
+      if (c.tipo === 'suscripcion' && (c.estado === 'activa' || c.estado === 'con_deuda')) b += boton('portal', c.id, 'Link para que gestione su suscripción') + (c.terminaEl ? '' : boton('cancelar', c.id, 'Cancelar al fin del mes pago'));
+      if (abierto || c.estado === 'preparando' || c.estado === 'incobrable') b += boton('cancelar', c.id, 'Cancelar');
+      b += boton('actualizar', c.id, 'Consultar en Stripe');
+      return '<article class="pedido cobro-' + esc(c.estado) + '"><h2>' + esc(c.cliente) + ' · ' + usd(c.centavos) + (c.tipo === 'suscripcion' ? ' por mes' : '') + '</h2>' +
+        '<div class="meta"><span class="total">' + (vencida ? 'Vencida' : esc(ESTADOS_COBRO[c.estado] || c.estado)) + '</span><span>' + TIPOS_COBRO[c.tipo] + (c.parte ? ' (' + (c.parte === 'anticipo' ? 'anticipo' : 'saldo') + ' de ' + usd(c.centavosProyecto) + ')' : '') + '</span><span>' + dia(c.fecha) + '</span>' + (c.real ? '' : '<span class="de-prueba">Prueba</span>') + '</div>' +
+        (c.alerta ? '<p class="aviso">' + esc(c.alerta) + '</p>' : '') +
+        '<dl>' + fila('Concepto', esc(c.concepto)) + fila('Mail', esc(c.email)) + fila('Factura', esc(c.numeroFactura)) + fila('Vence', dia(c.vence)) + fila('Pagado', dia(c.pagadoEl)) + fila('Devuelto', c.devuelto ? usd(c.devuelto) : '') + fila('Último pago', dia(c.ultimoPago)) + fila('Próximo cobro', dia(c.proximoCobro)) + fila('Termina', dia(c.terminaEl)) + '</dl>' +
+        '<div class="acciones">' + b + '</div></article>';
+    }).join('') || '<p class="vacio">Todavía no creaste ningún cobro.</p>';
+  }
+  function cargarCobros(mensaje) {
+    if (!mensaje) avisoCobros('Cargando cobros…');
+    return pedir('cobros').then(function (d) {
+      cobros = d.cobros || []; pintarCobros(); nuevo.hidden = !d.stripe;
+      $('cobros-modo').textContent = !d.stripe ? '' : d.real ? 'Modo real: mueve dinero.' : 'Modo prueba: no mueve dinero.';
+      avisoCobros(mensaje || (!d.stripe ? 'Faltan las claves de Stripe en Cloudflare (STRIPE_SECRET_KEY y STRIPE_PUBLISHABLE_KEY).' : !d.avisos ? 'Falta STRIPE_WEBHOOK_SECRET en Cloudflare: el estado no se actualiza solo. Usá "Consultar en Stripe".' : ''));
+    }).catch(function (err) { avisoCobros(err.message); });
+  }
+  function copiar(texto, listo) {
+    return navigator.clipboard.writeText(texto).then(function () { avisoCobros(listo); }, function () { avisoCobros('Copiá este link: ' + texto); });
+  }
+  function ajustarFormulario() {
+    nuevo.querySelectorAll('[data-solo]').forEach(function (e) { e.hidden = e.getAttribute('data-solo') !== nuevo.tipo.value; });
+  }
+  nuevo.tipo.addEventListener('change', ajustarFormulario);
+  nuevo.addEventListener('input', function () { pedidoCobro = ''; });
+  nuevo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = nuevo.querySelector('button'), tipo = nuevo.tipo.value;
+    pedidoCobro = pedidoCobro || crypto.randomUUID(); // el mismo si se reintenta: no crea dos cobros
+    b.disabled = true; avisoCobros('Creando…');
+    pedir('cobros', { pedido: pedidoCobro, tipo: tipo, cliente: nuevo.cliente.value, email: nuevo.email.value, concepto: nuevo.concepto.value, monto: Number(nuevo.monto.value), idioma: nuevo.idioma.value, dias: Number(nuevo.dias.value), dividir: nuevo.dividir.checked })
+      .then(function () { nuevo.reset(); pedidoCobro = ''; ajustarFormulario(); return cargarCobros(tipo === 'factura' ? 'Factura enviada a Stripe para que la mande por mail.' : 'Cobro creado. Copiá el link y mandáselo a tu cliente.'); })
+      .catch(function (err) { return cargarCobros(err.message); })
+      .then(function () { b.disabled = false; });
+  });
+  $('recargar-cobros').addEventListener('click', function () { cargarCobros(); });
+  $('lista-cobros').addEventListener('click', function (e) {
+    var accion = e.target.getAttribute('data-cobro'), id = e.target.getAttribute('data-id');
+    if (!accion) return;
+    var c = cobros.filter(function (x) { return x.id === id; })[0];
+    if (accion === 'copiar') { copiar(c.tipo === 'factura' ? c.linkFactura : c.link, 'Link copiado.'); return; }
+    if (accion === 'cancelar' && !confirm(c.estado === 'activa' || c.estado === 'con_deuda' ? '¿Cancelar la suscripción? Sigue activa hasta el fin del período ya pagado.' : '¿Cancelar este cobro? El link deja de funcionar.')) return;
+    e.target.disabled = true; avisoCobros('Un momento…');
+    pedir('cobros/' + accion, { id: id }).then(function (d) {
+      if (accion === 'portal') { e.target.disabled = false; return copiar(d.url, 'Link copiado. Dura poco: mandáselo ahora.'); }
+      return cargarCobros(accion === 'saldo' ? 'Listo. El cobro del 50% final está arriba de todo.' : 'Listo.');
+    }).catch(function (err) { return cargarCobros(err.message); });
+  });
+
   /* ---- Embudo: contadores anónimos ---- */
   var NOMBRES = [['visita_servicio', 'Visitas a cada servicio'], ['ver_planes', 'Clics en Ver planes (inicio)'], ['plan_elegido', 'Planes elegidos'], ['recomendacion_mostrada', 'Recomendaciones mostradas'],
     ['adicional_aceptado', 'Adicionales aceptados'], ['adicional_rechazado', 'Adicionales rechazados'], ['resumen_mostrado', 'Resúmenes mostrados'], ['whatsapp', 'Clics en WhatsApp'],

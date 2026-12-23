@@ -1,5 +1,6 @@
 // Bandeja privada (/editar): pedidos guardados y contadores del sitio anterior.
 // Acceso con la contraseña del secreto EDITOR_PASSWORD (mínimo 10 caracteres).
+import { esRutaCobros, manejarCobrosAdmin, manejarCobrosPublico } from './cobros.mjs';
 import { manejarPedidosAdmin } from './pedidos.mjs';
 
 const DURACION_MS = 8 * 60 * 60 * 1000;
@@ -68,6 +69,8 @@ export async function manejarEditor(request, env, storage) {
   if (url.pathname === '/api/editor/sesion' && method === 'GET') return json({ ok: true });
   if (url.pathname === '/api/editor/salir' && method === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': cookie('', 0) });
 
+  if (/^\/api\/editor\/cobros(\/|$)/.test(url.pathname)) return manejarCobrosAdmin(request, env, storage);
+
   if (url.pathname.startsWith('/api/editor/pedido') || url.pathname === '/api/editor/embudo') {
     const r = await manejarPedidosAdmin(request, storage);
     if (r) return r;
@@ -84,6 +87,7 @@ export class Ediciones {
   }
 
   async fetch(request) {
+    if (esRutaCobros(new URL(request.url).pathname)) return manejarCobrosPublico(request, this.env, this.state.storage);
     return manejarEditor(request, this.env, this.state.storage);
   }
 }
