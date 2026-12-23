@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import { manejarPeticion } from '../src/app.mjs';
 import { Ediciones } from '../src/ediciones.mjs';
-import { validarCobro } from '../src/cobros.mjs';
+import { EVENTOS_STRIPE, validarCobro } from '../src/cobros.mjs';
 
 // Stripe simulado: responde por la red como la API real, con estado, claves de idempotencia y fallas a pedido.
 function stripeFalso() {
@@ -26,6 +26,7 @@ function stripeFalso() {
       return poner({ id, object: 'checkout.session', livemode: false, status: 'open', payment_status: 'unpaid', client_secret: `${id}_secret`, client_reference_id: d.client_reference_id, currency: p.currency, amount_total: Number(p.unit_amount), mode: d.mode, metadata: d.metadata, payment_intent: null, subscription: null, _datos: d });
     }
     if ((x = m(/^\/v1\/checkout\/sessions\/(\w+)\/expire$/))) { const s = f.objetos[x[1]]; if (s.status !== 'open') return null; s.status = 'expired'; s.client_secret = null; return s; }
+    if (metodo === 'POST' && ruta === '/v1/webhook_endpoints') return poner({ id: nuevo('we'), object: 'webhook_endpoint', secret: 'whsec_real', _datos: d });
     if (metodo === 'POST' && ruta === '/v1/customers') return poner({ id: nuevo('cus'), object: 'customer', ...d });
     if (metodo === 'POST' && ruta === '/v1/invoices') return poner({ id: nuevo('in'), object: 'invoice', livemode: false, status: 'draft', currency: d.currency, total: 0, metadata: d.metadata, _envios: 0, payments: { object: 'list', data: [] } });
     if (metodo === 'POST' && ruta === '/v1/invoiceitems') { f.objetos[d.invoice].total += Number(d.amount); return poner({ id: nuevo('ii'), object: 'invoiceitem' }); }
@@ -212,14 +213,27 @@ test('Suscripción: alta, pago fallido, recuperación, cancelación al fin del p
   sub.status = 'canceled'; await avisar('customer.subscription.deleted', sub); assert.equal((await uno(id)).estado, 'terminada'); assert.equal((await abrir(id)).status, 409);
 });
 
-test('Prueba y real no se mezclan, y con clave real exige los avisos', async () => {
+test('Prueba y real no se mezclan', async () => {
   const id = await crear(); env.STRIPE_SECRET_KEY = 'sk_live_x'; assert.equal((await pedir(`/pagar/${id}`)).status, 404);
   env.STRIPE_PUBLISHABLE_KEY = 'pk_live_x'; assert.equal((await pedir(`/pagar/${id}`)).status, 404); assert.equal((await admin('cobros/cancelar', { id })).status, 409);
-  delete env.STRIPE_WEBHOOK_SECRET; assert.equal((await admin('cobros', { pedido: 'pedido-real-00001', tipo: 'pago', cliente: 'A', email: 'a@b.co', concepto: 'X', monto: 5 })).status, 503);
 });
 
 test('Links inventados, otro origen y claves ausentes', async () => {
   for (const r of ['/pagar/', '/pagar/abc', `/pagar/${'0'.repeat(32)}`]) assert.equal((await pedir(r)).status, 404, r);
   const id = await crear(); assert.equal((await pedir(`/pagar/${id}`, { method: 'POST', headers: { origin: 'https://otro.com' } })).status, 403);
   delete env.STRIPE_SECRET_KEY; assert.equal((await pedir(`/pagar/${id}`)).status, 404); assert.equal((await admin('cobros')).stripe, false); assert.equal((await pedir('/api/stripe/webhook', { method: 'POST', body: '{}' })).status, 503);
+});
+
+test('Con clave real, el primer cobro conecta los avisos una sola vez y sin eso no se crea nada', async () => {
+  Object.assign(env, { STRIPE_SECRET_KEY: 'sk_live_x', STRIPE_PUBLISHABLE_KEY: 'pk_live_x' });
+  assert.equal((await avisar('charge.refunded', {}, { livemode: true })).status, 503);
+  const datosCobro = { pedido: 'pedido-real-00001', tipo: 'pago', cliente: 'A', email: 'a@b.co', concepto: 'X', monto: 5 };
+  S.fallar = (m, r) => r === '/v1/webhook_endpoints'; assert.equal((await admin('cobros', datosCobro)).status, 502); assert.equal((await admin('cobros')).cobros.length, 0);
+  S.fallar = null; const { id } = await admin('cobros', datosCobro); await crear();
+  const w = Object.values(S.objetos).filter((o) => o.object === 'webhook_endpoint'); assert.equal(w.length, 1);
+  assert.equal(w[0]._datos.url, `${BASE}/api/stripe/webhook`); assert.equal(Object.values(w[0]._datos.enabled_events).length, EVENTOS_STRIPE.length);
+  await abrir(id); const s = sesiones()[0]; s.livemode = true; S.pagar(s.id);
+  assert.equal((await avisar('checkout.session.completed', s, { livemode: true })).status, 400, 'la firma de prueba no sirve en modo real');
+  assert.equal((await avisar('checkout.session.completed', s, { livemode: true, secreto: 'whsec_real' })).status, 200); assert.equal((await uno(id)).estado, 'pagado');
+  assert.doesNotMatch(JSON.stringify(await admin('cobros')), /whsec/);
 });

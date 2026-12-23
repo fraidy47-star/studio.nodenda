@@ -110,7 +110,7 @@
       var vencida = c.tipo === 'factura' && c.estado === 'pendiente' && c.vence && new Date(c.vence) < new Date();
       if (abierto && (c.tipo !== 'factura' || c.linkFactura)) b += boton('copiar', c.id, 'Copiar link');
       if (c.estado === 'preparando') b += boton('reintentar', c.id, 'Terminar y enviar');
-      if (c.parte === 'anticipo' && c.estado === 'pagado' && !c.saldo) b += boton('saldo', c.id, 'Cobrar el 50% final');
+      if (c.parte === 'anticipo' && c.estado === 'pagado' && !c.saldo) b += boton('saldo', c.id, 'Crear link del 50% final');
       if (c.tipo === 'suscripcion' && (c.estado === 'activa' || c.estado === 'con_deuda')) b += boton('portal', c.id, 'Link para que gestione su suscripción') + (c.terminaEl ? '' : boton('cancelar', c.id, 'Cancelar al fin del mes pago'));
       if (abierto || c.estado === 'preparando' || c.estado === 'incobrable') b += boton('cancelar', c.id, 'Cancelar');
       b += boton('actualizar', c.id, 'Consultar en Stripe');
@@ -157,7 +157,7 @@
     e.target.disabled = true; avisoCobros('Un momento…');
     pedir('cobros/' + accion, { id: id }).then(function (d) {
       if (accion === 'portal') { e.target.disabled = false; return copiar(d.url, 'Link copiado. Dura poco: mandáselo ahora.'); }
-      return cargarCobros(accion === 'saldo' ? 'Listo. El cobro del 50% final está arriba de todo.' : 'Listo.');
+      return cargarCobros(accion === 'saldo' ? 'Link del 50% final creado, está arriba de todo. Copialo y mandáselo a tu cliente para que pague.' : 'Listo.');
     }).catch(function (err) { return cargarCobros(err.message); });
   });
 
