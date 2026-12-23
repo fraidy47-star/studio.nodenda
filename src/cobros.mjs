@@ -14,6 +14,8 @@ const MAX_CUERPO = 512 * 1024;
 const ID = /^[0-9a-f]{32}$/;
 const RUTA_PAGAR = /^\/pagar\/([0-9a-f]{32})\/?$/;
 const RUTA_AVISO = '/api/stripe/webhook';
+const DIRECCION_AVISOS = `https://nodenda.shop${RUTA_AVISO}`;
+const CLAVE_AVISOS = 'stripe-avisos:real';
 
 export const EVENTOS_STRIPE = [
   'checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired',
@@ -313,15 +315,30 @@ async function cobroDelEvento(stripe, evento) {
   return f?.metadata?.cobro || f?.parent?.subscription_details?.metadata?.cobro;
 }
 
+// En modo real los avisos se conectan solos con el primer cobro: Stripe entrega la firma una única vez y queda guardada acá.
+// STRIPE_WEBHOOK_SECRET es solo la del modo prueba.
+async function firmaDeAvisos(storage, env) {
+  return esClaveReal(env) ? (await storage.get(CLAVE_AVISOS))?.firma || '' : env?.STRIPE_WEBHOOK_SECRET || '';
+}
+
+async function conectarAvisos(storage, stripe) {
+  if (await storage.get(CLAVE_AVISOS)) return;
+  const w = await stripe.webhookEndpoints.create({
+    url: DIRECCION_AVISOS, enabled_events: EVENTOS_STRIPE, api_version: stripe.getApiField('version'), description: 'Cobros de nodenda.shop'
+  }, { idempotencyKey: 'avisos-nodenda-1' });
+  await storage.put(CLAVE_AVISOS, { id: w.id, firma: w.secret });
+}
+
 async function recibirAviso(request, env, storage) {
   if (request.method.toUpperCase() !== 'POST') return json({ error: 'Método no permitido.' }, 405);
-  if (!hayStripe(env) || !env.STRIPE_WEBHOOK_SECRET) return json({ error: 'Stripe no está configurado.' }, 503);
+  const secreto = hayStripe(env) ? await firmaDeAvisos(storage, env) : '';
+  if (!secreto) return json({ error: 'Stripe no está configurado.' }, 503);
   if (Number(request.headers.get('content-length') || 0) > MAX_CUERPO) return json({ error: 'Demasiado grande.' }, 413);
   const crudo = await request.text();
   const stripe = crearStripe(env);
   let evento;
   try {
-    evento = await leerEvento(stripe, crudo, request.headers.get('stripe-signature') || '', env.STRIPE_WEBHOOK_SECRET);
+    evento = await leerEvento(stripe, crudo, request.headers.get('stripe-signature') || '', secreto);
   } catch {
     return json({ error: 'Firma inválida.' }, 400);
   }
@@ -393,12 +410,11 @@ export async function manejarCobrosAdmin(request, env, storage) {
   const accion = url.pathname.slice('/api/editor/cobros'.length);
   const listo = hayStripe(env) && Boolean(clavePublicable(env));
   const real = esClaveReal(env);
-  const conAvisos = Boolean(env?.STRIPE_WEBHOOK_SECRET);
 
   if (accion === '' && method === 'GET') {
     const lista = await storage.list({ prefix: 'cobro:' });
     const cobros = Array.from(lista.values()).sort((a, b) => b.fecha.localeCompare(a.fecha)).map(({ eventos, origen, v, ...c }) => ({ ...c, link: `${origen}/pagar/${c.id}` }));
-    return json({ cobros, stripe: listo, real, avisos: conAvisos });
+    return json({ cobros, stripe: listo, real, avisos: real || Boolean(env?.STRIPE_WEBHOOK_SECRET) });
   }
   if (method !== 'POST') return json({ error: 'No encontrado.' }, 404);
   if (!listo) return json({ error: 'Faltan las claves de Stripe en Cloudflare (STRIPE_SECRET_KEY y STRIPE_PUBLISHABLE_KEY, las dos de prueba o las dos reales).' }, 503);
@@ -407,10 +423,10 @@ export async function manejarCobrosAdmin(request, env, storage) {
 
   try {
     if (accion === '') {
-      if (real && !conAvisos) return json({ error: 'Falta STRIPE_WEBHOOK_SECRET en Cloudflare: sin eso no te enterarías de los pagos reales.' }, 503);
       if (!/^[\w-]{16,64}$/.test(String(body?.pedido || ''))) return json({ error: 'Actualizá la página y probá de nuevo.' }, 400);
       const v = validarCobro(body);
       if (v.error) return json({ error: v.error }, 400);
+      if (real) await conectarAvisos(storage, stripe); // antes de guardar: sin avisos no se crea ningún cobro real
       let c = await guardarNuevo(storage, env, url.origin, body.pedido, v.datos);
       if (c.tipo === 'factura') c = await prepararFactura(storage, stripe, c.id);
       return json({ ok: true, id: c.id });
