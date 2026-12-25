@@ -308,4 +308,4 @@ html:not(.con-js) .barra-menu{display:none!important}
 .vista img[src*="historia-sobremesa"]{object-position:50% 0}
 
 /* Tarjeta Sistemas: celeste, con escena de Nodenda Nodos (la foto queda de respaldo) */
-[data-tono=celeste]{--f:#bfdfff}.e-i-sistemas .chapa-x2 .boto{align-content:center;gap:calc(var(--u)*1.4);white-space:nowrap}.e-i-sistemas .boto small{font-size:calc(var(--u)*4.2);font-weight:400;color:#bfdfff}
+[data-tono=celeste]{--f:#bfdfff}.e-i-sistemas .corre img{height:auto;object-fit:fill;transform:none}.e-i-sistemas .chapa-x2 .boto{align-content:center;gap:calc(var(--u)*1.4);white-space:nowrap}.e-i-sistemas .boto small{font-size:calc(var(--u)*4.2);font-weight:400;color:#bfdfff}
