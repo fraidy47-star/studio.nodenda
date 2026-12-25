@@ -299,3 +299,5 @@ html:not(.con-js) .barra-menu{display:none!important}
 .vista-fotos::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,.5),transparent 40%);pointer-events:none;transition:opacity .6s}
 .sin-marca .vista-fotos::after{opacity:0}
 .wsp.wsp-portada{opacity:0;visibility:hidden;transform:translateY(24px) scale(.6)}
+/* menos blanco entre Trabajos y nodo + tienda */
+.vistazo{padding-bottom:20px}.nombre-nube.nube-sin3d .nombre-plano.nombre-plano{top:14%}
