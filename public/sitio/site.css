@@ -285,3 +285,16 @@ html:not(.con-js) .barra-menu{display:none!important}
 .como-uno li::before{content:"0" counter(como);font:400 22px/1.1 var(--font-titulo);color:#0d2b2199;grid-row:span 2}
 .como-uno h3{font-size:20px}
 @media (min-width:861px){.como-lista{grid-template-columns:1fr 1fr;gap:64px 72px}}
+/* arreglos 25/12: palabra 3D sin WebGL, título de Qué hacemos sin corte */
+.letras{perspective:900px}.letras-capas{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;font-family:var(--font-titulo);line-height:1;letter-spacing:-.03em;text-align:center;animation:capas 7s ease-in-out infinite alternate}.letras-capas span{grid-area:1/1;max-width:100%;padding:0 20px;box-sizing:border-box;overflow-wrap:anywhere;color:var(--verde)}.letras-capas .canto{color:var(--fucsia)}@keyframes capas{from{transform:rotateY(-24deg) rotateX(6deg)}to{transform:rotateY(24deg) rotateX(-4deg)}}@media (prefers-reduced-motion:reduce){.letras-capas{animation:none;transform:rotateY(-16deg)}}
+.pila-s>.titulo{position:relative;z-index:2;padding-bottom:40px}.pila-s>.titulo .sube-palabra{clip-path:none}.pila-s>.titulo .sube-letra{transform:none!important;transition:none}
+/* la cara lateral del botón 3D se ve como una raya en reposo: solo aparece al girar */
+.boton .boton-canto{visibility:hidden;transition:visibility 0s .5s}@media (hover:hover){.boton:hover .boton-canto,.boton:focus-visible .boton-canto,.boton:active .boton-canto{visibility:visible;transition-delay:0s}}
+/* que el botón de WhatsApp no tape precios ni textos */
+.ficha-cab{padding-right:52px}.ficha-pie .cuerpo{padding-right:52px}@media (min-width:861px){.ficha-cab{padding-right:40px}.ficha-pie .cuerpo{padding-right:0}.nombre-textos{padding-right:56px}}
+/* el botón flotante se dibuja al doble y se reduce, para que no se vea borroso */
+.chapa-x2 .boto{font-size:calc(var(--u)*5.8)}
+/* Trabajos: el logo blanco se lee también sobre fondos claros o verdes */
+.vista .vista-marca svg{filter:drop-shadow(0 1px 8px rgba(0,0,0,.55))}
+.vista-fotos::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,.5),transparent 40%);pointer-events:none;transition:opacity .6s}
+.sin-marca .vista-fotos::after{opacity:0}
