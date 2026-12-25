@@ -11,7 +11,7 @@
     return '<div class="pz caja3" data-p="' + p + '" style="--w:' + w + ';--h:' + h + '">' + k('piso', w, f, 'rotateX(90deg) translateZ(' + u(-h / 2) + ')') + k('atras', w, h, 'rotateY(180deg) translateZ(' + u(f / 2) + ')', c.lado) + k('izq', f, h, 'rotateY(-90deg) translateZ(' + u(w / 2) + ')', c.lado) + k('der', f, h, 'rotateY(90deg) translateZ(' + u(w / 2) + ')', c.lado) + k('frente', w, h, 'translateZ(' + u(f / 2) + ')', c.frente) +
       '<div class="solapa sol-1" style="--w:' + w + ';--h:' + f / 2 + ';--f:' + f + ';--y:' + h + '">' + (c.tapa || '') + '</div><div class="solapa sol-2" style="--w:' + w + ';--h:' + f / 2 + ';--f:' + f + ';--y:' + h + '">' + (c.tapa || '') + '</div></div>'; }
   var ban = function () { return '<i class="ban"></i>' + marcas(); }, marcas = function () { return '<span class="mm">' + (ML.loza || '') + (ML.talud || '') + (ML.sobremesa || '') + '</span>'; };
-  var im = function (s, c) { if (chico && s.slice(0, 4) === 'pan-') s += '-m'; return '<img src="img/' + s + '.jpg" alt="" class="' + (c || '') + '" decoding="async">'; }, corre = function (s, r) { return '<div class="corre" style="--re:' + r + '">' + im(s) + '</div>'; };
+  var im = function (s, c) { if (chico && s.slice(0, 4) === 'pan-') s += '-m'; return '<img src="img/' + s + '.jpg' + (/^pan-talud(-m)?$/.test(s) ? '?v=2' : '') + '" alt="" class="' + (c || '') + '" decoding="async">'; }, corre = function (s, r) { return '<div class="corre" style="--re:' + r + '">' + im(s) + '</div>'; };
 
   /* cada pieza: [avance, x, y, z, giroX, giroY, giroZ, escala, opacidad]; el mundo: [avance, giroX, giroY, giroZ, escala, x, y] */
   var DEF = {
