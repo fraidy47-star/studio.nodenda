@@ -306,3 +306,6 @@ html:not(.con-js) .barra-menu{display:none!important}
 
 /* Trabajos: la historia de Sobremesa es más alta que la tarjeta; se muestra desde arriba para no cortar el logo */
 .vista img[src*="historia-sobremesa"]{object-position:50% 0}
+
+/* Tarjeta Sistemas: celeste, con foto fija de Nodenda Nodos */
+[data-tono=celeste]{--f:#bfdfff}.ficha-foto.quieta{display:block;background:none;overflow:visible;border-radius:0;min-height:0}.ficha-foto.quieta>img{object-fit:contain;transform:none}

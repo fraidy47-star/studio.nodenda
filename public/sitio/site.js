@@ -89,7 +89,7 @@
   if (hay3d) { $('.contacto-panel h1').textContent = 'Poné tu nombre en 3D'; $('#negocio').placeholder = 'Escribilo y mirá'; }
 
   /* ---------- Cabecera: toma el tono de la sección que tiene debajo ---------- */
-  var cab = $('.cabeza'), tonos = $$('[data-tono]').filter(function (e) { return e !== cab; }), GT = tonos.map(function (e) { return MR.geo(e, /^(LI)$/.test(e.tagName) && (e.classList.contains('ficha') || e.classList.contains('ps'))); }), ant = 0, FONDO = { dia: '#ffffff', lila: 'var(--lila)', lima: 'var(--lima)', fucsia: 'var(--fucsia)', noche: 'var(--verde)' }, menuAbierto = false;
+  var cab = $('.cabeza'), tonos = $$('[data-tono]').filter(function (e) { return e !== cab; }), GT = tonos.map(function (e) { return MR.geo(e, /^(LI)$/.test(e.tagName) && (e.classList.contains('ficha') || e.classList.contains('ps'))); }), ant = 0, FONDO = { dia: '#ffffff', lila: 'var(--lila)', lima: 'var(--lima)', fucsia: 'var(--fucsia)', noche: 'var(--verde)', celeste: '#bfdfff' }, menuAbierto = false;
   /* el nombre se dice una sola vez: si ya está en grande en la pantalla, la barra dice "n."; cuando se va, lo escribe */
   /* WhatsApp: el mensaje ya sale con la página desde donde escriben */
   var wsp = $('.wsp'), TEMA = { branding: 'Quiero consultar por branding.', 'sitios-web': 'Quiero consultar por un sitio web.', 'tiendas-online': 'Quiero consultar por una tienda online.', contenido: 'Quiero consultar por contenido para redes.', servicios: 'Quiero consultar por sus servicios.', trabajos: 'Vi sus trabajos y quiero contarles un proyecto.', diagnostico: 'Quiero mejorar mi Instagram.' };
