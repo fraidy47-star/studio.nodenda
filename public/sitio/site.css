@@ -307,5 +307,5 @@ html:not(.con-js) .barra-menu{display:none!important}
 /* Trabajos: la historia de Sobremesa es más alta que la tarjeta; se muestra desde arriba para no cortar el logo */
 .vista img[src*="historia-sobremesa"]{object-position:50% 0}
 
-/* Tarjeta Sistemas: celeste, con foto fija de Nodenda Nodos */
-[data-tono=celeste]{--f:#bfdfff}.ficha-foto.quieta{display:block;background:none;overflow:visible;border-radius:0;min-height:0}.ficha-foto.quieta>img{object-fit:contain;transform:none}
+/* Tarjeta Sistemas: celeste, con escena de Nodenda Nodos (la foto queda de respaldo) */
+[data-tono=celeste]{--f:#bfdfff}.e-i-sistemas .chapa-x2 .boto{align-content:center;gap:calc(var(--u)*1.4);white-space:nowrap}.e-i-sistemas .boto small{font-size:calc(var(--u)*4.2);font-weight:400;color:#bfdfff}

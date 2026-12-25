@@ -100,7 +100,7 @@
   alMostrar.push(function (id) { wsp.href = 'https://wa.me/5492644635321?text=' + encodeURIComponent('Hola, Nodenda. ' + (TEMA[id] || 'Quiero contarles un proyecto.')); });
   var nodoC = $('.nodo-cursor'), firma = N.Escribir($('.barra-logo')), rn = 0, nA = -1, tbA = null;
   /* portada: las letras vuelan a la barra a medida que bajás y ahí quedan escritas */
-  var gHl = MR.geo($('.portada-letras')), gPie = MR.geo($('.pie-logo')), gNube = MR.geo($('.nombre')), caLogo = null; MR.alCambiar(function () { caLogo = null; });
+  var gHl = MR.geo($('.portada-letras')), gPie = MR.geo($('.pie-logo')), gNube = MR.geo($('.nombre')), textoP = $('.portada-texto'), gTexto = MR.geo(textoP), caLogo = null; MR.alCambiar(function () { caLogo = null; });
   var hl = $('.portada-letras'), LH = null, kv = 0, kvA = -1, pidio = false, IL = [0, 0, 0, 0, 0, 0, 0, 0];
   if (hay3d) { try { LH = N.Letras(hl, { logo: true, ancho: 0.88, alto: 0.74, grosor: 0.34, alTocar: function () { if (!pidio && N.Inclinar.pide) { pidio = true; N.Inclinar.pedir().catch(function () {}); } } }); if (!LH.con3d) { LH.destruir(); LH = null; } } catch (e) { LH = null; } }
   if (!LH) { raiz.classList.add('sin-letras'); $('.portada-logo').src = 'img/logotipo-dia.svg'; }
@@ -121,7 +121,10 @@
   function cabecera() {
     var y = MR.y, t = null, f = '', yb = MR.alto - 46, tb = ''; GT.forEach(function (g) { if (!g.h) return; var a = g.arriba(); if (a <= 44 && a + g.h > 44) { t = g.e.dataset.tono; f = g.e.dataset.color || ''; } if (a <= yb && a + g.h > yb) tb = g.e.dataset.tono; }); if (tb !== tbA) { tbA = tb; wsp.style.setProperty('--nodo', tb === 'fucsia' ? 'var(--lima)' : 'var(--fucsia)'); }
     if (menuAbierto) { t = 'noche'; f = ''; } if (t && t + f !== cab.dataset.t) { cab.dataset.t = t + f; cab.dataset.theme = t === 'noche' ? 'noche' : 'dia'; cab.style.setProperty('--fondo-tono', f && f.indexOf('gradient') < 0 ? f : f ? '#1c0508' : FONDO[t]); cab.style.setProperty('--punto', t === 'fucsia' ? '#fff' : 'var(--fucsia)'); if (nodoC) nodoC.style.setProperty('--nodo', t === 'fucsia' ? 'var(--lima)' : 'var(--fucsia)'); }
-    if (Math.abs(y - ant) > 6 || y < 40) { cab.classList.toggle('cabeza-oculta', !menuAbierto && y > ant && y > 120 && !(actual === 'inicio' && y < MR.alto * 0.96)); cab.classList.toggle('cabeza-solida', !menuAbierto && y > 8); ant = y; }
+    /* mientras el nombre vuela al logo, la barra no pinta fondo (lo taparía); el texto de la portada se recorta al pasar por debajo */
+    var vuelo = !!LH && actual === 'inicio' && !menuAbierto && !quieto() && y < MR.alto * 0.72, corte = vuelo ? Math.max(0, cab.offsetHeight - (gTexto.y - y)) : 0;
+    textoP.style.clipPath = corte ? 'inset(' + corte + 'px -40px -40px)' : ''; if (vuelo) cab.classList.remove('cabeza-solida');
+    if (Math.abs(y - ant) > 6 || y < 40) { cab.classList.toggle('cabeza-oculta', !menuAbierto && y > ant && y > 120 && !(actual === 'inicio' && y < MR.alto * 0.96)); cab.classList.toggle('cabeza-solida', !menuAbierto && y > 8 && !vuelo); ant = y; }
     vuela(); nombre();
   }
   /* un solo reloj: todo lo que depende del scroll se calcula junto, una vez por cuadro */
@@ -143,7 +146,7 @@
   if (d.readyState === 'complete') mirar(); else addEventListener('load', mirar);
 
   /* ---------- Qué hacemos: cada tarjeta es una escena que avanza con el scroll ---------- */
-  var fic = $$('.ficha').map(function (f) { var e = $('[data-esc]', f), x = null; if (hay3d || !e) { try { x = window.Escena3(e, e.dataset.esc); } catch (z) { x = null; } } return { f: f, x: x, e: e }; });
+  var fic = $$('.ficha').map(function (f) { var e = $('[data-esc]', f), x = null; if (hay3d || !e || e.dataset.esc === 'i-sistemas' /* esa escena es solo CSS */) { try { x = window.Escena3(e, e.dataset.esc); } catch (z) { x = null; } } return { f: f, x: x, e: e }; });
   fic.forEach(function (c) { c.g = MR.geo(c.f, true); }); var gPila = fic.length ? MR.geo(fic[0].f.parentNode) : null;
   /* solo se mueve la tarjeta que se está mirando: las tapadas duermen */
   function fichas() {
