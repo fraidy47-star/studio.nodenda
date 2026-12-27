@@ -314,9 +314,22 @@ html:not(.con-js) .barra-menu{display:none!important}
 .puente-texto{display:grid;gap:16px;justify-items:start;align-content:start}
 .puente p{margin:0;max-width:34em}
 .puente-nodos{display:grid;gap:12px;align-content:start}
-.puente ul{list-style:none;margin:0;padding:0;display:grid}
-.puente li a{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;padding:13px 0;color:inherit;text-decoration:none;border-top:1px solid #0d2b2133}
-.puente li b{font:400 23px/1.15 var(--font-titulo);letter-spacing:-.02em}
-.puente li span{font:500 15px/1.3 var(--font-texto)}
-.puente li a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(min-width:900px){.puente{grid-template-columns:1.1fr 1fr;gap:64px;padding:48px}.puente-uno{grid-template-columns:1fr}}
+.nodos-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nodos-l li>a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:4px;background:#fff;color:#0d2b21;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.nodos-l i{display:grid;place-items:center;width:58px;height:58px;border-radius:4px;background:var(--n);font:normal 30px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transition:transform .6s cubic-bezier(.2,1.8,.4,1)}
+.nodos-l li:first-child i{background:#c6b2ff}
+.nodos-l span{display:grid;gap:3px;min-width:0}
+.nodos-l b{font:400 23px/1.1 var(--font-titulo);letter-spacing:-.02em}
+.nodos-l small{font:500 15px/1.3 var(--font-texto);color:#4c6159}
+.nodos-l li>a:active{transform:scale(.98)}
+@media (hover:hover){.nodos-l li>a:hover{transform:translateX(8px)}.nodos-l li>a:hover i{transform:rotate(-10deg) scale(1.16)}}
+.tarifa summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:16px 0;list-style:none;cursor:pointer;font:500 17px/1.3 var(--font-texto)}
+.tarifa summary::-webkit-details-marker{display:none}
+.tarifa summary span:last-child{color:var(--gris);text-decoration:underline;text-underline-offset:4px}
+.tarifa .nodos-l{padding:2px 0 22px}.tarifa .nodos-l li{border:0!important}.tarifa .nodos-l li>a{background:var(--suave);font:inherit}
+.tarifa .nodos-l span:last-child{color:inherit}.tarifa .nodos-l li>a:hover .subtitulo{transform:none}
+.tarifa details[open] .nodos-l li{animation:nodo-entra .5s cubic-bezier(.16,1,.3,1) both}.tarifa .nodos-l li:nth-child(2){animation-delay:.05s!important}.tarifa .nodos-l li:nth-child(3){animation-delay:.1s!important}.tarifa .nodos-l li:nth-child(4){animation-delay:.15s!important}.tarifa .nodos-l li:nth-child(5){animation-delay:.2s!important}
+@keyframes nodo-entra{from{opacity:0;transform:translateY(14px)}}
+@media (min-width:861px){.tarifa summary{grid-template-columns:1.6fr 1fr auto;padding:24px 0;font-size:20px}.tarifa .nodos-l{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.nodos-l *{animation:none!important;transition:none!important}}
