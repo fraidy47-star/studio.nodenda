@@ -76,6 +76,14 @@
       var cx = w * 0.735, cy = h * 0.53, R = Math.min(w * 0.17, h * 0.26), g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
       g.addColorStop(0, gris(1)); g.addColorStop(0.7, gris(0.72)); g.addColorStop(1, gris(0.3)); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); c.restore();
     },
+    agenda: function (c, r) { /* un almanaque con el día elegido y su tilde */
+      var b = encajar(r, 1), w = b.w, h = b.h; c.save(); c.translate(b.x, b.y);
+      caja(c, 0, h * 0.09, w, h * 0.91, 0.4); caja(c, 0, h * 0.09, w, h * 0.19, tono(0.62, 1));
+      [0.24, 0.7].forEach(function (x) { caja(c, w * x, 0, w * 0.06, h * 0.2, tono(1, 0, 1)); });
+      for (var i = 0; i < 12; i++) if (i !== 6) caja(c, w * (0.08 + (i % 4) * 0.22), h * (0.36 + (i / 4 | 0) * 0.205), w * 0.18, h * 0.15, i === 1 || i === 4 || i === 11 ? tono(0.75, 1) : 0.75);
+      caja(c, w * 0.49, h * 0.535, w * 0.24, h * 0.21, tono(0.9, 0, 1));
+      c.strokeStyle = tono(1, 1); c.lineWidth = w * 0.036; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(w * 0.555, h * 0.645); c.lineTo(w * 0.595, h * 0.685); c.lineTo(w * 0.67, h * 0.6); c.stroke(); c.restore();
+    },
     tienda: function (c, r) {
       var b = encajar(r, 0.86), w = b.w, h = b.h; c.save(); c.translate(b.x, b.y); c.lineWidth = w * 0.065;
       c.strokeStyle = tono(0.62, 1); c.beginPath(); c.moveTo(w * 0.3, h * 0.36); c.lineTo(w * 0.3, h * 0.24); c.arc(w * 0.5, h * 0.24, w * 0.2, Math.PI, 0); c.lineTo(w * 0.7, h * 0.36); c.stroke();

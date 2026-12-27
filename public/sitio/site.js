@@ -60,11 +60,12 @@
     lila: { cara: '--lila', alto: '#ddd0ff', tinta: V, acento: '--fucsia', izq: '--fucsia', der: '#ffffff', arr: '--lima', sombra: '#6a4fc2' },
     lima: { cara: '--lima', alto: '#e2ff7d', tinta: V, acento: '--fucsia', izq: '--fucsia', der: '--lila', arr: '#ffffff', sombra: '#5d7d12' },
     fucsia: { cara: '--fucsia', alto: '#ff74bb', tinta: V, acento: '--lima', izq: '--lima', der: '--lila', arr: '#ffffff', sombra: '#a01260' },
+    celeste: { cara: '#bfdfff', alto: '#dbeeff', tinta: V, acento: '--fucsia', izq: '--fucsia', der: '#ffffff', arr: '--lima', sombra: '#3f78ad' },
     noche: { cara: V, alto: '#1d4b3b', tinta: '#ffffff', acento: '--fucsia', izq: '--fucsia', der: '--lila', arr: '--lima' }
   };
   var der = { x: 0.51, y: 0.15, w: 0.42, h: 0.7 }, izq = { x: 0.07, y: 0.15, w: 0.42, h: 0.7 };
   var ESC = { /* figura, lugar en computadora, giro */
-    identidad: ['simbolo', der, -0.34, 0.12], sitio: ['sitio', izq, 0.3, 0.1], tienda: ['tienda', der, -0.3, 0.12], contenido: ['contenido', izq, 0.3, 0.12], contacto: ['nombre', { x: 0.5, y: 0.2, w: 0.44, h: 0.6 }, -0.26, 0.1]
+    sistemas: ['agenda', izq, 0.3, 0.12], identidad: ['simbolo', der, -0.34, 0.12], sitio: ['sitio', izq, 0.3, 0.1], tienda: ['tienda', der, -0.3, 0.12], contenido: ['contenido', izq, 0.3, 0.12], contacto: ['nombre', { x: 0.5, y: 0.2, w: 0.44, h: 0.6 }, -0.26, 0.1]
   };
   var esc = $('.escena');
   if (esc) esc.style.visibility = 'hidden'; var zonas = $$('[data-muro]'), act = null, ver = false, mejor = null, movil = null, M, elNombre = 'Tu negocio';
